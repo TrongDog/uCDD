@@ -213,7 +213,9 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    # a family's base takes (the decision on the 07:00Z report, item 5)
                    "rerun-a7g",
                    # the night's plan (the decision on the 12:40Z report, item 2)
-                   "rerun-a7h"]
+                   "rerun-a7h",
+                   # two more takes for each pin candidate still on one take (the decision of 3 Dec 2026 on the 10:37Z report, item 5)
+                   "rerun-a7i"]
 
 # How each runner is started, from the bench directory. $UCDD_FIXTEST is the
 # bench's fixtest.py and $UCDD_KIT its kit folder (the caller sets both, as it
@@ -54357,3 +54359,930 @@ fixed = { build = "pinC2", vmodel = "sb16" }
 env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37"
 note = "A7H (d), DOS_THNK/ETERNAM: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1, in its member order); v1 (b03); against C0 c7cfcb37-097"
 # END A7 runs a7h
+
+# BEGIN A7 runs a7i (written by the agent in the A7 blocks' forms, A7H (d)'s; the owner's decision of 3 Dec 2026 on the 10:37Z report, item 5: two more takes for each pin candidate still on one take)
+
+[[test]]
+name = "RRN-A7I-P133-C2-FINALDOO"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "FINALDOO"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=310ed652"
+note = "A7I, DOS_ACT/FINALDOO: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 310ed652-013"
+
+[[test]]
+name = "RRN-A7I-P133-C2-FLYINGT2"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "FLYINGT2"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=6d5d7c39"
+note = "A7I, DOS_ACT/FLYINGT2: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 6d5d7c39-043"
+
+[[test]]
+name = "RRN-A7I-P133-C2-FRANKOTH"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "FRANKOTH"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=6d5d7c39"
+note = "A7I, DOS_ACT/FRANKOTH: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 6d5d7c39-049"
+
+[[test]]
+name = "RRN-A7I-P133-C2-HERETICS"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "HERETICS"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7I, DOS_ACT/HERETICS: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b05); against C0 cd5dead2-025"
+
+[[test]]
+name = "RRN-A7I-P133-C2-INNERWOR"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "INNERWOR"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=6d5d7c39"
+note = "A7I, DOS_ACT/INNERWOR: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 6d5d7c39-136"
+
+[[test]]
+name = "RRN-A7I-P133-C2-JAZZCD"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "JAZZCD"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7I, DOS_ACT/JAZZCD: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 acca1005-082"
+
+[[test]]
+name = "RRN-A7I-P133-C2-MDK"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "MDK"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7I, DOS_ACT/MDK: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b05); against C0 cd5dead2-067"
+
+[[test]]
+name = "RRN-A7I-P133-C2-MEGARAC2"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "MEGARAC2"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7I, DOS_ACT/MEGARAC2: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 c87998b0-040"
+
+[[test]]
+name = "RRN-A7I-P133-C2-MK"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "MK"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7I, DOS_ACT/MK: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 c87998b0-043"
+
+[[test]]
+name = "RRN-A7I-P133-C2-NOVASTOR"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "NOVASTOR"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f"
+note = "A7I, DOS_ACT/NOVASTOR: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b04); against C0 db8eed0f-112"
+
+[[test]]
+name = "RRN-A7I-P133-C2-PRIV2SE"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "PRIV2SE"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7I, DOS_ACT/PRIV2SE: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 acca1005-019"
+
+[[test]]
+name = "RRN-A7I-P133-C2-RAPTORCA"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "RAPTORCA"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f"
+note = "A7I, DOS_ACT/RAPTORCA: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b04); against C0 db8eed0f-142"
+
+[[test]]
+name = "RRN-A7I-P133-C2-REDRAMRA"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "REDRAMRA"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=a06419fc"
+note = "A7I, DOS_ACT/REDRAMRA: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 a06419fc-007"
+
+[[test]]
+name = "RRN-A7I-P133-C2-ROTH"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "ROTH"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7I, DOS_ACT/ROTH: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b05); against C0 cd5dead2-070"
+
+[[test]]
+name = "RRN-A7I-P133-C2-SUPERKAR"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "SUPERKAR"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=a06419fc"
+note = "A7I, DOS_ACT/SUPERKAR: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 a06419fc-004"
+
+[[test]]
+name = "RRN-A7I-P133-C2-SWTIECD"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "SWTIECD"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7I, DOS_ACT/SWTIECD: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 c87998b0-022"
+
+[[test]]
+name = "RRN-A7I-P133-C2-SYSTEMSH"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "SYSTEMSH"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7I, DOS_ACT/SYSTEMSH: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 c87998b0-052"
+
+[[test]]
+name = "RRN-A7I-P133-C2-TERMFS"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "TERMFS"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7I, DOS_ACT/TERMFS: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b05); against C0 cd5dead2-079"
+
+[[test]]
+name = "RRN-A7I-P133-C2-TERMVEL"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "TERMVEL"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7I, DOS_ACT/TERMVEL: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b05); against C0 cd5dead2-004"
+
+[[test]]
+name = "RRN-A7I-P133-C2-TNFSSE"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "TNFSSE"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7I, DOS_ACT/TNFSSE: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 acca1005-091"
+
+[[test]]
+name = "RRN-A7I-P133-C2-TOMBRAIG"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "TOMBRAIG"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=a06419fc"
+note = "A7I, DOS_ACT/TOMBRAIG: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 a06419fc-019"
+
+[[test]]
+name = "RRN-A7I-P133-C2-ULTDOOM"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "ULTDOOM"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=310ed652"
+note = "A7I, DOS_ACT/ULTDOOM: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 310ed652-016"
+
+[[test]]
+name = "RRN-A7I-P133-C2-WC4POF"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "WC4POF"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7I, DOS_ACT/WC4POF: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b05); against C0 cd5dead2-136"
+
+[[test]]
+name = "RRN-A7I-P133-C2-WITCHAV2"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "WITCHAV2"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7I, DOS_ACT/WITCHAV2: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b05); against C0 cd5dead2-088"
+
+[[test]]
+name = "RRN-A7I-P133-C2-XMENCHI"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "XMENCHI"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79"
+note = "A7I, DOS_ACT/XMENCHI: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b02); against C0 012e9f79-103"
+
+[[test]]
+name = "RRN-A7I-P133-C2-ZOOL2"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "ZOOL2"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f"
+note = "A7I, DOS_ACT/ZOOL2: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b04); against C0 db8eed0f-121"
+
+[[test]]
+name = "RRN-A7I-P133-C2-HANNIBAL"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "HANNIBAL"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7I, DOS_THNK/HANNIBAL: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 acca1005-115"
+
+[[test]]
+name = "RRN-A7I-P133-C2-INDY4"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "INDY4"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f"
+note = "A7I, DOS_THNK/INDY4: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b04); against C0 db8eed0f-157"
+
+[[test]]
+name = "RRN-A7I-P133-C2-JAGGALLD"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "JAGGALLD"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7I, DOS_THNK/JAGGALLD: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 c87998b0-100"
+
+[[test]]
+name = "RRN-A7I-P133-C2-KQ5"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "KQ5"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=eecd58bf"
+note = "A7I, DOS_THNK/KQ5: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 eecd58bf-046"
+
+[[test]]
+name = "RRN-A7I-P133-C2-KQ7"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "KQ7"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=eecd58bf"
+note = "A7I, DOS_THNK/KQ7: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 eecd58bf-016"
+
+[[test]]
+name = "RRN-A7I-P133-C2-KYRA3"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "KYRA3"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7I, DOS_THNK/KYRA3: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b05); against C0 cd5dead2-145"
+
+[[test]]
+name = "RRN-A7I-P133-C2-LEXPRESS"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "LEXPRESS"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7I, DOS_THNK/LEXPRESS: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 acca1005-058"
+
+[[test]]
+name = "RRN-A7I-P133-C2-LORDORM2"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "LORDORM2"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7I, DOS_THNK/LORDORM2: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 c87998b0-103"
+
+[[test]]
+name = "RRN-A7I-P133-C2-LSL6CD"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "LSL6CD"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=eecd58bf"
+note = "A7I, DOS_THNK/LSL6CD: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 eecd58bf-019"
+
+[[test]]
+name = "RRN-A7I-P133-C2-LSL7DOS"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "LSL7DOS"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=9068b37f"
+note = "A7I, DOS_THNK/LSL7DOS: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 9068b37f-001"
+
+[[test]]
+name = "RRN-A7I-P133-C2-MASTORI2"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "MASTORI2"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7I, DOS_THNK/MASTORI2: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 c87998b0-106"
+
+[[test]]
+name = "RRN-A7I-P133-C2-MCRITIC"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "MCRITIC"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7I, DOS_THNK/MCRITIC: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 c87998b0-109"
+
+[[test]]
+name = "RRN-A7I-P133-C2-NORMAL"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "NORMAL"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7I, DOS_THNK/NORMAL: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b05); against C0 cd5dead2-109"
+
+[[test]]
+name = "RRN-A7I-P133-C2-NORSEBYN"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "NORSEBYN"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7I, DOS_THNK/NORSEBYN: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b05); against C0 cd5dead2-112"
+
+[[test]]
+name = "RRN-A7I-P133-C2-ODDWORLD"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "ODDWORLD"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7I, DOS_THNK/ODDWORLD: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 c87998b0-031"
+
+[[test]]
+name = "RRN-A7I-P133-C2-SIMISLE"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "SIMISLE"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7I, DOS_THNK/SIMISLE: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 c87998b0-127"
+
+[[test]]
+name = "RRN-A7I-P133-C2-STARCON3"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "STARCON3"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7I, DOS_THNK/STARCON3: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 c87998b0-130"
+
+[[test]]
+name = "RRN-A7I-P133-C2-STRIFE"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "STRIFE"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7I, DOS_THNK/STRIFE: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b05); against C0 cd5dead2-031"
+
+[[test]]
+name = "RRN-A7I-P133-C2-TERRANOV"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "TERRANOV"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7I, DOS_THNK/TERRANOV: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 c87998b0-133"
+
+[[test]]
+name = "RRN-A7I-P133-C2-THEMHOSP"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "THEMHOSP"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f"
+note = "A7I, DOS_THNK/THEMHOSP: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b04); against C0 db8eed0f-178"
+
+[[test]]
+name = "RRN-A7I-P133-C2-TOONSTRK"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "TOONSTRK"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7I, DOS_THNK/TOONSTRK: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v1 (b05); against C0 cd5dead2-124"
+
+[[test]]
+name = "RRN-A7I-P133-C2-XCOMAP"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "XCOMAP"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7I, DOS_THNK/XCOMAP: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-1); v2; against C0 c87998b0-001"
+
+[[test]]
+name = "RRN-A7I-P133-C2-BLAKESTA"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "BLAKESTA"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=eecd58bf"
+note = "A7I, DOS_ACT/BLAKESTA: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-2); v2; against C0 eecd58bf-001"
+
+[[test]]
+name = "RRN-A7I-P133-C2-DUMAST2"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "DUMAST2"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7I, DOS_THNK/DUMAST2: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-2); v2; against C0 c87998b0-013"
+
+[[test]]
+name = "RRN-A7I-P133-C2-DUNE2"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "DUNE2"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7I, DOS_THNK/DUNE2: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-2); v2; against C0 acca1005-106"
+
+[[test]]
+name = "RRN-A7I-P133-C2-JAGGALL"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "JAGGALL"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7I, DOS_THNK/JAGGALL: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-2); v2; against C0 c87998b0-097"
+
+[[test]]
+name = "RRN-A7I-P133-C2-KYRA2"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "KYRA2"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7I, DOS_THNK/KYRA2: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-2); v2; against C0 acca1005-127"
+
+[[test]]
+name = "RRN-A7I-P133-C2-LLTOC"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "LLTOC"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7I, DOS_THNK/LLTOC: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-2); v2; against C0 acca1005-130"
+
+[[test]]
+name = "RRN-A7I-P133-C2-SQ6"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "SQ6"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=9068b37f"
+note = "A7I, DOS_THNK/SQ6: the pin two more takes; CANDIDATE_UCDD_LEVEL by level on one take (FAM-2); v2; against C0 9068b37f-004"
+
+[[test]]
+name = "RRN-A7I-P133-C2-ADARK2"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "ADARK2"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37"
+note = "A7I, DOS_ACT/ADARK2: the pin two more takes; CANDIDATE_UCDD_AUDIO by wave on one take (FAM-5); v1 (b03); against C0 c7cfcb37-070"
+
+[[test]]
+name = "RRN-A7I-P133-C2-ADARK394"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "ADARK394"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37"
+note = "A7I, DOS_ACT/ADARK394: the pin two more takes; CANDIDATE_UCDD_AUDIO by wave on one take (FAM-5); v1 (b03); against C0 c7cfcb37-073"
+
+[[test]]
+name = "RRN-A7I-P133-C2-DARKLIGH"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "DARKLIGH"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79"
+note = "A7I, DOS_ACT/DARKLIGH: the pin two more takes; CANDIDATE_UCDD_AUDIO by wave on one take (FAM-5); v1 (b02); against C0 012e9f79-067"
+
+[[test]]
+name = "RRN-A7I-P133-C2-STARCOMM"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "STARCOMM"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79"
+note = "A7I, DOS_THNK/STARCOMM: the pin two more takes; CANDIDATE_UCDD_AUDIO by wave on one take (FAM-5); v1 (b02); against C0 012e9f79-127"
+
+[[test]]
+name = "RRN-A7I-P133-C2-TWINSEN"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "TWINSEN"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37"
+note = "A7I, DOS_ACT/TWINSEN: the pin two more takes; CANDIDATE_UCDD_AUDIO by wave on one take (FAM-9); v1 (b03); against C0 c7cfcb37-013"
+
+[[test]]
+name = "RRN-A7I-P133-C2-WITCHAVE"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "WITCHAVE"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f"
+note = "A7I, DOS_ACT/WITCHAVE: the pin two more takes; CANDIDATE_UCDD_AUDIO by wave on one take (FAM-9); v1 (b02); against C0 db8eed0f-016"
+
+[[test]]
+name = "RRN-A7I-P133-C2-BCRACERS"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "BCRACERS"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f"
+note = "A7I, DOS_ACT/BCRACERS: the pin two more takes; CANDIDATE_UCDD_AUDIO by wave on one take (FAM-26); v1 (b01); against C0 db8eed0f-010"
+
+[[test]]
+name = "RRN-A7I-P133-C2-RARKANI3"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "RARKANI3"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79"
+note = "A7I, DOS_THNK/RARKANI3: the pin two more takes; CANDIDATE_UCDD_AUDIO by wave on one take (FAM-26); v1 (b02); against C0 012e9f79-016"
+
+[[test]]
+name = "RRN-A7I-P133-C2-TINCM2"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "TINCM2"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f"
+note = "A7I, DOS_THNK/TINCM2: the pin two more takes; CANDIDATE_UCDD_AUDIO by wave on one take (FAM-27); v1 (b04); against C0 db8eed0f-046"
+
+[[test]]
+name = "RRN-A7I-P133-C2-STREETRA"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "STREETRA"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79"
+note = "A7I, DOS_ACT/STREETRA: the pin two more takes; CANDIDATE_UCDD_AUDIO by wave on one take (FAM-31); v1 (b02); against C0 012e9f79-031"
+
+[[test]]
+name = "RRN-A7I-P133-C2-HEXENBEY"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "HEXENBEY"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae"
+note = "A7I, DOS_ACT/HEXENBEY: the pin two more takes; CANDIDATE_UCDD_AUDIO by wave on one take (FAM-32); v1 (b01); against C0 fce952ae-094"
+
+[[test]]
+name = "RRN-A7I-P133-C2-LBA"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "LBA"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79"
+note = "A7I, DOS_ACT/LBA: the pin two more takes; CANDIDATE_UCDD_AUDIO by wave on one take (FAM-32); v1 (b02); against C0 012e9f79-082"
+
+[[test]]
+name = "RRN-A7I-P133-C2-PIZZATYC"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "PIZZATYC"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a"
+note = "A7I, DOS_THNK/PIZZATYC: the pin two more takes; CANDIDATE_UCDD_SFX by wave on one take (FAM-36); v2; against C0 b3894b8a-067"
+
+[[test]]
+name = "RRN-A7I-P133-C2-QUAKE"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "QUAKE"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37"
+note = "A7I, DOS_ACT/QUAKE: the pin two more takes; CANDIDATE_UCDD_AUDIO by wave on one take (FAM-54); v1 (b03); against C0 c7cfcb37-025"
+
+[[test]]
+name = "RRN-A7I-P133-C2-FUTUREDI"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "FUTUREDI"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae"
+note = "A7I, DOS_ACT/FUTUREDI: the pin two more takes; CANDIDATE_UCDD_AUDIO by wave on one take (FAM-60); v1 (b01); against C0 fce952ae-013"
+
+[[test]]
+name = "RRN-A7I-P133-C2-LOLLYPOP"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 3 Dec 2026 on the 10:37Z report item 5"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 3 Dec 2026"
+runner = "sweep"
+game = "LOLLYPOP"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7i"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae"
+note = "A7I, DOS_ACT/LOLLYPOP: the pin two more takes; CANDIDATE_UCDD_AUDIO by wave on one take (FAM-63); v1 (b01); against C0 fce952ae-001"
+
+# END A7 runs a7i
