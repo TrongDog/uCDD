@@ -13,7 +13,10 @@ test's own, so only the settings the case writes are read:
    first line reads "hooks: live" and names that file;
 3. a folder whose settings name a Bash hook that refuses nothing (`true`): "hooks not live";
 4. live.py --quiet-if-live (the user-level hook) prints nothing in case 2's folder and the not-live line
-   in case 1's.
+   in case 1's;
+5. a session started in case 2's folder (CLAUDE_PROJECT_DIR) whose shell has moved to a subfolder with no
+   settings (the JSON's cwd, as at a compaction after a cd): "hooks: live". Its known-bad is live.py
+   before 3 Dec 2026's second change (the JSON's cwd read as the start folder): it read "not live".
 The known-bad (lesson L4): the recall before this change (its HEAD copy) fails 1, 2 and 3 (its first
 line is the recall's header, or nothing outside the top folder); 4 does not use the recall.
 
@@ -59,9 +62,10 @@ class Live(unittest.TestCase):
         (folder / '.claude' / 'settings.json').write_text(json.dumps({'hooks': {'PreToolUse': [
             {'matcher': 'Bash|Monitor|Write', 'hooks': [{'type': 'command', 'command': command}]}]}}))
 
-    def run_hook(self, program, folder):
+    def run_hook(self, program, folder, project=None):
         call = json.dumps({'hook_event_name': 'SessionStart', 'source': 'startup', 'cwd': str(folder)})
-        done = subprocess.run(program, input=call, capture_output=True, text=True, cwd=folder, env=self.env)
+        env = dict(self.env, CLAUDE_PROJECT_DIR=str(project)) if project else self.env
+        done = subprocess.run(program, input=call, capture_output=True, text=True, cwd=folder, env=env)
         return done.stdout
 
     def first_line(self, folder):
@@ -82,6 +86,12 @@ class Live(unittest.TestCase):
         quiet = [sys.executable, str(LIVE), '--quiet-if-live']
         self.assertEqual(self.run_hook(quiet, self.top), '')
         self.assertIn('hooks not live', self.run_hook(quiet, self.elsewhere))
+
+    def test_5_started_in_top_shell_moved(self):
+        moved = self.top / 'sub'
+        moved.mkdir()
+        line = (self.run_hook([sys.executable, str(LIVE)], moved, project=self.top).splitlines() or [''])[0]
+        self.assertTrue(line.startswith('hooks: live'), line)
 
 
 if __name__ == '__main__':

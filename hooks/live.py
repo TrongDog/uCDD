@@ -9,8 +9,11 @@ token line in this session. With its plant: a session started elsewhere reads 'h
 cause it answers: on 3 Dec 2026 a session started in the home folder, where none of the method's hooks
 load (they are in the top folder's .claude/settings.json), and a line the guard refuses ran.
 
-How: the folder the session started in is the hook's own `cwd` (its JSON on stdin; the shell's folder
-when there is none). Claude Code loads its settings from that folder's .claude/settings.json and
+How: the folder the session started in is CLAUDE_PROJECT_DIR, which Claude Code sets for every hook
+(the recall finds the top folder the same way); the JSON's `cwd` on stdin, then the shell's folder, only
+when it is not set. The JSON's `cwd` is the shell's folder at the event, not the start folder: at a
+compaction after a cd into the bench folder it named that folder and a live session read "not live" (3 Dec 2026; case 5 of
+the test). Claude Code loads its settings from that folder's .claude/settings.json and
 .claude/settings.local.json and from the user's ~/.claude/settings.json. Every PreToolUse hook those
 files name for Bash is run as Claude Code would run it, on the call the guard must refuse (the
 runners' token set by hand, a line that does nothing if it ran), and its exit read:
@@ -95,7 +98,7 @@ def main():
             cwd = json.loads(sys.stdin.read() or '{}').get('cwd') or cwd
         except ValueError:
             pass
-    live, line = verdict(cwd)
+    live, line = verdict(os.environ.get('CLAUDE_PROJECT_DIR') or cwd)   # the start folder first
     if not (live and quiet):
         print(line)
     return 0
