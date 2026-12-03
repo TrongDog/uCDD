@@ -10,6 +10,12 @@
 # to the directory that holds context/LESSONS.md.
 
 set -u
+# The first line: are this session's hooks live (the owner's decision of 3 Dec 2026, item 3)? live.py
+# runs the guard this session's settings name on its token line; the hook's own JSON (its cwd) is passed on.
+input=""
+[ -t 0 ] || input="$(cat)"
+printf '%s' "$input" | python3 "$(dirname "${BASH_SOURCE[0]}")/live.py"
+
 start="${CLAUDE_PROJECT_DIR:-$PWD}"
 top=""
 d="$start"

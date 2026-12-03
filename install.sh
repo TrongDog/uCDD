@@ -44,9 +44,35 @@ Add this to $1/.claude/settings.json (merge it with what is there):
         "matcher": "Bash|Monitor|Write|Edit|MultiEdit|NotebookEdit|mcp__github__.*",
         "hooks": [{ "type": "command", "command": "python3 $here/guard/guard.py" }]
       }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|compact",
+        "hooks": [{ "type": "command", "command": "bash $here/hooks/session-recall.sh" }]
+      }
     ]
   }
 }
+
+These load only in a session started in $1 (the owner's decision of 3 Dec 2026, item 3). So a session
+started anywhere else says so, add this to the user's \$HOME/.claude/settings.json:
+
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|compact",
+        "hooks": [{ "type": "command", "command": "python3 $here/hooks/live.py --quiet-if-live" }]
+      }
+    ]
+  }
+}
+
+and start the project only through a launcher on the PATH, \$HOME/.local/bin/ucdd:
+
+#!/bin/sh
+cd "$1" || exit 1
+exec claude "\$@"
 EOF
 }
 

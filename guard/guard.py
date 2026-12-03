@@ -19,6 +19,13 @@ Refuses, with exit 2 and the reason shown to Claude:
 - while 86Box records, any command but the runner's own wait (RECORDING).
 A person who needs the escape types the command in their own shell.
 
+A Monitor's command is a shell line as a Bash command is, and every rule
+above reads it (the owner's decision of 3 Dec 2026, item 5: "The guard reads
+Monitor's commands under every rule, with a plant for each"). Until then
+only the recording rule read it, and the rest passed a Monitor unread.
+tests/test_guard_monitor.py is the test: one plant per rule.
+lessons_read (3 Dec 2026, item 5) = "terms: guard, monitor, hook, session, launcher, plant; lessons: L37, L10, L48, L49, L24; 3 Dec 2026"
+
 While 86Box records (the owner's decision of 11 Nov 2026 on the 09:45Z report,
 item 5: "While 86Box records, the session's command guard refuses any command
 but the runner's own wait; Edit and Write of text stay open. The runner sets
@@ -968,7 +975,7 @@ def refusal(call):
         found = recording_refusal(given.get('command') or '')
         if found:
             return found
-    if tool == 'Bash':
+    if tool in COMMAND_TOOLS:       # Bash and Monitor: the same shell line, the same rules
         try:
             return bash_refusal(given.get('command', ''), call.get('cwd'))
         except ValueError:
