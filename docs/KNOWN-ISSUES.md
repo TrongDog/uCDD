@@ -3,7 +3,7 @@
 A plain list of every fault the test harness has found in the driver, and
 whether each is in this fork, in the upstream project, or both. Written by
 Claude from the rows in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md), which hold the
-evidence. Status as of 11 November 2026.
+evidence. Status as of 3 December 2026.
 
 **How to read it.** Each row is one fault, reproduced in an emulator: ten
 runs out of ten for the conformance tests; for the game sweep, two takes
@@ -109,7 +109,7 @@ The sorting gave every game one verdict per build and filed a row for each candi
 | FAM-1 | 81 | LEVEL level, under the control, class 2 of 3 (-8.31 to -3.92 dB) | pin only | CAND-32, CAND-34, CAND-45, CAND-48, CAND-50, CAND-64, CAND-87, CAND-88, CAND-90, CAND-91, CAND-92, CAND-103, CAND-107, CAND-125, CAND-141, CAND-154, CAND-155, CAND-156, CAND-159 |
 | FAM-2 | 21 | LEVEL level, under the control, class 3 of 3 (-3.71 to -0.57 dB) | pin only | CAND-34, CAND-46, CAND-47, CAND-49, CAND-52, CAND-54, CAND-55, CAND-57, CAND-89, CAND-93, CAND-94, CAND-108, CAND-113, CAND-115, CAND-134, CAND-149, CAND-150, CAND-151, CAND-167, CAND-168 |
 | FAM-3 | 10 | HOST state, EXITED; last message: C:\> | a2 only | CAND-33, CAND-35, CAND-37, CAND-164 |
-| FAM-4 | 7 | LEVEL level, under the control, class 3 of 3 (-3.71 to -0.57 dB) | a2 only | CAND-45, CAND-83, CAND-84, CAND-90, CAND-120, CAND-125, CAND-155 |
+| FAM-4 | 6 | LEVEL level, under the control, class 3 of 3 (-3.71 to -0.57 dB) | a2 only | CAND-45, CAND-83, CAND-84, CAND-120, CAND-125, CAND-155 |
 | FAM-5 | 6 | AUDIO wave, gaps | both | CAND-38, CAND-39, CAND-66, CAND-72 |
 | FAM-6 | 6 | HOST state, HANG; last message: none read | pin only | CAND-31, CAND-33, CAND-35, CAND-124, CAND-131 |
 | FAM-7 | 6 | HOSTLOAD time, late | pin only | CAND-23, CAND-78 |
@@ -126,7 +126,7 @@ The sorting gave every game one verdict per build and filed a row for each candi
 | FAM-18 | 3 | LEVEL level, over the control, class 3 of 3 (11.85 to 13.87 dB) | a2 only | CAND-53, CAND-54, CAND-55 |
 | FAM-19 | 3 | SFX state, EXITED; last message: C:\> | both | CAND-25, CAND-109, CAND-127 |
 | FAM-20 | 2 | AUDIO state, EXITED; last message: C:\> | a2 only | CAND-40, CAND-41 |
-| FAM-21 | 2 | LEVEL level, over the control, class 1 of 3 (0.08 to 2.99 dB) | a2 only | CAND-105, CAND-113 |
+| FAM-21 | 3 | LEVEL level, over the control, class 1 of 3 (0.08 to 2.99 dB) | a2 only | CAND-105, CAND-113, CAND-119 |
 | FAM-22 | 2 | SFX sound, silent where the control sounds | a2 only | CAND-59, CAND-126 |
 | FAM-23 | 2 | FLAKY_AUDIO wave, gaps | a2 only | CAND-42 |
 | FAM-24 | 2 | FLAKY_HOSTLOAD time, late | a2 only | CAND-24, CAND-122 |

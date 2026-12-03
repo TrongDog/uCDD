@@ -1,6 +1,6 @@
 # Status: where the work stands
 
-Written by Claude. As of 11 November 2026. One page, updated at every
+Written by Claude. As of 3 December 2026. One page, updated at every
 stage: what is done, what each stage proved, what is in hand and what
 comes after. The evidence for every line is in the pages it links to and,
 behind them, in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md).
@@ -110,6 +110,23 @@ commit dates only, no code.
    did not repeat and are marked flaky. The other unmatched pairs (283 on
    the pinned build, 296 on 0.9.5-a2) are not matched and stay not read;
    a game without CD audio passes without them.
+
+   On the night of 11 November one plan of 261 takes, judged on 3
+   December, and on 3 December 28 more for the 25 takes whose recording
+   had failed or whose game had not started (all 28 recorded):
+   - 0.9.5-a3 once on each of the 80 games that are candidates on
+     0.9.5-a2 and had no a3 take: those games are now read on a3's own
+     take instead of a2's carried over, 120 games in all;
+   - the base (0.9.3b) once on each of the 63 games that differ on the
+     pinned build only and had no base take (item 4 below);
+   - two more takes of every level fault that rested on one take outside
+     the two largest families, and of 26 members of those two families:
+     57 of the 59 held on two takes of three or more; 2 did not and are
+     marked flaky.
+
+   As of 3 December, on the pinned build 224 games pass and 1 runs with
+   sound; on 0.9.5-a2, 321 and 2; on 0.9.5-a3, 321 and 6. 317, 314 and
+   314 are silent in the control's first 90 seconds.
 3. **The reports.** One per fault, or one per group of games where the
    whole group fails the same way, largest first. The candidate rows are
    written in the notes (ISSUES.md, CAND-33 to CAND-169): 137 new rows
@@ -126,8 +143,8 @@ commit dates only, no code.
    emulator runs only the game's control here, not a build under test);
    the expected behaviour is the control's, with no document cited; each
    quotes the author's release notes that a search finds on its symptom.
-   Of the 196 candidates on the pinned build and 98 on 0.9.5-a2, 108 and
-   22 rest on one take, none has a take on the second emulator, and the
+   Of the 196 candidates on the pinned build and 98 on 0.9.5-a2, 71 and
+   0 rest on one take, none has a take on the second emulator, and the
    pinned build's CD-only form (C1) was taken for 47 and 15 of them, read
    for 28 and 12.
 4. **The label on the fork-only faults.** A fault the pinned build has and
@@ -138,15 +155,18 @@ commit dates only, no code.
    measurement where a run on the base is cheap. The base is built (twice,
    the same), its settings file proven byte for byte against its own
    setup program's save. One take of it on each game where the two
-   builds differ: of the 107 that differ on the pinned build only, 28 read
-   as the pinned build on 0.9.3b (a fix the author made since), none as
-   0.9.5-a2, 79 neither; of the 11 that differ on 0.9.5-a2 only, 7 read as
+   builds differ: of the 107 that differ on the pinned build only, all
+   taken by 3 December, 77 read as the pinned build on 0.9.3b (a fix the
+   author made since), none as 0.9.5-a2, 30 neither; each family's line
+   counts its members' readings; of the 11 that differ on 0.9.5-a2 only, 7 read as
    the pinned build (the author's line changed since 0.9.3b), 1 as
    0.9.5-a2, 3 neither. Of three conformance cases, ten runs each: CAND-6
    is the fork's own, CAND-22 a fix the fork lacks, CAND-19 unknown.
 5. **The kit for the real PC**: the conformance cases a real card must
    judge, and a short list of games, one passing and one failing from each
-   group, ranked by how many games the group holds.
+   group, ranked by how many games the group holds. Built and tried in the
+   emulator, and put on the kit server on 11 November; the PC has not
+   fetched it yet.
 
 ## After that
 
@@ -161,6 +181,6 @@ reaches. [PLANS.md](PLANS.md) has the list.
 - No game has been played. The sweep launches a game and leaves it alone
   for 90 seconds; a game that waits for a key is judged on whether it
   waited rather than crashed.
-- The author's 0.9.5-a3 has been run on 40 games only, one take each.
+- The author's 0.9.5-a3 has been run on 120 games only, one take each.
 - A second emulator has re-run a dozen disputed games and nothing more;
   everything else rests on one emulator.
