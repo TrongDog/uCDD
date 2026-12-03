@@ -3531,12 +3531,13 @@ Their rows: CAND-33, CAND-35, CAND-37, CAND-164.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-4 A7 family: a2 only, CANDIDATE_UCDD_LEVEL by level: under the control, class 3 of 3 (-3.71 to -0.57 dB) (7 games; by rule, 11 Nov 2026; open)
+### FAM-4 A7 family: a2 only, CANDIDATE_UCDD_LEVEL by level: under the control, class 3 of 3 (-3.71 to -0.57 dB) (6 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: ADARK1, BUBBBRI, CONTZACK, GTA, MEGAMANX, PRIV2SE, ZOOL2.
-Their rows: CAND-45, CAND-83, CAND-84, CAND-90, CAND-120, CAND-125, CAND-155.
+Members: ADARK1, CONTZACK, GTA, MEGAMANX, PRIV2SE, ZOOL2.
+Their rows: CAND-45, CAND-83, CAND-84, CAND-120, CAND-125, CAND-155.
+Changed 3 Dec 2026 (the owner's decision of that day on the 10:37Z report, item 2): 7 games to 6. BUBBBRI left: its a2 level did not hold on its retakes (plan e964bd8c, judged 3 Dec 2026), so its a2 bin is FLAKY_CANDIDATE_UCDD_LEVEL, a family of one (reports/families.md); its row, CAND-90, stays as filed. The number stays.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
@@ -3684,13 +3685,14 @@ Their rows: CAND-40, CAND-41.
 Split test (the charter's 10.5): sound_engine own: SB: members 2 of 2, the other evaluable games of their cells 19 of 79; driver_file none: members 2 of 2, the other evaluable games of their cells 76 of 79; cd_audio True: members 2 of 2, the other evaluable games of their cells 12 of 79; image_type CUE: members 2 of 2, the other evaluable games of their cells 11 of 79; data_mode MODE1/2352: members 2 of 2, the other evaluable games of their cells 10 of 79; multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 31 of 79.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-21 A7 family: a2 only, CANDIDATE_UCDD_LEVEL by level: over the control, class 1 of 3 (0.08 to 2.99 dB) (2 games; by rule, 11 Nov 2026; open)
+### FAM-21 A7 family: a2 only, CANDIDATE_UCDD_LEVEL by level: over the control, class 1 of 3 (0.08 to 2.99 dB) (3 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: BLAKESTA, STELLAR7.
-Their rows: CAND-105, CAND-113.
-Split test (the charter's 10.5): multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 5 of 23.
+Members: BLAKESTA, STELLAR7, TERMRAMP.
+Their rows: CAND-105, CAND-113, CAND-119.
+Split test (the charter's 10.5): driver_file none: members 3 of 3, the other evaluable games of their cells 26 of 39; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 15 of 39.
+Changed 3 Dec 2026 (the owner's decision of that day on the 10:37Z report, item 2): 2 games to 3. TERMRAMP joined: its a2 level held on its retakes (plan e964bd8c, judged 3 Dec 2026) and reads over the control, class 1 of 3; its row, CAND-119, stays as filed. The split test is the bench's for the three (it read 2 of 2 and 5 of 23 before). The number stays.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
 ### FAM-22 A7 family: a2 only, CANDIDATE_UCDD_SFX by sound: silent where the control sounds (2 games; by rule, 11 Nov 2026; open)
