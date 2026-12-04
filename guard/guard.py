@@ -16,8 +16,36 @@ Refuses, with exit 2 and the reason shown to Claude:
   or alter game code, so nothing there is edited, moved, removed or
   overwritten; reading and copying out are fine;
 - a commit made through the GitHub tools, which skips the commit-msg hook;
-- while 86Box records, any command but the runner's own wait (RECORDING).
+- while 86Box records, any command but the runner's own wait (RECORDING);
+- a sub-agent or a workflow while 86Box records, a workflow without its caps
+  declared and checked, a sub-agent without its unit, stop and return lines
+  or a fourth to one unit, and a sub-agent's commit, push or runner.
 A person who needs the escape types the command in their own shell.
+
+Sub-agents and workflows (the owner's word of 3 Dec 2026, in the session:
+"Workflows and sub-agents are allowed, as long as proper harnesses, rules and
+watchdogs are in place to ensure sub-agents do not get stuck looping or
+burning excessive tokens"; the caps the agent's choices, CONTEXT.md
+"Efficiency"). An Agent (or Task) or Workflow call is refused while the
+recording mark holds (its commands run on this host: L6; two sub-agent hits
+of 6 Nov 2026 beside a recording). A Workflow's script (given, or read from
+its scriptPath; a saved workflow by name is refused) holds a CAPS line,
+agents at most 10, output tokens at most 500,000, rounds at most 3, and
+workflow_preamble.js whole, whose capped() checks both before every agent
+from budget.spent() at the script's start; outside the preamble it has no
+agent call, no nested workflow call and no while, do or for(;;) loop (read as
+text: a comment naming one is refused too). The tokens cap is checked before
+each agent starts, so agents already running may pass it by what they spend.
+An Agent's prompt carries "Unit: NAME", "Stop when: ..." and "Return: ..."
+lines, and at most 3 go to one unit in a session, counted in the top folder's
+.claude/agent_units.json (by session_id and unit; a refused call is not
+counted, one the person then declines is). A command sent by a sub-agent (the
+hook's call carries an agent_id) is refused when it commits, pushes or writes
+history with git, runs gh, runs a runner (calbatch.py, plan_run.py,
+sweep.py, sndreg, regress.sh, bset.sh, and the names the local file's [guard]
+subagent_runners adds), or runs an emulator that records. Every other rule reads a
+sub-agent's calls as the session's. tests/test_guard_agents.py is the test.
+lessons_read (4 Dec 2026, sub-agents) = "terms: sub-agent, workflow, agent, token, cap, watchdog, guard; lessons: L6, L36, L45, L46, L49, L43, L24, L44, L47; 4 Dec 2026"
 
 A Monitor's command is a shell line as a Bash command is, and every rule
 above reads it (the owner's decision of 3 Dec 2026, item 5: "The guard reads
@@ -180,6 +208,42 @@ RECORDING = ("Nothing else runs on the host while 86Box records (L6; the owner's
 STALE = ('runs/recording.flag is set ({mark}; its holder {holder}) and no 86Box is alive: the mark is stale and '
          "does not hold the session (the owner's decision of 11 Nov 2026 on the 09:45Z report, item 5). A runner "
          'that stopped without clearing it leaves it; the guard does not remove it.')
+# Sub-agents and workflows (the docstring's "Sub-agents and workflows"). Advice text is formatted with fork=:
+# no braces in it (the preamble is in its own file for that reason).
+AGENT_TOOLS = {'Agent', 'Task'}                         # Task: the Agent tool's older name
+WORKFLOW_TOOLS = {'Workflow'}
+CAPS_MOST = {'agents': 10, 'tokens': 500_000, 'rounds': 3}
+UNIT_MOST = 3                                           # single sub-agents per unit, per session
+PREAMBLE_FILE = Path(__file__).resolve().parent / 'workflow_preamble.js'
+CAPS_LINE = re.compile(r'^const CAPS = \{ *agents: *(\d+), *tokens: *([\d_]+), *rounds: *(\d+) *\}\s*$', re.M)
+AGENT_CALL = re.compile(r'\bagent\s*\(')
+OPEN_LOOP = re.compile(r'\bwhile\s*\(|\bfor\s*\(\s*;\s*;|\bdo\s*\{')
+NESTED = re.compile(r'\bworkflow\s*\(')
+UNIT_LINES = (re.compile(r'^Unit: *(\S.*?)\s*$', re.M), re.compile(r'^Stop when: *\S', re.M),
+              re.compile(r'^Return: *\S', re.M))
+AGENT_COUNT = Path(os.environ.get('UCDD_AGENT_COUNT') or
+                   Path(__file__).resolve().parents[5] / '.claude' / 'agent_units.json')
+# the bench's runners; the local file's [guard] subagent_runners adds the bench's own names the method's text may not hold
+SUB_RUNNERS = ({'calbatch.py', 'plan_run.py', 'sweep.py', 'sndreg', 'regress.sh', 'bset.sh'} |
+               set(methodlib.CONFIG.get('guard', {}).get('subagent_runners', [])))
+SUB_GIT = {'commit', 'push', 'tag', 'merge', 'rebase', 'reset', 'cherry-pick', 'revert', 'am', 'pull', 'stash'}
+OWNERS_WORD = ("the owner's word of 3 Dec 2026: \"Workflows and sub-agents are allowed, as long as proper "
+               'harnesses, rules and watchdogs are in place to ensure sub-agents do not get stuck looping or '
+               'burning excessive tokens\"')
+AGENTS_RECORDING = (f'No sub-agent or workflow while 86Box records (L6; {OWNERS_WORD}): its commands run on '
+                    'this host. Wait for the plan to end.')
+WORKFLOW_CAPS = (f'A workflow declares its caps and checks them before every agent ({OWNERS_WORD}). The '
+                 'script holds, after its meta, the line const CAPS = (agents: N, tokens: T, rounds: R) written '
+                 'with braces, N at most 10, T at most 500000, R at most 3, then the text of '
+                 'METHOD/guard/workflow_preamble.js whole; every agent goes through capped(prompt, opts), the '
+                 'one agent call is the preamble\'s, no nested workflow call, and no while, do or for(;;) '
+                 'loop: a loop of rounds is for (let round = 0; round < CAPS.rounds; round++). A saved '
+                 'workflow by name is refused (its script is not read here): pass the script.')
+AGENT_FORM = (f'A sub-agent has a narrow scope, a stop condition and a bounded return ({OWNERS_WORD}): its '
+              'prompt carries three lines of their own, "Unit: NAME", "Stop when: ..." and "Return: ..." '
+              '(counts and paths; bodies to the scratchpad), and at most 3 sub-agents go to one unit.')
+SUBAGENT_WRITES = (f'A sub-agent never records, starts a plan, commits or pushes ({OWNERS_WORD}; CONTEXT.md, '
+                   'Efficiency): it returns its result to the session, which does those.')
 
 CHANGES_ARGS = {'rm', 'mv', 'truncate', 'touch', 'chmod', 'chown', 'tee', 'patch', 'shred', 'ln'}
 CHANGES_LAST = {'cp', 'install', 'rsync', 'xxd'}
@@ -969,8 +1033,112 @@ def stale_notice(call):
     return STALE.format(mark=mark[0], holder='alive' if mark[1] else 'gone')
 
 
+def recording_now():
+    """The mark's line while the mark is set and an emulator records, else None (a stale mark holds nothing)."""
+    mark = recording_mark()
+    return mark[0] if mark and mark[2] else None
+
+
+def workflow_refusal(given):
+    """A Workflow call without its caps declared and checked (WORKFLOW_CAPS), else None."""
+    script = given.get('script')
+    if not script and given.get('scriptPath'):
+        try:
+            script = Path(given['scriptPath']).read_text()
+        except OSError:
+            return f'a workflow whose script {given["scriptPath"]} cannot be read', WORKFLOW_CAPS
+    if not script:
+        return f'the saved workflow {given.get("name")!r} (its script is not read here)', WORKFLOW_CAPS
+    preamble = PREAMBLE_FILE.read_text().strip()
+    found = CAPS_LINE.search(script)
+    if not found:
+        return 'a workflow with no CAPS line', WORKFLOW_CAPS
+    caps = dict(zip(('agents', 'tokens', 'rounds'), (int(x.replace('_', '')) for x in found.groups())))
+    over = [f'{k} {v} (most {CAPS_MOST[k]})' for k, v in caps.items() if v > CAPS_MOST[k]]
+    if over:
+        return f'a workflow whose caps are over the most: {", ".join(over)}', WORKFLOW_CAPS
+    if preamble not in script:
+        return 'a workflow without the preamble that checks its caps', WORKFLOW_CAPS
+    rest = script.replace(preamble, '', 1)
+    if AGENT_CALL.search(rest):
+        return 'a workflow with an agent call outside capped()', WORKFLOW_CAPS
+    if NESTED.search(rest):
+        return 'a workflow with a nested workflow call', WORKFLOW_CAPS
+    if OPEN_LOOP.search(rest):
+        return 'a workflow with a while, do or for(;;) loop', WORKFLOW_CAPS
+    return None
+
+
+def agent_refusal(call):
+    """A sub-agent without its Unit, Stop when and Return lines, or a fourth to one unit in this session,
+    else None; a passed call is counted in AGENT_COUNT (through PATH.part and a rename)."""
+    prompt = str(call.get('tool_input', {}).get('prompt', ''))
+    found = [rule.search(prompt) for rule in UNIT_LINES]
+    if not all(found):
+        missing = [name for name, hit in zip(('Unit', 'Stop when', 'Return'), found) if not hit]
+        return f'a sub-agent whose prompt has no {", ".join(missing)} line', AGENT_FORM
+    unit, session = found[0].group(1), str(call.get('session_id', ''))
+    try:
+        counts = json.loads(AGENT_COUNT.read_text())
+    except (OSError, ValueError):
+        counts = {}
+    key = f'{session} {unit}'
+    if counts.get(key, 0) >= UNIT_MOST:
+        return f'a fourth sub-agent to the unit {unit!r} in this session', AGENT_FORM
+    counts[key] = counts.get(key, 0) + 1
+    try:
+        AGENT_COUNT.parent.mkdir(parents=True, exist_ok=True)
+        part = AGENT_COUNT.with_name(AGENT_COUNT.name + '.part')
+        part.write_text(json.dumps(counts, indent=1, sort_keys=True) + '\n')
+        os.replace(part, AGENT_COUNT)
+    except OSError:
+        return f'a sub-agent the guard cannot count ({AGENT_COUNT})', AGENT_FORM
+    return None
+
+
+def subagent_refusal(line):
+    """For a command a sub-agent sends: a commit, push or other history write, or a runner that records or
+    starts a plan, else None."""
+    try:
+        found = list(commands(line))
+    except ValueError:
+        return 'a sub-agent\'s command the guard cannot read', SUBAGENT_WRITES
+    for words in found:
+        _, words, _ = program_words(words)
+        if not words:
+            continue
+        program = os.path.basename(words[0])
+        if program == 'git':
+            verb, rest = None, words[1:]
+            while rest:                     # git's own options, then its subcommand
+                word = rest.pop(0)
+                if word in ('-C', '-c', '--git-dir', '--work-tree', '--namespace'):
+                    rest = rest[1:]
+                elif not word.startswith('-'):
+                    verb = word
+                    break
+            if verb in SUB_GIT:
+                return f'git {verb} by a sub-agent', SUBAGENT_WRITES
+        if program == 'gh':
+            return 'gh by a sub-agent', SUBAGENT_WRITES
+        if RECORDERS.match(program):
+            return f'an emulator by a sub-agent ({program})', SUBAGENT_WRITES
+        if any(os.path.basename(w) in SUB_RUNNERS for w in words[:3]):
+            return f'a runner by a sub-agent ({" ".join(words[:3])})', SUBAGENT_WRITES
+    return None
+
+
 def refusal(call):
     tool, given = call.get('tool_name', ''), call.get('tool_input', {})
+    if tool in AGENT_TOOLS | WORKFLOW_TOOLS:
+        mark = recording_now()
+        if mark:
+            return f'a {tool} call while 86Box records ({RECORDING_FLAG.name}: {mark})', AGENTS_RECORDING
+        return workflow_refusal(given) if tool in WORKFLOW_TOOLS else agent_refusal(call)
+    if tool in COMMAND_TOOLS and call.get('agent_id'):
+        found = subagent_refusal(given.get('command') or '')
+        if found:
+            return found
     if tool in COMMAND_TOOLS:
         found = recording_refusal(given.get('command') or '')
         if found:
