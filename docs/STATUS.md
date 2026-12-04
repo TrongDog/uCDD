@@ -1,6 +1,6 @@
 # Status: where the work stands
 
-Written by Claude. As of 3 December 2026. One page, updated at every
+Written by Claude. As of 4 December 2026. One page, updated at every
 stage: what is done, what each stage proved, what is in hand and what
 comes after. The evidence for every line is in the pages it links to and,
 behind them, in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md).
@@ -124,7 +124,13 @@ commit dates only, no code.
      57 of the 59 held on two takes of three or more; 2 did not and are
      marked flaky.
 
-   As of 3 December, on the pinned build 224 games pass and 1 runs with
+   On 3 and 4 December one more plan of 142 takes: two more takes of each
+   of the 71 faults on the pinned build that still rested on one take (55
+   by level, in the two largest families, and 16 by the sound's shape, in
+   nine others). All 71 held on two takes of three or more (69 on three of
+   three); none is marked flaky, and no game's verdict moved.
+
+   As of 4 December, on the pinned build 224 games pass and 1 runs with
    sound; on 0.9.5-a2, 321 and 2; on 0.9.5-a3, 321 and 6. 317, 314 and
    314 are silent in the control's first 90 seconds.
 3. **The reports.** One per fault, or one per group of games where the
@@ -143,8 +149,8 @@ commit dates only, no code.
    emulator runs only the game's control here, not a build under test);
    the expected behaviour is the control's, with no document cited; each
    quotes the author's release notes that a search finds on its symptom.
-   Of the 196 candidates on the pinned build and 98 on 0.9.5-a2, 71 and
-   0 rest on one take, none has a take on the second emulator, and the
+   Of the 196 candidates on the pinned build and 98 on 0.9.5-a2, none
+   rests on one take, none has a take on the second emulator, and the
    pinned build's CD-only form (C1) was taken for 47 and 15 of them, read
    for 28 and 12.
 4. **The label on the fork-only faults.** A fault the pinned build has and

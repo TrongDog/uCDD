@@ -3,7 +3,7 @@
 A plain list of every fault the test harness has found in the driver, and
 whether each is in this fork, in the upstream project, or both. Written by
 Claude from the rows in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md), which hold the
-evidence. Status as of 3 December 2026.
+evidence. Status as of 4 December 2026.
 
 **How to read it.** Each row is one fault, reproduced in an emulator: ten
 runs out of ten for the conformance tests; for the game sweep, two takes
