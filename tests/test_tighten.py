@@ -4,6 +4,7 @@ session-recall.sh. Builds a throwaway top folder and uCDD worktree that
 mimic the real layout, then drives each tool the way Claude Code would.
 
     python3 METHOD/tests/test_tighten.py
+    FIXED_UNDER_TEST=OLD/fixed.py python3 METHOD/tests/test_tighten.py   fixed.py's known-bad (a --check that writes)
 
 Exit 0 when every check passes. Needs git and python3 only.
 """
@@ -95,6 +96,8 @@ def install_method(root, refs):
     """A copy of the method package pointing its reference worktree at the test's refs."""
     pkg = root / 'method'
     shutil.copytree(METHOD, pkg, ignore=shutil.ignore_patterns('tests', '__pycache__'))
+    if os.environ.get('FIXED_UNDER_TEST'):       # the known-bad: another fixed.py in the package's place
+        shutil.copy(os.environ['FIXED_UNDER_TEST'], pkg / 'tools' / 'fixed.py')
     (pkg / 'matrix').mkdir(exist_ok=True)
     if not (pkg / 'matrix' / 'matrix.toml').exists():
         (pkg / 'matrix' / 'matrix.toml').write_text('[families]\ncreative = "docs/sound-engines/creative.md"\n')
@@ -200,20 +203,33 @@ def main():
 
         # --- fixed.py ---
         out_md = root / 'FIXED.md'
-        done = subprocess.run([PY, str(pkg / 'tools' / 'fixed.py'), '--repo', str(wt), '--out', str(out_md), '--check'],
+        done = subprocess.run([PY, str(pkg / 'tools' / 'fixed.py'), '--repo', str(wt), '--out', str(out_md)],
                               capture_output=True, text=True, env={**os.environ, **env})
         text = out_md.read_text() if out_md.exists() else ''
-        check(out_md.exists(), 'fixed: FIXED.md is written')
+        check(out_md.exists(), 'fixed: FIXED.md is written when asked to generate')
+        # a check does not write (the owner's ruling of 5 Dec 2026 on the 02:37Z report, item 6): a stale file is
+        # left as it was, byte for byte, and reported; its plant, FIXED_UNDER_TEST the tool before the ruling
+        stale = text.replace('| F13 |', '| F13-OLD |')
+        out_md.write_text(stale)
+        done = subprocess.run([PY, str(pkg / 'tools' / 'fixed.py'), '--repo', str(wt), '--out', str(out_md), '--check'],
+                              capture_output=True, text=True, env={**os.environ, **env})
+        check(out_md.read_text() == stale, 'fixed: --check leaves the file as it was')
+        check('differs from git' in done.stdout, 'fixed: --check reports a file that differs from git')
+        out_md.write_text(text)
         check('| F13 |' in text and 'busy bit' in text, 'fixed: the F13 row appears with the row text from ISSUES.md')
         check('count-position' in text and 'notes' in text, 'fixed: the branches carrying the fix are listed')
         check('data sheet' in text and 'emulator' in text, 'fixed: the evidence grades are listed')
-        check(untagged in text and done.returncode == 1, 'fixed: --check fails and names the untagged code commit after check_after')
+        check(untagged in text and untagged in done.stdout and done.returncode == 1,
+              'fixed: --check fails and names the untagged code commit after check_after')
         check('Prepare Beta' not in text, "fixed: the author's own commits on main are never listed as untagged")
         # tag the untagged one and the check passes
         git(wt, 'commit', '-q', '--amend', '-m', 'Driver: the EOI path\n\nIssue: F14\nEvidence: reading\nFamily: none: the host')
         done = subprocess.run([PY, str(pkg / 'tools' / 'fixed.py'), '--repo', str(wt), '--out', str(out_md), '--check'],
                               capture_output=True, text=True, env={**os.environ, **env})
         check(done.returncode == 0, 'fixed: --check passes once every code commit has an Issue with a row')
+        # generated again (asked to), as git now holds it, for session-recall below
+        subprocess.run([PY, str(pkg / 'tools' / 'fixed.py'), '--repo', str(wt), '--out', str(out_md)],
+                       capture_output=True, text=True, env={**os.environ, **env})
 
         # --- refcheck.py ---
         sys.path.insert(0, str(pkg / 'lib'))
