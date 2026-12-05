@@ -1,6 +1,6 @@
 # References, credit and lineage
 
-Written by Claude. As of 11 November 2026. What the work rests on, who is
+Written by Claude. As of 5 December 2026. What the work rests on, who is
 owed credit, and how this fork relates to the project it came from.
 
 ## Upstream and lineage
@@ -39,7 +39,7 @@ The upstream author's compatibility list (his wiki) is the source of the
 
 ## Documents
 
-Rows cite documents by short keys (SBG, CT2290, VSB and others). The keys
+Rows cite documents by short keys (SBG, CT2291, VSB and others). The keys
 are defined in the method package's
 [`method.toml`](https://github.com/TrongDog/uCDD/blob/claude/brave-franklin-6h9xzo/method.toml),
 under `[references.keys]`. Text copies of the documents themselves are on
@@ -102,7 +102,7 @@ Each key names a file; the last column says on which branch of this repository i
 | AWE | Sound Cards/AWE32 and AWE64/adip301.txt | `reference-library` |
 | CS4231A | Sound Cards/Windows Sound System/CS4231A_datasheet.txt | `reference-library` |
 | CS4232 | Sound Cards/Windows Sound System/CS4232_datasheet.txt | `reference-library` |
-| CT2290 | docs/sound-engines/ct2291.md | `sound-engine-library` |
+| CT2290 | docs/sound-engines/ct2291.md (a former name of the key CT2291, the same document: rows that already cite it are not rewritten, and no new row cites it) | `sound-engine-library` |
 | CT2291 | docs/sound-engines/ct2291.md | `sound-engine-library` |
 | DOC_240843_001_82344_199010 | Chipsets/386/240843-001_82344_199010.txt | `reference-library` |
 | DOC_241731_002_INTEL486_MICROPROCESSORS_AND_ | Chipsets/486/241731-002_Intel486_Microprocessors_and_Related_Products_1995.txt | `reference-library` |
