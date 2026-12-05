@@ -244,7 +244,7 @@ Each key names a file; the last column says on which branch of this repository i
 | [SHSUCDX](http://adoxa.altervista.org/shsucdx/) | The CD redirector that gives the driver's device a drive letter. |
 | [NASM](https://www.nasm.us) | The assembler. The bench uses 2.16.03. |
 | [86Box](https://86box.net) | The emulator every result comes from. Version 6.0. |
-| [DOSBox-X](https://dosbox-x.com) | The second emulator, as referee. Version 2025.02.01, the Linux distribution's package. |
+| [DOSBox-X](https://dosbox-x.com) | The second emulator, as referee. Version 2026.10.01, Debian's package 2026.10.01+dfsg-1; the program's own line: "DOSBox-X version 2026.10.01 SDL2". The distribution's 2025.02.01 package is kept only as a known-bad (its PIT fault). |
 | OpenAL | The sound path the bench's recorder sits on. |
 | CuteMouse, S3VBE20, SetMul | DOS helpers the library's launchers expect, loaded as on the real PC. |
 | Python 3 | The build script and every harness tool. |
