@@ -34,6 +34,33 @@ def emulator_name(exe):
     return EMULATORS[found.group(1).lower()] if found else None
 
 
+# A dynamic loader run as a program (DOSBox-X 2026.10.01 starts as Debian's ld-linux-x86-64.so.2 with dosbox-x as its
+# argument, VERSIONS; an AppImage's AppRun may do the same): /proc/PID/exe names the loader, so the program is read
+# from its arguments, after the loader's own options (those in LOADER_TAKES take a value).
+LOADER = re.compile(r'ld-linux[^/]*\.so', re.I)
+LOADER_TAKES = {'--library-path', '--preload', '--audit', '--argv0', '--inhibit-rpath', '--glibc-hwcaps-prepend',
+                '--glibc-hwcaps-mask'}
+
+
+def process_emulator(pid):
+    """The emulator process PID is (EMULATORS' name), or None: by its executable, or when that is a dynamic loader,
+    by the program the loader runs. Never by a pattern over its whole command line (L9: a command that names an
+    emulator is not one). None for a process this one may not read."""
+    try:
+        exe = os.readlink(f'/proc/{pid}/exe')
+        name = emulator_name(exe)
+        if name or not LOADER.match(os.path.basename(exe)):
+            return name
+        with open(f'/proc/{pid}/cmdline', 'rb') as f:
+            argv = f.read().decode('utf-8', 'replace').split('\0')
+    except OSError:
+        return None
+    at = 1
+    while at < len(argv) and argv[at].startswith('--'):
+        at += 2 if argv[at] in LOADER_TAKES else 1
+    return emulator_name(argv[at]) if at < len(argv) and argv[at] else None
+
+
 def ledger_dir():
     path = Path(os.environ.get('UCDD_LEDGER') or CONFIG['ledger']['path']).expanduser()
     return path if path.is_absolute() else PACKAGE / path

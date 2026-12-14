@@ -1008,16 +1008,14 @@ def bash_refusal(line, cwd, names=None):
 
 
 def recorders():
-    """(PID, name) of every process whose executable is an emulator the runners record with (methodlib.EMULATORS),
-    as /proc/PID/exe names it (the bench's own reading of 86Box's PID; never pgrep -f: L9). A process this one may
-    not read (another user's) is not seen."""
+    """(PID, name) of every process that is an emulator the runners record with (methodlib.EMULATORS), as
+    methodlib.process_emulator reads it: /proc/PID/exe, or the program a dynamic loader runs (the referee, DOSBox-X,
+    starts as Debian's loader: before 14 Dec 2026 the guard read the loader's name and never saw it). Never pgrep -f
+    (L9). A process this one may not read (another user's) is not seen."""
     found = []
     for entry in os.listdir('/proc'):
         if entry.isdigit():
-            try:
-                name = methodlib.emulator_name(os.readlink(f'/proc/{entry}/exe'))
-            except OSError:
-                continue
+            name = methodlib.process_emulator(entry)
             if name:
                 found.append((int(entry), name))
     return found

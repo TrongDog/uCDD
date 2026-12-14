@@ -18,8 +18,11 @@ S3 hung                 the holder alive, no emulator, the mark written 120 s ag
 S4 stale                the holder gone: the first call says "stale" and "gone", the second nothing
 S5 changes              recording between takes, then the holder gone (stale said once), then the mark cleared
                         ("none" said once), then nothing; --state says "recording mark: none"
+S6 DOSBox-X by its loader  the holder alive and a fake dosbox-x started through the dynamic loader, as the referee
+                        starts (VERSIONS: Debian's ld-linux-x86-64.so.2 runs dosbox-x): refused, naming "DOSBox-X PID"
 The known-bad (lesson L4): the guard before this change (its HEAD copy beside the live lib): S1's DOSBox-X said as
-86Box, S2 and S4 said again on the second call, S3 said as stale, S5's --state not known.
+86Box, S2 and S4 said again on the second call, S3 said as stale, S5's --state not known; and the guard at 11e044b (by /proc/PID/exe alone) fails S6: it read the
+loader's name and never saw the referee.
 
 decides = "the owner's decision of 14 Dec 2026, item 5: \"three states, each named for what it is: recording (holder alive, an emulator alive: the session is held); stale (holder gone: not held); hung (holder alive, no emulator for longer than a take's limit: not held, and said plainly as hung); 'an emulator' means either one the runners use, by the same list the runners use; a state is announced when it begins or changes, not on every command; the session-start recall carries the state on its own line. With a plant for each state.\""
 lessons_read = "terms: deadline, wait, runner, hang, watchdog, guard, emulator, timeout; lessons: L6, L4, L2, L9, L38, L1, L3, L36, L37, L41, L15, L22, L39, L45, L46, L55, L25, L27, L29, L31, L24, L26, L44, L52, L23; 14 Dec 2026"
@@ -104,6 +107,21 @@ class States(unittest.TestCase):
                          [(2, True), (2, True)])
         self.assertEqual(agent[0], 2)
         self.assertEqual((dbx[0], 'DOSBox-X PID' in dbx[2]), (2, True))
+
+    def test_s6_dosbox_x_through_its_loader(self):
+        loader = Path('/lib64/ld-linux-x86-64.so.2')
+        if not loader.exists():
+            self.skipTest('no /lib64/ld-linux-x86-64.so.2 on this machine')
+        self.mark(os.getpid())
+        fake = self.root / 'dosbox-x'
+        shutil.copy(os.path.realpath(shutil.which('bash')), fake)
+        fake.chmod(0o755)
+        box = subprocess.Popen([str(loader), '--library-path', '/nowhere', str(fake), '-c', 'read -t 120'],
+                               stdin=subprocess.PIPE)
+        self.boxes.append(box)
+        time.sleep(0.2)
+        code, _, err = self.guard()
+        self.assertEqual((code, 'DOSBox-X PID' in err), (2, True), err)
 
     def test_s2_recording_not_held(self):
         self.mark(os.getpid())
