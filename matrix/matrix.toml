@@ -217,7 +217,9 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    # two more takes for each pin candidate still on one take (the decision of 3 Dec 2026 on the 10:37Z report, item 5)
                    "rerun-a7i",
                    # the DOSBox-X referee (caltests.py --referee)
-                   "referee-builds", "referee-a7r"]
+                   "referee-builds", "referee-a7r",
+                   # the host check after a host change (the owner, 3 Nov 2026, question 52; first used 14 Dec 2026)
+                   "hostchk"]
 
 # How each runner is started, from the bench directory. $UCDD_FIXTEST is the
 # bench's fixtest.py and $UCDD_KIT its kit folder (the caller sets both, as it
@@ -1662,6 +1664,18 @@ fixed = { mode = "base", vmodel = "sb16" }
 repeat = 10
 secs = 120
 note = "mixed: SC8's eight steps (8-bit mono single-cycle 14h at 11025 and 22050 Hz, 41h; blocks of 256, 4096, 8191 and 65535 bytes chained at each block's interrupt; an interrupt a block, judged in T2.TXT as T2X-SC8) while T1A track 2 (1000 Hz; C0: T1B's) plays from TICK MIX, 18 ticks before S0, to TICK OFF 440 ticks after MIX; the capture: each step the 2 kHz and the 1 kHz present, the 2 kHz without a drop of 20 ms or more in its band, the 1 kHz without one from MIX+0.3 s to MIX+24.1 s, quiet after OFF (the page-crossing block is SC8PAGE's, question 13) (A3, C0: the client validated on 86Box's own card before C2; dev run t2dev-s8m0: PASS)"
+
+
+[[test]]
+name = "T2C0-SC8-M-HOST"
+decides = "VSB:319-324, SBG:1590-1591, SBG:3271-3278, SBG:3573-3580, 8237:485-517"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_CDROM=fixtures/synth/out/T1B.CUE PROBE_RUN='CD:!C:\\MSCDEX.EXE /D:OAKCD001 /L:G > C:\\OUT\\CD.TXT,T2:T2.EXE SC8 MIX C0'"
+groups = ["hostchk"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 1
+secs = 120
+note = "the host check after a host change (the owner, 3 Nov 2026, question 52: \"PITCHCAL is the calibration, not a game; the reading 'one T2C0-SC8-M take with every step's pitch within 0.5 %' stands\"): T2C0-SC8-M once, judged as it is (tonecheck SC8 C0, [tone] freq_tolerance 0.5 %); its name a row of its own so a plan of it has a tag of its own (374e7ae5, T2C0-SC8-M's plan of 27 Oct 2026, was saved before plans carried their lessons_read line and cannot start again). First used 14 Dec 2026, after the release upgrade of 6 Dec 2026"
 
 
 [[test]]
