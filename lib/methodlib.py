@@ -20,6 +20,18 @@ if LOCAL.exists():
         else:
             CONFIG.setdefault(table, {}).update(values)
 MATRIX = tomllib.loads((PACKAGE / 'matrix' / 'matrix.toml').read_text())
+# The emulators the bench's runners record with, by their executables' file names: 86Box (the bench's Box) and DOSBox-X,
+# the referee (its DosboxBox). One list (the owner's decision of 14 Dec 2026, item 5: "'an emulator' means either
+# one the runners use, by the same list the runners use"): the guard's recording states read it, and boxcheck's
+# check before every take reads it beside its other names.
+EMULATORS = {'86box': '86Box', 'dosbox-x': 'DOSBox-X'}       # the file name, lower case: the name said
+EMULATOR_EXE = re.compile(r'(%s)' % '|'.join(map(re.escape, EMULATORS)), re.I)
+
+
+def emulator_name(exe):
+    """The emulator an executable's file name is (EMULATORS' name), or None."""
+    found = EMULATOR_EXE.match(os.path.basename(exe))
+    return EMULATORS[found.group(1).lower()] if found else None
 
 
 def ledger_dir():

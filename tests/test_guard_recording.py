@@ -57,7 +57,8 @@ class Recording(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.flag = self.root / 'recording.flag'
         self.env = dict(os.environ, UCDD_RECORDING_FLAG=str(self.flag),
-                        UCDD_METHOD_LOCAL=str(self.root / 'none.toml'))
+                        UCDD_METHOD_LOCAL=str(self.root / 'none.toml'),
+                        UCDD_GUARD_STATE=str(self.root / 'guard_state.json'))   # never the session's own (14 Dec)
         self.box = None
 
     def tearDown(self):
@@ -91,7 +92,7 @@ class Recording(unittest.TestCase):
         wrong = []
         for line in REFUSED:
             code, _, err = self.guard('Bash', {'command': line})
-            if code != 2 or 'while 86Box records' not in err:
+            if code != 2 or 'while an emulator records' not in err:
                 wrong.append(('refused?', line, code, err[:120]))
         code, _, err = self.guard('Monitor', {'command': 'tail -f runs/x.log', 'description': 'x',
                                               'timeout_ms': 1000})
@@ -110,6 +111,8 @@ class Recording(unittest.TestCase):
         self.assertEqual(wrong, [])
 
     def test_2_stale(self):
+        # since the owner's decision of 14 Dec 2026, item 5: stale is the holder gone; the holder alive with no
+        # emulator is recording between takes (not stale, not held). The states whole: test_guard_states.py
         dead = subprocess.Popen(['true'])
         dead.wait()
         said = []
@@ -117,8 +120,8 @@ class Recording(unittest.TestCase):
             self.flag.write_text(f'{holder} abcd1234_a7x.tsv\n')
             code, out, err = self.guard('Bash', {'command': 'echo hi'})
             notice = json.loads(out).get('systemMessage', '') if out.strip().startswith('{') else ''
-            said.append((code, 'stale' in notice, ('alive' if holder == os.getpid() else 'gone') in notice))
-        self.assertEqual(said, [(0, True, True), (0, True, True)])
+            said.append((code, 'stale' in notice, 'gone' in notice))
+        self.assertEqual(said, [(0, False, False), (0, True, True)])
 
     def test_3_no_mark(self):
         code, out, err = self.guard('Bash', {'command': 'echo hi'})

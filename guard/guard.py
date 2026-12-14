@@ -69,9 +69,33 @@ command is refused unless the line is the runner's own wait and nothing else
 (is_wait: `python3 runs/calbatch.py PLAN.tsv --wait [first] [--log LOG]`, or
 plan_run.py the same, a cd before it allowed; no redirect, variable or
 substitution). Edit, Write and Read are not commands and stay open. A mark
-with no emulator alive does not hold the session: the command passes and the
-guard says the mark is stale (its holder alive or gone) on its output, for
-the session and the person both. tests/test_guard_recording.py is the test.
+with no emulator alive does not hold the session. tests/test_guard_recording.py
+is the test.
+
+The mark's states, said once (the owner's decision of 14 Dec 2026, item 5: "The
+guard says what is so, and says it once": three states, each named for what it
+is; "an emulator" by the runners' own list; a state announced when it begins or
+changes, not on every command; the session-start recall carries it on its own
+line; a plant for each). Until then every command beside a mark with no
+emulator printed "stale", its holder alive or not, and the hung plan b4efd0be's
+27 h read as stale on every call. mark_state reads:
+- recording: the holder alive and an emulator alive (methodlib.EMULATORS, the
+  list boxcheck reads too: 86Box, DOSBox-X): the session is held. The holder
+  alive and no emulator for less than a take's limit (between takes, a take's
+  set-up) is recording too, the session not held (the agent's reading: the
+  decision's three states, and the hold as the 11 Nov decision set it);
+- hung: the holder alive and no emulator for longer than a take's limit (the
+  bench's thresholds.toml take_limit_s), counted from the last time the guard
+  saw one under this mark, else from the mark's own time: not held, said as
+  HUNG with what to do;
+- stale: the holder gone: not held (an emulator still alive is named);
+- none: no mark; said once when a mark announced before is gone.
+What was last announced, per mark, and when an emulator was last seen are kept
+in the top folder's .claude/guard_state.json (UCDD_GUARD_STATE for the tests).
+A refusal says its reason every time; an announcement is said once.
+`guard.py --state` prints the line for the session-start recall.
+tests/test_guard_states.py is the test, a plant for each state.
+lessons_read (14 Dec 2026, item 5) = "terms: deadline, wait, runner, hang, watchdog, guard, emulator, timeout; lessons: L6, L4, L2, L9, L38, L1, L3, L36, L37, L41, L15, L22, L39, L45, L46, L55, L25, L27, L29, L31, L24, L26, L44, L52, L23; 14 Dec 2026"
 lessons_read (11 Nov 2026, item 5) = "terms: guard, recording, flag, runner, plan, wait, lessons, hook; lessons: L6, L11, L2, L9, L38, L1, L3, L21, L33, L36, L5, L37, L10, L39, L45, L46, L48, L25, L31, L24, L44; 11 Nov 2026"
 
 A shell line is read command by command (bash_refusal), with the shell's own
@@ -151,6 +175,7 @@ import re
 import shlex
 import subprocess
 import sys
+import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'lib'))
 import methodlib  # noqa: E402
@@ -198,16 +223,42 @@ GITHUB_FILES = ('Commits go through git on the bench, where the commit-msg hook 
 # bench's pre-commit, which finds the bench's from its own place (<bench>/runs/src/method/bench/hooks).
 RECORDING_FLAG = Path(os.environ.get('UCDD_RECORDING_FLAG') or
                       Path(__file__).resolve().parents[3] / 'recording.flag')
-RECORDERS = re.compile(r'(86box|dosbox-x)', re.I)      # an executable's file name, from its start
+RECORDERS = methodlib.EMULATOR_EXE                      # an executable's file name, from its start: the runners' list
+# The mark's states (the owner's decision of 14 Dec 2026, item 5): what was last announced, per mark, and when an
+# emulator was last seen under it. UCDD_GUARD_STATE names another file (the tests); the top folder's .claude beside
+# agent_units.json otherwise.
+GUARD_STATE = Path(os.environ.get('UCDD_GUARD_STATE') or
+                   Path(__file__).resolve().parents[5] / '.claude' / 'guard_state.json')
+
+
+def take_limit():
+    """A take's limit: UCDD_TAKE_LIMIT (the tests), else the bench's thresholds.toml [bounds] take_limit_s beside the
+    mark (runs/rec), else 1050 s, its value when this was written."""
+    given = os.environ.get('UCDD_TAKE_LIMIT')
+    if given:
+        return float(given)
+    try:
+        with open(RECORDING_FLAG.parent / 'rec' / 'thresholds.toml', 'rb') as f:
+            import tomllib
+            return float(tomllib.load(f)['bounds']['take_limit_s'])
+    except (OSError, KeyError, ValueError):
+        return 1050.0
 WAITERS = {'calbatch.py', 'plan_run.py'}               # the runners whose --wait is their own wait
 COMMAND_TOOLS = {'Bash', 'Monitor'}
-RECORDING = ("Nothing else runs on the host while 86Box records (L6; the owner's decision of 11 Nov 2026 on "
+RECORDING = ("Nothing else runs on the host while an emulator records (L6; the owner's decision of 11 Nov 2026 on "
              "the 09:45Z report, item 5): the one command that passes is the runner's own wait, alone on its "
              "line, a cd before it allowed: python3 runs/calbatch.py PLAN.tsv --wait [first] (plan_run.py the "
              "same). Edit and Write of text stay open. The runner clears the mark at the plan's end.")
-STALE = ('runs/recording.flag is set ({mark}; its holder {holder}) and no 86Box is alive: the mark is stale and '
-         "does not hold the session (the owner's decision of 11 Nov 2026 on the 09:45Z report, item 5). A runner "
-         'that stopped without clearing it leaves it; the guard does not remove it.')
+# What each state says, once, when it begins or changes (the owner's decision of 14 Dec 2026, item 5)
+SAID = {
+    'recording': 'recording: the mark ({mark}) names its runner, PID {holder}, alive; {emulators}. {held}',
+    'hung': ('HUNG: the mark ({mark}) names its runner, PID {holder}, alive, but no emulator has run for {quiet:.0f} s, '
+             'past a take\'s limit of {limit:.0f} s: the plan is hung. The session is not held. End the runner by its '
+             'PID, clear the mark as the runner clears it, and read the plan\'s log.'),
+    'stale': ('stale: the mark ({mark}) names a runner, PID {holder}, that is gone{orphans}. The session is not held. '
+              'Clear the mark as the runner clears it (its PID first); the guard does not remove it.'),
+    'none': 'none: no mark, nothing holds the session.',
+}
 # Sub-agents and workflows (the docstring's "Sub-agents and workflows"). Advice text is formatted with fork=:
 # no braces in it (the preamble is in its own file for that reason).
 AGENT_TOOLS = {'Agent', 'Task'}                         # Task: the Agent tool's older name
@@ -957,36 +1008,101 @@ def bash_refusal(line, cwd, names=None):
 
 
 def recorders():
-    """The PIDs of the processes whose executable is an emulator that records (RECORDERS), as
-    /proc/PID/exe names it (the bench's own reading of 86Box's PID; never pgrep -f: L9). A
-    process this one may not read (another user's) is not seen."""
+    """(PID, name) of every process whose executable is an emulator the runners record with (methodlib.EMULATORS),
+    as /proc/PID/exe names it (the bench's own reading of 86Box's PID; never pgrep -f: L9). A process this one may
+    not read (another user's) is not seen."""
     found = []
     for entry in os.listdir('/proc'):
         if entry.isdigit():
             try:
-                name = os.path.basename(os.readlink(f'/proc/{entry}/exe'))
+                name = methodlib.emulator_name(os.readlink(f'/proc/{entry}/exe'))
             except OSError:
                 continue
-            if RECORDERS.match(name):
-                found.append(int(entry))
+            if name:
+                found.append((int(entry), name))
     return found
 
 
-def recording_mark():
-    """(the mark's first line, its holder alive, the recorders alive) while the mark is set, else
-    None. The recorders are read only when it is set."""
+def read_state():
+    try:
+        return json.loads(GUARD_STATE.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def write_state(state):
+    """The state file, through PATH.part and a rename (the owner's rule of 8 Nov 2026); a failure is not a refusal."""
+    try:
+        GUARD_STATE.parent.mkdir(parents=True, exist_ok=True)
+        part = GUARD_STATE.with_name(GUARD_STATE.name + '.part')
+        part.write_text(json.dumps(state, indent=1, sort_keys=True) + '\n')
+        os.replace(part, GUARD_STATE)
+    except OSError:
+        pass
+
+
+def mark_state(now=None):
+    """The mark's state (the owner's decision of 14 Dec 2026, item 5), and the state file brought up to date:
+    {'state': recording | hung | stale | none, 'held': bool, 'key': what an announcement is kept by, 'text': what is
+    so}. recording: the mark's holder alive and an emulator alive, the session held; the holder alive and no emulator
+    for less than a take's limit (between takes, or a take's set-up) is recording too, not held. hung: the holder
+    alive and no emulator for longer than a take's limit, counted from the last time this guard saw one under this
+    mark, else from the mark's own time (the runner writes it as it starts). stale: the holder gone (an emulator
+    still alive is named). none: no mark."""
+    now = time.time() if now is None else now
+    state = read_state()
+    kept = json.dumps(state, sort_keys=True)            # written back only when it changed
     try:
         line = RECORDING_FLAG.read_text().splitlines()[0]
+        since = RECORDING_FLAG.stat().st_mtime
     except (OSError, IndexError):
-        return None
+        return {'state': 'none', 'held': False, 'key': 'none', 'text': SAID['none'], 'store': state, 'kept': kept}
+    words = line.split()
     try:
-        os.kill(int(line.split()[0]), 0)
+        os.kill(int(words[0]), 0)
         holder = True
     except PermissionError:
         holder = True
     except (OSError, IndexError, ValueError):
         holder = False
-    return line, holder, recorders()
+    found = recorders()
+    if state.get('mark') != line:
+        state = {'mark': line, 'announced': state.get('announced')}
+    if found:
+        state['seen'] = now
+    names = ', '.join(f'{name} PID {pid}' for pid, name in found)
+    fill = {'mark': line, 'holder': words[0] if words else '?', 'limit': take_limit()}
+    if not holder:
+        kind = 'stale'
+        fill['orphans'] = f'; still alive: {names}' if found else ''
+    elif found:
+        kind = 'recording'
+        fill.update(emulators=f'{names} alive', held='The session is held: only the runner\'s own wait runs.')
+    else:
+        fill['quiet'] = now - max(state.get('seen', 0), since)
+        kind = 'hung' if fill['quiet'] > fill['limit'] else 'recording'
+        fill.update(emulators=f'no emulator for {fill["quiet"]:.0f} s (a take\'s limit {fill["limit"]:.0f} s): '
+                              'between takes', held='The session is not held.')
+    return {'state': kind, 'held': kind == 'recording' and bool(found), 'key': f'{kind} {line}',
+            'text': SAID[kind].format(**fill), 'store': state, 'kept': kept}
+
+
+def keep(found, state):
+    """The state file written when STATE differs from what was read (FOUND's 'kept')."""
+    if json.dumps(state, sort_keys=True) != found.get('kept'):
+        write_state(state)
+
+
+def announce(found):
+    """The state's text when it has not been announced under this key (it began or changed), else None; the key
+    kept as announced. A refusal says its reason every time: it is not an announcement."""
+    state = found['store']
+    if state.get('announced') == found['key'] or (found['key'] == 'none' and not state.get('announced')):
+        keep(found, state)
+        return None
+    state['announced'] = found['key']
+    keep(found, {} if found['key'] == 'none' else state)
+    return 'recording mark: ' + found['text']
 
 
 def is_wait(line):
@@ -1013,30 +1129,11 @@ def is_wait(line):
     return waits > 0
 
 
-def recording_refusal(line):
-    """While the mark is set and an emulator records: the refusal of any command but the wait."""
-    mark = recording_mark()
-    if not mark or not mark[2] or is_wait(line):
+def recording_refusal(line, found):
+    """While the session is held (an emulator records): the refusal of any command but the wait."""
+    if not found['held'] or is_wait(line):
         return None
-    text, _, pids = mark
-    return (f'a command while 86Box records ({RECORDING_FLAG.name}: {text}; emulator PID '
-            f'{", ".join(map(str, pids))})', RECORDING)
-
-
-def stale_notice(call):
-    """For a command while the mark is set and no emulator is alive: the stale notice, else None."""
-    if call.get('tool_name', '') not in COMMAND_TOOLS:
-        return None
-    mark = recording_mark()
-    if not mark or mark[2]:
-        return None
-    return STALE.format(mark=mark[0], holder='alive' if mark[1] else 'gone')
-
-
-def recording_now():
-    """The mark's line while the mark is set and an emulator records, else None (a stale mark holds nothing)."""
-    mark = recording_mark()
-    return mark[0] if mark and mark[2] else None
+    return f'a command while an emulator records ({found["text"]})', RECORDING
 
 
 def workflow_refusal(given):
@@ -1128,19 +1225,19 @@ def subagent_refusal(line):
     return None
 
 
-def refusal(call):
+def refusal(call, found_state=None):
     tool, given = call.get('tool_name', ''), call.get('tool_input', {})
+    found_state = found_state or {'held': False}
     if tool in AGENT_TOOLS | WORKFLOW_TOOLS:
-        mark = recording_now()
-        if mark:
-            return f'a {tool} call while 86Box records ({RECORDING_FLAG.name}: {mark})', AGENTS_RECORDING
+        if found_state['held']:
+            return f'a {tool} call while an emulator records ({found_state["text"]})', AGENTS_RECORDING
         return workflow_refusal(given) if tool in WORKFLOW_TOOLS else agent_refusal(call)
     if tool in COMMAND_TOOLS and call.get('agent_id'):
         found = subagent_refusal(given.get('command') or '')
         if found:
             return found
     if tool in COMMAND_TOOLS:
-        found = recording_refusal(given.get('command') or '')
+        found = recording_refusal(given.get('command') or '', found_state)
         if found:
             return found
     if tool in COMMAND_TOOLS:       # Bash and Monitor: the same shell line, the same rules
@@ -1164,11 +1261,20 @@ def refusal(call):
 
 
 def main():
+    if sys.argv[1:] == ['--state']:  # the session-start recall's line (14 Dec 2026, item 5): what is so, always
+        found = mark_state()
+        announce(found)
+        print('recording mark: %s' % found['text'])
+        return 0
     call = json.load(sys.stdin)
-    found = refusal(call)
+    state = mark_state()
+    found = refusal(call, state)
+    if state['held']:
+        state['store']['announced'] = state['key']        # the refusal said it; not again when the hold lifts
+        keep(state, state['store'])
     if not found:
-        notice = stale_notice(call)
-        if notice:          # said to the person (systemMessage) and to the session (additionalContext)
+        notice = announce(state)
+        if notice:          # said once, to the person (systemMessage) and to the session (additionalContext)
             print(json.dumps({'systemMessage': notice, 'hookSpecificOutput': {
                 'hookEventName': 'PreToolUse', 'additionalContext': notice}}))
         return 0

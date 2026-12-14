@@ -19,7 +19,12 @@ import os
 import re
 import sys
 
-NAMES = re.compile(r'(86box|dosbox|bochs|qemu-system|xvfb)', re.I)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'lib'))
+import methodlib  # noqa: E402
+
+# The runners' emulators (methodlib.EMULATORS: the one list the guard reads too, 14 Dec 2026), then the other
+# emulator and display names a stray may carry (any DOSBox, Bochs, QEMU, Xvfb), as this check had them before.
+NAMES = re.compile(r'(%s|dosbox|bochs|qemu-system|xvfb)' % '|'.join(map(re.escape, methodlib.EMULATORS)), re.I)
 
 
 def processes():

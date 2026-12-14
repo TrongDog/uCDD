@@ -114,6 +114,17 @@ if [ -d "$METHOD" ]; then
   fi
 fi
 
+if [ -d "$METHOD" ]; then
+  # the recording mark's state on its own line (the owner's decision of 14 Dec 2026, item 5): recording, hung,
+  # stale or none, as the guard reads it (guard.py --state, which also keeps it as announced)
+  mark="$(python3 "$METHOD/guard/guard.py" --state 2>&1)"
+  if [ $? -eq 0 ]; then
+    echo "$mark"
+  else
+    echo "recording mark: FAIL: the guard could not read it: $(printf '%s\n' "$mark" | tail -1)"
+  fi
+fi
+
 cat <<'EOF'
 --- Standing rules that compaction loses first ---
 - Before any edit to src/*.asm, *.inc or scripts/build.py the recall hook shows what the notes already say; read it in full; cite or cherry-pick an existing fix, never rewrite it (a rewrite is a lesson hit).
