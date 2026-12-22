@@ -25,7 +25,7 @@ midi = ["off", "gm"]
 # Which kind of program the test runs. A property of the test, not set by
 # the bench; the planner reports which clients a plan covers.
 client = ["real", "dos4gw", "dpmi16", "pmodew"]   # pmodew: T2W bound with PMODE/W (the owner, 28 Oct 2026)
-build = ["p32", "p128", "p256", "verify32", "verify128", "ess32", "ess128", "pinC1", "pinC2", "l4boot", "a1", "a2", "a3", "base093"]
+build = ["p32", "p128", "p256", "verify32", "verify128", "ess32", "ess128", "pinC1", "pinC2", "l4boot", "a1", "a2", "a3", "a4", "base093"]
 
 # Kept here, left out of every plan until taken off this list: the ESS work
 # is parked (20 Oct).
@@ -38,7 +38,7 @@ build = ["ess32", "ess128"]
 [opt_in]
 mode = ["base", "free"]
 # pinC1, pinC2: Project A's pinned build (A0); l4boot: its planted fault.
-build = ["verify32", "verify128", "pinC1", "pinC2", "l4boot", "a1", "a2", "base093"]
+build = ["verify32", "verify128", "pinC1", "pinC2", "l4boot", "a1", "a2", "a4", "base093"]
 
 # A run takes these unless its test or a varied axis sets them. The PC's
 # card: an SB16 (CT2291) at 220h, IRQ 5, DMA 1 and 5.
@@ -153,6 +153,10 @@ a2 = "--resident-audio --audio-period-frames 32"
 # fixtures/a3/MANIFEST.txt), A7's runs only (the owner's decision of 10 Nov 2026, item 6 (b); the owner,
 # 9 Nov 2026: "A3 does not join the sweep"). The same options as a2.
 a3 = "--resident-audio --audio-period-frames 32"
+# a4: the author's 0.9.5-a4 (refs/upstream/v0.9.5-a4, 3a72480, exported, scripts/build.py untouched; the bench's
+# fixtures/a4/MANIFEST.txt), taken in as a2 and a3 were (the owner's decision of 22 Dec 2026 on the 03:07Z report,
+# item 9: the cases and candidate rows its notes bear on, no sweep). The same options as a2.
+a4 = "--resident-audio --audio-period-frames 32"
 # base093: upstream's 0.9.3b (90ad361, the pin's merge base; exported, scripts/build.py untouched; the bench's
 # fixtures/base/MANIFEST.txt), the label of the PIN_ONLY rows by measurement only (the owner's decision of 10 Nov
 # 2026 on the 11:15Z report, item 6: "built as it is, twice, with a2's options"; its own UCDD.CFG layout, version 2).
@@ -172,6 +176,7 @@ l4boot = "$UCDD_TREE/l4_boot_32$UCDD_SUFFIX"
 a1 = "$UCDD_TREE/../a1/C2_32$UCDD_SUFFIX"
 a2 = "$UCDD_TREE/../a2/C2_32$UCDD_SUFFIX"
 a3 = "$UCDD_TREE/../a3/C2_32$UCDD_SUFFIX"
+a4 = "$UCDD_TREE/../a4/C2_32$UCDD_SUFFIX"
 base093 = "$UCDD_TREE/../base/C2_32$UCDD_SUFFIX"
 
 [run]
@@ -218,6 +223,10 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    "rerun-a7i",
                    # the DOSBox-X referee (caltests.py --referee)
                    "referee-builds", "referee-a7r",
+                   # the -vcpi test on the referee (the decision of 22 Dec 2026 on the 03:07Z report, item 6)
+                   "referee-vcpi",
+                   # the author's 0.9.5-a4: its cases, and one take of each game its notes bear on (the same decision, item 9)
+                   "a4", "rerun-a9",
                    # the host check after a host change (the owner, 3 Nov 2026, question 52; first used 14 Dec 2026)
                    "hostchk"]
 
@@ -3443,6 +3452,28 @@ fixed = { mode = "base", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE SC8 C0 with the tone at 1 kHz (the word L4) on DOSBox-X 2026.10.01: every step's 2 kHz tone check must FAIL (T6, L4 for tonecheck on the second emulator's capture)"
 
+
+[[test]]
+name = "T2C0-SC8-DBX-HOST2"
+decides = "VSB:319-324, SBG:1590-1591, SBG:3271-3278, SBG:3573-3580, 8237:485-517"
+runner = "dbxwav"
+env = "RIG_ENV=v1 PROBE_WAV=1 PROBE_RUN='T2:T2.EXE SC8 C0'"
+groups = ["hostchk"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 10
+secs = 120
+note = "The referee's own proof of 3 Nov 2026 (plan 797ac16e) taken again on the host of 22 Dec 2026, on the bench environment it had then (v1): the owner's decision of 22 Dec 2026 on the 03:07Z report, item 4 (a row of its own: the old rows' plan keeps its tag and has no lessons_read line). T2C0-SC8 on the second emulator, DOSBox-X 2026.10.01 (runs/dbx_test.py; Debian sid's 2026.10.01+dfsg-1, the bench's VERSIONS): the runner proven before DOSBox-X judges anything (the owner, 3 Nov 2026, questions 49 and 50 (1): proven on SC8 C0 10/10 and an L4 plant); the expected result is T2C0-SC8's: steps S0-S7, an interrupt a block and the 2 kHz tone with no gap of 20 ms or more (T6)"
+
+[[test]]
+name = "T2L4-SC8-DBX-HOST2"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 3 Nov 2026"
+runner = "dbxwav"
+env = "RIG_ENV=v1 PROBE_WAV=1 PROBE_RUN='T2:T2.EXE SC8 C0 L4'"
+groups = ["hostchk"]
+fixed = { mode = "base", vmodel = "sb16" }
+secs = 120
+note = "The referee's own proof of 3 Nov 2026 (plan 797ac16e) taken again on the host of 22 Dec 2026, on the bench environment it had then (v1): the owner's decision of 22 Dec 2026 on the 03:07Z report, item 4 (a row of its own: the old rows' plan keeps its tag and has no lessons_read line). planted: T2.EXE SC8 C0 with the tone at 1 kHz (the word L4) on DOSBox-X 2026.10.01: every step's 2 kHz tone check must FAIL (T6, L4 for tonecheck on the second emulator's capture)"
 
 [[test]]
 name = "T2C0-S16ODD2-DBX"
@@ -55408,6 +55439,19 @@ env = "GL_PCBOOT=1 GL_VOODOO=1 GL_EMU=dbx"
 note = "the DOSBox-X referee (T6), 0.9.5-a2 on DOSBox-X at the Tier 3 CPU (pentium_p54c:133333333:2), DOS_THNK/CONTZACK; the pick of FAM-4 (results/referee/picks_ac.csv)"
 
 [[test]]
+name = "REF-P133-X2-CONTZACK"
+decides = "silent: the owner's ruling of 5 Dec 2026 on the 02:37Z report item 8: the referee judges a build against DOSBox-X's own control on state and sound only; level and wave and time and speed read not judged there"
+searched = "terms: second emulator, referee, reproduced, dispute, DOSBox-X; hits: 38 in 17 documents (docs/second-emulator/README.md 12, docs/history.md 9, docs/bench-reference.md 3, 206 1, AWE 1, DOC_82C495XLC_82C206_PC_AT_CHIP_SET_199410 1); 5 Dec 2026"
+runner = "sweep"
+game = "CONTZACK"
+library = "DOS_THNK"
+groups = ["referee-builds", "referee-a7r"]
+repeat = 1
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_EMU=dbx"
+note = "the DOSBox-X referee (T6), the pinned build on DOSBox-X at the Tier 3 CPU (pentium_p54c:133333333:2), DOS_THNK/CONTZACK; FAM-14's smallest member once BALAOPOW left it (its take 0978ab15-128 reads CRASH with the mended reader, 22 Dec 2026); its control is REF-P133-X0-CONTZACK, taken 22 Dec 2026 (plan 5160a2a3)"
+
+[[test]]
 name = "REF-P133-X0-STARCOMM"
 decides = "silent: the owner's ruling of 5 Dec 2026 on the 02:37Z report item 8: the referee judges a build against DOSBox-X's own control on state and sound only; level and wave and time and speed read not judged there"
 searched = "terms: second emulator, referee, reproduced, dispute, DOSBox-X; hits: 38 in 17 documents (docs/second-emulator/README.md 12, docs/history.md 9, docs/bench-reference.md 3, 206 1, AWE 1, DOC_82C495XLC_82C206_PC_AT_CHIP_SET_199410 1); 5 Dec 2026"
@@ -56291,3 +56335,454 @@ fixed = { build = "pinC2", vmodel = "sb16" }
 env = "GL_PCBOOT=1 GL_VOODOO=1 GL_EMU=dbx"
 note = "the DOSBox-X referee (T6), the pinned build on DOSBox-X at the Tier 3 CPU (pentium_p54c:133333333:2), DOS_ACT/CRUSREGR; the pick of CAND-37 (results/referee/picks_ac.csv)"
 # END A7 referee build tests
+
+# BEGIN A9 a4 cases and games (the owner's decision of 22 Dec 2026 on the 03:07Z report, item 9)
+[[test]]
+name = "T2X-PICROT-A4"
+decides = "8259:615-617, 8259:621-626, 8259:673-691"
+runner = "probe"
+env = "PROBE_RUN='T2:T2.EXE PICROT'"
+groups = ["a4"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 10
+secs = 90
+note = "T2X-PICROT on the author's 0.9.5-a4 (the owner, 22 Dec 2026, item 9; fixtures/a4/MANIFEST.txt). Note 1, the rotating EOI in real mode: CAND-8, 10 of 10 fail on a1 and a2. The case is T2X-PICROT's own, its note there"
+
+[[test]]
+name = "T2X-PICSEOI-A4"
+decides = "8259:565-595"
+runner = "probe"
+env = "PROBE_RUN='T2:T2.EXE PICSEOI'"
+groups = ["a4"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 10
+secs = 90
+note = "T2X-PICSEOI on the author's 0.9.5-a4 (the owner, 22 Dec 2026, item 9; fixtures/a4/MANIFEST.txt). Note 1: the specific EOI, whose code path a4 rewrote (src/audio/irq.asm). The case is T2X-PICSEOI's own, its note there"
+
+[[test]]
+name = "T2X-P-PIC-A4"
+decides = "DPMI09:351-400, 8259:565-595, 8259:615-617"
+runner = "probe"
+env = "PROBE_RUN='T2:T2P.EXE PIC'"
+groups = ["a4"]
+fixed = { build = "a4", vmodel = "sb16" }
+client = "dpmi16"
+repeat = 10
+secs = 150
+note = "T2X-P-PIC on the author's 0.9.5-a4 (the owner, 22 Dec 2026, item 9; fixtures/a4/MANIFEST.txt). Note 1 in the DPMI host: the specific EOI from the raw client (src/host/pic.asm). The case is T2X-P-PIC's own, its note there"
+
+[[test]]
+name = "T2X-W-PIC-A4"
+decides = "DPMI09:351-400, 8259:565-595, 8259:615-617"
+runner = "probe"
+env = "PROBE_RUN='D:!SET DOS4GPATH=C:\\DOS4GW.EXE,T2W:T2D4GW.EXE PIC'"
+groups = ["a4"]
+fixed = { build = "a4", vmodel = "sb16" }
+client = "dos4gw"
+repeat = 10
+secs = 120
+note = "T2X-W-PIC on the author's 0.9.5-a4 (the owner, 22 Dec 2026, item 9; fixtures/a4/MANIFEST.txt). Note 1 in the DPMI host: the specific EOI under DOS/4GW (src/host/pic.asm). The case is T2X-W-PIC's own, its note there"
+
+[[test]]
+name = "T2X-W-TIMERSTOP-A4"
+decides = "DPMI09:351-400, DPMI09:1613-1652, INTEL94:17304-17420, HOSTCD:94-95, MSCDEX:1030-1044, silent: the gap check (thresholds.toml [gaps]; the owner 26 Oct 2026)"
+searched = "terms: dropout, audible gap, glitch; hits: 76 in 24 documents (PBOOK 19, INTEL486_1995 10, VIPM 9, FIRE 6, INTEL96 6, 756 4); 3 Nov 2026"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,D:!SET DOS4GPATH=C:\\DOS4GW.EXE,T2W:T2D4GW.EXE TIMERSTOP MIX'"
+groups = ["a4"]
+fixed = { build = "a4", vmodel = "sb16" }
+client = "dos4gw"
+repeat = 10
+secs = 150
+note = "T2X-W-TIMERSTOP on the author's 0.9.5-a4 (the owner, 22 Dec 2026, item 9; fixtures/a4/MANIFEST.txt). Note 2: CD audio playing under a DPMI client, the refill request's path. The case is T2X-W-TIMERSTOP's own, its note there"
+
+[[test]]
+name = "T2X-TIMERSTOP-A4"
+decides = "INTEL94:17304-17420, HOSTCD:94-95, silent: the gap check (thresholds.toml [gaps]; the owner 26 Oct 2026)"
+searched = "terms: dropout, audible gap, glitch; hits: 76 in 24 documents (PBOOK 19, INTEL486_1995 10, VIPM 9, FIRE 6, INTEL96 6, 756 4); 3 Nov 2026"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T2:T2.EXE TIMERSTOP 8000 MIX'"
+groups = ["a4"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 10
+secs = 120
+note = "T2X-TIMERSTOP on the author's 0.9.5-a4 (the owner, 22 Dec 2026, item 9; fixtures/a4/MANIFEST.txt). Note 2: CAND-16, passes on a2; the refill from the card's interrupt. The case is T2X-TIMERSTOP's own, its note there"
+
+[[test]]
+name = "T2X-SC8-M-A4"
+decides = "VSB:319-324, SBG:1590-1591, SBG:3271-3278, SBG:3573-3580, 8237:485-517"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T2:T2.EXE SC8 MIX'"
+groups = ["a4"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 10
+secs = 120
+note = "T2X-SC8-M on the author's 0.9.5-a4 (the owner, 22 Dec 2026, item 9; fixtures/a4/MANIFEST.txt). Note 3: the block patch with CD audio mixed; a regression check only, no case sets the direction flag. The case is T2X-SC8-M's own, its note there"
+
+[[test]]
+name = "RRN-A9-P133-A4-HEROMM2D"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "HEROMM2D"
+library = "DOS_THNK"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79"
+note = "a4 once, DOS_THNK/HEROMM2D: FAM-8, gaps in the sound with CD audio on a2; chosen for note 2 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-LBA"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "LBA"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79"
+note = "a4 once, DOS_ACT/LBA: FAM-8, gaps in the sound with CD audio on a2; chosen for note 2 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-XMENCHI"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "XMENCHI"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79"
+note = "a4 once, DOS_ACT/XMENCHI: FAM-8, gaps in the sound with CD audio on a2; chosen for note 2 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-REDRAM"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "REDRAM"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae"
+note = "a4 once, DOS_ACT/REDRAM: FAM-8, gaps in the sound with CD audio on a2; chosen for note 2 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-FXFIGHTE"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "FXFIGHTE"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37"
+note = "a4 once, DOS_ACT/FXFIGHTE: FAM-15, less of the sound matched with CD audio on a2; chosen for note 2 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-SCRMRAL"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "SCRMRAL"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae"
+note = "a4 once, DOS_ACT/SCRMRAL: FAM-15, less of the sound matched with CD audio on a2; chosen for note 2 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-XCAREXPE"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "XCAREXPE"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79"
+note = "a4 once, DOS_ACT/XCAREXPE: FAM-15, less of the sound matched with CD audio on a2; chosen for note 2 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-EXTREMEA"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "EXTREMEA"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae"
+note = "a4 once, DOS_ACT/EXTREMEA: FAM-16, steps back with CD audio on a2; chosen for note 2 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-HEXENBEY"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "HEXENBEY"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae"
+note = "a4 once, DOS_ACT/HEXENBEY: FAM-16, steps back with CD audio on a2; chosen for note 2 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-SHADOWWA"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "SHADOWWA"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae"
+note = "a4 once, DOS_ACT/SHADOWWA: FAM-17, the first sound late on a2; chosen for note 2 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-COMCONRA"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "COMCONRA"
+library = "DOS_THNK"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79"
+note = "a4 once, DOS_THNK/COMCONRA: FAM-17, the first sound late on a2; chosen for note 2 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-ISHAR1"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "ISHAR1"
+library = "DOS_THNK"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=ebdee792"
+note = "a4 once, DOS_THNK/ISHAR1: FAM-22, silent on a2; chosen for note 1 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-ALIENBRT"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "ALIENBRT"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f"
+note = "a4 once, DOS_ACT/ALIENBRT: FAM-22, silent on a2; chosen for note 1 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-STARGUNN"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "STARGUNN"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37"
+note = "a4 once, DOS_ACT/STARGUNN: FAM-20, stops on a2; chosen for note 1 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-RAYMAN"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "RAYMAN"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=a06419fc"
+note = "a4 once, DOS_ACT/RAYMAN: FAM-3, stops on a2; chosen for note 1 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-RAYMANF"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "RAYMANF"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79 C0_REF=824f772f-138"
+note = "a4 once, DOS_ACT/RAYMANF: FAM-3, stops on a2; chosen for note 1 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-INNERWOR"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "INNERWOR"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=6d5d7c39"
+note = "a4 once, DOS_ACT/INNERWOR: an a2 sound row with no CD audio in its cause; chosen for note 3 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-XCOMUF"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "XCOMUF"
+library = "DOS_THNK"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c8b067d9"
+note = "a4 once, DOS_THNK/XCOMUF: an a2 sound row with no CD audio in its cause; chosen for note 3 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-SWDFORC"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "SWDFORC"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "a4 once, DOS_ACT/SWDFORC: an a2 sound row with no CD audio in its cause; chosen for note 3 of a4's, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-DUKE3D"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "DUKE3D"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a"
+note = "a4 once, DOS_ACT/DUKE3D: a guard: PASS on a3; chosen for none of a4's notes, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+[[test]]
+name = "RRN-A9-P133-A4-SUPERKAR"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 9 (a4: the candidate rows its notes bear on run on it; one take each); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: rotating EOI, direction flag, refill; hits: 46 in 15 documents (I386 20, DOC_MSR 4, INTEL486_1995 4, docs/history.md 3, DOC_86BUGS 2, DOC_MEMORY 2); 22 Dec 2026"
+runner = "sweep"
+game = "SUPERKAR"
+library = "DOS_ACT"
+groups = ["rerun-a9"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=a06419fc"
+note = "a4 once, DOS_ACT/SUPERKAR: a guard: PASS on a3; chosen for none of a4's notes, by symptom only (nothing shows the game uses the command); its a3 take's settings"
+
+# END A9
+
+# BEGIN referee -vcpi (the owner's decision of 22 Dec 2026 on the 03:07Z report, item 6: names of their own)
+[[test]]
+name = "REF-VCPI133-X2-TRANSPOR"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 6: the -vcpi test on DOSBox-X under names of its own; it changes no referee verdict"
+searched = "terms: vcpi, install option, Phar Lap, PMODE/W; hits: 172 in 23 documents (DPMI10 20, JR 20, RBIL_F 20, VCPI 20, notes/hosts-and-cdrom.md 20, RBIL_N 12); 22 Dec 2026"
+runner = "sweep"
+game = "TRANSPOR"
+library = "DOS_THNK"
+groups = ["referee-vcpi"]
+repeat = 1
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_EMU=dbx RIG_UCDD_INSTALL=-vcpi SWEEP_REF_RUN=b4efd0be-003 SWEEP_REF_FIRST_S=1.08"
+note = "DOS_THNK/TRANSPOR on DOSBox-X with -install -vcpi once; its plain take b4efd0be-009, its control b4efd0be-003"
+
+[[test]]
+name = "REF-VCPI133-XA2-TRANSPOR"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 6: the -vcpi test on DOSBox-X under names of its own; it changes no referee verdict"
+searched = "terms: vcpi, install option, Phar Lap, PMODE/W; hits: 172 in 23 documents (DPMI10 20, JR 20, RBIL_F 20, VCPI 20, notes/hosts-and-cdrom.md 20, RBIL_N 12); 22 Dec 2026"
+runner = "sweep"
+game = "TRANSPOR"
+library = "DOS_THNK"
+groups = ["referee-vcpi"]
+repeat = 1
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_EMU=dbx RIG_UCDD_INSTALL=-vcpi SWEEP_REF_RUN=b4efd0be-003 SWEEP_REF_FIRST_S=1.08"
+note = "DOS_THNK/TRANSPOR on DOSBox-X with -install -vcpi once; its plain take b4efd0be-004, its control b4efd0be-003"
+
+[[test]]
+name = "REF-VCPI133-XA2-DEATHRAL"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 6: the -vcpi test on DOSBox-X under names of its own; it changes no referee verdict"
+searched = "terms: vcpi, install option, Phar Lap, PMODE/W; hits: 172 in 23 documents (DPMI10 20, JR 20, RBIL_F 20, VCPI 20, notes/hosts-and-cdrom.md 20, RBIL_N 12); 22 Dec 2026"
+runner = "sweep"
+game = "DEATHRAL"
+library = "DOS_ACT"
+groups = ["referee-vcpi"]
+repeat = 1
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_EMU=dbx RIG_UCDD_INSTALL=-vcpi SWEEP_REF_RUN=b4efd0be-067 SWEEP_REF_FIRST_S=1.46"
+note = "DOS_ACT/DEATHRAL on DOSBox-X with -install -vcpi once; its plain take b4efd0be-068, its control b4efd0be-067"
+
+[[test]]
+name = "REF-VCPI133-X2-CRUSREGR"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 6: the -vcpi test on DOSBox-X under names of its own; it changes no referee verdict"
+searched = "terms: vcpi, install option, Phar Lap, PMODE/W; hits: 172 in 23 documents (DPMI10 20, JR 20, RBIL_F 20, VCPI 20, notes/hosts-and-cdrom.md 20, RBIL_N 12); 22 Dec 2026"
+runner = "sweep"
+game = "CRUSREGR"
+library = "DOS_ACT"
+groups = ["referee-vcpi"]
+repeat = 1
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_EMU=dbx RIG_UCDD_INSTALL=-vcpi SWEEP_REF_RUN=b4efd0be-073 SWEEP_REF_FIRST_S=4.43"
+note = "DOS_ACT/CRUSREGR on DOSBox-X with -install -vcpi once; its plain take b4efd0be-074, its control b4efd0be-073"
+
+[[test]]
+name = "REF-VCPI133-X2-STARCOMM"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 6: the -vcpi test on DOSBox-X under names of its own; it changes no referee verdict"
+searched = "terms: vcpi, install option, Phar Lap, PMODE/W; hits: 172 in 23 documents (DPMI10 20, JR 20, RBIL_F 20, VCPI 20, notes/hosts-and-cdrom.md 20, RBIL_N 12); 22 Dec 2026"
+runner = "sweep"
+game = "STARCOMM"
+library = "DOS_THNK"
+groups = ["referee-vcpi"]
+repeat = 1
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_EMU=dbx RIG_UCDD_INSTALL=-vcpi SWEEP_REF_RUN=b4efd0be-007 SWEEP_REF_FIRST_S=2.63"
+note = "DOS_THNK/STARCOMM on DOSBox-X with -install -vcpi once; its plain take b4efd0be-008, its control b4efd0be-007"
+
+[[test]]
+name = "REF-VCPI133-X2-LBA"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 6: the -vcpi test on DOSBox-X under names of its own; it changes no referee verdict"
+searched = "terms: vcpi, install option, Phar Lap, PMODE/W; hits: 172 in 23 documents (DPMI10 20, JR 20, RBIL_F 20, VCPI 20, notes/hosts-and-cdrom.md 20, RBIL_N 12); 22 Dec 2026"
+runner = "sweep"
+game = "LBA"
+library = "DOS_ACT"
+groups = ["referee-vcpi"]
+repeat = 1
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_EMU=dbx RIG_UCDD_INSTALL=-vcpi SWEEP_REF_RUN=b4efd0be-012 SWEEP_REF_FIRST_S=0.53"
+note = "DOS_ACT/LBA on DOSBox-X with -install -vcpi once; its plain take b4efd0be-058, its control b4efd0be-012"
+
+[[test]]
+name = "RRN-VCPI-P133-A2-STARGUNN"
+decides = "silent: the owner's decision of 22 Dec 2026 on the 03:07Z report item 6: Stargunner on a2 with -vcpi on 86Box; it says whether FAM-20 belongs with CAND-33"
+searched = "terms: vcpi, install option, Phar Lap, PMODE/W; hits: 172 in 23 documents (DPMI10 20, JR 20, RBIL_F 20, VCPI 20, notes/hosts-and-cdrom.md 20, RBIL_N 12); 22 Dec 2026"
+runner = "sweep"
+game = "STARGUNN"
+library = "DOS_ACT"
+groups = ["referee-vcpi"]
+repeat = 1
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RIG_UCDD_INSTALL=-vcpi RERUN_OF=c7cfcb37 C0_REF=824f772f-148"
+note = "DOS_ACT/STARGUNN on a2 with -install -vcpi once, v2; its plain takes 824f772f-150 to -152 (EXITED, three of three), its control 824f772f-148"
+# END referee -vcpi
