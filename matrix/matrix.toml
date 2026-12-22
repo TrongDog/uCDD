@@ -55452,6 +55452,32 @@ env = "GL_PCBOOT=1 GL_VOODOO=1 GL_EMU=dbx"
 note = "the DOSBox-X referee (T6), the pinned build on DOSBox-X at the Tier 3 CPU (pentium_p54c:133333333:2), DOS_THNK/CONTZACK; FAM-14's smallest member once BALAOPOW left it (its take 0978ab15-128 reads CRASH with the mended reader, 22 Dec 2026); its control is REF-P133-X0-CONTZACK, taken 22 Dec 2026 (plan 5160a2a3)"
 
 [[test]]
+name = "REF-P133-X0-METLTECB"
+decides = "silent: the owner's ruling of 5 Dec 2026 on the 02:37Z report item 8: the referee judges a build against DOSBox-X's own control on state and sound only; level and wave and time and speed read not judged there"
+searched = "terms: second emulator, referee, reproduced, dispute, DOSBox-X; hits: 38 in 17 documents (docs/second-emulator/README.md 12, docs/history.md 9, docs/bench-reference.md 3, 206 1, AWE 1, DOC_82C495XLC_82C206_PC_AT_CHIP_SET_199410 1); 5 Dec 2026"
+runner = "sweep"
+game = "METLTECB"
+library = "DOS_ACT"
+groups = ["referee-builds", "referee-a7r"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_EMU=dbx"
+note = "the DOSBox-X referee (T6), its own SB16, no uCDD (the control) on DOSBox-X at the Tier 3 CPU (pentium_p54c:133333333:2), DOS_ACT/METLTECB; FAM-19's smallest member once WINGCOMM left it (its extender corrected in the catalogue, 22 Dec 2026; results/referee/picks_ac.csv)"
+
+[[test]]
+name = "REF-P133-X2-METLTECB"
+decides = "silent: the owner's ruling of 5 Dec 2026 on the 02:37Z report item 8: the referee judges a build against DOSBox-X's own control on state and sound only; level and wave and time and speed read not judged there"
+searched = "terms: second emulator, referee, reproduced, dispute, DOSBox-X; hits: 38 in 17 documents (docs/second-emulator/README.md 12, docs/history.md 9, docs/bench-reference.md 3, 206 1, AWE 1, DOC_82C495XLC_82C206_PC_AT_CHIP_SET_199410 1); 5 Dec 2026"
+runner = "sweep"
+game = "METLTECB"
+library = "DOS_ACT"
+groups = ["referee-builds", "referee-a7r"]
+repeat = 1
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_EMU=dbx"
+note = "the DOSBox-X referee (T6), the pinned build on DOSBox-X at the Tier 3 CPU (pentium_p54c:133333333:2), DOS_ACT/METLTECB; FAM-19's smallest member once WINGCOMM left it (its extender corrected in the catalogue, 22 Dec 2026; results/referee/picks_ac.csv)"
+
+[[test]]
 name = "REF-P133-X0-STARCOMM"
 decides = "silent: the owner's ruling of 5 Dec 2026 on the 02:37Z report item 8: the referee judges a build against DOSBox-X's own control on state and sound only; level and wave and time and speed read not judged there"
 searched = "terms: second emulator, referee, reproduced, dispute, DOSBox-X; hits: 38 in 17 documents (docs/second-emulator/README.md 12, docs/history.md 9, docs/bench-reference.md 3, 206 1, AWE 1, DOC_82C495XLC_82C206_PC_AT_CHIP_SET_199410 1); 5 Dec 2026"
