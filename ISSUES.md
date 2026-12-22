@@ -1554,7 +1554,7 @@ Label (item 6), the family: each member without a base take of its own points to
 Label (item 6): ABZERO, a pick: LACKS-FIX: dcf071c4-041 the base differs first by level (state agrees, sound agrees, level differs; gap -6.01 dB against the pin's -6.01); a confirmation pick of CAND-32, standing for the family
 Label (item 6): DOOM, a pick: UNKNOWN: dcf071c4-042 the base differs first by state (state differs, sound differs, level not read; gap - dB against the pin's -5.73); a confirmation pick of CAND-32, standing for the family
 Label (item 6): XCOMAP, a pick: LACKS-FIX: dcf071c4-043 the base differs first by level (state agrees, sound agrees, level differs; gap -6.02 dB against the pin's -6.01); a confirmation pick of CAND-32, standing for the family
-0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): DUKE3D (2cb24606-020): RUNNING, sound from 9.90 s; level -0.23 dB (agrees); wave READ_DIFFERS gaps 7 over 5; on 0.9.5-a2 PASS, on a3 PASS (its stored a2 take b3894b8a-063, matched beside it the same day, reads the same: gaps 8 over 5, one take; a game without CD audio is binned without this measure). SUPERKAR (2cb24606-021): RUNNING, sound from 2.54 s; level -0.11 dB (agrees); first sound +0.59 s against C0, allowed 9.91 (agrees); wave READ_SAME; on 0.9.5-a2 PASS, on a3 RUNS_WITH_SOUND.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): DUKE3D (2cb24606-020): RUNNING, sound from 9.90 s; level -0.23 dB (agrees); wave READ_DIFFERS gaps 7 over 5; on 0.9.5-a2 PASS, on a3 PASS (its stored a2 take b3894b8a-063, matched beside it the same day, reads the same: gaps 8 over 5, one take. Its PASS there stands on state, sound, level and time: its wave was not read, as the owner ruled for the pairs without CD audio on 10 Nov 2026). SUPERKAR (2cb24606-021): RUNNING, sound from 2.54 s; level -0.11 dB (agrees); first sound +0.59 s against C0, allowed 9.91 (agrees); wave READ_SAME; on 0.9.5-a2 PASS, on a3 RUNS_WITH_SOUND.
 
 ### CAND-33 A7 triage, the PMODE/W extender: stops under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -3557,7 +3557,7 @@ Observed: ULTIMA2 (plan b3894b8a): C0 b3894b8a-139 shows "ORIGIN / PROUDLY PRESE
 How it came to be a row (the owner's decision of that day on the 03:07Z report, item 5): the sweep recorded the driver's takes RUNNING, because the message is in 40 columns, broken across two lines, and the reader of the time did not know it; the game was NO_CONTROL. The mended reader reads CRASH in all six takes; the first readings are kept beside it.
 Expected: as on C0 (rule 1): "WRONG DISK" too. The game does not start on this bench without uCDD either, so nothing a player would hear or see is lost by this row; it is a difference the driver makes, no more.
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-ULTIMA2, SWP-P133-A2-ULTIMA2 (plan b3894b8a).
-Hypothesis: none. The CD-only build does not crash it, so the difference comes with the resident audio driver. Evidence: emulator (plans b3894b8a, 824f772f and 8439670a), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Hypothesis: none. The CD-only build does not crash it; that build has neither the resident audio nor the DPMI host, so the difference comes with one of the two (corrected 22 Dec 2026; before, "comes with the resident audio driver"). Evidence: emulator (plans b3894b8a, 824f772f and 8439670a), dynarec off; one emulator. Hardware: UNCONFIRMED.
 
 ### FAM-1 A7 family: pin only, CANDIDATE_UCDD_LEVEL by level: under the control, class 2 of 3 (-8.31 to -3.92 dB) (81 games; by rule, 11 Nov 2026; open)
 
@@ -4239,6 +4239,13 @@ Closed (the owner, 27 Oct 2026): a missed refill cannot move the closing beep; o
   for IRET" (b4efd0be-027, -031 and -045); no control shows that line. Two
   games on the pin crash at JemmEx's exception 06 (QUARANT, DOS/32A;
   FRONTIER, Borland RTM) and one stands still (CRUSREGR, Phar Lap).
+- The games without an extender are another matter: where one of the
+  reports' stops there under uCDD, its own message mostly says memory is
+  short (read again 22 Dec 2026): CONTZACK on both builds ("requires at
+  least 572k of free DOS memory"), BLAKESTA, HIST1914 ("No Memory"), DUNE2,
+  JURASSIC, ETERNAM, TINCM2 and KYRA1; DARKLAND stops on an EMS error,
+  KYRA2 crashes. From DUNE2 on, the control stops there as well. DOSBox-X's set-up here has no upper memory. The extender
+  games above print nothing of the kind.
 - What does run there: QUAKEM1 (DJGPP) under the pin, with sound
   (4fa5b56d-006), as its control does. So the driver's DPMI host does carry
   a 32-bit client on DOSBox-X.
