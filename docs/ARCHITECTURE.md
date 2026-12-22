@@ -156,7 +156,7 @@ flowchart LR
     builds --> take
     take --> ledger --> judge --> triage --> rows --> pages
     triage --> kit
-    ref["Second emulator<br>(DOSBox-X), for<br>control disputes"] -.-> triage
+    ref["Second emulator<br>(DOSBox-X), for<br>control disputes and<br>one game a report"] -.-> triage
 ```
 
 Each box, in a sentence:

@@ -1,6 +1,6 @@
 # The bench: what "emulator grade" means physically
 
-Written by Claude. As of 10 November 2026. A short description of the
+Written by Claude. As of 22 December 2026. A short description of the
 machine behind every emulator-grade result in the rows, so a reader knows
 what was measured and what was not.
 
@@ -23,16 +23,24 @@ control; μCDD's own mount for the driver builds.
 
 ## The second emulator
 
-DOSBox-X (2026.10.01, its interpreting core) is the referee. It has one
-job in the sweep: when a game's control fails on 86Box and a driver build
-passes, the control is run on DOSBox-X with the same disk and boot lines.
-If it fails there too, the failure is the game's or the boot's; if not,
-the two emulators disagree and the game goes on the emulator list, not on
-the driver's. A verdict the two emulators disagree on is a finding, never
-a choice of the convenient one. DOSBox-X also judges a handful of
-conformance cases where 86Box's own card gives no usable control. It is
-not used for the sweep itself. QEMU was used early and is not part of the
-campaign.
+DOSBox-X (2026.10.01, its interpreting core) is the referee. It has two
+jobs. When a game's control fails on 86Box and a driver build passes, the
+control is run on DOSBox-X with the same disk and boot lines. If it fails
+there too, the failure is the game's or the boot's; if not, the two
+emulators disagree and the game goes on the emulator list, not on the
+driver's. And for each report of a driver fault, one game is run there on
+the control and on the build that fails.
+
+What it can and cannot settle: it can confirm or dispute a stop, a crash or
+a silence, and only for a class of games (those with a DOS extender or a
+VCPI need, and the rest) of which it runs at least one under the same
+build; it cannot judge level, the shape of the sound, time or speed, and a
+build that fails on both emulators in different ways is not judged.
+
+A verdict the two emulators disagree on is a finding, never a choice of the
+convenient one. DOSBox-X also judges a handful of conformance cases where
+86Box's own card gives no usable control. It is not used for the sweep
+itself. QEMU was used early and is not part of the campaign.
 
 ## The guest
 

@@ -6,7 +6,7 @@ As of 11 November 2026. The sweep is finished, and so is the first table
 that gives every game one bin per build (10 November; the bins are named
 in [REFERENCE.md](REFERENCE.md#bins)). What follows is what the sweep
 measured; each game's verdict is its bin. Everything here is
-emulator-grade.
+emulator-grade. Two paragraphs are marked with a later date.
 
 ## What it is
 
@@ -116,7 +116,9 @@ emulators and goes on the emulator list. Twelve games were put to it. In
 five the control's failure appeared there as well. Seven could not be
 judged: four because the memory manager finds no EMS page frame on
 DOSBox-X and the game says so, three because the referee's own run did
-not stand.
+not stand. Read again on 22 December 2026: in three of the four the line
+was the memory manager's own at boot, not the game's, so eight controls
+fail on both and four are not judged.
 
 **Confirmation.** A candidate from the first take was taken twice more
 and stands only where the takes agree. Counted per game and measure, 62
@@ -152,7 +154,9 @@ that run with `-vcpi` and say so on their rows, and Ultima VIII and
 Blaster!, which still stop with it. For PMODE/W the author's README says
 the extender takes the driver's DPMI host when VCPI is hidden, and
 Rayman is on his compatibility list as working; all five stopping under
-a2 is one candidate for the group on his current build.
+a2 is one candidate for the group on his current build. On 22 December
+2026 Stargunner was found to be a sixth PMODE/W game: it too is back at
+the prompt under a2, and it runs with `-vcpi`.
 
 ## What the sweep cannot say
 

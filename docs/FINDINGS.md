@@ -1,4 +1,4 @@
-# Findings: the candidate faults, as of 11 November 2026
+# Findings: the candidate faults, as of 22 December 2026
 
 Written by Claude from the rows in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md),
 which are the record; this page is a readable view of them. Each row there
@@ -68,7 +68,10 @@ interrupts with the rotating EOI form expects its card's interrupt served
 before a waiting timer tick. Under the pin, Set Priority is dropped. On a1,
 Set Priority passes through to the physical controller, but the rotating
 EOI (A0h) matches none of the forms the virtual controller handles, so no
-EOI is delivered and neither pending request is served afterwards.
+EOI is delivered and neither pending request is served afterwards. The
+author's 0.9.5-a4 accepts the rotating forms, and the case passes on it
+in ten runs of ten (22 December). The case sends A0h from real mode only;
+the specific forms (E0h to E7h) and protected mode have no case.
 Decides: 8259A data sheet, OCW2 forms and priority rotation.
 
 <a id="cand-10b"></a>
@@ -390,7 +393,10 @@ them, whose card test is in the environment list below).
 **Control fails.** Eighty-nine games do not run on the control on this
 bench at all. Nothing is said about the driver from them. Twelve of
 those that a driver build passes were put to the second emulator; in
-five the failure appeared there too, so it is the game's or the boot's.
+eight the control fails there too (five when first read; three more on 22
+December, once the memory manager's own boot line was no longer taken for
+the game's message). That says the game does not run there either, not
+that it stops for the same reason.
 
 ## Held for hardware
 
@@ -441,8 +447,8 @@ would otherwise be mistaken for a driver fault. Several were, for a time.
   emulators read two mixer registers unlike the real card. Each has a row,
   and each case it touches is held for the real card.
 - **The second emulator has no EMS page frame under this memory
-  manager.** Four of the twelve control disputes could not be judged on
-  it for that reason.
+  manager.** One of the twelve control disputes could not be judged on
+  it for that reason, and three more because the run there did not stand.
 - **One game's card test (Heart of China)** waits a fixed number of loop
   passes for the interrupt of a one-byte block. Whether it passes is a
   question of how fast the machine is, and the real PC decides.

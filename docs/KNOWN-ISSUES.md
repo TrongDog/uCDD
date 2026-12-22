@@ -3,7 +3,7 @@
 A plain list of every fault the test harness has found in the driver, and
 whether each is in this fork, in the upstream project, or both. Written by
 Claude from the rows in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md), which hold the
-evidence. Status as of 4 December 2026.
+evidence. Status as of 22 December 2026.
 
 **How to read it.** Each row is one fault, reproduced in an emulator: ten
 runs out of ten for the conformance tests; for the game sweep, two takes
@@ -18,8 +18,12 @@ what the hardware kit is for.
   project's most recent release the harness has run in full. That is
   0.9.5-a2. The author released 0.9.5-a3 on 7 November 2026 (two commits
   past a2: a margin in the DPMI host's free-memory answer, and the version
-  number); it has been run on 40 selected games, and where a row below
-  differs on a3 the row says so.
+  number); it has been run on 120 selected games, and where a row below
+  differs on a3 the row says so. The author released 0.9.5-a4 on 11
+  December 2026 (three changes, two of them taken from this fork). Seven
+  conformance cases, ten runs each, and 21 of the sweep's games, one take
+  each, have been run on it; the sweep has not. Where a row below differs
+  on a4 the row says so.
   "Fixed" means the case passes there; "Never present" means upstream
   never had it.
 - **More**: a link to the fault's entry in [FINDINGS.md](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md), which says
@@ -37,7 +41,7 @@ design rather than of the fork's changes.
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
 | After Eject, the device status never reports the door open | Present | Present; the eject itself is refused while CD audio is attached | [CAND-4](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-4) |
-| OCW2 Set Priority is dropped; after a rotating EOI neither pending request is served | Present | Present; Set Priority passes, the rotating EOI is still lost | [CAND-8](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-8) |
+| OCW2 Set Priority is dropped; after a rotating EOI neither pending request is served | Present | Fixed in 0.9.5-a4 (the rotating EOI A0h in real mode, the form this case sends); on 0.9.5-a2 Set Priority passed and the rotating EOI was lost | [CAND-8](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-8) |
 | A full 64 KB 8-bit auto-init buffer is refused | Present | Present | [CAND-10B](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-10b) |
 | A DMA channel moved at a block end is not followed; the old buffer keeps sounding | Present | Present in 2 runs of 10 | [CAND-11](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-11) |
 | A 16-bit stereo auto-init block of an odd sample count is refused | Present | Present; the block plays but no interrupt follows the exit command | [CAND-12](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-12) |
@@ -102,13 +106,13 @@ listed so that nobody is surprised by them.
 
 ## Filed by the sorting, 10 November 2026, and grouped into families
 
-The sorting gave every game one verdict per build and filed a row for each candidate that had none: **CAND-33 to CAND-169**, 137 rows, in the register ([ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md)), each with its builds, its takes and its control. On 11 November every candidate was given a family by rule: the builds it shows on, its verdict and the measure that differs first, and its symptom (a level's sign and size class; which limits of the matched sound failed; a stop's state and last message). One line per family of two games or more; a candidate in no such family stands as its own row. The rule, the size classes and the split test are on the bench's families page; each family is a row of the register (FAM-n), and each member's row points to it.
+The sorting gave every game one verdict per build and filed a row for each candidate that had none: **CAND-33 to CAND-170**, 138 rows, in the register ([ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md)), each with its builds, its takes and its control. On 11 November every candidate was given a family by rule: the builds it shows on, its verdict and the measure that differs first, and its symptom (a level's sign and size class; which limits of the matched sound failed; a stop's state and last message). One line per family of two games or more; a candidate in no such family stands as its own row. The rule, the size classes and the split test are on the bench's families page; each family is a row of the register (FAM-n), and each member's row points to it.
 
 | Family | Games | Fault | Builds | Rows |
 |---|---|---|---|---|
 | FAM-1 | 81 | LEVEL level, under the control, class 2 of 3 (-8.31 to -3.92 dB) | pin only | CAND-32, CAND-34, CAND-45, CAND-48, CAND-50, CAND-64, CAND-87, CAND-88, CAND-90, CAND-91, CAND-92, CAND-103, CAND-107, CAND-125, CAND-141, CAND-154, CAND-155, CAND-156, CAND-159 |
 | FAM-2 | 21 | LEVEL level, under the control, class 3 of 3 (-3.71 to -0.57 dB) | pin only | CAND-34, CAND-46, CAND-47, CAND-49, CAND-52, CAND-54, CAND-55, CAND-57, CAND-89, CAND-93, CAND-94, CAND-108, CAND-113, CAND-115, CAND-134, CAND-149, CAND-150, CAND-151, CAND-167, CAND-168 |
-| FAM-3 | 10 | HOST state, EXITED; last message: C:\> | a2 only | CAND-33, CAND-35, CAND-37, CAND-164 |
+| FAM-3 | 11 | HOST state, EXITED; last message: C:\> | a2 only | CAND-33, CAND-35, CAND-37, CAND-41, CAND-164 |
 | FAM-4 | 6 | LEVEL level, under the control, class 3 of 3 (-3.71 to -0.57 dB) | a2 only | CAND-45, CAND-83, CAND-84, CAND-120, CAND-125, CAND-155 |
 | FAM-5 | 6 | AUDIO wave, gaps | both | CAND-38, CAND-39, CAND-66, CAND-72 |
 | FAM-6 | 6 | HOST state, HANG; last message: none read | pin only | CAND-31, CAND-33, CAND-35, CAND-124, CAND-131 |
@@ -117,20 +121,18 @@ The sorting gave every game one verdict per build and filed a row for each candi
 | FAM-9 | 5 | AUDIO wave, gaps | pin only | CAND-140, CAND-147 |
 | FAM-10 | 5 | SFX sound, silent where the control sounds | pin only | CAND-62, CAND-110, CAND-116, CAND-142, CAND-143 |
 | FAM-11 | 4 | LEVEL level, over the control, class 2 of 3 (4.70 to 9.16 dB) | a2 only | CAND-49, CAND-56, CAND-144, CAND-151 |
-| FAM-12 | 4 | HOST state, HANG; last message: none read | both | CAND-76, CAND-77, CAND-133, CAND-163 |
+| FAM-12 | 5 | HOST state, HANG; last message: none read | both | CAND-76, CAND-77, CAND-133, CAND-153, CAND-163 |
 | FAM-13 | 4 | LEVEL level, under the control, class 2 of 3 (-8.31 to -3.92 dB) | both | CAND-51, CAND-80, CAND-85, CAND-158 |
-| FAM-14 | 4 | SFX state, HANG; last message: none read | pin only | CAND-60, CAND-111, CAND-117, CAND-121 |
+| FAM-14 | 3 | SFX state, HANG; last message: none read | pin only | CAND-60, CAND-111, CAND-121 |
 | FAM-15 | 3 | AUDIO wave, cover | a2 only | CAND-98, CAND-100, CAND-129 |
 | FAM-16 | 3 | AUDIO wave, steps back and jumps | a2 only | CAND-67, CAND-157 |
 | FAM-17 | 3 | HOSTLOAD time, late | a2 only | CAND-24, CAND-79 |
 | FAM-18 | 3 | LEVEL level, over the control, class 3 of 3 (11.85 to 13.87 dB) | a2 only | CAND-53, CAND-54, CAND-55 |
-| FAM-19 | 3 | SFX state, EXITED; last message: C:\> | both | CAND-25, CAND-109, CAND-127 |
-| FAM-20 | 2 | AUDIO state, EXITED; last message: C:\> | a2 only | CAND-40, CAND-41 |
+| FAM-19 | 2 | SFX state, EXITED; last message: C:\> | both | CAND-109, CAND-127 |
 | FAM-21 | 3 | LEVEL level, over the control, class 1 of 3 (0.08 to 2.99 dB) | a2 only | CAND-105, CAND-113, CAND-119 |
 | FAM-22 | 2 | SFX sound, silent where the control sounds | a2 only | CAND-59, CAND-126 |
 | FAM-23 | 2 | FLAKY_AUDIO wave, gaps | a2 only | CAND-42 |
 | FAM-24 | 2 | FLAKY_HOSTLOAD time, late | a2 only | CAND-24, CAND-122 |
-| FAM-25 | 2 | AUDIO state, HANG; last message: none read | both | CAND-148, CAND-153 |
 | FAM-26 | 2 | AUDIO wave, cover | both | CAND-96, CAND-101 |
 | FAM-27 | 2 | AUDIO wave, steps back and jumps | both | CAND-43, CAND-106 |
 | FAM-28 | 2 | HOSTLOAD time, late | both | CAND-23, CAND-24 |
@@ -142,6 +144,12 @@ The sorting gave every game one verdict per build and filed a row for each candi
 | FAM-34 | 2 | AUDIO wave, steps back and jumps | pin only | - |
 | FAM-35 | 2 | LEVEL level, over the control, class 1 of 3 (0.08 to 2.99 dB) | pin only | CAND-53, CAND-81 |
 | FAM-36 | 2 | SFX wave, steps back and jumps | pin only | CAND-104, CAND-160 |
+| FAM-37 | 2 | HOST state, EXITED; last message: C:\> | both | CAND-25, CAND-26 |
+
+FAM-20 and FAM-25 are not in the table: on 22 December the DOS extenders
+of 14 games were corrected and some stored screens read again, and each of
+the two was left with one game (CAND-40 and CAND-148 stand as their own
+rows).
 
 ## Stated limits of the driver, seen in the sweep
 
@@ -151,10 +159,11 @@ of the library's games are identified as such programs and run with
 `-vcpi`: 386 Spys (its own message refuses virtual 8086 mode under
 another program) and BioForge (named on the author's wiki). The other
 Phar Lap and PMODE/W games that stop under upstream's a2 are not in this
-list: eight run with `-vcpi` without being identified as needing only
-VCPI, and two still stop with it. They are host candidates, the five
-PMODE/W games one candidate for their group, since the README says
-PMODE/W takes the driver's DPMI host when VCPI is hidden.
+list: nine run with `-vcpi` without being identified as needing only
+VCPI (Stargunner, a PMODE/W game, the ninth, 22 December), and two still
+stop with it. They are host candidates, five of the six PMODE/W games one
+candidate for their group and Stargunner a row of its own (CAND-41), since
+the README says PMODE/W takes the driver's DPMI host when VCPI is hidden.
 
 ## Held for hardware
 

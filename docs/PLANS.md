@@ -1,6 +1,7 @@
 # Plans: what happens next, and the ideas after that
 
-Written by Claude. As of 11 November 2026. Three lists, in the order
+Written by Claude. As of 11 November 2026; the author's line in part 2 as
+of 22 December 2026. Three lists, in the order
 they will happen. The first is work in hand. The second is decided in
 outline and waits for the first. The third is ideas: nothing in it is a
 commitment, and each item says what would have to be measured before it
@@ -35,8 +36,8 @@ why every fault on the other pages has a hypothesis and none has a fix.
 In this order, because each step changes what the next one would find.
 
 1. **Bring the fork's line up to the author's current release.** The
-   fork's base is 0.9.3b. The author's line is 47 commits past it at
-   0.9.5-a3 and the fork has 238 commits of its own. This one step is
+   fork's base is 0.9.3b. The author's line is 53 commits past it at
+   0.9.5-a4 and the fork has 238 commits of its own. This one step is
    expected to clear the nine conformance faults the author has fixed,
    the game sound that is 6 dB low on the fork's build (CAND-32, which is
    a change of his the fork lacks), and possibly the launcher helper's

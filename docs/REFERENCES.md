@@ -19,6 +19,7 @@ under the same licence.
 | 0.9.5-a1, 26 October | Tested by the harness's conformance tiers beside the fork's build. |
 | 0.9.5-a2, 29 October | Tested by the conformance tiers again and by the sweep. |
 | 0.9.5-a3, 7 November | Run on selected games. 47 commits past 0.9.3b. |
+| 0.9.5-a4, 11 December | Run on seven conformance cases and 21 games. 53 commits past 0.9.3b. |
 
 How the fork diverges:
 

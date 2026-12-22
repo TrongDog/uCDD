@@ -70,14 +70,15 @@ on these pages.
 | a1 | The author's 0.9.5-a1, unchanged | `main` at `c5531c8` | `--resident-audio --audio-period-frames 32` |
 | a2 | The author's 0.9.5-a2, unchanged | `main` at `245759c` | the same |
 | a3 | The author's 0.9.5-a3, unchanged | `main` at `6c2f3e3` | the same |
+| a4 | The author's 0.9.5-a4, unchanged | `main` at `3a72480` | the same |
 | The base | The author's 0.9.3b, the release this fork started from | `main` at `90ad361` | the same |
 
 Each build is made twice and must give the same files; the hashes of the
 files a run used are in the run's record. Builds compare byte for byte
 only when made with the same NASM.
 
-The pin is 238 commits past 0.9.3b. The author's line is 47 commits past
-it at 0.9.5-a3.
+The pin is 238 commits past 0.9.3b. The author's line is 53 commits past
+it at 0.9.5-a4.
 
 ## Settings
 
