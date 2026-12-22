@@ -1039,6 +1039,7 @@ Observed, a1 (the owner, 27 Oct 2026, rules-bot's fold: the reading-grade line r
 0.9.5-a2 (the owner, 2 Nov 2026: a2 replaces a1 as the second build; every candidate row's a1 line joined by an a2 line from a 10-run plan): the author's 0.9.5-a2 built as the bench's second build (fork main 245759c, fixtures/a2/MANIFEST.txt; step-aside off, UCDD.CFG version 5), plan 0f027f1c, recompiler off: T2X-PICROT-A2 `fail: 10` (0f027f1c-051 to 060), harness retakes not counted. The same result and the same lines as a1.
 Hypothesis, a1 (labelled, not tested; by reading): the mechanism differs from the pin's. a1's `virtual_pic_write` (src/audio/irq.asm:407-447 at c5531c8) passes Set Priority, C0h-C7h, to the physical controller (430-433), which is why that step passes; the rotating EOI A0h matches none of its forms (20h, C0h-C7h, 60h-67h) and goes to `.unsupported` (442-447): a fault is set and the EOI is neither emulated nor passed on, so the card's line stays in service and neither request is served, where the pin turns A0h into a plain EOI (pin irq.asm:479). The upstream report: A0h (and E0h-E7h, rotate on specific EOI, by the same reading) taken as an end of interrupt with its rotation (8259:673-677).
 Also T2X-PICROT-M (28 Oct 2026; plan a6cda8bd `fail: 10`, T2.TXT the same line as T2X-PICROT's in every run): with T1A's track 2 playing around the case the same failure; the CD's 1 kHz on through it without a gap (tonecheck PASS in all ten). C0 PASS 10/10 (T2C0-PICROT-M, plan 5b4682e3).
+0.9.5-a4 (22 Dec 2026, the owner's decision of that day, item 9): the author's 0.9.5-a4 built unchanged (3a72480, the bench's fixtures/a4), plan c462fe9c, recompiler off: T2X-PICROT-A4 `pass: 10`: fixed there. His note (RELEASE-NOTES.md, Changes in 0.9.5-a4): "Accept the rotating EOI commands (A0h, and E0h to E7h) on the virtual interrupt controller, in real mode and in the DPMI host. The interrupt level that ends becomes the lowest priority level." The case sends A0h from real mode only; E0h to E7h and the DPMI host's side are not tested. The pinned build is unchanged and still fails.
 
 ### CAND-9 Tier 2, T2X-SC8PAGE1: an 8-bit block that runs past the end of its 64 KB DMA page is refused, so it never plays and its interrupt never comes (found 26 Oct 2026; the fork line lacks the upstream fix, B's backlog, 27 Oct; LACKS-FIX, 28 Oct)
 
@@ -1172,6 +1173,7 @@ Trace: by reading, at the pinned SHA: the refill runs inside the timer interrupt
 Hypothesis (labelled, not tested; the author's): his 0.9.4-a3, RELEASE-NOTES.md:132, "Fill the CD-Audio queue from the Sound Blaster interrupt when a game stops the timer. This fixes the CD-Audio in Future Dimension and Judge Dredd"; merge-a6 keeps his timer refill with its entry from the audio IRQ (ISSUES.md UPA6, the merge table, background.asm row): built, not run, so whether merge-a6 passes TIMERSTOP is the harness's to say once the freeze allows. His 0.9.5-a1 changes it again (RELEASE-NOTES.md:12, "Fill the CD-Audio queue from the audio interrupt only when the timer stops or the queue is almost empty"). The older 0.9.3d note (RELEASE-NOTES.md:229, refills kept while games stop the BIOS timer, SuperKarts) is what the pinned build's deferred refill does for the host's own clients. Evidence: emulator (plans 8c669cc2 and 1279f08e), dynarec off; the planted T2L4-TIMERSTOP (T1AP, track 2 at 440 Hz) 5441bf40 `fail: 1`, `PLAY+0.5-1.5 s 1000 Hz: 0/1 windows (peak 440.0 Hz, SNR 217 dB) FAIL`. Hardware: not run.
 0.9.5-a1 (the owner, 27 Oct 2026, rules-bot's fold: the reading-grade line replaced by a plan; rule 7, the old line: "0.9.5-a1: claimed by the note above (RELEASE-NOTES.md:12; not run)."): the author's 0.9.5-a1 built as the bench's option a1 (fork main c5531c8, fixtures/a1/MANIFEST.txt), T2X-TIMERSTOP-A1, plan e94f7425 `pass: 10` (channel 0 stopped 36 ticks; track 2's 1000 Hz through PLAY and STOP, no gap). Label (rule 7: the old, CANDIDATE_UCDD_AUDIO against the pinned C2): the fork line lacks the upstream fix: the author's 0.9.4-a3 note (RELEASE-NOTES.md:83 at c5531c8, quoted in the Hypothesis), changed again in 0.9.5-a1 (RELEASE-NOTES.md:12 at c5531c8); moved to B's backlog. Evidence: emulator (plans 8c669cc2, 1279f08e, e94f7425), dynarec off.
 0.9.5-a2 (the owner, 2 Nov 2026: a2 replaces a1 as the second build; every candidate row's a1 line joined by an a2 line from a 10-run plan): the author's 0.9.5-a2 built as the bench's second build (fork main 245759c, fixtures/a2/MANIFEST.txt; step-aside off, UCDD.CFG version 5), plan 0f027f1c, recompiler off: T2X-TIMERSTOP-A2 `pass: 10` (0f027f1c-151 to 160), harness retakes not counted. The same result and the same lines as a1.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day): T2X-TIMERSTOP-A4 `pass: 10`, as on 0.9.5-a2, and T2X-W-TIMERSTOP-A4 `pass: 10`, as on the pin (it was not run on 0.9.5-a2; plan c462fe9c): his change to the refill request in a4 does not bring the gap back. No case counts the refill requests themselves.
 
 ### CAND-17 Tier 2, T2X-DMAMCR: after an 8237 master clear and the channel set up again, the block interrupt comes at once, not after the rest of the interrupted block (found 27 Oct 2026, open; upstream candidate: fails on a1 too, 27 Oct)
 
@@ -1215,6 +1217,7 @@ Plain variant (the owner, 27 Oct 2026, question 26: the plain SC8's fail on C2 u
 0.9.5-a1 (the owner, 27 Oct 2026, rules-bot's fold: each candidate's C2 case on a1, 10 runs; this row had no a1 line): the author's 0.9.5-a1 built as the bench's option a1 (fork main c5531c8, fixtures/a1/MANIFEST.txt). With the CD, T2X-SC8-M-A1, plan 7ee92532 `pass: 10`; without it, T2X-SC8-A1, plan 5efe322c `pass: 10`: S4 at 2000.0 to 2000.1 Hz, every step's interrupts as asked. Label (rule 7: the old, CANDIDATE_UCDD_SFX against the pinned C2): the fork line lacks the upstream fix; no note of the author's names short single-cycle blocks' pitch (a1 plays 41h's rate as asked, the item on B's list, which alone would give 2000.0 Hz against the pin's 2003.0, not 1.3 to 1.9 % low); which change moves it is not read. Moved to B's backlog. Evidence: emulator (plans a9b15826, 9646a9cc, 7ee92532, 5efe322c), dynarec off.
 0.9.5-a2 (the owner, 2 Nov 2026: a2 replaces a1 as the second build; every candidate row's a1 line joined by an a2 line from a 10-run plan): the author's 0.9.5-a2 built as the bench's second build (fork main 245759c, fixtures/a2/MANIFEST.txt; step-aside off, UCDD.CFG version 5), plan 0f027f1c, recompiler off: T2X-SC8-A2 `pass: 10` (0f027f1c-201 to 210); T2X-SC8-M-A2 `pass: 10` (0f027f1c-181 to 190), harness retakes not counted. The same result and the same lines as a1.
 Label (item 6), measured: UNKNOWN by the owner's rule (the decision of 10 Nov 2026 on the 11:15Z report, item 6: LACKS-FIX where the base reads as the pin reads, FORK-REGRESSION where it reads as the control and a2 read, otherwise UNKNOWN with its reading named). The base, upstream's 0.9.3b (the pin's merge base; the bench's fixtures/base/MANIFEST.txt, UCDD.EXE f3058ba7; its UCDD.CFG layout proven byte for byte, run cfgsave-base), plan c593f936, recompiler off: T2X-SC8-M-BASE `fail: 10` (c593f936-021 to 030): the 2000 Hz tone is not found in any window (S0 "0/1 windows (SNR 23 dB, -61.4 dBFS) FAIL" beside the CD track's 1000 Hz at -21.6 dBFS), not the pin's 1.9 % low; its plain twin T2X-SC8-BASE `fail: 10` (c593f936-031 to 040) plays the 2000 Hz tone at 4000 Hz (S0 "peak 4007.9 Hz"), where the pin's plain variant reads 1.2 % low and a2 passes both. The base reads neither as the pin nor as a2. Evidence: emulator, one emulator.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day): T2X-SC8-M-A4 `pass: 10` (plan c462fe9c), as on 0.9.5-a1 and a2.
 
 ### CAND-20 Tier 2, T2X-DMAMASK: while the 8237 channel is masked during auto-init the virtual transfer runs on: the count moves and, at the unmask, the block interrupt comes at once, not after the rest of the interrupted block (found 27 Oct 2026, open; the notes' DMAMASK of 23 Oct, its symptom; upstream candidate: fails on a1 too, 28 Oct; pin and a1 sections)
 
@@ -1288,6 +1291,7 @@ Trace: none (B is frozen).
 Hypothesis (labelled, not tested; mine): two parts, not separated. The launcher mounts the disc with uCDD after the launch beep, where C0's drive is ready before it (the 31 Oct calibration's note on first_audio_extra_s); and uCDD reads the image through DOS, so the first read depends on the file system: on the bench's v2 drives the pin's first sound falls as the clusters grow (ADARK1 6.92, 6.05, 5.95 s at 4, 16 and 32 KB; MI1 7.39, 5.67, 5.39; C0 unmoved), and the PC's E: and F: are at 32 KB.
 0.9.5-a2: CAND-24, the same family on a2: median +1.27 s, largest +4.74 s (ADARK1), so the delay is upstream's as much as the fork's.
 Evidence: emulator (plan a06419fc, dynarec off), one take per game and configuration. Hardware: UNCONFIRMED (A7: the same titles' first sound on the PC from the UCDD boot against a real CD in the JEMM boot).
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): REDRAM (2cb24606-004): RUNNING, sound from 13.89 s; level -0.04 dB (differs); first sound +4.44 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS gaps 14 over 4; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_LEVEL by level.
 
 ### CAND-24 A6 sweep, first sound: a CD-audio game's first sound comes 1.27 s later on 0.9.5-a2 than without uCDD (median of 14; ADARK1 the largest, 4.74 s) (found 4 Nov 2026 in the baseline's runs; a finding for the PC at A7, open; the author's build)
 
@@ -1305,6 +1309,7 @@ Trace: none (B is frozen).
 Hypothesis (labelled, not tested; mine): two parts, not separated. The launcher mounts the disc with uCDD after the launch beep, where C0's drive is ready before it (the 31 Oct calibration's note on first_audio_extra_s); and uCDD reads the image through DOS, so the first read depends on the file system: on the bench's v2 drives the pin's first sound falls as the clusters grow (ADARK1 6.92, 6.05, 5.95 s at 4, 16 and 32 KB; MI1 7.39, 5.67, 5.39; C0 unmoved), and the PC's E: and F: are at 32 KB.
 Pin: CAND-23 (+1.22 s).
 Evidence: emulator (plan a06419fc, dynarec off), one take per game and configuration. Hardware: UNCONFIRMED (A7).
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): SHADOWWA (2cb24606-010): RUNNING, sound from 32.52 s; level -6.02 dB (agrees); first sound +12.87 s against C0, allowed 9.91 (differs); wave READ_DIFFERS cover 0.82; on 0.9.5-a2 CANDIDATE_UCDD_HOSTLOAD by time, on a3 CANDIDATE_UCDD_HOSTLOAD by time. COMCONRA (2cb24606-011): RUNNING, sound from 44.80 s; level -0.02 dB (differs); first sound +23.63 s against C0, allowed 9.91 (differs); wave READ_DIFFERS cover 0.67; on 0.9.5-a2 CANDIDATE_UCDD_HOSTLOAD by time, on a3 CANDIDATE_UCDD_LEVEL by level.
 
 ### CAND-25 A6 sweep, memory: on the same 64 MB machine and the same JemmEx line, a DOS extender's program sees about 31 MB without uCDD and about 62 MB under it, and some games fail on one side only (found 4 Nov 2026 in b06 and b07; open; both builds; a finding by the owner's ruling)
 
@@ -1549,6 +1554,7 @@ Label (item 6), the family: each member without a base take of its own points to
 Label (item 6): ABZERO, a pick: LACKS-FIX: dcf071c4-041 the base differs first by level (state agrees, sound agrees, level differs; gap -6.01 dB against the pin's -6.01); a confirmation pick of CAND-32, standing for the family
 Label (item 6): DOOM, a pick: UNKNOWN: dcf071c4-042 the base differs first by state (state differs, sound differs, level not read; gap - dB against the pin's -5.73); a confirmation pick of CAND-32, standing for the family
 Label (item 6): XCOMAP, a pick: LACKS-FIX: dcf071c4-043 the base differs first by level (state agrees, sound agrees, level differs; gap -6.02 dB against the pin's -6.01); a confirmation pick of CAND-32, standing for the family
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): DUKE3D (2cb24606-020): RUNNING, sound from 9.90 s; level -0.23 dB (agrees); wave READ_DIFFERS gaps 7 over 5; on 0.9.5-a2 PASS, on a3 PASS (its stored a2 take b3894b8a-063, matched beside it the same day, reads the same: gaps 8 over 5, one take; a game without CD audio is binned without this measure). SUPERKAR (2cb24606-021): RUNNING, sound from 2.54 s; level -0.11 dB (agrees); first sound +0.59 s against C0, allowed 9.91 (agrees); wave READ_SAME; on 0.9.5-a2 PASS, on a3 RUNS_WITH_SOUND.
 
 ### CAND-33 A7 triage, the PMODE/W extender: stops under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -1576,6 +1582,7 @@ Label (item 4 of the decision on the 22:11Z report): RAYMANF: UPSTREAM-REGRESSIO
 Label (item 4 of the decision on the 22:11Z report): RAYMAN: UPSTREAM-REGRESSION: 1d1a7ae0-014 the base differs by nothing read (state agrees, sound agrees, level agrees)
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-BLASTER! (plan 012e9f79), SWP-P133-A2-DEATHRAL (plan acca1005), SWP-P133-A2-RAYMAN (plan a06419fc); two more takes each in plan 531c872d (the charter's 11.3): BLASTER!, DEATHRAL.
 Hypothesis: none. Evidence: emulator (plans 012e9f79, a06419fc, acca1005, 0b2299c9, 531c872d), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): RAYMAN (2cb24606-015): EXITED, silent; on 0.9.5-a2 CANDIDATE_UCDD_HOST by state, on a3 CANDIDATE_UCDD_HOST by state. RAYMANF (2cb24606-016): EXITED, silent; on 0.9.5-a2 CANDIDATE_UCDD_HOST by state, on a3 CANDIDATE_UCDD_HOST by state.
 
 ### CAND-34 A7 triage, sierra-sci x DOS/4GW: its sound is -5.00 to -2.52 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -1700,6 +1707,7 @@ Expected: as on C0 (rule 1).
 Label (item 4 of the decision on the 22:11Z report): STARGUNN: UNKNOWN: 1d1a7ae0-005 the base differs first by level (state agrees, sound agrees, level differs; gap 0.01 dB against the a2's -)
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-STARGUNN (plan c7cfcb37).
 Hypothesis: none. Evidence: emulator (plans c7cfcb37), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): STARGUNN (2cb24606-014): EXITED, sound from 7.54 s; level -0.00 dB (differs); first sound +1.36 s against C0, allowed 3.77 (agrees); wave READ_DIFFERS cover 0.03; on 0.9.5-a2 CANDIDATE_UCDD_HOST by state, on a3 CANDIDATE_UCDD_HOST by state.
 
 ### CAND-42 A7 triage, ETERNAM (Eternam (1992)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -1799,6 +1807,7 @@ Observed: INNERWOR (plan 6d5d7c39): C0 6d5d7c39-136 RUNNING, sound from 1.78 s; 
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-INNERWOR (plan 6d5d7c39); two more takes each in plan 531c872d (the charter's 11.3): INNERWOR.
 Hypothesis: none. Evidence: emulator (plans 6d5d7c39), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): INNERWOR (2cb24606-017): EXITED, silent; on 0.9.5-a2 CANDIDATE_UCDD_SFX by state, on a3 CANDIDATE_UCDD_SFX by state.
 
 ### CAND-49 A7 triage, DUNE2 (Dune 2 - The Building of a Dynasty (1992)): its sound is -3.71 to +9.16 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -1940,6 +1949,7 @@ Observed: INNERWOR (plan 6d5d7c39): C0 6d5d7c39-136 RUNNING, sound from 1.78 s; 
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-INNERWOR (plan 6d5d7c39); two more takes each in plan 531c872d (the charter's 11.3): INNERWOR.
 Hypothesis: none. Evidence: emulator (plans 6d5d7c39), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): INNERWOR (2cb24606-017): EXITED, silent; on 0.9.5-a2 CANDIDATE_UCDD_SFX by state, on a3 CANDIDATE_UCDD_SFX by state.
 
 ### CAND-59 A7 triage, ISHAR1 (Ishar - Legend of the Fortress (1992)): silent under uCDD where the bare card sounds (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -1955,6 +1965,7 @@ Expected: as on C0 (rule 1).
 Label (item 4 of the decision on the 22:11Z report): ISHAR1: FORK-FIX: 1d1a7ae0-019 the base differs first by sound (state agrees, sound differs, level differs)
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-ISHAR1 (plan ebdee792).
 Hypothesis: none. Evidence: emulator (plans ebdee792), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): ISHAR1 (2cb24606-012): RUNNING, silent; on 0.9.5-a2 CANDIDATE_UCDD_SFX by sound, on a3 CANDIDATE_UCDD_SFX by sound.
 
 ### CAND-60 A7 triage, MI2 (Monkey Island 2 - LeChuck's Revenge (1991)): sits still under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -2066,6 +2077,7 @@ Observed: EXTREMEA (plan fce952ae): C0 fce952ae-124 RUNNING, sound from 11.05 s;
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-EXTREMEA (plan fce952ae).
 Hypothesis: none. Evidence: emulator (plans fce952ae), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): EXTREMEA (2cb24606-008): RUNNING, sound from 15.77 s; level -0.47 dB (differs); first sound +4.72 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS back 73 over 31; jumps 99 over 44; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_LEVEL by level.
 
 ### CAND-68 A7 triage, LBA (Little Big Adventure (1994)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -2080,6 +2092,7 @@ Observed: LBA (plan 012e9f79): C0 012e9f79-082 RUNNING, sound from 1.85 s; pin 0
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-LBA (plan 012e9f79), SWP-P133-A2-LBA (plan 012e9f79).
 Hypothesis: none. Evidence: emulator (plans 012e9f79), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): LBA (2cb24606-002): RUNNING, sound from 3.08 s; level -5.18 dB (differs); first sound +1.23 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS gaps 18 over 2; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_LEVEL by level.
 
 ### CAND-69 A7 triage, MASSDEST (Mass Destruction (1997)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -2107,6 +2120,7 @@ Observed: XMENCHI (plan 012e9f79): C0 012e9f79-103 RUNNING, sound from 3.37 s; a
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-XMENCHI (plan 012e9f79).
 Hypothesis: none. Evidence: emulator (plans 012e9f79), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): XMENCHI (2cb24606-003): RUNNING, sound from 5.74 s; level -5.56 dB (agrees); first sound +2.37 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS gaps 4 over 2; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_AUDIO by wave.
 
 ### CAND-71 A7 triage, BUSTMOV2 (Bust-A-Move 2 (1996)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -2259,6 +2273,7 @@ Observed: EXTREMEA (plan fce952ae): C0 fce952ae-124 RUNNING, sound from 11.05 s;
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-EXTREMEA (plan fce952ae).
 Hypothesis: none. Evidence: emulator (plans fce952ae), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): EXTREMEA (2cb24606-008): RUNNING, sound from 15.77 s; level -0.47 dB (differs); first sound +4.72 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS back 73 over 31; jumps 99 over 44; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_LEVEL by level.
 
 ### CAND-82 A7 triage, FADETOBL (Fade to Black (1995)): its sound is -12.73 to -12.32 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -2358,6 +2373,7 @@ Observed: XMENCHI (plan 012e9f79): C0 012e9f79-103 RUNNING, sound from 3.37 s; p
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-XMENCHI (plan 012e9f79).
 Hypothesis: none. Evidence: emulator (plans 012e9f79), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): XMENCHI (2cb24606-003): RUNNING, sound from 5.74 s; level -5.56 dB (agrees); first sound +2.37 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS gaps 4 over 2; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_AUDIO by wave.
 
 ### CAND-89 A7 triage, ALIENLEG (Alien Legacy (1994)): its sound is -2.30 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -2501,6 +2517,7 @@ Observed: SCRMRAL (plan fce952ae): C0 fce952ae-139 RUNNING, silent; pin fce952ae
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-SCRMRAL (plan fce952ae), SWP-P133-A2-SCRMRAL (plan fce952ae).
 Hypothesis: none. Evidence: emulator (plans fce952ae), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): SCRMRAL (2cb24606-006): RUNNING, sound from 48.84 s; wave READ_DIFFERS cover 0.62; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_AUDIO by wave.
 
 ### CAND-99 A7 triage, TRACKATT (Track Attack (1996)): silent under uCDD where the bare card sounds (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -2529,6 +2546,7 @@ Observed: XCAREXPE (plan 012e9f79): C0 012e9f79-010 RUNNING, sound from 13.98 s;
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-XCAREXPE (plan 012e9f79), SWP-P133-A2-XCAREXPE (plan 012e9f79).
 Hypothesis: none. Evidence: emulator (plans 012e9f79), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): XCAREXPE (2cb24606-007): RUNNING, sound from 17.87 s; level -2.09 dB (differs); first sound +3.89 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS cover 0.56; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_LEVEL by level.
 
 ### CAND-101 A7 triage, RARKANI3 (Realms of Arkania 3 - Shadows over Riva (1996)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -2772,6 +2790,7 @@ Affected: DOS_THNK/BALAOPOW (Balance of Power (1985)).
 Controls: C0 as below, each game's own A6 take; C1 pass.
 Observed: BALAOPOW (plan 0978ab15): C0 0978ab15-127 RUNNING, sound from 1.38 s; pin 0978ab15-128 HANG, sound from 1.38 s; crash noted: the build HANG where C0 RUNNING (extender UNKNOWN); 824f772f: reproduced (3 takes: differs, differs, differs; the sweep's first); pin takes 3 of 3.
 Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 5): the pin take 0978ab15-128 ends on "JemmEx: exception 06 occured at CS:EIP=1EEC:00008B56, ERRC=00000000". It and the re-run take 824f772f-117 were recorded HANG, the third, 824f772f-118, CRASH; the mended reader reads the exception as a CRASH in the first two as well, and its reading supersedes the recorded state, the first kept beside it (the bench's watchdog_rejudged_ac.csv). So the title's "sits still" is the first reading; its symptom is CRASH and it is a family of one, no longer FAM-14's. The other builds' lines do not move.
+Second emulator (22 Dec 2026; the owner's rule of that day, item 2; bench rows REF-P133-X0-BALAOPOW and REF-P133-X2-BALAOPOW): EMU_DISPUTE. Under the pin the game crashes on 86Box (0978ab15-128, bench environment v2) and runs on DOSBox-X with sound (5160a2a3-010), as its control does there (5160a2a3-009, recorded CRASH on one unreadable screen and read RUNNING by the mended reader); a game of its class that runs under the pin on both emulators: BLUBROJA. The two emulators disagree, so whose fault the crash is stays open.
 Expected: as on C0 (rule 1).
 Label (item 6): BALAOPOW: LACKS-FIX: dcf071c4-024 the base differs first by state (state differs, sound agrees, level agrees)
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-BALAOPOW (plan 0978ab15).
@@ -2859,6 +2878,7 @@ Observed: ALIENBRT (plan db8eed0f): C0 db8eed0f-106 RUNNING, sound from 29.52 s;
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-ALIENBRT (plan db8eed0f); two more takes each in plan 531c872d (the charter's 11.3): ALIENBRT.
 Hypothesis: none. Evidence: emulator (plans db8eed0f), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): ALIENBRT (2cb24606-013): RUNNING, silent; on 0.9.5-a2 CANDIDATE_UCDD_SFX by sound, on a3 CANDIDATE_UCDD_SFX by sound.
 
 ### CAND-124 A7 triage, WIPEOUT (WipEout (1995)): sits still under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -2902,6 +2922,7 @@ Observed: ALIENBRT (plan db8eed0f): C0 db8eed0f-106 RUNNING, sound from 29.52 s;
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-ALIENBRT (plan db8eed0f); two more takes each in plan 531c872d (the charter's 11.3): ALIENBRT.
 Hypothesis: none. Evidence: emulator (plans db8eed0f), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): ALIENBRT (2cb24606-013): RUNNING, silent; on 0.9.5-a2 CANDIDATE_UCDD_SFX by sound, on a3 CANDIDATE_UCDD_SFX by sound.
 
 ### CAND-127 A7 triage, STARCRUS (Star Crusader (1994)): exits to DOS under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -2945,6 +2966,7 @@ Observed: FXFIGHTE (plan c7cfcb37): C0 c7cfcb37-046 RUNNING, sound from 73.60 s;
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-FXFIGHTE (plan c7cfcb37).
 Hypothesis: none. Evidence: emulator (plans c7cfcb37), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): FXFIGHTE (2cb24606-005): RUNNING, sound from 69.41 s; level +9.70 dB (differs); first sound -4.19 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS cover 0.44; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_CDROM by level.
 
 ### CAND-130 A7 triage, FXFIGHTE (FX Fighter (1995)): silent under uCDD where the bare card sounds (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -2959,6 +2981,7 @@ Expected: as on C0 (rule 1).
 Label (item 6): FXFIGHTE: UNKNOWN: dcf071c4-004 the base differs first by state (state differs, sound differs, level not read)
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-FXFIGHTE (plan c7cfcb37).
 Hypothesis: none. Evidence: emulator (plans c7cfcb37), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): FXFIGHTE (2cb24606-005): RUNNING, sound from 69.41 s; level +9.70 dB (differs); first sound -4.19 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS cover 0.44; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_CDROM by level.
 
 ### CAND-131 A7 triage, PROJECTP (Project Paradise (1997)): sits still under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -3272,6 +3295,7 @@ Observed: REDRAM (plan fce952ae): C0 fce952ae-049 RUNNING, sound from 9.45 s; a2
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-REDRAM (plan fce952ae).
 Hypothesis: none. Evidence: emulator (plans fce952ae), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): REDRAM (2cb24606-004): RUNNING, sound from 13.89 s; level -0.04 dB (differs); first sound +4.44 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS gaps 14 over 4; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_LEVEL by level.
 
 ### CAND-153 A7 triage, TIMECOMM (Time Commando (1996)): sits still under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -3346,6 +3370,7 @@ Observed: HEXENBEY (plan fce952ae): C0 fce952ae-094 RUNNING, sound from 7.86 s; 
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-HEXENBEY (plan fce952ae), SWP-P133-A2-HEXENBEY (plan fce952ae).
 Hypothesis: none. Evidence: emulator (plans fce952ae), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): HEXENBEY (2cb24606-009): RUNNING, sound from 16.85 s; level -5.99 dB (agrees); first sound +8.99 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS back 101 over 57; jumps 100 over 98; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_AUDIO by wave.
 
 ### CAND-158 A7 triage, THEPATRI (Patrician, The (1993)): its sound is -6.03 to -6.03 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -3375,6 +3400,7 @@ Expected: as on C0 (rule 1).
 Label (item 6): XCOMUF: LACKS-FIX: dcf071c4-040 the base differs first by level (state agrees, sound agrees, level differs; gap -5.38 dB against the pin's -4.97)
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-XCOMUF (plan c8b067d9); two more takes each in plan 531c872d (the charter's 11.3): XCOMUF.
 Hypothesis: none. Evidence: emulator (plans c8b067d9), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): XCOMUF (2cb24606-018): RUNNING, sound from 11.25 s; level -0.04 dB (agrees); first sound +8.00 s against C0, allowed 10.00 (agrees); wave READ_DIFFERS jumps 53 over 43; on 0.9.5-a2 CANDIDATE_UCDD_SFX by wave, on a3 CANDIDATE_UCDD_SFX by wave.
 
 ### CAND-160 A7 triage, PIZZATYC (Pizza Tycoon (1994)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -3402,6 +3428,7 @@ Observed: XCOMUF (plan c8b067d9): C0 c8b067d9-004 RUNNING, sound from 3.25 s; a2
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-XCOMUF (plan c8b067d9); two more takes each in plan 531c872d (the charter's 11.3): XCOMUF.
 Hypothesis: none. Evidence: emulator (plans c8b067d9), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): XCOMUF (2cb24606-018): RUNNING, sound from 11.25 s; level -0.04 dB (agrees); first sound +8.00 s against C0, allowed 10.00 (agrees); wave READ_DIFFERS jumps 53 over 43; on 0.9.5-a2 CANDIDATE_UCDD_SFX by wave, on a3 CANDIDATE_UCDD_SFX by wave.
 
 ### CAND-162 A7 triage, PQ4 (Police Quest 4 - Open Season (1993)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -3500,6 +3527,7 @@ Expected: as on C0 (rule 1).
 Label (item 6): SWDFORC: LACKS-FIX: dcf071c4-019 the base differs first by level (state agrees, sound agrees, level differs; gap -2.60 dB against the pin's -2.74)
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-SWDFORC (plan c87998b0); two more takes each in plan 531c872d (the charter's 11.3): SWDFORC.
 Hypothesis: none. Evidence: emulator (plans c87998b0), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): SWDFORC (2cb24606-019): RUNNING, sound from 9.29 s; level -0.16 dB (agrees); first sound +4.75 s against C0, allowed 10.00 (agrees); wave READ_DIFFERS speed 1.03; on 0.9.5-a2 CANDIDATE_UCDD_SFX by wave, on a3 PASS.
 
 ### CAND-169 A7 triage, SWDFORC (Star Wars - Dark Forces (1995)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -3515,6 +3543,7 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-SWDFORC
 Hypothesis: none. Evidence: emulator (plans c87998b0), dynarec off; one emulator. Hardware: UNCONFIRMED.
 
 <!-- A7's families (the owner's decision of 10 Nov 2026 on the 22:11Z report, item 5): 36 families of two games or more, by rule; each member's row points to its family. One-game families stay their rows. The bench's reports/families.md ranks them. -->
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): SWDFORC (2cb24606-019): RUNNING, sound from 9.29 s; level -0.16 dB (agrees); first sound +4.75 s against C0, allowed 10.00 (agrees); wave READ_DIFFERS speed 1.03; on 0.9.5-a2 CANDIDATE_UCDD_SFX by wave, on a3 PASS.
 
 ### CAND-170 A7 triage, ULTIMA2 (Ultima II - Revenge of the Enchantress (1982)): crashes with a divide overflow under uCDD where the bare card runs on to the game's own disk check (from the sweep's takes, read again; a row 22 Dec 2026; open; both builds)
 
@@ -3603,6 +3632,7 @@ Members: BLOOD, HEROMM2D, LBA, REDRAM, XMENCHI.
 Their rows: CAND-68, CAND-70, CAND-152, CAND-165.
 Split test (the charter's 10.5): cd_audio True: members 5 of 5, the other evaluable games of their cells 30 of 63; image_type CUE: members 5 of 5, the other evaluable games of their cells 29 of 63.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): HEROMM2D (2cb24606-001): RUNNING, sound from 6.19 s; level -0.90 dB (differs); first sound +2.58 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS gaps 4 over 2; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_LEVEL by level.
 
 ### FAM-9 A7 family: pin only, CANDIDATE_UCDD_AUDIO by wave: gaps (5 games; by rule, 11 Nov 2026; open)
 
@@ -4165,6 +4195,95 @@ Closed (the owner, 27 Oct 2026): a missed refill cannot move the closing beep; o
   this row records costs a third of the set), the referee's run not standing
   3 (REDGUARD and MCKIDS EMULATOR_ENDED; PIRATES WALL_LIMIT: its writes to
   ROM logged without end, the disk-full of 8 Nov 2026). Evidence: emulator.
+- Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z
+  report, item 5: the page frame's reason "reads only what a game printed,
+  not the memory manager's boot line"). For TIMEWARR, DEUS and SF2 the only
+  "page frame" on the screen was JemmEx's boot line, "Warning: no suitable
+  page frame found, EMS functions limited."; without it their control
+  failures read REFEREE_REPRODUCED: on DOSBox-X TIMEWARR and SF2 stop at
+  the boot's last lines, silent, to the end of the window (fb3a6746-005 and
+  -010) and DEUS stands silent at its first message (fb3a6746-004), where
+  on 86Box all three crash. LEMM3 stays not judged on its own message,
+  "Error 5.4 : EMS error 80h" (fb3a6746-001). The twelve now:
+  REFEREE_REPRODUCED 8, REFEREE_DISPUTE 0, REFEREE_NOT_JUDGED 4 (LEMM3 for
+  the page frame; REDGUARD, MCKIDS and PIRATES for runs that did not stand).
+  "Reproduced" here is November's reading (question 74): the control fails
+  there too, whatever the kind; it does not say that the failure is the
+  same one, and for these three it is not shown to be.
+- The proof repeated on this install (22 Dec 2026, item 4 of the same
+  decision), before any verdict was written: the capture pair with a
+  planted host stall is identical over its common 8.8 s, the 1000.4 ms stall
+  read at 3.0 s; the card test's beeps 275 ms at 1996 Hz; plan bbfdd437:
+  T2C0-SC8-DBX-HOST2 `pass: 10`, its known-bad T2L4-SC8-DBX-HOST2 fails
+  every step's 2 kHz check, as in November. Evidence: emulator.
+
+### DBXEXIT: under uCDD on DOSBox-X, games with a DOS extender return to DOS without a message (no cause known; 22 Dec 2026; open)
+
+- What is seen (Project A's T6, DOSBox-X 2026.10.01 with its interpreting
+  core): of the reports' games that carry a DOS extender, the control runs
+  on DOSBox-X and the same game under uCDD is back at the prompt, silent,
+  with no message of its own on the screen. 15 reports on 14 takes when they
+  were counted on 22 Dec 2026 (the 03:07Z report, 7.3). The takes, by
+  extender: DOS/4GW: STARCOMM, MEGAMANX, WITCHAVE, BCRACERS, SCREAMER,
+  TRACKATT, STREETRA, PIZZATYC, LSL6CD and TIMECOMM on the pin, LBA on the
+  pin and on 0.9.5-a2; Phar Lap: TRANSPOR on the pin; PMODE/W: DEATHRAL on
+  0.9.5-a2 (plans b4efd0be, 5160a2a3 and 4fa5b56d). On 86Box ten of the 14
+  run under the same build; TRACKATT, TIMECOMM and TRANSPOR hang there and
+  DEATHRAL exits. TRACKATT's own batch file sends its output to NUL, so its
+  silence says nothing; SCREAMER's control ran with sound and then ended
+  with the emulator's own stop. STARGUNN (PMODE/W, 0.9.5-a2) exits on both
+  emulators after its display driver's lines, with sound, and is not among
+  the 14.
+- Beside it: three takes on 0.9.5-a2 (FXFIGHTE, CAPTLSM and ALIENTRI, all
+  DOS/4GW 1.97) end with the emulator stopping itself, "E_Exit: TSS not busy
+  for IRET" (b4efd0be-027, -031 and -045); no control shows that line. Two
+  games on the pin crash at JemmEx's exception 06 (QUARANT, DOS/32A;
+  FRONTIER, Borland RTM) and one stands still (CRUSREGR, Phar Lap).
+- What does run there: QUAKEM1 (DJGPP) under the pin, with sound
+  (4fa5b56d-006), as its control does. So the driver's DPMI host does carry
+  a 32-bit client on DOSBox-X.
+- With the driver installed with -vcpi (22 Dec 2026, plan 20ccf7ed; the
+  switch leaves VCPI visible beside the driver's DPMI host; one take each):
+
+  | Game | Extender | Build | Without -vcpi | With -vcpi |
+  |---|---|---|---|---|
+  | TRANSPOR | Phar Lap | pin | EXITED, silent | RUNNING, sound from 1.08 s |
+  | TRANSPOR | Phar Lap | 0.9.5-a2 | EXITED, silent, its message TNT.10093 | RUNNING, sound from 1.10 s |
+  | CRUSREGR | Phar Lap | pin | HANG, silent | RUNNING, sound from 4.46 s |
+  | DEATHRAL | PMODE/W | 0.9.5-a2 | EXITED, silent | RUNNING, sound from 1.50 s |
+  | LBA | DOS/4GW 1.8 | pin | EXITED, silent | EXITED, silent |
+  | STARCOMM | DOS/4GW 1.97 | pin | EXITED, silent | EXITED, silent |
+
+  The largest program that fits is the same with and without the switch
+  (531,360 bytes on the pin, 541,200 on 0.9.5-a2; the bench's
+  results/env-v2/memc_dbx_*_vcpi.txt), so memory is not what the switch
+  changes.
+- Cause: not known; the driver's DPMI host or the emulator. The takes above
+  fit one reading, not tested: a game fails there when it runs through the
+  driver's DPMI host and runs when its extender takes VCPI instead (the
+  README names PMODE/W as one that prefers it); QUAKEM1 is a client the host
+  carries, so it would not be every client. What the notes hold (HOSTCD, on
+  86Box): with VCPI alone, on the bare machine, DOS/4GW is its own host
+  under VCPI; under uCDD's host it is a DPMI client (the INT 16h item,
+  D-7); and STARCOMM ran there once its child programs no longer saw VCPI
+  (D-16). Which of the two DOS/4GW takes when both are on offer, as with
+  -vcpi, is not written there, nor in Ralf Brown's list of its interrupts
+  (RBIL_C, RBIL_J), the only other text on it a search of the library finds
+  beside our own notes. That LBA and STARCOMM still exit with -vcpi fits it
+  taking DPMI first; it is not shown.
+- What would settle it: a DOS/4GW game on DOSBox-X under another DPMI host,
+  no uCDD (if it runs, the emulator can carry it and the host is the
+  suspect; if it exits, the emulator is); the same games on the real PC; and
+  for the three stops, DOSBox-X's own check read in its source against the
+  processor's document. None is run: no new test is made for this row
+  (Project A's freeze), and it changes no verdict.
+- What follows for the reports: on 0.9.5-a2 no game with an extender is known
+  to run on both emulators, so a report of that class on a2 is judged only by
+  a message of the game's own (the owner's rule of 22 Dec 2026, item 2).
+- decides = "silent: the control take on the same emulator decides (rule 1); no document says why a program returns to DOS without a message; DPMI09's host interface is what a client may expect of the host"
+- searched = "terms: DPMI host, protected mode switch, TSS busy, second emulator; hits: 78 in 14 documents (DPMI09 20, DPMI10 20, RBIL_N 20, JR 4, RBIL_F 2, docs/bench-reference.md 2); 22 Dec 2026"
+- searched = "terms: DOS/4GW; hits: 57 in 11 documents (RBIL_J 20, HOSTCD 13, RBIL_C 6, SNDLIB 4, RBIL_L 3, SPECFIRST 3); 22 Dec 2026"
+- Evidence: emulator (DOSBox-X; dynarec off). Hardware: not run.
 
 ### HOCCARD: Heart of China's card test waits 512 loop passes for the interrupt of a one-byte DMA block (a game's test, read; 8 Nov 2026; open: the PC decides)
 
