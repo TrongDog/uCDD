@@ -1315,6 +1315,7 @@ Controls: the boots' CONFIG.SYS (the sweep's b07, STAR's three runs): C0, C2 and
 Cell: games whose extender takes VCPI or EMS from JemmEx without uCDD and DPMI from uCDD's host under it (DOS/4GW among them).
 Family (item 5): FAM-19 (by rule; the bench's reports/families.md).
 Affected (the sweep so far): Zork Nemesis (DOS/4GW 1.97) prints "Detected 32276480 bytes of available memory" on C0, 62590976 on the pin and 62574592 on a2 (b06). I Have No Mouth and I Must Scream (DOS/4GW) runs on C0 and stops on both builds with a memory message (CAND-26). Pirates! Gold stops on C0 alone, "A PAGE FAULT HAS OCCURRED DUE TO INSUFFICIENT MEMORY", and runs with sound on both builds (b07). Wing Commander Armada runs with sound on C0 and stops on both builds at "EMS driver is not VCPI compliant." (b07): the other side, VCPI hidden while uCDD provides DPMI. Star Trail prints 33554432 bytes of free EMS (2048 pages) on all three boots and stops at its own check on all three: not this row's.
+Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): the catalogue's extender for WINGCOMM is Origin's JEMM, read from its own files (REALMODE before): its bin CANDIDATE_UCDD_HOST on both builds, its cell miles x Origin JEMM (3 games, 1 shares this outcome, scope SINGLETON), its family FAM-37 (FAM-19 before).
 Expected: rule 1 (the real hardware's behaviour): the PC's UCDD boot is the same JemmEx; without uCDD a VCPI client gets VCPI memory up to MAX (default 120 MB, JR:134-137) and EMS up to 2048 pages (JR:230-233). Under uCDD the memory a game sees is the DPMI host's, and VCPI is hidden by the driver's design (D-16).
 Observed: as Affected; the screens' text in the sweep's records (b06 plan c87998b0, b07 plan acca1005).
 L4: none (the games' own messages; no plant).
@@ -1331,6 +1332,7 @@ Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33
 Cell: CAND-25's (DOS/4GW, bound; Miles MSS 3; a data disc).
 Affected: this game's runs under uCDD.
 Controls: C0 c87998b0-094: into its graphics, first sound at 3.62 s, RUNNING at the window's end.
+Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): IHNMAIMS is in FAM-37 with WINGCOMM (CAND-25), a family by rule since its extender was corrected.
 Expected: as on C0 (rule 1: the PC's UCDD boot has the same JemmEx).
 Observed, pin: c87998b0-095, "Can't allocate enough memory for scene cache.", then the prompt, no sound.
 L4: none (the game's own message).
@@ -1567,6 +1569,7 @@ Observed, a1 (0.9.5-a1, plain install; plan 531c872d, item 4 (c)): BLASTER! 531c
 Observed, a3 with -install -vcpi (plan 531c872d, item 4 (b)): BLASTER! 531c872d-011 HANG, silent; DEATHRAL 531c872d-014 RUNNING, sound; RAYMAN 531c872d-015 RUNNING, sound; RAYMANF 531c872d-016 RUNNING, sound; STORM96 531c872d-017 HANG, silent.
 Observed, the pin with -install -vcpi (plan 531c872d, item 4 (b)): BLASTER! 531c872d-021 RUNNING, sound; DEATHRAL 531c872d-022 RUNNING, sound.
 Observed, the base (upstream's 0.9.3b, plan 1d1a7ae0; the owner's decision of 10 Nov 2026 on the 22:11Z report, item 4): RAYMAN 1d1a7ae0-014 RUNNING, sound; RAYMANF 1d1a7ae0-003 RUNNING, sound; STORM96 1d1a7ae0-006 HANG, silent, as its control; BLASTER! 1d1a7ae0-002 HANG, silent; DEATHRAL 1d1a7ae0-010 CRASH, silent. For RAYMAN, RAYMANF and STORM96, which a1, a2 and a3 stop and the pin does not, the base reads as the pin: the author's line moved since 0.9.3b (UPSTREAM-REGRESSION). BLASTER! and DEATHRAL stop on the base as on the pin and a2. Every base take's install line "The uCDD driver is installed."; one take each.
+Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, items 6 and 8): a sixth game, DOS_ACT/STARGUNN (Stargunner (1996); its own row, CAND-41): PMODE/W by its program file, EXITED on a2 in 4 of 4 takes, RUNNING with sound from 6.75 s with -install -vcpi (20ccf7ed-007).
 Expected: as on C0 (rule 1).
 Label (item 4 of the decision on the 22:11Z report): STORM96: UPSTREAM-REGRESSION: 1d1a7ae0-006 the base differs by nothing read (state agrees, sound agrees, level not read)
 Label (item 4 of the decision on the 22:11Z report): RAYMANF: UPSTREAM-REGRESSION: 1d1a7ae0-003 the base differs by nothing read (state agrees, sound agrees, level agrees)
@@ -1635,6 +1638,7 @@ Affected: DOS_ACT/CRUSREGR (Crusader - No Regret (1996)), DOS_ACT/CRUSREMO (Crus
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: CRUSREGR (plan acca1005): C0 acca1005-064 RUNNING, sound from 7.32 s; pin acca1005-065 CRASH, silent; its last screen "DS=8F91 ES=0000 FS=CC9C GS=052C [CS:IP]=FF FF 91 8F 59 20 91 8F / Press ESC to abort program ?"; runs with -vcpi (-install -vcpi take 0b2299c9-009 RUNNING where the take without is CRASH); not identified as VCPI-only; 531c872d: reproduced (3 takes: differs, differs, differs; the sweep's first); pin takes 3 of 3; a2 acca1005-066 EXITED, silent; its last screen "Halted file DOSFIX32\DESCRIPT.C, line 244. / ════════════════════════════════════"; runs with -vcpi (-install -vcpi take 0b2299c9-008 RUNNING where the take without is EXITED); not identified as VCPI-only; 531c872d: reproduced (3 takes: differs, differs, differs; the sweep's first); a2 takes 3 of 3.
 Observed: CRUSREMO (plan acca1005): C0 acca1005-067 RUNNING, silent; pin acca1005-068 CRASH, silent; its last screen "DS=8F91 ES=0000 FS=CC9C GS=052C [CS:IP]=FF FF 91 8F 59 20 91 8F / Press ESC to abort program ?"; runs with -vcpi (-install -vcpi take 0b2299c9-012 RUNNING where the take without is CRASH); not identified as VCPI-only; 531c872d: reproduced (3 takes: differs, differs, differs; the sweep's first); pin takes 3 of 3; a2 acca1005-069 EXITED, silent; its last screen "Halted file DOSFIX32\DESCRIPT.C, line 244. / ════════════════════════════════════"; runs with -vcpi (-install -vcpi take 0b2299c9-011 RUNNING where the take without is EXITED); not identified as VCPI-only; 531c872d: reproduced (3 takes: differs, differs, differs; the sweep's first); a2 takes 3 of 3.
+Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): the cell own-code x Phar Lap has 3 games since INCA2's extender was corrected (CAND-112, another outcome); 2 of the 3 share this one, scope MAJORITY (CELL before).
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-CRUSREGR (plan acca1005), SWP-P133-A2-CRUSREGR (plan acca1005), SWP-P133-C2-CRUSREMO (plan acca1005), SWP-P133-A2-CRUSREMO (plan acca1005); two more takes each in plan 531c872d (the charter's 11.3): CRUSREGR, CRUSREMO.
 Hypothesis: none. Evidence: emulator (plans acca1005), dynarec off; one emulator. Hardware: UNCONFIRMED.
@@ -1691,6 +1695,7 @@ Family (item 5): FAM-20 (by rule; the bench's reports/families.md).
 Affected: DOS_ACT/STARGUNN (Stargunner (1996)).
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: STARGUNN (plan c7cfcb37): C0 c7cfcb37-088 RUNNING, sound from 6.18 s; a2 c7cfcb37-090 EXITED, sound from 7.53 s; its last screen "RAM DAC:       S3 Trio/Virge Internal 24 bit DAC / Clock Chip:    S3 Trio/Virge Internal Clock"; crash noted: the build EXITED where C0 RUNNING (extender REALMODE); 824f772f: reproduced (3 takes: differs, differs, differs); a2 takes 4 of 4.
+Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, items 6 and 8): the catalogue's extender for STARGUNN is PMODE/W, read from its own program file (REALMODE before), so its bin on a2 is CANDIDATE_UCDD_HOST, its cell own-code x PMODE/W (2 games, 2 share this outcome, scope CELL) and its family FAM-3. Installed with -vcpi, 0.9.5-a2 runs it with sound from 6.75 s (plan 20ccf7ed, 20ccf7ed-007), where all four takes without the switch are EXITED: it belongs with CAND-33, the PMODE/W extender's row. The lines above are the first reading.
 Expected: as on C0 (rule 1).
 Label (item 4 of the decision on the 22:11Z report): STARGUNN: UNKNOWN: 1d1a7ae0-005 the base differs first by level (state agrees, sound agrees, level differs; gap 0.01 dB against the a2's -)
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-STARGUNN (plan c7cfcb37).
@@ -2694,6 +2699,7 @@ Cell: own-code x UNKNOWN, 35 games, 1 share this outcome, scope SINGLETON.
 Affected: DOS_ACT/INCA2 (Inca II - Nations of Immortality (1994)).
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: INCA2 (plan c7cfcb37): C0 c7cfcb37-127 RUNNING, sound from 16.97 s; pin c7cfcb37-128 RUNNING, silent; 531c872d: reproduced (3 takes: differs, differs, differs; the sweep's first); pin takes 3 of 3; a2 c7cfcb37-129 RUNNING, silent; 531c872d: reproduced (3 takes: differs, differs, differs; the sweep's first); a2 takes 3 of 3.
+Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): the catalogue's extender for INCA2 is the Phar Lap extender, read from its own files (UNKNOWN before); its cell is own-code x Phar Lap (3 games, 1 shares this outcome, scope SINGLETON). Its bin and its family do not move.
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-INCA2 (plan c7cfcb37), SWP-P133-A2-INCA2 (plan c7cfcb37); two more takes each in plan 531c872d (the charter's 11.3): INCA2.
 Hypothesis: none. Evidence: emulator (plans c7cfcb37), dynarec off; one emulator. Hardware: UNCONFIRMED.
@@ -2765,6 +2771,7 @@ Family (item 5): FAM-14 (by rule; the bench's reports/families.md).
 Affected: DOS_THNK/BALAOPOW (Balance of Power (1985)).
 Controls: C0 as below, each game's own A6 take; C1 pass.
 Observed: BALAOPOW (plan 0978ab15): C0 0978ab15-127 RUNNING, sound from 1.38 s; pin 0978ab15-128 HANG, sound from 1.38 s; crash noted: the build HANG where C0 RUNNING (extender UNKNOWN); 824f772f: reproduced (3 takes: differs, differs, differs; the sweep's first); pin takes 3 of 3.
+Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 5): the pin take 0978ab15-128 ends on "JemmEx: exception 06 occured at CS:EIP=1EEC:00008B56, ERRC=00000000". It and the re-run take 824f772f-117 were recorded HANG, the third, 824f772f-118, CRASH; the mended reader reads the exception as a CRASH in the first two as well, and its reading supersedes the recorded state, the first kept beside it (the bench's watchdog_rejudged_ac.csv). So the title's "sits still" is the first reading; its symptom is CRASH and it is a family of one, no longer FAM-14's. The other builds' lines do not move.
 Expected: as on C0 (rule 1).
 Label (item 6): BALAOPOW: LACKS-FIX: dcf071c4-024 the base differs first by state (state differs, sound agrees, level agrees)
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-BALAOPOW (plan 0978ab15).
@@ -2835,6 +2842,7 @@ Family (item 5): FAM-24 (by rule; the bench's reports/families.md).
 Affected: DOS_ACT/WC4POF (Wing Commander IV The Price of Freedom (1996)).
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: WC4POF (plan cd5dead2): C0 cd5dead2-136 RUNNING, sound from 12.74 s; a2 cd5dead2-138 RUNNING, sound from 27.78 s, level -0.01 dB; 824f772f: a reading: agrees (1 takes: agrees); a2 takes 1 of 2.
+Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): the catalogue's extender for WC4POF is Origin's JEMM, read from its own files (REALMODE before); its cell is hmi-sos x Origin JEMM (2 games, 1 shares this outcome, scope SINGLETON) and miles x Origin JEMM (3 games, 1 shares this outcome, scope SINGLETON). Its bin and its family do not move.
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-WC4POF (plan cd5dead2).
 Hypothesis: none. Evidence: emulator (plans cd5dead2), dynarec off; one emulator. Hardware: UNCONFIRMED.
@@ -3086,6 +3094,7 @@ Family (item 5): FAM-9 (by rule; the bench's reports/families.md).
 Affected: DOS_ACT/TWINSEN (Twinsen's Odyssey (1997)).
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: TWINSEN (plan c7cfcb37): C0 c7cfcb37-013 RUNNING, sound from 12.26 s; pin c7cfcb37-014 RUNNING, sound from 14.56 s, level -6.01 dB; wave the calibration, 3 of 3: READ_DIFFERS gaps 9 over 2 | READ_DIFFERS gaps 11 over 2 | READ_DIFFERS gaps 11 over 2; the calibration, 3 of 3: READ_DIFFERS gaps 9 over 2 | READ_DIFFERS gaps 11 over 2 | READ_DIFFERS gaps 11 over 2; pin takes 1 of 1.
+Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): the catalogue's extender for TWINSEN is DOS/4GW, read from its own files (UNKNOWN before); its cell is miles x DOS/4GW (80 games, 8 share this outcome, scope ISOLATED) and others x DOS/4GW (11 games, 3 share this outcome, scope ISOLATED). Its bin and its family do not move.
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-TWINSEN (plan c7cfcb37).
 Hypothesis: none. Evidence: emulator (plans c7cfcb37), dynarec off; one emulator. Hardware: UNCONFIRMED.
@@ -3187,6 +3196,7 @@ Family (item 5): FAM-9 (by rule; the bench's reports/families.md).
 Affected: DOS_ACT/WITCHAVE (Witchaven (1995)).
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: WITCHAVE (plan db8eed0f): C0 db8eed0f-016 RUNNING, sound from 2.07 s; pin db8eed0f-017 RUNNING, sound from 3.23 s, level -6.02 dB; wave the calibration, 3 of 3: READ_DIFFERS gaps 10 over 2 | READ_DIFFERS gaps 10 over 2 | READ_DIFFERS gaps 9 over 2; the calibration, 3 of 3: READ_DIFFERS gaps 10 over 2 | READ_DIFFERS gaps 10 over 2 | READ_DIFFERS gaps 9 over 2; pin takes 1 of 1.
+Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): the catalogue's extender for WITCHAVE is DOS/4GW, read from its own files (UNKNOWN before); its cell is hmi-sos x DOS/4GW (54 games, 6 share this outcome, scope ISOLATED). Its bin and its family do not move.
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-WITCHAVE (plan db8eed0f).
 Hypothesis: none. Evidence: emulator (plans db8eed0f), dynarec off; one emulator. Hardware: UNCONFIRMED.
@@ -3273,6 +3283,7 @@ Family (item 5): FAM-25 (by rule; the bench's reports/families.md).
 Affected: DOS_THNK/TIMECOMM (Time Commando (1996)).
 Controls: C0 as below, each game's own A6 take; C1 pass.
 Observed: TIMECOMM (plan c7cfcb37): C0 c7cfcb37-019 RUNNING, sound from 3.77 s; pin c7cfcb37-020 HANG, silent; crash noted: the build HANG where C0 RUNNING (extender UNKNOWN); 8439670a: reproduced (3 takes: differs, differs, differs; 1 first in 824f772f); pin takes 4 of 4; a2 c7cfcb37-021 HANG, silent; crash noted: the build HANG where C0 RUNNING (extender UNKNOWN); 8439670a: reproduced (3 takes: differs, differs, differs; 1 first in 824f772f); a2 takes 4 of 4.
+Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): the catalogue's extender for TIMECOMM is DOS/4GW, read from its own program file (UNKNOWN before), so its bin is CANDIDATE_UCDD_HOST on both builds, its cell miles x DOS/4GW (80 games, 4 share this outcome, scope ISOLATED) and its family FAM-12. The lines above are the first reading.
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-TIMECOMM (plan c7cfcb37), SWP-P133-A2-TIMECOMM (plan c7cfcb37).
 Hypothesis: none. Evidence: emulator (plans c7cfcb37), dynarec off; one emulator. Hardware: UNCONFIRMED.
@@ -3302,6 +3313,7 @@ Family (item 5): FAM-1, FAM-4 (by rule; the bench's reports/families.md).
 Affected: DOS_ACT/PRIV2SE (Privateer 2 The Darkening (Special Edition) (1996)).
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: PRIV2SE (plan acca1005): C0 acca1005-019 RUNNING, sound from 9.64 s; pin acca1005-020 RUNNING, sound from 26.01 s, level -5.11 dB; pin takes 1 of 1; a2 acca1005-021 RUNNING, sound from 10.07 s, level -0.63 dB; a2 takes 1 of 1.
+Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): the catalogue's extender for PRIV2SE is DOS/4GW, read from its own files (UNKNOWN before); its cell is miles x DOS/4GW (80 games; 31 share its outcome on the pin and 7 on 0.9.5-a2, scope ISOLATED). Its bin and its family do not move.
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-PRIV2SE (plan acca1005), SWP-P133-A2-PRIV2SE (plan acca1005).
 Hypothesis: none. Evidence: emulator (plans acca1005), dynarec off; one emulator. Hardware: UNCONFIRMED.
@@ -3504,6 +3516,20 @@ Hypothesis: none. Evidence: emulator (plans c87998b0), dynarec off; one emulator
 
 <!-- A7's families (the owner's decision of 10 Nov 2026 on the 22:11Z report, item 5): 36 families of two games or more, by rule; each member's row points to its family. One-game families stay their rows. The bench's reports/families.md ranks them. -->
 
+### CAND-170 A7 triage, ULTIMA2 (Ultima II - Revenge of the Enchantress (1982)): crashes with a divide overflow under uCDD where the bare card runs on to the game's own disk check (from the sweep's takes, read again; a row 22 Dec 2026; open; both builds)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: divide overflow, divide error, disk protection, copy protection; hits: 26 in 15 documents (I386 10, HOSTCD 2, INTEL486_1995 2, 4031 1, DOC_OVERVIEW 1, EISA 1); 22 Dec 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by state, 3 of 3.
+Cell: digpak x REALMODE, 17 games, 2 share this outcome on the pin and 1 on 0.9.5-a2; sierra-sci x REALMODE, 36 games, 3 share it on the pin and 2 on 0.9.5-a2, scope ISOLATED.
+Affected: DOS_THNK/ULTIMA2 (Ultima II - Revenge of the Enchantress (1982)).
+Controls: C0 as below; C1, the CD-only build, as C0 in 3 of 3 (8439670a-118 to -120, "WRONG DISK").
+Observed: ULTIMA2 (plan b3894b8a): C0 b3894b8a-139 shows "ORIGIN / PROUDLY PRESENTS", then "WRONG DISK", and stops there, silent; pin b3894b8a-140 and a2 b3894b8a-141 end at the prompt under "Your program caused a divide overflow error. / If the problem persists, contact your program vendor.", silent, and no stored screen of theirs shows the title; 824f772f: reproduced on both builds (3 takes each).
+How it came to be a row (the owner's decision of that day on the 03:07Z report, item 5): the sweep recorded the driver's takes RUNNING, because the message is in 40 columns, broken across two lines, and the reader of the time did not know it; the game was NO_CONTROL. The mended reader reads CRASH in all six takes; the first readings are kept beside it.
+Expected: as on C0 (rule 1): "WRONG DISK" too. The game does not start on this bench without uCDD either, so nothing a player would hear or see is lost by this row; it is a difference the driver makes, no more.
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-ULTIMA2, SWP-P133-A2-ULTIMA2 (plan b3894b8a).
+Hypothesis: none. The CD-only build does not crash it, so the difference comes with the resident audio driver. Evidence: emulator (plans b3894b8a, 824f772f and 8439670a), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
 ### FAM-1 A7 family: pin only, CANDIDATE_UCDD_LEVEL by level: under the control, class 2 of 3 (-8.31 to -3.92 dB) (81 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
@@ -3522,12 +3548,13 @@ Their rows: CAND-34, CAND-46, CAND-47, CAND-49, CAND-52, CAND-54, CAND-55, CAND-
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-3 A7 family: a2 only, CANDIDATE_UCDD_HOST by state: EXITED; last message: C:\> (10 games; by rule, 11 Nov 2026; open)
+### FAM-3 A7 family: a2 only, CANDIDATE_UCDD_HOST by state: EXITED; last message: C:\> (11 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: BLASTER!, CRUSREGR, CRUSREMO, DEATHRAL, RAYMAN, RAYMANF, STORM96, TRANSPOR, TRANTDLX, ULTIMA8.
-Their rows: CAND-33, CAND-35, CAND-37, CAND-164.
+Members: BLASTER!, CRUSREGR, CRUSREMO, DEATHRAL, RAYMAN, RAYMANF, STARGUNN, STORM96, TRANSPOR, TRANTDLX, ULTIMA8.
+Their rows: CAND-33, CAND-35, CAND-37, CAND-41, CAND-164.
+Changed 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, items 6 and 8): 10 games to 11. STARGUNN joined from FAM-20: the catalogue now reads its extender, PMODE/W, from its own program file, so its a2 bin is CANDIDATE_UCDD_HOST where it was CANDIDATE_UCDD_AUDIO; its row, CAND-41, stays as filed. The number stays.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
@@ -3604,12 +3631,13 @@ Their rows: CAND-49, CAND-56, CAND-144, CAND-151.
 Split test (the charter's 10.5): image_type ISO: members 4 of 4, the other evaluable games of their cells 26 of 93; data_mode ISO/2048: members 4 of 4, the other evaluable games of their cells 26 of 93; multi_disc_n 1: members 4 of 4, the other evaluable games of their cells 42 of 93.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-12 A7 family: both, CANDIDATE_UCDD_HOST by state: HANG; last message: none read (4 games; by rule, 11 Nov 2026; open)
+### FAM-12 A7 family: both, CANDIDATE_UCDD_HOST by state: HANG; last message: none read (5 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: BSWORD1, QUARANT, RENBFJS, THEHORDE.
-Their rows: CAND-76, CAND-77, CAND-133, CAND-163.
+Members: BSWORD1, QUARANT, RENBFJS, THEHORDE, TIMECOMM.
+Their rows: CAND-76, CAND-77, CAND-133, CAND-153, CAND-163.
+Changed 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): 4 games to 5. TIMECOMM joined from FAM-25: the catalogue now reads its extender, DOS/4GW, from its own program file, so its bin is CANDIDATE_UCDD_HOST on both builds where it was CANDIDATE_UCDD_AUDIO; its row, CAND-153, stays as filed. The number stays.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
@@ -3622,12 +3650,13 @@ Their rows: CAND-51, CAND-80, CAND-85, CAND-158.
 Split test (the charter's 10.5): cd_audio True: members 4 of 4, the other evaluable games of their cells 52 of 164; image_type CUE: members 4 of 4, the other evaluable games of their cells 49 of 164; data_mode MODE1/2352: members 4 of 4, the other evaluable games of their cells 41 of 164; multi_disc_n 1: members 4 of 4, the other evaluable games of their cells 102 of 164.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-14 A7 family: pin only, CANDIDATE_UCDD_SFX by state: HANG; last message: none read (4 games; by rule, 11 Nov 2026; open)
+### FAM-14 A7 family: pin only, CANDIDATE_UCDD_SFX by state: HANG; last message: none read (3 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: BALAOPOW, CONTZACK, MI2, QG3E.
-Their rows: CAND-60, CAND-111, CAND-117, CAND-121.
+Members: CONTZACK, MI2, QG3E.
+Their rows: CAND-60, CAND-111, CAND-121.
+Changed 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 5): 4 games to 3. BALAOPOW left: the mended screen reader reads its pin takes' last screen, a JemmEx exception, as a crash where the sweep had recorded HANG, so its symptom is CRASH, a family of one (the bench's reports/families.md); its row, CAND-117, stays as filed. The number stays.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
@@ -3667,22 +3696,24 @@ Their rows: CAND-53, CAND-54, CAND-55.
 Split test (the charter's 10.5): sound_engine own: SB + AdLib: members 3 of 3, the other evaluable games of their cells 57 of 78; driver_file none: members 3 of 3, the other evaluable games of their cells 75 of 78; image_type ISO: members 3 of 3, the other evaluable games of their cells 17 of 78; data_mode ISO/2048: members 3 of 3, the other evaluable games of their cells 17 of 78; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 30 of 78.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-19 A7 family: both, CANDIDATE_UCDD_SFX by state: EXITED; last message: C:\> (3 games; by rule, 11 Nov 2026; open)
+### FAM-19 A7 family: both, CANDIDATE_UCDD_SFX by state: EXITED; last message: C:\> (2 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: METLTECB, STARCRUS, WINGCOMM.
-Their rows: CAND-25, CAND-109, CAND-127.
-Split test (the charter's 10.5): image_type ISO: members 3 of 3, the other evaluable games of their cells 19 of 51; data_mode ISO/2048: members 3 of 3, the other evaluable games of their cells 19 of 51; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 26 of 51.
+Members: METLTECB, STARCRUS.
+Their rows: CAND-109, CAND-127.
+Changed 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): 3 games to 2. WINGCOMM left for FAM-37: the catalogue now reads its extender, Origin's JEMM, from its own files, so its bin is CANDIDATE_UCDD_HOST where it was CANDIDATE_UCDD_SFX. The split test is the bench's for the two (it read 3 of 3 and 19, 19 and 26 of 51 before). The number stays.
+Split test (the charter's 10.5): image_type ISO: members 2 of 2, the other evaluable games of their cells 12 of 35; data_mode ISO/2048: members 2 of 2, the other evaluable games of their cells 12 of 35; multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 15 of 35.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-20 A7 family: a2 only, CANDIDATE_UCDD_AUDIO by state: EXITED; last message: C:\> (2 games; by rule, 11 Nov 2026; open)
+### FAM-20 A7 family: a2 only, CANDIDATE_UCDD_AUDIO by state: EXITED; last message: C:\> (1 game; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: GTRACING, STARGUNN.
-Their rows: CAND-40, CAND-41.
-Split test (the charter's 10.5): sound_engine own: SB: members 2 of 2, the other evaluable games of their cells 19 of 79; driver_file none: members 2 of 2, the other evaluable games of their cells 76 of 79; cd_audio True: members 2 of 2, the other evaluable games of their cells 12 of 79; image_type CUE: members 2 of 2, the other evaluable games of their cells 11 of 79; data_mode MODE1/2352: members 2 of 2, the other evaluable games of their cells 10 of 79; multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 31 of 79.
+Members: GTRACING.
+Their rows: CAND-40.
+Changed 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, items 6 and 8): 2 games to 1. STARGUNN left for FAM-3 (its line there). The filed families are of two games or more; the row stays for its number, and GTRACING's row, CAND-40, carries the report.
+Split test (the charter's 10.5): one game.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
 ### FAM-21 A7 family: a2 only, CANDIDATE_UCDD_LEVEL by level: over the control, class 1 of 3 (0.08 to 2.99 dB) (3 games; by rule, 11 Nov 2026; open)
@@ -3722,13 +3753,14 @@ Their rows: CAND-24, CAND-122.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-25 A7 family: both, CANDIDATE_UCDD_AUDIO by state: HANG; last message: none read (2 games; by rule, 11 Nov 2026; open)
+### FAM-25 A7 family: both, CANDIDATE_UCDD_AUDIO by state: HANG; last message: none read (1 game; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: STONKEEP, TIMECOMM.
-Their rows: CAND-148, CAND-153.
-Split test (the charter's 10.5): cd_audio True: members 2 of 2, the other evaluable games of their cells 4 of 10; image_type CUE: members 2 of 2, the other evaluable games of their cells 3 of 10; multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 7 of 10.
+Members: STONKEEP.
+Their rows: CAND-148.
+Changed 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): 2 games to 1. TIMECOMM left for FAM-12 (its line there). The filed families are of two games or more; the row stays for its number, and STONKEEP's row, CAND-148, carries the report.
+Split test (the charter's 10.5): one game.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
 ### FAM-26 A7 family: both, CANDIDATE_UCDD_AUDIO by wave: cover (2 games; by rule, 11 Nov 2026; open)
@@ -3828,6 +3860,16 @@ Evidence: the members' rows; the bench's reports/families.md and results/sweep/f
 Members: DESCENT, PIZZATYC.
 Their rows: CAND-104, CAND-160.
 Split test (the charter's 10.5): none found.
+Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+
+### FAM-37 A7 family: both, CANDIDATE_UCDD_HOST by state: EXITED; last message: C:\> (2 games; by rule, 22 Dec 2026; open)
+
+- decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
+- searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
+Members: IHNMAIMS, WINGCOMM.
+Their rows: CAND-25, CAND-26.
+Filed 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): WINGCOMM came from FAM-19 with its corrected extender, and shares its builds, bin, first measure and symptom with IHNMAIMS, a family of one until then. The symptom is the prompt after the game's own message, and the two messages differ: "EMS driver is not VCPI compliant." (WINGCOMM) and a memory message (IHNMAIMS).
+Split test (the charter's 10.5): image_type ISO: members 2 of 2, the other evaluable games of their cells 22 of 61; data_mode ISO/2048: members 2 of 2, the other evaluable games of their cells 22 of 61; multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 49 of 61.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
 ### CTRL-ONLY A6 sweep: games that run under uCDD and not under the control (a list, no verdict; from 5 Nov 2026)
