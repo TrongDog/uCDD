@@ -3,7 +3,7 @@
 A plain list of every fault the test harness has found in the driver, and
 whether each is in this fork, in the upstream project, or both. Written by
 Claude from the rows in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md), which hold the
-evidence. Status as of 22 December 2026.
+evidence. Status as of 23 December 2026.
 
 **How to read it.** Each row is one fault, reproduced in an emulator: ten
 runs out of ten for the conformance tests; for the game sweep, two takes
@@ -112,7 +112,7 @@ The sorting gave every game one verdict per build and filed a row for each candi
 |---|---|---|---|---|
 | FAM-1 | 81 | LEVEL level, under the control, class 2 of 3 (-8.31 to -3.92 dB) | pin only | CAND-32, CAND-34, CAND-45, CAND-48, CAND-50, CAND-64, CAND-87, CAND-88, CAND-90, CAND-91, CAND-92, CAND-103, CAND-107, CAND-125, CAND-141, CAND-154, CAND-155, CAND-156, CAND-159 |
 | FAM-2 | 21 | LEVEL level, under the control, class 3 of 3 (-3.71 to -0.57 dB) | pin only | CAND-34, CAND-46, CAND-47, CAND-49, CAND-52, CAND-54, CAND-55, CAND-57, CAND-89, CAND-93, CAND-94, CAND-108, CAND-113, CAND-115, CAND-134, CAND-149, CAND-150, CAND-151, CAND-167, CAND-168 |
-| FAM-3 | 11 | HOST state, EXITED; last message: C:\> | a2 only | CAND-33, CAND-35, CAND-37, CAND-41, CAND-164 |
+| FAM-3 | 12 | HOST state, EXITED; last message: C:\> | a2 only | CAND-33, CAND-35, CAND-37, CAND-40, CAND-41, CAND-164 |
 | FAM-4 | 6 | LEVEL level, under the control, class 3 of 3 (-3.71 to -0.57 dB) | a2 only | CAND-45, CAND-83, CAND-84, CAND-120, CAND-125, CAND-155 |
 | FAM-5 | 6 | AUDIO wave, gaps | both | CAND-38, CAND-39, CAND-66, CAND-72 |
 | FAM-6 | 6 | HOST state, HANG; last message: none read | pin only | CAND-31, CAND-33, CAND-35, CAND-124, CAND-131 |
@@ -128,7 +128,6 @@ The sorting gave every game one verdict per build and filed a row for each candi
 | FAM-16 | 3 | AUDIO wave, steps back and jumps | a2 only | CAND-67, CAND-157 |
 | FAM-17 | 3 | HOSTLOAD time, late | a2 only | CAND-24, CAND-79 |
 | FAM-18 | 3 | LEVEL level, over the control, class 3 of 3 (11.85 to 13.87 dB) | a2 only | CAND-53, CAND-54, CAND-55 |
-| FAM-19 | 2 | SFX state, EXITED; last message: C:\> | both | CAND-109, CAND-127 |
 | FAM-21 | 3 | LEVEL level, over the control, class 1 of 3 (0.08 to 2.99 dB) | a2 only | CAND-105, CAND-113, CAND-119 |
 | FAM-22 | 2 | SFX sound, silent where the control sounds | a2 only | CAND-59, CAND-126 |
 | FAM-23 | 2 | FLAKY_AUDIO wave, gaps | a2 only | CAND-42 |
@@ -144,12 +143,13 @@ The sorting gave every game one verdict per build and filed a row for each candi
 | FAM-34 | 2 | AUDIO wave, steps back and jumps | pin only | - |
 | FAM-35 | 2 | LEVEL level, over the control, class 1 of 3 (0.08 to 2.99 dB) | pin only | CAND-53, CAND-81 |
 | FAM-36 | 2 | SFX wave, steps back and jumps | pin only | CAND-104, CAND-160 |
-| FAM-37 | 2 | HOST state, EXITED; last message: C:\> | both | CAND-25, CAND-26 |
+| FAM-37 | 3 | HOST state, EXITED; last message: C:\> | both | CAND-25, CAND-26, CAND-109 |
 
-FAM-20 and FAM-25 are not in the table: on 22 December the DOS extenders
-of 14 games were corrected and some stored screens read again, and each of
-the two was left with one game (CAND-40 and CAND-148 stand as their own
-rows).
+FAM-19, FAM-20 and FAM-25 are not in the table: on 22 December the DOS
+extenders of 14 games were corrected and some stored screens read again,
+and on 23 December the extenders of 15 more were named (X-32, Borland's and
+one of Blue Sphere's own). FAM-19 and FAM-25 were left with one game each
+(CAND-127 and CAND-148 stand as their own rows) and FAM-20 with none.
 
 ## Stated limits of the driver, seen in the sweep
 

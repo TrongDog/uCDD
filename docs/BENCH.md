@@ -28,13 +28,16 @@ jobs. When a game's control fails on 86Box and a driver build passes, the
 control is run on DOSBox-X with the same disk and boot lines. If it fails
 there too, the failure is the game's or the boot's; if not, the two
 emulators disagree and the game goes on the emulator list, not on the
-driver's. And for each report of a driver fault, one game is run there on
+driver's. Whether it is the same failure is said beside it: the same event
+shown, or a different one. And for each report of a driver fault, one game is run there on
 the control and on the build that fails.
 
 What it can and cannot settle: it can confirm or dispute a stop, a crash or
-a silence, and only for a class of games (those with a DOS extender or a
-VCPI need, and the rest) of which it runs at least one under the same
-build; it cannot judge level, the shape of the sound, time or speed, and a
+a silence, and only where the game's control reads the same on both
+emulators, state and sound. Without a message of the game's own to compare,
+it also needs a known-good: another game of the same DOS extender (the games
+without an extender counting as one family) that runs under the same build on
+both. It cannot judge level, the shape of the sound, time or speed, and a
 build that fails on both emulators in different ways is not judged.
 
 A verdict the two emulators disagree on is a finding, never a choice of the

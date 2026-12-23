@@ -21,15 +21,15 @@ the date it was withdrawn.
 
 ## The count
 
-169 rows of candidates have a number. The first 32 are described on this
-page; the 137 filed by the sorting on 10 November are in the register and
-are being grouped into families.
+170 rows of candidates have a number (23 December 2026). The first 32 are
+described on this page; the 138 filed by the sorting, 137 on 10 November and
+one on 22 December, are in the register and are grouped into families there.
 
 | Where found | Numbers | How they sort |
 |---|---|---|
 | Unit tests, driver conformance, virtual card conformance | CAND-1 to CAND-21 | Ten in both the fork and the author's release, nine fixed upstream and still in the fork's line, two read on 28 October as introduced by the fork, one undetermined. (CAND-10 was split in two and sits in two lists.) Measured on 0.9.3b on 10 November: CAND-6 is the fork's (FORK-REGRESSION); CAND-19 fails there another way (UNKNOWN). |
 | The sweep of 838 games | CAND-22 to CAND-32 | Four on the pin only, six on both builds, one a class with no member yet. CAND-22 measured on 0.9.3b: the author's fix the fork lacks (LACKS-FIX). |
-| The sorting of the sweep, game by game | CAND-33 to CAND-169 | One row for the five PMODE/W games, four for small groups, 132 for single games. Not yet grouped by what they share; see [KNOWN-ISSUES.md](KNOWN-ISSUES.md). |
+| The sorting of the sweep, game by game | CAND-33 to CAND-170 | One row for the five PMODE/W games, four for small groups, 133 for single games. Grouped into families by what they share; see [KNOWN-ISSUES.md](KNOWN-ISSUES.md). |
 
 The table of all of them, with the version each is open in, is
 [KNOWN-ISSUES.md](KNOWN-ISSUES.md). How a finding is produced and what it
@@ -392,11 +392,14 @@ them, whose card test is in the environment list below).
 
 **Control fails.** Eighty-nine games do not run on the control on this
 bench at all. Nothing is said about the driver from them. Twelve of
-those that a driver build passes were put to the second emulator; in
-eight the control fails there too (five when first read; three more on 22
-December, once the memory manager's own boot line was no longer taken for
-the game's message). That says the game does not run there either, not
-that it stops for the same reason.
+those that a driver build passes were put to the second emulator. In four
+the control fails there too with the same event shown: Heart of China with
+the same message of its own, Leisure Suit Larry 5 with the same message
+drawn on the screen, Dungeon Keeper and one more standing still at the same
+picture. In three it fails there too, differently: a crash on the first
+emulator, silence without a crash on the second. Five could not be judged,
+Super C among them: it ends the same way on both, but nothing on the screen
+shows why.
 
 ## Held for hardware
 
@@ -447,8 +450,9 @@ would otherwise be mistaken for a driver fault. Several were, for a time.
   emulators read two mixer registers unlike the real card. Each has a row,
   and each case it touches is held for the real card.
 - **The second emulator has no EMS page frame under this memory
-  manager.** One of the twelve control disputes could not be judged on
-  it for that reason, and three more because the run there did not stand.
+  manager.** One of the twelve failed controls could not be judged on it
+  for that reason, three more because the run there did not stand, and one
+  because nothing shows its end there to be the same event.
 - **One game's card test (Heart of China)** waits a fixed number of loop
   passes for the interrupt of a one-byte block. Whether it passes is a
   question of how fast the machine is, and the real PC decides.

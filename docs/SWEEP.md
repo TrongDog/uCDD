@@ -112,13 +112,14 @@ and one could not be read (no sound to align on).
 **The second emulator** (DOSBox-X) is the referee for a control that
 fails where a driver build passes: if the control fails there too, the
 failure is the game's or the boot's; if not, it is a dispute between the
-emulators and goes on the emulator list. Twelve games were put to it. In
-five the control's failure appeared there as well. Seven could not be
-judged: four because the memory manager finds no EMS page frame on
-DOSBox-X and the game says so, three because the referee's own run did
-not stand. Read again on 22 December 2026: in three of the four the line
-was the memory manager's own at boot, not the game's, so eight controls
-fail on both and four are not judged.
+emulators and goes on the emulator list. Twelve games were put to it, and
+none is a dispute. By what the takes show (read again on 23 December 2026):
+
+| What the control does on the second emulator | Games |
+|---|---|
+| Fails there too with the same event shown: the same message of the game's own, or the same picture | 4 |
+| Fails there too, differently: a crash on the first, silence without a crash on the second | 3 |
+| Not judged: the memory manager finds no EMS page frame there and the game says so (1), the referee's own run did not stand (3), or it ends alike on both with nothing to show it the same event (1) | 5 |
 
 **Confirmation.** A candidate from the first take was taken twice more
 and stands only where the takes agree. Counted per game and measure, 62

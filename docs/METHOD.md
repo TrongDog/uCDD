@@ -176,8 +176,9 @@ stopping at the first match:
 7. Anything else is a candidate, sub-typed by what differs first: the
    DPMI host, the CD-ROM path, CD audio, game sound, level, start-up time.
    A result the second emulator disagrees on is a dispute, but only where
-   that emulator could have shown the opposite: the game's control runs
-   there, and so does another game of its class under the same build.
+   that emulator could have shown the opposite: the game's control reads
+   the same there, and another game of the same DOS extender (the games
+   without one counting as one family) runs there under the same build.
 8. A game none of these settles, because something blocks the reading, is
    unclassified, with the blocker named.
 

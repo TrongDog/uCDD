@@ -172,7 +172,7 @@ Each of these was taken for a driver fault at first, some for days.
 | Games "crashing" that had exited cleanly | The screen watchdog misreading a message with no line break, the cursor's blink, and "Abort, Retry, Fail?" | Three fixes, each with a planted case |
 | 81 games failing the same way on the fork's build | One launcher helper faulting before the game starts | Counted once, as its own row ([CAND-22](FINDINGS.md#cand-22)) |
 | A control that fails where the driver passes | Sometimes the emulator: its own CD-ROM drive misreads a CUE sheet with 2048-byte sectors | A second emulator as referee |
-| Four games unjudged on the second emulator | It has no EMS page frame under this memory manager; for three of them the reader had taken the memory manager's own boot line for the game's message | Mended and read again: three now judged, one stays unjudged |
+| Four games unjudged on the second emulator | It has no EMS page frame under this memory manager; for three of them the reader had taken the memory manager's own boot line for the game's message | Mended and read again: the three fail there too, differently from the first emulator; one stays unjudged |
 | Games "running" or "hung" that had stopped at a message | The screen reader missing 40-column text and messages without a prompt | Mended, each with a planted case; every stored screen read again |
 | Tick counts wrong after a program starts | MS-DOS 7.1 resets the BIOS tick count on a date call | Tests no longer time across a program start |
 
