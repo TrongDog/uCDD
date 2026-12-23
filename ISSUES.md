@@ -1321,6 +1321,7 @@ Cell: games whose extender takes VCPI or EMS from JemmEx without uCDD and DPMI f
 Family (item 5): FAM-19 (by rule; the bench's reports/families.md).
 Affected (the sweep so far): Zork Nemesis (DOS/4GW 1.97) prints "Detected 32276480 bytes of available memory" on C0, 62590976 on the pin and 62574592 on a2 (b06). I Have No Mouth and I Must Scream (DOS/4GW) runs on C0 and stops on both builds with a memory message (CAND-26). Pirates! Gold stops on C0 alone, "A PAGE FAULT HAS OCCURRED DUE TO INSUFFICIENT MEMORY", and runs with sound on both builds (b07). Wing Commander Armada runs with sound on C0 and stops on both builds at "EMS driver is not VCPI compliant." (b07): the other side, VCPI hidden while uCDD provides DPMI. Star Trail prints 33554432 bytes of free EMS (2048 pages) on all three boots and stops at its own check on all three: not this row's.
 Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): the catalogue's extender for WINGCOMM is Origin's JEMM, read from its own files (REALMODE before): its bin CANDIDATE_UCDD_HOST on both builds, its cell miles x Origin JEMM (3 games, 1 shares this outcome, scope SINGLETON), its family FAM-37 (FAM-19 before).
+Read again 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): Pirates! Gold's extender is X-32, and it is not alone. Of the nine games the catalogue now names X-32, four end on C0 at a page fault of the extender's own: PIRATES (acca1005-031), DEUS (c7cfcb37-094) and TIMEWARR (c7cfcb37-136) with the same line, "A PAGE FAULT HAS OCCURRED DUE TO INSUFFICIENT MEMORY", and SIMLIFE (0978ab15-025) with "ILLEGAL ADDRESS HAS CAUSED A PAGE FAULT"; a fifth, BASS (db8eed0f-088), ends at "Fatal System Error". None of the five stops with that line under uCDD: PIRATES and TIMEWARR run with sound on both builds, DEUS on 0.9.5-a2, BASS runs silent on both, SIMLIFE hangs on both. The other four do not stop so on C0: METLTECB and METLTECE run there with sound, and ISHAR3 and ROBINSON stand at their own setup menus on every build. So the extender and the memory manager without the driver do not explain it alone, and what sets the five apart is not known; which call the extender makes is not read. DEUS hangs silent on the pin (c7cfcb37-095). METLTECB, the one X-32 game that runs on C0 and stops under uCDD, stops at a memory message of its own (CAND-109). Evidence: emulator, one take each; hardware: not run.
 Expected: rule 1 (the real hardware's behaviour): the PC's UCDD boot is the same JemmEx; without uCDD a VCPI client gets VCPI memory up to MAX (default 120 MB, JR:134-137) and EMS up to 2048 pages (JR:230-233). Under uCDD the memory a game sees is the DPMI host's, and VCPI is hidden by the driver's design (D-16).
 Observed: as Affected; the screens' text in the sweep's records (b06 plan c87998b0, b07 plan acca1005).
 L4: none (the games' own messages; no plant).
@@ -1614,6 +1615,7 @@ Affected: DOS_THNK/TRANSPOR (Transport Tycoon (1994)), DOS_THNK/TRANTDLX (Transp
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: TRANSPOR (plan db8eed0f): C0 db8eed0f-187 RUNNING, sound from 6.07 s; pin db8eed0f-188 HANG, silent; runs with -vcpi (-install -vcpi take 0b2299c9-016 RUNNING where the take without is HANG); not identified as VCPI-only; 531c872d: reproduced (3 takes: differs, differs, differs; the sweep's first); pin takes 3 of 3; a2 db8eed0f-189 EXITED, silent; its last screen "Fatal Error TNT.10093: Unable to allocate hardwired LDT descriptors from DPMI ho / st"; runs with -vcpi (-install -vcpi take 0b2299c9-015 RUNNING where the take without is EXITED); not identified as VCPI-only; 531c872d: reproduced (3 takes: differs, differs, differs; the sweep's first); a2 takes 3 of 3.
 Observed: TRANTDLX (plan db8eed0f): C0 db8eed0f-190 RUNNING, sound from 9.84 s; pin db8eed0f-191 HANG, silent; runs with -vcpi (-install -vcpi take 0b2299c9-020 RUNNING where the take without is HANG); not identified as VCPI-only; 531c872d: reproduced (3 takes: differs, differs, differs; the sweep's first); pin takes 3 of 3; a2 db8eed0f-192 EXITED, silent; its last screen "Fatal Error TNT.10093: Unable to allocate hardwired LDT descriptors from DPMI ho / st"; runs with -vcpi (-install -vcpi take 0b2299c9-019 RUNNING where the take without is EXITED); not identified as VCPI-only; 531c872d: reproduced (3 takes: differs, differs, differs; the sweep's first); a2 takes 3 of 3.
+Second emulator (22 Dec 2026; the owner's rule of that day, item 2 of the decision on the 03:07Z report; bench rows REF-P133-X0-TRANSPOR and REF-P133-XA2-TRANSPOR): REPRODUCED for TRANSPOR on 0.9.5-a2. It ends there (4fa5b56d-002) with the same message as on 86Box (db8eed0f-189), "Fatal Error TNT.10093: Unable to allocate hardwired LDT descriptors from DPMI ho[st]", and its control runs on both (4fa5b56d-001, db8eed0f-187). TRANTDLX and the pin were not taken there.
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-TRANSPOR (plan db8eed0f), SWP-P133-A2-TRANSPOR (plan db8eed0f), SWP-P133-C2-TRANTDLX (plan db8eed0f), SWP-P133-A2-TRANTDLX (plan db8eed0f); two more takes each in plan 531c872d (the charter's 11.3): TRANSPOR, TRANTDLX.
 Hypothesis: none. Evidence: emulator (plans db8eed0f), dynarec off; one emulator. Hardware: UNCONFIRMED.
@@ -1685,6 +1687,7 @@ Hypothesis: none. Evidence: emulator (plans c7cfcb37), dynarec off; one emulator
 Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_AUDIO by state, 3 of 3.
 Cell: own-code x REALMODE, 152 games, 2 share this outcome, scope ISOLATED.
 Family (item 5): FAM-20 (by rule; the bench's reports/families.md).
+Read again 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): the catalogue has a signature for GTRACING's extender, Blue Sphere's own ("Dos Protected Mode Extender Ver 2.0 (C)BLUE SPHERE 1994,1996"; by its own messages it runs on XMS, VCPI or DPMI), REALMODE before: its bin on 0.9.5-a2 and a3 is CANDIDATE_UCDD_HOST, its cell own-code x Blue Sphere (1 game, scope SINGLETON), its family FAM-3 (FAM-20 before).
 Affected: DOS_ACT/GTRACING (GT Racing 97 (1997)).
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: GTRACING (plan c7cfcb37): C0 c7cfcb37-079 HANG, silent; a2 c7cfcb37-081 EXITED, silent; its last screen "TREVOAN Cyril / System DPMI"; crash noted: the build EXITED where C0 HANG (extender REALMODE); 531c872d: reproduced (3 takes: differs, differs, differs; the sweep's first); a2 takes 3 of 3.
@@ -2015,6 +2018,7 @@ Hypothesis: none. Evidence: emulator (plans acca1005), dynarec off; one emulator
 - searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
 Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_AUDIO by wave, 1 of 1.
 Cell: NONE x REALMODE, 137 games, 1 share this outcome, scope SINGLETON.
+Read again 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): the X-32 text in this game's files is its film player's (P.EXE, PlayFLC 3.12G), which its batch file runs before the game; the game itself, LOLLY_CD.EXE, is a real-mode program, so its extender stays REALMODE. The stored screens show what the film does: on the pin (fce952ae-002) the publisher's animated sign plays before the game's own pictures, and on C0 (fce952ae-001) no stored screen shows it. So the two recordings do not begin with the same material, and part of the match of 0.93 (0.88 on 0.9.5-a2) may be that; why the film does not show on C0 is not known, and how much of the difference it explains is not measured. Its bin does not move.
 Affected: DOS_ACT/LOLLYPOP (Lollypop (1994)).
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: LOLLYPOP (plan fce952ae): C0 fce952ae-001 RUNNING, sound from 12.98 s; pin fce952ae-002 RUNNING, sound from 4.80 s, level -6.26 dB; wave the calibration, 3 of 3: READ_DIFFERS match 0.93 | READ_DIFFERS match 0.93; speed 0.97 | READ_DIFFERS match 0.93; the calibration, 3 of 3: READ_DIFFERS match 0.93 | READ_DIFFERS match 0.93; speed 0.97 | READ_DIFFERS match 0.93; pin takes 1 of 1; a2 fce952ae-003 RUNNING, sound from 4.83 s; wave match 0.88; match 0.88; a2 takes 1 of 1.
@@ -2671,6 +2675,7 @@ Hypothesis: none. Evidence: emulator (plans eecd58bf), dynarec off; one emulator
 Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by state, 3 of 3.
 Cell: hmi-sos x REALMODE, 14 games, 3 share this outcome, scope ISOLATED; sierra-sci x REALMODE, 36 games, 2 share this outcome, scope ISOLATED.
 Family (item 5): FAM-19 (by rule; the bench's reports/families.md).
+Read again 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): the catalogue's extender for METLTECB is X-32 by its author's line in the program file ("DOS extender Copyright 1991 ... by Doug Huffman"; the same line stands in X32MEM.EXE, whose own message is "available X32 memory"), REALMODE before: its bin is CANDIDATE_UCDD_HOST on both builds and a3, its cells hmi-sos x X-32 (2 games, 1 shares this outcome, scope SINGLETON) and sierra-sci x X-32 (1 game, scope SINGLETON), its family FAM-37 (FAM-19 before).
 Affected: DOS_ACT/METLTECB (Metaltech Battledrome (1994)).
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: METLTECB (plan cd5dead2): C0 cd5dead2-127 RUNNING, sound from 5.30 s; pin cd5dead2-128 EXITED, silent; its last screen "Assert::err: Line 472 in 'code\memory.cpp': Memory::expand: Hole found in memory / expansion"; crash noted: the build EXITED where C0 RUNNING (extender REALMODE); 531c872d: reproduced (3 takes: differs, differs, differs; the sweep's first); pin takes 3 of 3; a2 cd5dead2-129 EXITED, silent; its last screen "Assert::err: Line 472 in 'code\memory.cpp': Memory::expand: Hole found in memory / expansion"; crash noted: the build EXITED where C0 RUNNING (extender REALMODE); 531c872d: reproduced (3 takes: differs, differs, differs; the sweep's first); a2 takes 3 of 3.
@@ -2729,6 +2734,7 @@ Hypothesis: none. Evidence: emulator (plans c7cfcb37), dynarec off; one emulator
 Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_LEVEL by level, 1 of 1.
 Cell: own-code x UNKNOWN, 35 games, 3 share this outcome, scope ISOLATED.
 Family (item 5): FAM-2, FAM-21 (by rule; the bench's reports/families.md).
+Read again 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): JAZZJACK left the cell own-code x UNKNOWN with its extender read (CAND-114); on 0.9.5-a2 BLAKESTA is now alone in it with this outcome (1 of 31, scope SINGLETON; ISOLATED before).
 Affected: DOS_ACT/BLAKESTA (Blake Stone - Aliens of Gold (1993)).
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: BLAKESTA (plan eecd58bf): C0 eecd58bf-001 RUNNING, sound from 22.75 s; pin eecd58bf-002 RUNNING, sound from 22.99 s, level -3.26 dB; pin takes 1 of 1; a2 eecd58bf-003 RUNNING, sound from 23.04 s, level +0.85 dB; a2 takes 1 of 1.
@@ -2742,6 +2748,7 @@ Hypothesis: none. Evidence: emulator (plans eecd58bf), dynarec off; one emulator
 - searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
 Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_LEVEL by level, 1 of 1.
 Cell: own-code x UNKNOWN, 35 games, 3 share this outcome, scope ISOLATED.
+Read again 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): the catalogue's extender for JAZZJACK is Borland's RTM by its stub's own message ("memory manager does not support DPMI or VCPI"), UNKNOWN before; its cell is own-code x Borland RTM (1 game, scope SINGLETON). Its bin does not move.
 Affected: DOS_ACT/JAZZJACK (Jazz Jackrabbit (1994)).
 Controls: C0 as below, each game's own A6 take; C1 not a disc game.
 Observed: JAZZJACK (plan 0978ab15): C0 0978ab15-103 RUNNING, sound from 1.42 s; pin 0978ab15-104 RUNNING, sound from 2.67 s, level -10.92 dB; pin takes 1 of 1; a2 0978ab15-105 RUNNING, sound from 2.27 s, level -4.89 dB; a2 takes 1 of 1.
@@ -2774,6 +2781,7 @@ Family (item 5): FAM-10 (by rule; the bench's reports/families.md).
 Affected: DOS_ACT/DESERT (It Came from the Desert (1990)).
 Controls: C0 as below, each game's own A6 take; C1 pass.
 Observed: DESERT (plan 0978ab15): C0 0978ab15-097 HANG, sound from 12.36 s; pin 0978ab15-098 HANG, silent; 824f772f: reproduced (3 takes: differs, differs, differs; the sweep's first); pin takes 3 of 3.
+Second emulator (22 Dec 2026; the owner's rule of that day, item 2 of the decisions on the 03:07Z and 08:08Z reports; bench rows REF-P133-X0-DESERT and REF-P133-X2-DESERT): REPRODUCED. Under the pin the game hangs silent on DOSBox-X (5160a2a3-006) as on 86Box (0978ab15-098, bench environment v2), and its control reads the same on both, a still picture with sound (5160a2a3-005, 0978ab15-097); a game of its class (no extender) that runs under the pin on both emulators: BLUBROJA. The catalogue does not name this game's extender, and the class rests on its files, quoted: no extender was found in the game's files: of its 11 programs 7 read "a plain MZ program, no extender named" and 4 "a loader", none with an extender's signature; no DPMI or VCPI word or call in its 123 files.
 Expected: as on C0 (rule 1).
 Label (item 6): DESERT: LACKS-FIX: dcf071c4-015 the base differs first by sound (state agrees, sound differs, level not read)
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-DESERT (plan 0978ab15).
@@ -2790,7 +2798,7 @@ Affected: DOS_THNK/BALAOPOW (Balance of Power (1985)).
 Controls: C0 as below, each game's own A6 take; C1 pass.
 Observed: BALAOPOW (plan 0978ab15): C0 0978ab15-127 RUNNING, sound from 1.38 s; pin 0978ab15-128 HANG, sound from 1.38 s; crash noted: the build HANG where C0 RUNNING (extender UNKNOWN); 824f772f: reproduced (3 takes: differs, differs, differs; the sweep's first); pin takes 3 of 3.
 Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 5): the pin take 0978ab15-128 ends on "JemmEx: exception 06 occured at CS:EIP=1EEC:00008B56, ERRC=00000000". It and the re-run take 824f772f-117 were recorded HANG, the third, 824f772f-118, CRASH; the mended reader reads the exception as a CRASH in the first two as well, and its reading supersedes the recorded state, the first kept beside it (the bench's watchdog_rejudged_ac.csv). So the title's "sits still" is the first reading; its symptom is CRASH and it is a family of one, no longer FAM-14's. The other builds' lines do not move.
-Second emulator (22 Dec 2026; the owner's rule of that day, item 2; bench rows REF-P133-X0-BALAOPOW and REF-P133-X2-BALAOPOW): EMU_DISPUTE. Under the pin the game crashes on 86Box (0978ab15-128, bench environment v2) and runs on DOSBox-X with sound (5160a2a3-010), as its control does there (5160a2a3-009, recorded CRASH on one unreadable screen and read RUNNING by the mended reader); a game of its class that runs under the pin on both emulators: BLUBROJA. The two emulators disagree, so whose fault the crash is stays open.
+Second emulator (22 Dec 2026; the owner's rule of that day, item 2; bench rows REF-P133-X0-BALAOPOW and REF-P133-X2-BALAOPOW): EMU_DISPUTE. Under the pin the game crashes on 86Box (0978ab15-128, bench environment v2) and runs on DOSBox-X with sound (5160a2a3-010), as its control does there (5160a2a3-009, recorded CRASH on one unreadable screen and read RUNNING by the mended reader); a game of its class (no extender) that runs under the pin on both emulators: BLUBROJA. The catalogue does not name this game's extender, and the class rests on its files (the owner's decision of the same day on the 08:08Z report, item 2, the reading that found fourteen other games' extenders, quoted): no extender was found in the game's files: of its 27 programs 24 read "a NE program, no extender named" (Windows 1.0 and its programs), 2 "a loader", 1 no program, none with an extender's signature; no DPMI or VCPI word or call in its 34 files. The two emulators disagree, so whose fault the crash is stays open.
 Expected: as on C0 (rule 1).
 Label (item 6): BALAOPOW: LACKS-FIX: dcf071c4-024 the base differs first by state (state differs, sound agrees, level agrees)
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-BALAOPOW (plan 0978ab15).
@@ -3073,6 +3081,7 @@ Hypothesis: none. Evidence: emulator (plans 310ed652), dynarec off; one emulator
 - searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
 Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by state, 3 of 3.
 Cell: dmx x REALMODE, 3 games, 1 share this outcome, scope SINGLETON; hmi-sos x REALMODE, 14 games, 3 share this outcome, scope ISOLATED; others x REALMODE, 23 games, 1 share this outcome, scope SINGLETON.
+Read again 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): METLTECB and METLTECE left the cell hmi-sos x REALMODE with their extender read (CAND-109, CAND-144); on 0.9.5-a2 LOSTEDEN is now alone in it with this outcome (1 of 10, scope SINGLETON; ISOLATED before); on the pin 2 of 10 share it, with SKYNET, ISOLATED.
 Affected: DOS_THNK/LOSTEDEN (Lost Eden (1995)).
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: LOSTEDEN (plan cd5dead2): C0 cd5dead2-040 RUNNING, sound from 5.56 s; pin cd5dead2-041 HANG, silent; its last screen "(graphics)"; crash noted: the build HANG where C0 RUNNING (extender REALMODE); 531c872d: reproduced (3 takes: differs, differs, differs; the sweep's first); pin takes 3 of 3; a2 cd5dead2-042 HANG, silent; its last screen "(graphics)"; crash noted: the build HANG where C0 RUNNING (extender REALMODE); 531c872d: reproduced (3 takes: differs, differs, differs; the sweep's first); a2 takes 3 of 3.
@@ -3144,6 +3153,7 @@ Hypothesis: none. Evidence: emulator (plans acca1005), dynarec off; one emulator
 Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by sound, 3 of 3.
 Cell: others x UNKNOWN, 16 games, 2 share this outcome, scope ISOLATED.
 Family (item 5): FAM-10 (by rule; the bench's reports/families.md).
+Read again 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): the catalogue's extender for TYRIAN is Borland's RTM (1.5 by its banner), named by its own files, UNKNOWN before; its cell is others x Borland RTM (3 games, 2 share this outcome, scope MAJORITY; ISOLATED before). Its bin and its family do not move.
 Affected: DOS_ACT/TYRIAN (Tyrian (1995)).
 Controls: C0 as below, each game's own A6 take; C1 pass.
 Observed: TYRIAN (plan 310ed652): C0 310ed652-121 RUNNING, sound from 20.81 s; pin 310ed652-122 RUNNING, silent, level -21.40 dB; 824f772f: reproduced (3 takes: differs, differs, differs; the sweep's first); pin takes 3 of 3.
@@ -3159,6 +3169,7 @@ Hypothesis: none. Evidence: emulator (plans 310ed652), dynarec off; one emulator
 Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by sound, 3 of 3.
 Cell: others x UNKNOWN, 16 games, 2 share this outcome, scope ISOLATED.
 Family (item 5): FAM-10 (by rule; the bench's reports/families.md).
+Read again 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): the catalogue's extender for TYRIAN20 is Borland's RTM (1.5 by its banner), named by its own files, UNKNOWN before; its cell is others x Borland RTM (3 games, 2 share this outcome, scope MAJORITY; ISOLATED before). Its bin and its family do not move.
 Affected: DOS_ACT/TYRIAN20 (Tyrian 2000 (1999)).
 Controls: C0 as below, each game's own A6 take; C1 pass.
 Observed: TYRIAN20 (plan 310ed652): C0 310ed652-124 RUNNING, sound from 26.63 s; pin 310ed652-125 RUNNING, silent, level -26.68 dB; 824f772f: reproduced (3 takes: differs, differs, differs; the sweep's first); pin takes 3 of 3.
@@ -3174,6 +3185,7 @@ Hypothesis: none. Evidence: emulator (plans 310ed652), dynarec off; one emulator
 Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_LEVEL by level, 1 of 1.
 Cell: hmi-sos x REALMODE, 14 games, 1 share this outcome, scope SINGLETON.
 Family (item 5): FAM-11 (by rule; the bench's reports/families.md).
+Read again 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): the catalogue's extender for METLTECE is X-32 by its author's line in the program file ("DOS extender Copyright 1991 ... by Doug Huffman"; the same line stands in X32MEM.EXE, whose own message is "available X32 memory"), REALMODE before; its cell is hmi-sos x X-32 (2 games, 1 shares this outcome, scope SINGLETON). Its bin and its family do not move.
 Affected: DOS_ACT/METLTECE (Metaltech Earthsiege (1994)).
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: METLTECE (plan cd5dead2): C0 cd5dead2-130 RUNNING, sound from 5.10 s; a2 cd5dead2-132 RUNNING, sound from 2.95 s, level +7.82 dB; a2 takes 1 of 1.
@@ -3551,6 +3563,7 @@ Hypothesis: none. Evidence: emulator (plans c87998b0), dynarec off; one emulator
 - searched = "terms: divide overflow, divide error, disk protection, copy protection; hits: 26 in 15 documents (I386 10, HOSTCD 2, INTEL486_1995 2, 4031 1, DOC_OVERVIEW 1, EISA 1); 22 Dec 2026"
 Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by state, 3 of 3.
 Cell: digpak x REALMODE, 17 games, 2 share this outcome on the pin and 1 on 0.9.5-a2; sierra-sci x REALMODE, 36 games, 3 share it on the pin and 2 on 0.9.5-a2, scope ISOLATED.
+Read again 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): METLTECB left the cell sierra-sci x REALMODE with its extender read (CAND-109); on 0.9.5-a2 ULTIMA2 is now alone in it with this outcome (1 of 35, scope SINGLETON; ISOLATED before).
 Affected: DOS_THNK/ULTIMA2 (Ultima II - Revenge of the Enchantress (1982)).
 Controls: C0 as below; C1, the CD-only build, as C0 in 3 of 3 (8439670a-118 to -120, "WRONG DISK").
 Observed: ULTIMA2 (plan b3894b8a): C0 b3894b8a-139 shows "ORIGIN / PROUDLY PRESENTS", then "WRONG DISK", and stops there, silent; pin b3894b8a-140 and a2 b3894b8a-141 end at the prompt under "Your program caused a divide overflow error. / If the problem persists, contact your program vendor.", silent, and no stored screen of theirs shows the title; 824f772f: reproduced on both builds (3 takes each).
@@ -3566,6 +3579,7 @@ Hypothesis: none. The CD-only build does not crash it; that build has neither th
 Members: ABUSE, ABZERO, ADARK1, ALBION, ALIENODY, AMULARM, ANVLDAWN, ARCHIMED, ASCENDY, BIGREDRA, BLUBROJA, BUBBBRI, CAESAR2, CANNFOD, CANNFOD2, CELTTALE, CEO, CONQESTN, CYBERIA, CYBERIA2, CYBERMAG, DEATH, DESCNT2V, DOOM, DUKE3D, DW1, DW2, ESDAGGER, ETERNAM, EXTREMER, FINALDOO, FLYINGT2, FRANKOTH, FREDDY, HANNIBAL, HERETICS, INDY4, INNERWOR, JAGGALLD, JAZZCD, KQ5, KQ7, KYRA3, LEXPRESS, LORDORM2, LSL6CD, LSL7DOS, MASTORI2, MCRITIC, MDK, MEGARAC2, MK, NORMAL, NORSEBYN, NOVASTOR, ODDWORLD, PRIV2SE, RAPTORCA, REDRAMRA, ROTH, ROTTDW, SIMISLE, STARCON3, STRIFE, SUPERKAR, SWTIECD, SYSTEMSH, TERMFS, TERMVEL, TERRANOV, THEMHOSP, TNFSSE, TOMBRAIG, TOONSTRK, ULTDOOM, WC4POF, WITCHAV2, XCOMAP, XCOMUF, XMENCHI, ZOOL2.
 Their rows: CAND-32, CAND-34, CAND-45, CAND-48, CAND-50, CAND-64, CAND-87, CAND-88, CAND-90, CAND-91, CAND-92, CAND-103, CAND-107, CAND-125, CAND-141, CAND-154, CAND-155, CAND-156, CAND-159.
 Split test (the charter's 10.5): none found.
+Read again 23 Dec 2026: the split test lines of the family rows are as filed on 11 Nov 2026, except where a row's own Changed line gives a newer one; the catalogue and the readings have moved since, and today's tests are in the bench's results/sweep/families_ac.csv and reports/families.md.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
 ### FAM-2 A7 family: pin only, CANDIDATE_UCDD_LEVEL by level: under the control, class 3 of 3 (-3.71 to -0.57 dB) (21 games; by rule, 11 Nov 2026; open)
@@ -3577,13 +3591,14 @@ Their rows: CAND-34, CAND-46, CAND-47, CAND-49, CAND-52, CAND-54, CAND-55, CAND-
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-3 A7 family: a2 only, CANDIDATE_UCDD_HOST by state: EXITED; last message: C:\> (11 games; by rule, 11 Nov 2026; open)
+### FAM-3 A7 family: a2 only, CANDIDATE_UCDD_HOST by state: EXITED; last message: C:\> (12 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: BLASTER!, CRUSREGR, CRUSREMO, DEATHRAL, RAYMAN, RAYMANF, STARGUNN, STORM96, TRANSPOR, TRANTDLX, ULTIMA8.
-Their rows: CAND-33, CAND-35, CAND-37, CAND-41, CAND-164.
+Members: BLASTER!, CRUSREGR, CRUSREMO, DEATHRAL, GTRACING, RAYMAN, RAYMANF, STARGUNN, STORM96, TRANSPOR, TRANTDLX, ULTIMA8.
+Their rows: CAND-33, CAND-35, CAND-37, CAND-40, CAND-41, CAND-164.
 Changed 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, items 6 and 8): 10 games to 11. STARGUNN joined from FAM-20: the catalogue now reads its extender, PMODE/W, from its own program file, so its a2 bin is CANDIDATE_UCDD_HOST where it was CANDIDATE_UCDD_AUDIO; its row, CAND-41, stays as filed. The number stays.
+Changed 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): 11 games to 12. GTRACING joined from FAM-20: the catalogue now has a signature for its extender, Blue Sphere's own ("Dos Protected Mode Extender Ver 2.0 (C)BLUE SPHERE 1994,1996"), so its a2 bin is CANDIDATE_UCDD_HOST where it was CANDIDATE_UCDD_AUDIO; its row, CAND-40, stays as filed. The number stays.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
@@ -3726,24 +3741,26 @@ Their rows: CAND-53, CAND-54, CAND-55.
 Split test (the charter's 10.5): sound_engine own: SB + AdLib: members 3 of 3, the other evaluable games of their cells 57 of 78; driver_file none: members 3 of 3, the other evaluable games of their cells 75 of 78; image_type ISO: members 3 of 3, the other evaluable games of their cells 17 of 78; data_mode ISO/2048: members 3 of 3, the other evaluable games of their cells 17 of 78; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 30 of 78.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-19 A7 family: both, CANDIDATE_UCDD_SFX by state: EXITED; last message: C:\> (2 games; by rule, 11 Nov 2026; open)
+### FAM-19 A7 family: both, CANDIDATE_UCDD_SFX by state: EXITED; last message: C:\> (1 game; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: METLTECB, STARCRUS.
-Their rows: CAND-109, CAND-127.
+Members: STARCRUS.
+Their rows: CAND-127.
 Changed 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): 3 games to 2. WINGCOMM left for FAM-37: the catalogue now reads its extender, Origin's JEMM, from its own files, so its bin is CANDIDATE_UCDD_HOST where it was CANDIDATE_UCDD_SFX. The split test is the bench's for the two (it read 3 of 3 and 19, 19 and 26 of 51 before). The number stays.
-Split test (the charter's 10.5): image_type ISO: members 2 of 2, the other evaluable games of their cells 12 of 35; data_mode ISO/2048: members 2 of 2, the other evaluable games of their cells 12 of 35; multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 15 of 35.
+Changed 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): 2 games to 1. METLTECB left for FAM-37: the catalogue now has a signature for its extender, X-32 by its author's line, so its bin is CANDIDATE_UCDD_HOST where it was CANDIDATE_UCDD_SFX. The filed families are of two games or more; the row stays for its number, and STARCRUS's row, CAND-127, carries the report.
+Split test (the charter's 10.5): one game.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-20 A7 family: a2 only, CANDIDATE_UCDD_AUDIO by state: EXITED; last message: C:\> (1 game; by rule, 11 Nov 2026; open)
+### FAM-20 A7 family: a2 only, CANDIDATE_UCDD_AUDIO by state: EXITED; last message: C:\> (0 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: GTRACING.
-Their rows: CAND-40.
+Members: none.
+Their rows: none.
 Changed 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, items 6 and 8): 2 games to 1. STARGUNN left for FAM-3 (its line there). The filed families are of two games or more; the row stays for its number, and GTRACING's row, CAND-40, carries the report.
-Split test (the charter's 10.5): one game.
+Changed 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): 1 game to none. GTRACING left for FAM-3 (its line there). The row stays for its number.
+Split test (the charter's 10.5): no game.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
 ### FAM-21 A7 family: a2 only, CANDIDATE_UCDD_LEVEL by level: over the control, class 1 of 3 (0.08 to 2.99 dB) (3 games; by rule, 11 Nov 2026; open)
@@ -3892,14 +3909,15 @@ Their rows: CAND-104, CAND-160.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-37 A7 family: both, CANDIDATE_UCDD_HOST by state: EXITED; last message: C:\> (2 games; by rule, 22 Dec 2026; open)
+### FAM-37 A7 family: both, CANDIDATE_UCDD_HOST by state: EXITED; last message: C:\> (3 games; by rule, 22 Dec 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: IHNMAIMS, WINGCOMM.
-Their rows: CAND-25, CAND-26.
+Members: IHNMAIMS, METLTECB, WINGCOMM.
+Their rows: CAND-25, CAND-26, CAND-109.
 Filed 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): WINGCOMM came from FAM-19 with its corrected extender, and shares its builds, bin, first measure and symptom with IHNMAIMS, a family of one until then. The symptom is the prompt after the game's own message, and the two messages differ: "EMS driver is not VCPI compliant." (WINGCOMM) and a memory message (IHNMAIMS).
-Split test (the charter's 10.5): image_type ISO: members 2 of 2, the other evaluable games of their cells 22 of 61; data_mode ISO/2048: members 2 of 2, the other evaluable games of their cells 22 of 61; multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 49 of 61.
+Changed 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): 2 games to 3. METLTECB joined from FAM-19: the catalogue now has a signature for its extender, X-32 by its author's line, so its bin is CANDIDATE_UCDD_HOST where it was CANDIDATE_UCDD_SFX; its message is a third, "Memory::expand: Hole found in memory". The number stays.
+Split test (the charter's 10.5): image_type ISO: members 3 of 3, the other evaluable games of their cells 23 of 62; data_mode ISO/2048: members 3 of 3, the other evaluable games of their cells 23 of 62; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 50 of 62.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
 ### CTRL-ONLY A6 sweep: games that run under uCDD and not under the control (a list, no verdict; from 5 Nov 2026)
@@ -4168,8 +4186,8 @@ Closed (the owner, 27 Oct 2026): a missed refill cannot move the closing beep; o
   dbxdp-past8g right, the known-bad dbxdp-v1bad wrong; dbx_disk.txt); the
   screen reader (the FONT plant and the 40-column plants; test_screen.py);
   the watchdog plants through sweep.py (dbx_plants.txt); the runner (plan
-  3a84e1aa: HOC's control on DOSBox-X EXITED, silent, as on 86Box,
-  REFEREE_REPRODUCED).
+  3a84e1aa: HOC's control on DOSBox-X EXITED, silent, as on 86Box, with the
+  same message of the game's own).
 - What the differences mean for a verdict: a referee run that fails with a
   memory message on its screen while the page frame differs is not judged
   (referee.py; question 74.4). A game with no disc meets no CD driver on
@@ -4188,6 +4206,24 @@ Closed (the owner, 27 Oct 2026): a missed refill cannot move the closing beep; o
   upper memory OAKCDROM loads low: 542K free against 86Box's 595K (605K
   without it), and HOC stops at its own memory check. Off by default
   (game_live.py GL_DBX_NODISC=1; question 76.1). Evidence: emulator.
+- What the twelve controls show (the owner's decision of 22 Dec 2026 on the
+  08:08Z report, item 3: "One word, one meaning. For the twelve controls of
+  November, "reproduced" gives way to what the takes show"; the bench's
+  results/referee/referee_ac.txt, runs/rec/referee.py):
+  - fails there too with the same event shown, 4: HOC (the same message of the
+    game's own on both), LSL5 (the same message, drawn: "Unable to initialize
+    your music hardware."), DUNGKEEP (both stand at its first picture) and
+    NOVA9RET (both stand at one scene of its opening);
+  - fails there too, differently, 3: TIMEWARR, DEUS and SF2 (a crash on
+    86Box; on DOSBox-X no crash, silent to the end of the window);
+  - not judged, 5: SUPERC (it ends at the prompt, silent, on both, and the one
+    line both show is its starter's sign-off, printed whatever the game did, so
+    nothing shows it the same event), LEMM3 (the page frame, by its own
+    message), REDGUARD, MCKIDS and PIRATES (the referee's own run did not
+    stand);
+  - disputes 0.
+  Where the lines below say "reproduced" of these twelve, it is the word used
+  until that day for any failure there, whatever its kind.
 - The referee's twelve judged (9 Nov 2026; the bench's
   results/referee/referee_ac.txt): REFEREE_REPRODUCED 5 (DUNGKEEP, SUPERC,
   NOVA9RET, HOC, LSL5), REFEREE_DISPUTE 0, REFEREE_NOT_JUDGED 7: the page
@@ -4207,15 +4243,23 @@ Closed (the owner, 27 Oct 2026): a missed refill cannot move the closing beep; o
   "Error 5.4 : EMS error 80h" (fb3a6746-001). The twelve now:
   REFEREE_REPRODUCED 8, REFEREE_DISPUTE 0, REFEREE_NOT_JUDGED 4 (LEMM3 for
   the page frame; REDGUARD, MCKIDS and PIRATES for runs that did not stand).
-  "Reproduced" here is November's reading (question 74): the control fails
-  there too, whatever the kind; it does not say that the failure is the
-  same one, and for these three it is not shown to be.
+  (These three fail there differently: the count by what the takes show is
+  above.)
 - The proof repeated on this install (22 Dec 2026, item 4 of the same
   decision), before any verdict was written: the capture pair with a
   planted host stall is identical over its common 8.8 s, the 1000.4 ms stall
   read at 3.0 s; the card test's beeps 275 ms at 1996 Hz; plan bbfdd437:
   T2C0-SC8-DBX-HOST2 `pass: 10`, its known-bad T2L4-SC8-DBX-HOST2 fails
   every step's 2 kHz check, as in November. Evidence: emulator.
+- The install unchanged under the pairs of 22 Dec 2026 (the owner's decision
+  of that day on the 08:08Z report, item 2): between the pairs of DESERT and
+  BALAOPOW (5160a2a3-005, -006, -009 and -010, 02:40Z to
+  02:47Z) and the proof (bbfdd437,
+  04:40Z) nothing of DOSBox-X's changed (binary sha256 261629d6, launcher
+  5d748cd9, the list of its 185 files 23810ebb, the same at 01:47Z and after
+  the proof; the one package changed between the
+  pairs and the proof, libslirp0 at 03:07Z, is not
+  the copy it loads, 0b6387b6), so the pairs stand.
 
 ### DBXEXIT: under uCDD on DOSBox-X, games with a DOS extender return to DOS without a message (no cause known; 22 Dec 2026; open)
 
@@ -4286,7 +4330,10 @@ Closed (the owner, 27 Oct 2026): a missed refill cannot move the closing beep; o
   (Project A's freeze), and it changes no verdict.
 - What follows for the reports: on 0.9.5-a2 no game with an extender is known
   to run on both emulators, so a report of that class on a2 is judged only by
-  a message of the game's own (the owner's rule of 22 Dec 2026, item 2).
+  a message of the game's own (the owner's rule of 22 Dec 2026, item 2). The
+  same on the pin for every extender family but one: a known-good stands for
+  its own family only (his decision of the same day on the 08:08Z report,
+  item 2), and QUAKEM1's is DJGPP.
 - decides = "silent: the control take on the same emulator decides (rule 1); no document says why a program returns to DOS without a message; DPMI09's host interface is what a client may expect of the host"
 - searched = "terms: DPMI host, protected mode switch, TSS busy, second emulator; hits: 78 in 14 documents (DPMI09 20, DPMI10 20, RBIL_N 20, JR 4, RBIL_F 2, docs/bench-reference.md 2); 22 Dec 2026"
 - searched = "terms: DOS/4GW; hits: 57 in 11 documents (RBIL_J 20, HOSTCD 13, RBIL_C 6, SNDLIB 4, RBIL_L 3, SPECFIRST 3); 22 Dec 2026"
