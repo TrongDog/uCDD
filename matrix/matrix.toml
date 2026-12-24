@@ -220,7 +220,7 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    # the night's plan (the decision on the 12:40Z report, item 2)
                    "rerun-a7h",
                    # two more takes for each pin candidate still on one take (the decision of 3 Dec 2026 on the 10:37Z report, item 5)
-                   "rerun-a7i", "rerun-a7j",
+                   "rerun-a7i", "rerun-a7j", "rerun-a7k",
                    # the DOSBox-X referee (caltests.py --referee)
                    "referee-builds", "referee-a7r",
                    # the -vcpi test on the referee (the decision of 22 Dec 2026 on the 03:07Z report, item 6)
@@ -58921,3 +58921,448 @@ fixed = { mode = "base", vmodel = "sb16" }
 env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=76a89c63"
 note = "A7J (question 86.1 (c)), DOS_THNK/YVANOME: C0 a second time in its row's plan environment, v2; its passed pairs with no control pair stored: a2 NOT_READ, pin NOT_READ"
 # END A7 runs a7j
+
+# BEGIN A7 runs a7k (written by the agent in the A7 blocks' forms, A7F (W2)'s; the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4: two further takes, by W2, of each of the 48 pairs of 23 Dec that still differs against its control's pair)
+
+[[test]]
+name = "RRN-A7K-P133-A2-ADVTIN"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "ADVTIN"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7K (W2), DOS_ACT/ADVTIN: a2 two more takes, v1 (b05); a PASS whose wave differs on one pair (back 61 over 49; jumps 77 over 58); against C0 cd5dead2-052"
+
+[[test]]
+name = "RRN-A7K-P133-C2-ADVTIN"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "ADVTIN"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7K (W2), DOS_ACT/ADVTIN: the pin two more takes, v1 (b05); a PASS whose wave differs on one pair (back 50 over 49; jumps 89 over 58); against C0 cd5dead2-052"
+
+[[test]]
+name = "RRN-A7K-P133-A2-BARONBAL"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "BARONBAL"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=6d5d7c39"
+note = "A7K (W2), DOS_ACT/BARONBAL: a2 two more takes, v2; a PASS whose wave differs on one pair (match 0.93); against C0 6d5d7c39-082"
+
+[[test]]
+name = "RRN-A7K-P133-C2-BARONBAL"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "BARONBAL"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=6d5d7c39"
+note = "A7K (W2), DOS_ACT/BARONBAL: the pin two more takes, v2; a PASS whose wave differs on one pair (match 0.93); against C0 6d5d7c39-082"
+
+[[test]]
+name = "RRN-A7K-P133-A2-DUKE3D"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "DUKE3D"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a"
+note = "A7K (W2), DOS_ACT/DUKE3D: a2 two more takes, v2; a PASS whose wave differs on one pair (gaps 8 over 5); against C0 b3894b8a-061"
+
+[[test]]
+name = "RRN-A7K-P133-C2-FLY1984"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "FLY1984"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=e6399b69"
+note = "A7K (W2), DOS_ACT/FLY1984: the pin two more takes, v2; a PASS whose wave differs on one pair (match 0.89); against C0 e6399b69-100"
+
+[[test]]
+name = "RRN-A7K-P133-A2-GALACTIX"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "GALACTIX"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=6d5d7c39"
+note = "A7K (W2), DOS_ACT/GALACTIX: a2 two more takes, v2; a PASS whose wave differs on one pair (cover 0.35); against C0 6d5d7c39-127"
+
+[[test]]
+name = "RRN-A7K-P133-C2-GALACTIX"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "GALACTIX"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=6d5d7c39"
+note = "A7K (W2), DOS_ACT/GALACTIX: the pin two more takes, v2; a PASS whose wave differs on one pair (cover 0.74); against C0 6d5d7c39-127"
+
+[[test]]
+name = "RRN-A7K-P133-A2-GREATESC"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "GREATESC"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=e6399b69"
+note = "A7K (W2), DOS_ACT/GREATESC: a2 two more takes, v2; a PASS whose wave differs on one pair (match 0.12; speed 0.00); against C0 e6399b69-106"
+
+[[test]]
+name = "RRN-A7K-P133-C2-GREATESC"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "GREATESC"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=e6399b69"
+note = "A7K (W2), DOS_ACT/GREATESC: the pin two more takes, v2; a PASS whose wave differs on one pair (match 0.59); against C0 e6399b69-106"
+
+[[test]]
+name = "RRN-A7K-P133-A2-HERETICS"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "HERETICS"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7K (W2), DOS_ACT/HERETICS: a2 two more takes, v1 (b05); a PASS whose wave differs on one pair (match 0.76; back 19 over 16); against C0 cd5dead2-025"
+
+[[test]]
+name = "RRN-A7K-P133-A2-MACH3"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "MACH3"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a"
+note = "A7K (W2), DOS_ACT/MACH3: a2 two more takes, v2; a PASS whose wave differs on one pair (match 0.70; speed 0.94; back 27 over 15); against C0 b3894b8a-028"
+
+[[test]]
+name = "RRN-A7K-P133-C2-METLTECE"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "METLTECE"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7K (W2), DOS_ACT/METLTECE: the pin two more takes, v1 (b05); a PASS whose wave differs on one pair (match 0.86; speed 0.96); against C0 cd5dead2-130"
+
+[[test]]
+name = "RRN-A7K-P133-A2-PACIN-T"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "PACIN-T"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=ebdee792"
+note = "A7K (W2), DOS_ACT/PACIN-T: a2 two more takes, v2; a PASS whose wave differs on one pair (speed 1.21; back 25 over 20; jumps 49 over 30); against C0 ebdee792-016"
+
+[[test]]
+name = "RRN-A7K-P133-C2-THESMURF"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "THESMURF"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7K (W2), DOS_ACT/THESMURF: the pin two more takes, v1 (b05); a PASS whose wave differs on one pair (back 37 over 21; jumps 55 over 36); against C0 cd5dead2-082"
+
+[[test]]
+name = "RRN-A7K-P133-A2-TNFSSE"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "TNFSSE"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7K (W2), DOS_ACT/TNFSSE: a2 two more takes, v2; a PASS whose wave differs on one pair (gaps 3 over 2); against C0 acca1005-091"
+
+[[test]]
+name = "RRN-A7K-P133-A2-TRAFFICD"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "TRAFFICD"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=ebdee792"
+note = "A7K (W2), DOS_ACT/TRAFFICD: a2 two more takes, v2; a PASS whose wave differs on one pair (match 0.94; gaps 6 over 2); against C0 ebdee792-049"
+
+[[test]]
+name = "RRN-A7K-P133-A2-WIZBALL"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "WIZBALL"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=a86ada3a"
+note = "A7K (W2), DOS_ACT/WIZBALL: a2 two more takes, v2; a PASS whose wave differs on one pair (match 0.87); against C0 a86ada3a-145"
+
+[[test]]
+name = "RRN-A7K-P133-C2-WIZBALL"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "WIZBALL"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=a86ada3a"
+note = "A7K (W2), DOS_ACT/WIZBALL: the pin two more takes, v2; a PASS whose wave differs on one pair (speed 0.93); against C0 a86ada3a-145"
+
+[[test]]
+name = "RRN-A7K-P133-A2-DUMAST1"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "DUMAST1"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a"
+note = "A7K (W2), DOS_THNK/DUMAST1: a2 two more takes, v2; a PASS whose wave differs on one pair (match 0.83; speed 1.03; back 16 over 15); against C0 b3894b8a-046"
+
+[[test]]
+name = "RRN-A7K-P133-C2-DUMAST1"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "DUMAST1"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a"
+note = "A7K (W2), DOS_THNK/DUMAST1: the pin two more takes, v2; a PASS whose wave differs on one pair (match 0.63; speed 0.82; back 95 over 15; jumps 63 over 25); against C0 b3894b8a-046"
+
+[[test]]
+name = "RRN-A7K-P133-A2-FRONTIER"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "FRONTIER"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2"
+note = "A7K (W2), DOS_THNK/FRONTIER: a2 two more takes, v1 (b05); a PASS whose wave differs on one pair (back 154 over 130; jumps 183 over 174); against C0 cd5dead2-043"
+
+[[test]]
+name = "RRN-A7K-P133-C2-ISHAR1"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "ISHAR1"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=ebdee792"
+note = "A7K (W2), DOS_THNK/ISHAR1: the pin two more takes, v2; a PASS whose wave differs on one pair (match 0.25); against C0 ebdee792-130"
+
+[[test]]
+name = "RRN-A7K-P133-C2-KQ2"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "KQ2"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=5f654686"
+note = "A7K (W2), DOS_THNK/KQ2: the pin two more takes, v2; a PASS whose wave differs on one pair (speed 0.96); against C0 5f654686-022"
+
+[[test]]
+name = "RRN-A7K-P133-A2-MAGCAND1"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "MAGCAND1"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=5f654686"
+note = "A7K (W2), DOS_THNK/MAGCAND1: a2 two more takes, v2; a PASS whose wave differs on one pair (match 0.88); against C0 5f654686-043"
+
+[[test]]
+name = "RRN-A7K-P133-A2-PIZZATYC"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "PIZZATYC"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a"
+note = "A7K (W2), DOS_THNK/PIZZATYC: a2 two more takes, v2; a PASS whose wave differs on one pair (back 38 over 20; jumps 77 over 31); against C0 b3894b8a-067"
+
+[[test]]
+name = "RRN-A7K-P133-C2-SIDALS"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "SIDALS"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=5f654686"
+note = "A7K (W2), DOS_THNK/SIDALS: the pin two more takes, v2; a PASS whose wave differs on one pair (speed 0.93); against C0 5f654686-067"
+
+[[test]]
+name = "RRN-A7K-P133-A2-SIMCITY2"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "SIMCITY2"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7K (W2), DOS_THNK/SIMCITY2: a2 two more takes, v2; a PASS whose wave differs on one pair (cover 0.58; gaps 17 over 12); against C0 c87998b0-124"
+
+[[test]]
+name = "RRN-A7K-P133-A2-SMRAILTD"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "SMRAILTD"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15"
+note = "A7K (W2), DOS_THNK/SMRAILTD: a2 two more takes, v2; a PASS whose wave differs on one pair (match 0.84); against C0 0978ab15-034"
+
+[[test]]
+name = "RRN-A7K-P133-A2-SQ1"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "SQ1"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=5f654686"
+note = "A7K (W2), DOS_THNK/SQ1: a2 two more takes, v2; a PASS whose wave differs on one pair (speed 1.03); against C0 5f654686-103"
+
+[[test]]
+name = "RRN-A7K-P133-A2-STARCON2"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "STARCON2"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15"
+note = "A7K (W2), DOS_THNK/STARCON2: a2 two more takes, v2; a PASS whose wave differs on one pair (match 0.84; gaps 5 over 2); against C0 0978ab15-040"
+
+[[test]]
+name = "RRN-A7K-P133-C2-STARCON2"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "STARCON2"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15"
+note = "A7K (W2), DOS_THNK/STARCON2: the pin two more takes, v2; a PASS whose wave differs on one pair (match 0.83; speed 1.05; gaps 6 over 2); against C0 0978ab15-040"
+
+[[test]]
+name = "RRN-A7K-P133-A2-SWORDOFA"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "SWORDOFA"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15"
+note = "A7K (W2), DOS_THNK/SWORDOFA: a2 two more takes, v2; a PASS whose wave differs on one pair (speed 0.93); against C0 0978ab15-052"
+
+[[test]]
+name = "RRN-A7K-P133-A2-TINCM1"
+decides = "silent: the charter's 11.3 (two more takes of that build; the bin stands at 2 of 3 and is FLAKY_ otherwise) and the owner's decision of 23 Dec 2026 on the 08:19Z report item 4 (two further takes by W2)"
+searched = "terms: re-run, retake, two of three; hits: 2 in 2 documents (RBIL_M 1, SHSUCDX 1); 24 Dec 2026"
+runner = "sweep"
+game = "TINCM1"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7k"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15"
+note = "A7K (W2), DOS_THNK/TINCM1: a2 two more takes, v2; a PASS whose wave differs on one pair (cover 0.84; gaps 6 over 2); against C0 0978ab15-058"
+# END A7 runs a7k
