@@ -220,7 +220,7 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    # the night's plan (the decision on the 12:40Z report, item 2)
                    "rerun-a7h",
                    # two more takes for each pin candidate still on one take (the decision of 3 Dec 2026 on the 10:37Z report, item 5)
-                   "rerun-a7i", "rerun-a7j", "rerun-a7k",
+                   "rerun-a7i", "rerun-a7j", "rerun-a7j2", "rerun-a7k",
                    # the DOSBox-X referee (caltests.py --referee)
                    "referee-builds", "referee-a7r",
                    # the -vcpi test on the referee (the decision of 22 Dec 2026 on the 03:07Z report, item 6)
@@ -59366,3 +59366,409 @@ fixed = { build = "a2", vmodel = "sb16" }
 env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15"
 note = "A7K (W2), DOS_THNK/TINCM1: a2 two more takes, v2; a PASS whose wave differs on one pair (cover 0.84; gaps 6 over 2); against C0 0978ab15-058"
 # END A7 runs a7k
+
+# BEGIN A7 runs a7j2 (written by the agent in the A7J block's form; the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4: the second control of the 31 games behind the 44 passes whose stored pair is over a zero base, which the A7J block left out)
+
+[[test]]
+name = "RRN-A7J-P133-C0-BLAKESTP"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "BLAKESTP"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7J (question 86.1 (c)), DOS_ACT/BLAKESTP: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-CYBERIA"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "CYBERIA"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7J (question 86.1 (c)), DOS_ACT/CYBERIA: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-DESSTR"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "DESSTR"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7J (question 86.1 (c)), DOS_ACT/DESSTR: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-FLASHBAC"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "FLASHBAC"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7J (question 86.1 (c)), DOS_ACT/FLASHBAC: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: pin, a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-IRONASSA"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "IRONASSA"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7J (question 86.1 (c)), DOS_ACT/IRONASSA: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: pin, a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-JUNGLEST"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "JUNGLEST"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7J (question 86.1 (c)), DOS_ACT/JUNGLEST: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-MK2"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "MK2"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7J (question 86.1 (c)), DOS_ACT/MK2: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: pin, a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-WACKYWHE"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "WACKYWHE"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7J (question 86.1 (c)), DOS_ACT/WACKYWHE: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-WC"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "WC"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7J (question 86.1 (c)), DOS_ACT/WC: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: pin, a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-ALIENLEG"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "ALIENLEG"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7J (question 86.1 (c)), DOS_THNK/ALIENLEG: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-AMONRA"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "AMONRA"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=eecd58bf"
+note = "A7J (question 86.1 (c)), DOS_THNK/AMONRA: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: pin, a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-BATLBUGS"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "BATLBUGS"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7J (question 86.1 (c)), DOS_THNK/BATLBUGS: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: pin, a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-BEAMISH"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "BEAMISH"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=eecd58bf"
+note = "A7J (question 86.1 (c)), DOS_THNK/BEAMISH: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: pin"
+
+[[test]]
+name = "RRN-A7J-P133-C0-CAESAR2"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "CAESAR2"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7J (question 86.1 (c)), DOS_THNK/CAESAR2: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-CANNFOD2"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "CANNFOD2"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7J (question 86.1 (c)), DOS_THNK/CANNFOD2: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-DEATH"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "DEATH"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7J (question 86.1 (c)), DOS_THNK/DEATH: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-DW1"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "DW1"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7J (question 86.1 (c)), DOS_THNK/DW1: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-GATEWAY2"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "GATEWAY2"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7J (question 86.1 (c)), DOS_THNK/GATEWAY2: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: pin, a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-HEROQUES"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "HEROQUES"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=eecd58bf"
+note = "A7J (question 86.1 (c)), DOS_THNK/HEROQUES: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: pin, a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-HOBOKEN"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "HOBOKEN"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7J (question 86.1 (c)), DOS_THNK/HOBOKEN: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: pin, a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-LSL6CD"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "LSL6CD"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=eecd58bf"
+note = "A7J (question 86.1 (c)), DOS_THNK/LSL6CD: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-POPULS2"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "POPULS2"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=eecd58bf"
+note = "A7J (question 86.1 (c)), DOS_THNK/POPULS2: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-POWERMON"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "POWERMON"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7J (question 86.1 (c)), DOS_THNK/POWERMON: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: pin, a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-QG4CD"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "QG4CD"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=eecd58bf"
+note = "A7J (question 86.1 (c)), DOS_THNK/QG4CD: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-RAVENLO2"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "RAVENLO2"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7J (question 86.1 (c)), DOS_THNK/RAVENLO2: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: pin, a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-SHCSS"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "SHCSS"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7J (question 86.1 (c)), DOS_THNK/SHCSS: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: pin, a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-SQ4"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "SQ4"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=eecd58bf"
+note = "A7J (question 86.1 (c)), DOS_THNK/SQ4: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-SQ6"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "SQ6"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=9068b37f"
+note = "A7J (question 86.1 (c)), DOS_THNK/SQ6: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-STARCON"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "STARCON"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7J (question 86.1 (c)), DOS_THNK/STARCON: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: pin, a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-STARCON3"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "STARCON3"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0"
+note = "A7J (question 86.1 (c)), DOS_THNK/STARCON3: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+
+[[test]]
+name = "RRN-A7J-P133-C0-XANTH"
+decides = "silent: a reference take with no expected result of its own: the control taken a second time in its row's plan environment so that the row's pairs have a control pair to be read against (the owner's decision of 23 Dec 2026 on the 08:19Z report item 4)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "XANTH"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a7j2"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "A7J (question 86.1 (c)), DOS_THNK/XANTH: C0 a second time in its row's plan environment, v2; its passed pairs stored and unread, no control pair: a2"
+# END A7 runs a7j2
