@@ -1,6 +1,6 @@
 # Status: where the work stands
 
-Written by Claude. As of 23 December 2026. One page, updated at every
+Written by Claude. As of 24 December 2026. One page, updated at every
 stage: what is done, what each stage proved, what is in hand and what
 comes after. The evidence for every line is in the pages it links to and,
 behind them, in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md).
@@ -147,7 +147,7 @@ commit dates only, no code.
    row; 83 more joined rows that existed. On 11 November every candidate
    was given a family by rule (the builds, the verdict and the measure
    that differs first, the symptom); 34 families now hold two games or more,
-   each a row of the register (FAM-1 to FAM-37, two of which are down to
+   each a row of the register (FAM-1 to FAM-38, three of which are down to
    one game and one to none) that its members' rows
    point to; [KNOWN-ISSUES.md](KNOWN-ISSUES.md) lists them. The reports
    are written, met in part: one per family and one per cell row, 37 in
@@ -158,8 +158,9 @@ commit dates only, no code.
    its control, and is judged there only where that emulator could have
    shown the opposite: two reports show the same fault on both (FAM-3,
    Transport Tycoon under 0.9.5-a2, the same message; FAM-10, It Came from
-   the Desert on the pinned build, the same silence), and 35 are not judged
-   ([BENCH.md](BENCH.md#the-second-emulator) says why most cannot be). One
+   the Desert on the pinned build, the same silence), 34 are not judged
+   ([BENCH.md](BENCH.md#the-second-emulator) says why most cannot be), and one,
+   the newest (FAM-38), was not run there. One
    game that left its family, Balance of Power on the pinned build, crashes
    on the first emulator and runs on the second: a dispute (CAND-117). The
    expected behaviour is the control's, with no document cited; each

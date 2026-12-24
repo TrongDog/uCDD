@@ -3,7 +3,7 @@
 A plain list of every fault the test harness has found in the driver, and
 whether each is in this fork, in the upstream project, or both. Written by
 Claude from the rows in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md), which hold the
-evidence. Status as of 23 December 2026.
+evidence. Status as of 24 December 2026.
 
 **How to read it.** Each row is one fault, reproduced in an emulator: ten
 runs out of ten for the conformance tests; for the game sweep, two takes
@@ -123,33 +123,38 @@ The sorting gave every game one verdict per build and filed a row for each candi
 | FAM-11 | 4 | LEVEL level, over the control, class 2 of 3 (4.70 to 9.16 dB) | a2 only | CAND-49, CAND-56, CAND-144, CAND-151 |
 | FAM-12 | 5 | HOST state, HANG; last message: none read | both | CAND-76, CAND-77, CAND-133, CAND-153, CAND-163 |
 | FAM-13 | 4 | LEVEL level, under the control, class 2 of 3 (-8.31 to -3.92 dB) | both | CAND-51, CAND-80, CAND-85, CAND-158 |
+| FAM-26 | 4 | AUDIO wave, cover | both | CAND-96, CAND-97, CAND-98, CAND-101 |
 | FAM-14 | 3 | SFX state, HANG; last message: none read | pin only | CAND-60, CAND-111, CAND-121 |
-| FAM-15 | 3 | AUDIO wave, cover | a2 only | CAND-98, CAND-100, CAND-129 |
 | FAM-16 | 3 | AUDIO wave, steps back and jumps | a2 only | CAND-67, CAND-157 |
 | FAM-17 | 3 | HOSTLOAD time, late | a2 only | CAND-24, CAND-79 |
 | FAM-18 | 3 | LEVEL level, over the control, class 3 of 3 (11.85 to 13.87 dB) | a2 only | CAND-53, CAND-54, CAND-55 |
 | FAM-21 | 3 | LEVEL level, over the control, class 1 of 3 (0.08 to 2.99 dB) | a2 only | CAND-105, CAND-113, CAND-119 |
+| FAM-15 | 2 | AUDIO wave, cover | a2 only | CAND-100, CAND-129 |
 | FAM-22 | 2 | SFX sound, silent where the control sounds | a2 only | CAND-59, CAND-126 |
 | FAM-23 | 2 | FLAKY_AUDIO wave, gaps | a2 only | CAND-42 |
 | FAM-24 | 2 | FLAKY_HOSTLOAD time, late | a2 only | CAND-24, CAND-122 |
-| FAM-26 | 2 | AUDIO wave, cover | both | CAND-96, CAND-101 |
 | FAM-27 | 2 | AUDIO wave, steps back and jumps | both | CAND-43, CAND-106 |
 | FAM-28 | 2 | HOSTLOAD time, late | both | CAND-23, CAND-24 |
 | FAM-29 | 2 | LEVEL level, under the control, class 3 of 3 (-3.71 to -0.57 dB) | both | CAND-86, CAND-136 |
 | FAM-30 | 2 | AUDIO sound, silent where the control sounds | pin only | CAND-99, CAND-128 |
-| FAM-31 | 2 | AUDIO wave, cover | pin only | CAND-97, CAND-146 |
 | FAM-32 | 2 | AUDIO wave, gaps, steps back and jumps | pin only | CAND-68, CAND-157 |
-| FAM-33 | 2 | AUDIO wave, speed fast | pin only | CAND-73, CAND-139 |
+| FAM-33 | 2 | AUDIO wave, speed slow | pin only | CAND-73, CAND-139 |
 | FAM-34 | 2 | AUDIO wave, steps back and jumps | pin only | - |
 | FAM-35 | 2 | LEVEL level, over the control, class 1 of 3 (0.08 to 2.99 dB) | pin only | CAND-53, CAND-81 |
 | FAM-36 | 2 | SFX wave, steps back and jumps | pin only | CAND-104, CAND-160 |
+| FAM-38 | 2 | SFX wave, steps back and jumps | a2 only | CAND-161, CAND-162 |
 | FAM-37 | 3 | HOST state, EXITED; last message: C:\> | both | CAND-25, CAND-26, CAND-109 |
 
-FAM-19, FAM-20 and FAM-25 are not in the table: on 22 December the DOS
+FAM-19, FAM-20, FAM-25 and FAM-31 are not in the table: on 22 December the DOS
 extenders of 14 games were corrected and some stored screens read again,
 and on 23 December the extenders of 15 more were named (X-32, Borland's and
 one of Blue Sphere's own). FAM-19 and FAM-25 were left with one game each
 (CAND-127 and CAND-148 stand as their own rows) and FAM-20 with none.
+On 24 December two faults of the reader that sorts the matched sound were
+corrected: a speed exactly on its limit had been read as over it, and the
+words "fast" and "slow" had changed places. FAM-31 was left with one game
+(CAND-146), Screamer 2 and Screamer Rally moved to FAM-26, FAM-38 is new,
+and no verdict moved.
 
 ## Stated limits of the driver, seen in the sweep
 
