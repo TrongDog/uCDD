@@ -2571,7 +2571,7 @@ Observed: RARKANI3 (plan 012e9f79): C0 012e9f79-016 RUNNING, sound from 69.90 s;
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-RARKANI3 (plan 012e9f79), SWP-P133-A2-RARKANI3 (plan 012e9f79).
 Hypothesis: none. Evidence: emulator (plans 012e9f79), dynarec off; one emulator. Hardware: UNCONFIRMED.
-Read again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 3: cover counted from each take's own first loud sound where the two open with the same material, the late start read by itself): on the pin PASS: cover 1.00 on its takes (0.38 to 0.60 before), the start 7.9 to 9.0 s late (limit 10.55). On 0.9.5-a2 a late start, by time: cover 1.00, and 4 of its 6 takes over the limit of 9.91 s (12.06, 12.02, 11.97 and 10.00; the other two 8.23 and 9.78), so CANDIDATE_UCDD_HOSTLOAD, grade 1. On 0.9.5-a3 by level, late as well (12.00 s).
+Read again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 3: cover counted from each take's own first loud sound where the two open with the same material, the late start read by itself): on the pin PASS: cover 1.00 on its takes (0.54 to 0.60 before; on 0.9.5-a2 0.38 and 0.39), the start 7.9 to 9.0 s late (limit 10.55). On 0.9.5-a2 a late start, by time: cover 1.00, and 4 of its 6 takes over the limit of 9.91 s (12.06, 12.02, 11.97 and 10.00; the other two 8.23 and 9.78), so CANDIDATE_UCDD_HOSTLOAD, grade 1. On 0.9.5-a3 by level, late as well (12.00 s).
 
 ### CAND-102 A7 triage, MAX (MAX - Mechanized Assault and Exploration (1996)): exits to DOS under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
