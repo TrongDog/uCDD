@@ -1,6 +1,6 @@
 # Status: where the work stands
 
-Written by Claude. As of 24 December 2026. One page, updated at every
+Written by Claude. As of 25 December 2026. One page, updated at every
 stage: what is done, what each stage proved, what is in hand and what
 comes after. The evidence for every line is in the pages it links to and,
 behind them, in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md).
@@ -137,38 +137,53 @@ commit dates only, no code.
    builds, where the control and the CD-only build stop at the game's own
    "wrong disk" message (CAND-170).
 
-   As of 23 December, on the pinned build 224 games pass and 1 runs with
-   sound; on 0.9.5-a2, 321 and 2; on 0.9.5-a3, 321 and 6. 313, 310 and
-   310 are silent in the control's first 90 seconds.
+   On 24 and 25 December the sound of every pass on the pinned build and
+   0.9.5-a2 was read against its control's. 13 passes on the pinned build
+   and 21 on 0.9.5-a2 still differed against a second control take and were
+   taken twice more: 31 held (27 on three takes of three, 4 on two) and
+   are sound faults or, for one, a late start; 3 did not and are marked
+   flaky. Another 79 and 112 differ on one take, by their counts of gaps and
+   repeats; they were counted, not taken again, and keep their pass. The amount
+   of sound is now counted from each recording's first sound, which moved
+   ten readings of six games.
+   [SWEEP.md](SWEEP.md#what-was-read-of-the-passes) splits the passes by
+   what was read of them and names every row that moved.
+
+   As of 25 December, on the pinned build 214 games pass and none runs with
+   sound unread; on 0.9.5-a2, 301 and 2; on 0.9.5-a3, 305 and 6. 313, 310
+   and 310 are silent in the control's first 90 seconds. Of the passes, 24 on
+   the pinned build and 76 on 0.9.5-a2 were read by every measure.
 3. **The reports.** One per fault, or one per group of games where the
    whole group fails the same way, largest first. The candidate rows are
-   written in the notes (ISSUES.md, CAND-33 to CAND-170): 138 new rows
+   written in the notes (ISSUES.md, CAND-33 to CAND-192): 138 rows
    for 203 faults (a game on a build), the PMODE/W games on 0.9.5-a2 one
-   row; 83 more joined rows that existed. On 11 November every candidate
+   row; 83 more joined rows that existed; and 22 rows of 25 December. On 11 November every candidate
    was given a family by rule (the builds, the verdict and the measure
-   that differs first, the symptom); 34 families now hold two games or more,
-   each a row of the register (FAM-1 to FAM-38, three of which are down to
+   that differs first, the symptom); 40 families now hold two games or more,
+   each a row of the register (FAM-1 to FAM-45, four of which are down to
    one game and one to none) that its members' rows
    point to; [KNOWN-ISSUES.md](KNOWN-ISSUES.md) lists them. The reports
-   are written, met in part: one per family and one per cell row, 37 in
+   are written, met in part: one per family and one per cell row, 43 in
    all, largest first. They are the tables set out in the reports'
    template, and they say so. In each, the trace and the hypothesis are
-   empty (the driver is frozen); the evidence is one emulator in 35 and
-   two in 2. One game of each report was run on the second emulator, with
+   empty (the driver is frozen); the evidence is one emulator in 41 and
+   two in 2. One game of most reports was run on the second emulator, with
    its control, and is judged there only where that emulator could have
    shown the opposite: two reports show the same fault on both (FAM-3,
    Transport Tycoon under 0.9.5-a2, the same message; FAM-10, It Came from
-   the Desert on the pinned build, the same silence), 34 are not judged
-   ([BENCH.md](BENCH.md#the-second-emulator) says why most cannot be), and one,
-   the newest (FAM-38), was not run there. One
+   the Desert on the pinned build, the same silence), 32 are not judged
+   ([BENCH.md](BENCH.md#the-second-emulator) says why most cannot be), and
+   nine, by the shape of the sound or its time, which that emulator does not
+   judge, were not run there. One
    game that left its family, Balance of Power on the pinned build, crashes
    on the first emulator and runs on the second: a dispute (CAND-117). The
    expected behaviour is the control's, with no document cited; each
    quotes the author's release notes that a search finds on its symptom.
-   Of the 197 candidates on the pinned build and 99 on 0.9.5-a2, none
-   rests on one take, 26 and 14 have a take on the second emulator, and the
-   pinned build's CD-only form (C1) was taken for 48 and 16 of them, read
-   for 29 and 13.
+   Of the 208 candidates on the pinned build and 119 on 0.9.5-a2, one
+   rests on one take by the count (Pizza Tycoon on 0.9.5-a2, a late start;
+   the two further takes made for its sound start as late), 25 and 14 have a
+   take on the second emulator, and the pinned build's CD-only form (C1) was
+   taken for 48 and 18 of them, read for 29 and 14.
 4. **The label on the fork-only faults.** A fault the pinned build has and
    the author's release does not is one of two things: a fix the author
    made after the fork's base (0.9.3b; his line is 53 commits past it at

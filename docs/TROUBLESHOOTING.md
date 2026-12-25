@@ -101,8 +101,9 @@ real-mode one. And a CD-audio game's music starts about a second later,
 because the image is read through DOS.
 **Do.** Nothing; it is a start-up cost, not a stall. On a disk with small
 clusters it is longer.
-**Known by.** Measured. Rows: [CAND-23](FINDINGS.md#cand-23), and the
-start-up cost in [SWEEP.md](SWEEP.md).
+**Known by.** Measured. Rows: [CAND-23](FINDINGS.md#cand-23), and
+[how much later each kind of game starts](SWEEP.md#how-much-later-a-game-starts-to-sound).
+Some games take ten seconds and more; they are named there.
 
 ### 8. Short dropouts under MS-DOS 7.1
 

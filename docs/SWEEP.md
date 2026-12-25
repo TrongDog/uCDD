@@ -6,7 +6,7 @@ As of 11 November 2026. The sweep is finished, and so is the first table
 that gives every game one bin per build (10 November; the bins are named
 in [REFERENCE.md](REFERENCE.md#bins)). What follows is what the sweep
 measured; each game's verdict is its bin. Everything here is
-emulator-grade. Two paragraphs are marked with a later date.
+emulator-grade. What is later carries its own date.
 
 ## What it is
 
@@ -53,14 +53,16 @@ compared with the same game's recording on the control.
   expected difference depends on what the sound is: the disc's music is
   6.0 dB down under the driver on both builds (CAND-27), so that is allowed
   for; game samples are expected level with the control.
-- **Time.** How much later the first sound comes than on the control. The allowance is set per DOS extender, because the driver's
-  DPMI host costs a protected-mode game time at start-up that a real-mode
-  game never pays.
+- **Time.** How much later the first sound comes than on the control. For a
+  game without a disc the allowance is set per DOS extender, because the
+  driver's DPMI host costs a protected-mode game time at start-up that a
+  real-mode game never pays; for a disc game, by whether the disc holds CD
+  music or data alone.
 - **The signal.** Every measure reads the recording with its DC level
   removed. The emulator's card holds its last output value when a game
   stops playing, which a level meter reads as loud sound; one early
   finding ("30 dB quieter") was that artefact and was withdrawn.
-- **Matched sound, for part of the library.** For 173 games (346 pairs)
+- **Matched sound: the shape of the sound.** For 173 games (346 pairs)
   the driver's recording was cut into pieces and each piece looked for in
   the control's, to find the same sound for the baselines and the level.
   Since 10 November it is also a verdict for a game with CD-audio tracks:
@@ -69,9 +71,10 @@ compared with the same game's recording on the control.
   matched that day from the stored recordings, and every game whose
   difference had no control pair to be read against was given a second
   control take (31 games), since a difference only counts where the game's
-  own control repeats itself. The other pairs (283 on the pin, 296 on a2)
-  are not matched and stay not read; a game without CD audio passes
-  without them.
+  own control repeats itself. The other pairs whose recordings hold sound
+  were matched in December; a game without CD audio had passed without
+  them. [What was read of the passes](#what-was-read-of-the-passes) says
+  what came of it.
 
 A recording in which the recorder itself ran dry for more than a small
 share of the window is thrown out and the game taken again: the
@@ -126,6 +129,142 @@ and stands only where the takes agree. Counted per game and measure, 62
 of the 67 differences put to three takes held on the pin, and 22 of 32 on
 a2. The ones that did not hold are kept with their counts, not dropped.
 
+## What was read of the passes
+
+As of 25 December 2026. A game passes when no measure that was read
+differs. Not every measure could be read for every pass, so a pass says
+only as much as this:
+
+| Of the games that pass | The pinned build | 0.9.5-a2 |
+|---|---|---|
+| All | 214 | 301 |
+| **State and sound**, with level and time both read | 40 | 118 |
+| with level or time read | 26 | 36 |
+| with neither read | 148 | 147 |
+| **The shape of the sound**: the same as the control's | 129 | 183 |
+| differs on one take, not taken again | 79 | 112 |
+| not read | 6 | 6 |
+| **Every measure** read, and none differs | 24 | 76 |
+| **State and sound alone**, nothing else read | 4 | 3 |
+
+"The shape of the sound" is the comparison piece by piece described
+above. It has been made for every pass on these two builds whose recordings
+hold sound. Where the sound differed, or a count was over what is allowed
+without knowing the control's own, the control was taken a second time and
+the pass read against it. "Not read" are nine passes whose control does not
+repeat itself, the two of Mortal Kombat II, whose second control could not
+be recorded, and one with no sound in the window.
+
+**"Differs on one take"** are passes over the limit on one recording: 79 on
+the pinned build and 112 on 0.9.5-a2, 129 games in all. Every one is
+over it by its count of gaps, steps back or jumps; in each the pieces, the
+length and the speed agree with the control's. They were counted and not
+taken again, and they keep their pass. Of the passes, by sound engine:
+
+| Sound engine | The pinned build | 0.9.5-a2 |
+|---|---|---|
+| The game's own code | 28 of 62 | 36 of 76 |
+| None named | 16 of 48 | 21 of 50 |
+| Sierra's SCI | 11 of 25 | 17 of 35 |
+| Miles | 4 of 23 | 9 of 50 |
+| Creative's drivers | 7 of 11 | 6 of 12 |
+| Other engines | 6 of 18 | 6 of 21 |
+| HMI SOS | 0 of 10 | 9 of 34 |
+| Not known | 5 of 14 | 3 of 15 |
+| DigPak and MidPak | 3 of 11 | 4 of 13 |
+| DMX | 0 of 0 | 2 of 5 |
+| Apogee's | 0 of 2 | 0 of 5 |
+| LucasArts' | 0 of 0 | 0 of 2 |
+
+0.9.5-a3 is left out: 305 games pass there, most of them by 0.9.5-a2's
+reading, and they were not compared for this.
+
+### What "the same" says, and what it does not
+
+"The same" says that the pieces of the build's sound are found in the
+control's, that the build plays about as much sound, at the same speed, and
+that no large number of gaps, steps back or jumps was counted.
+
+The comparison was tried on two games with faults put into the recording:
+
+| Fault put in | `HIST1914`, with its own control pair | `CREATURE`, without one |
+|---|---|---|
+| Six gaps | Caught, just: 3 counted, 2 allowed | Missed |
+| Played slower | Caught | Caught |
+| Another game's sound | Caught, by the amount of sound alone | Caught, by the amount of sound alone |
+
+So "the same" does not exclude a short repeat, nor a gap where the game
+is quiet. And another sound that fills the window as fully would read "the
+same": the pieces are short (40 ms), and 97 in 100 of the other game's were
+found in the control's.
+
+## How much later a game starts to sound
+
+As of 25 December 2026, in seconds after the control's first sound,
+whether or not a limit allows it: 340 games on the pinned build, 337 on
+0.9.5-a2 and 43 on 0.9.5-a3, one take each. The sound of each opens as its
+control's does, but for 30 and 7 games on the first two builds, whose first
+sounds were timed without being compared. Another 49, 64 and 25 do not open
+alike, or could not be shown to, and are left out. Where the sounds were
+compared, silence that the recorder itself put in is taken off; the
+register's rows give the seconds as recorded, which for Screamer 2 and
+Screamer Rally is 3 to 5 s less. The catalogue lists `CHASMTHE` under real
+mode; the program its starter runs holds Borland's extender.
+
+| DOS extender | Build | Games | Middle | Nine in ten within | Latest |
+|---|---|---|---|---|---|
+| Real mode, no extender | pinned | 179 | 0.1 s | 1.5 s | 61.8 s, `CHASMTHE` |
+| Real mode, no extender | 0.9.5-a2 | 178 | 0.2 s | 1.0 s | 9.2 s, `CHASMTHE` |
+| Real mode, no extender | 0.9.5-a3 | 10 | 0.7 s | 3.8 s | 3.8 s, `BLOOD` |
+| DOS/4GW | pinned | 115 | 2.9 s | 13.2 s | 65.9 s, `MEGAMANX` |
+| DOS/4GW | 0.9.5-a2 | 115 | 1.9 s | 8.0 s | 23.6 s, `COMCONRA` |
+| DOS/4GW | 0.9.5-a3 | 24 | 3.5 s | 12.8 s | 23.6 s, `COMCONRA` |
+| Not known | pinned | 37 | 0.1 s | 0.9 s | 2.7 s, `FUTUREDI` |
+| Not known | 0.9.5-a2 | 34 | 0.2 s | 0.3 s | 1.8 s, `GOB2` |
+| Not known | 0.9.5-a3 | 5 | 0.3 s | - | 1.9 s, `GOB2` |
+| Borland's | pinned | 1 | 1.2 s | - | 1.2 s, `JAZZJACK` |
+| Borland's | 0.9.5-a2 | 5 | 3.8 s | - | 9.1 s, `FRONTIER` |
+| Borland's | 0.9.5-a3 | 2 | 2.4 s | - | 4.0 s, `SSF2T` |
+| DOS/32A | pinned | 3 | 0.6 s | - | 9.2 s, `ESDAGGER` |
+| DOS/32A | 0.9.5-a2 | 3 | 0.8 s | - | 5.8 s, `ESDAGGER` |
+| PMODE/W | pinned | 3 | 0.8 s | - | 1.1 s, `STARGUNN` |
+| PMODE/W | 0.9.5-a2 | 1 | 1.4 s | - | 1.4 s, `STARGUNN` |
+| PMODE/W | 0.9.5-a3 | 1 | 1.4 s | - | 1.4 s, `STARGUNN` |
+| Origin's own | pinned | 1 | 12.8 s | - | 12.8 s, `WC4POF` |
+| Origin's own | 0.9.5-a2 | 1 | 15.1 s | - | 15.1 s, `WC4POF` |
+| Origin's own | 0.9.5-a3 | 1 | 14.9 s | - | 14.9 s, `WC4POF` |
+
+Five seconds or more, in seconds; a star marks the ones the sorting files
+as a late start:
+
+- **The pinned build, 37 games:** `MEGAMANX` 65.9*, `CHASMTHE` 61.8*, `SCRMRAL` 32.1, `FIROKLAW` 24.4*, `SCREAMR2` 23.3*, `CARMAGED` 21.7*, `TERMVEL` 18.6, `PRIV2SE` 16.4, `ALIENTRI` 16.2*, `PRIMALRA` 15.9, `ADVTIN` 15.4, `SYNDWARS` 14.6*, `SCREAMER` 14.0*, `SWIV3D` 13.2*, `WC4POF` 12.8, `REDRAM` 11.9*, `SPIROU` 11.4, `THESMURF` 11.2, `EXTREMEA` 10.9, `FRANKOTH` 10.7, `TINTININ` 10.2, `WALTDISN` 10.0, `ESDAGGER` 9.2, `COMCONRA` 9.0, `RARKANI3` 8.9, `LSL7DOS` 8.8, `WACKYWHE` 8.7, `LEGENDS` 7.7, `BUBBBRI` 7.2, `LUCKYLUK` 6.8, `MASSDEST` 6.7, `DARKLIGH` 6.3, `PIZZATYC` 5.6, `NOVASTOR` 5.4, `BCRACERS` 5.3, `HEXENBEY` 5.1, `SHADOWWA` 5.1.
+- **0.9.5-a2, 23 games:** `COMCONRA` 23.6*, `SCREAMR2` 19.2*, `CAPTLSM` 18.9*, `PIZZATYC` 17.6*, `WC4POF` 15.1*, `SHADOWWA` 12.8*, `BUBBBRI` 12.5, `RARKANI3` 12.1*, `SCREAMER` 12.0*, `ALIENTRI` 10.2*, `ADVTIN` 9.5, `CHASMTHE` 9.2*, `FRONTIER` 9.1, `BCRACERS` 8.6, `XCOMUF` 8.0, `LEGENDS` 7.7, `TYRIAN` 7.0, `LSL7DOS` 6.6, `WACKYWHE` 6.1, `AMOK` 6.1, `ESDAGGER` 5.8, `XCOMTE` 5.6, `PROJECTP` 5.5.
+- **0.9.5-a3, 9 games:** `COMCONRA` 23.6, `SCREAMR2` 18.8, `WC4POF` 14.9, `SHADOWWA` 12.8*, `BUBBBRI` 12.5*, `RARKANI3` 12.0, `ALIENTRI` 10.3, `BCRACERS` 8.6, `XCOMUF` 8.0.
+
+The builds were not all read on the same games, so the middle values do not
+compare one build with another. 0.9.5-a3 above all was run on a chosen few.
+
+## The rows that moved on 24 and 25 December 2026
+
+Two things moved them. On 24 December the amount of sound came to be
+counted from the first sound of each recording, where it had been counted
+from the launch: a late start had read as missing sound. On 25 December the
+passes above were read against second control takes, and each one that still
+differed, of the 48 first found, was taken twice more.
+
+| Moved | The pinned build | 0.9.5-a2 | 0.9.5-a3 |
+|---|---|---|---|
+| From a sound fault to a pass | `BCRACERS`, `RARKANI3` | `BCRACERS` | `BCRACERS`, `WC4POF` |
+| From "runs with sound" to a pass | `XCAREXPE` | - | - |
+| From a sound fault to a late start | `SCREAMR2` | `RARKANI3`, `SCREAMR2` | - |
+| From a pass to a late start | - | `PIZZATYC` | - |
+| From a pass to a sound fault (two or three takes of three) | `ADVTIN`, `BARONBAL`, `DUMAST1`, `FLY1984`, `GALACTIX`, `GREATESC`, `ISHAR1`, `KQ2`, `METLTECE`, `STARCON2`, `THESMURF`, `WIZBALL` | `ADVTIN`, `BARONBAL`, `DUKE3D`, `DUMAST1`, `FRONTIER`, `GALACTIX`, `GREATESC`, `HERETICS`, `MACH3`, `MAGCAND1`, `PACIN-T`, `SIMCITY2`, `SMRAILTD`, `STARCON2`, `TINCM1`, `TNFSSE`, `TRAFFICD`, `WIZBALL` | `BARONBAL`, `DUMAST1`, `FRONTIER`, `GALACTIX`, `GREATESC`, `HERETICS`, `MACH3`, `MAGCAND1`, `PACIN-T`, `SIMCITY2`, `SMRAILTD`, `STARCON2`, `TINCM1`, `TNFSSE`, `TRAFFICD`, `WIZBALL` |
+| From a pass to flaky (one take of three) | `SIDALS` | `SQ1`, `SWORDOFA` | `SQ1`, `SWORDOFA` |
+
+On 0.9.5-a3 the last two lines are 0.9.5-a2's readings carried over; those
+games have no take of their own there. What a listener would hear of any of
+these differences is not known.
+
 ## Two groups that fail whole under a2
 
 Read by DOS extender, two groups stand out:
@@ -165,8 +304,10 @@ the prompt under a2, and it runs with `-vcpi`.
   timing; a real Pentium with a real Sound Blaster decides.
 - What happens after the first 90 seconds, or after a key is pressed.
 - Anything about a game whose control fails on this bench.
-- In a game that still sounds at the control's level, a dropout, a wrong
-  pitch or the wrong music would not show.
+- In a game whose sound was matched, a short repeat, a gap in a quiet
+  place, or another sound that fills the window as fully would not show
+  ([what "the same" says](#what-the-same-says-and-what-it-does-not)); in one
+  whose sound was not, no dropout, wrong pitch or wrong music would.
 - Why. The sweep finds that a build differs and by how much; the cause is
   a hypothesis in the fault's row until the driver is read or changed,
   and the driver is not being changed while the harness runs.

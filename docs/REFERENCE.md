@@ -136,7 +136,7 @@ One bin per game per build, the first that applies.
 
 | Bin | Meaning |
 |---|---|
-| `PASS` | The build behaves as the control does. For a game with CD-audio tracks: its sound was also compared with the control's, piece by piece, and is the same. |
+| `PASS` | The build behaves as the control does, by every measure that could be read. For a game with CD-audio tracks: its sound was also compared with the control's, piece by piece, and is the same. [SWEEP.md](SWEEP.md#what-was-read-of-the-passes) says what was read of the passes. |
 | `RUNS_WITH_SOUND` | A game with CD-audio tracks that runs with sound at the control's level and time, but whose sound could not be read: not compared, or no control pair to read it against. Neither a pass nor a fault. |
 | `NO_AUDIO_IN_WINDOW` | Silent on the control for the 90 seconds, and in the same state under the build. Cannot be judged without pressing a key. |
 | `NO_CONTROL` | The control itself does not run. Nothing is said about the driver. |

@@ -21,15 +21,15 @@ the date it was withdrawn.
 
 ## The count
 
-170 rows of candidates have a number (23 December 2026). The first 32 are
-described on this page; the 138 filed by the sorting, 137 on 10 November and
-one on 22 December, are in the register and are grouped into families there.
+192 rows of candidates have a number (25 December 2026). The first 32 are
+described on this page; the 160 filed by the sorting, 137 on 10 November, one
+on 22 December and 22 on 25 December, are in the register and are grouped into families there.
 
 | Where found | Numbers | How they sort |
 |---|---|---|
 | Unit tests, driver conformance, virtual card conformance | CAND-1 to CAND-21 | Ten in both the fork and the author's release, nine fixed upstream and still in the fork's line, two read on 28 October as introduced by the fork, one undetermined. (CAND-10 was split in two and sits in two lists.) Measured on 0.9.3b on 10 November: CAND-6 is the fork's (FORK-REGRESSION); CAND-19 fails there another way (UNKNOWN). |
 | The sweep of 838 games | CAND-22 to CAND-32 | Four on the pin only, six on both builds, one a class with no member yet. CAND-22 measured on 0.9.3b: the author's fix the fork lacks (LACKS-FIX). |
-| The sorting of the sweep, game by game | CAND-33 to CAND-170 | One row for the five PMODE/W games, four for small groups, 133 for single games. Grouped into families by what they share; see [KNOWN-ISSUES.md](KNOWN-ISSUES.md). |
+| The sorting of the sweep, game by game | CAND-33 to CAND-192 | One row for the five PMODE/W games, four for small groups, 155 for single games. Grouped into families by what they share; see [KNOWN-ISSUES.md](KNOWN-ISSUES.md). |
 
 The table of all of them, with the version each is open in, is
 [KNOWN-ISSUES.md](KNOWN-ISSUES.md). How a finding is produced and what it
