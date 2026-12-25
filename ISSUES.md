@@ -1556,6 +1556,7 @@ Label (item 6): ABZERO, a pick: LACKS-FIX: dcf071c4-041 the base differs first b
 Label (item 6): DOOM, a pick: UNKNOWN: dcf071c4-042 the base differs first by state (state differs, sound differs, level not read; gap - dB against the pin's -5.73); a confirmation pick of CAND-32, standing for the family
 Label (item 6): XCOMAP, a pick: LACKS-FIX: dcf071c4-043 the base differs first by level (state agrees, sound agrees, level differs; gap -6.02 dB against the pin's -6.01); a confirmation pick of CAND-32, standing for the family
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): DUKE3D (2cb24606-020): RUNNING, sound from 9.90 s; level -0.23 dB (agrees); wave READ_DIFFERS gaps 7 over 5; on 0.9.5-a2 PASS, on a3 PASS (its stored a2 take b3894b8a-063, matched beside it the same day, reads the same: gaps 8 over 5, one take. Its PASS there stands on state, sound, level and time: its wave was not read, as the owner ruled for the pairs without CD audio on 10 Nov 2026). SUPERKAR (2cb24606-021): RUNNING, sound from 2.54 s; level -0.11 dB (agrees); first sound +0.59 s against C0, allowed 9.91 (agrees); wave READ_SAME; on 0.9.5-a2 PASS, on a3 RUNS_WITH_SOUND.
+Duke Nukem 3D on 0.9.5-a2, 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): the note above ends. Its two further takes read gaps 6 and 6 over the 5 its own control allows, after the 8 of its first: 3 of 3, CANDIDATE_UCDD_SFX by wave, CAND-173 and FAM-42. On 0.9.5-a3 it has one take of its own whose wave is not read; it stays a pass there on state and sound.
 
 ### CAND-33 A7 triage, the PMODE/W extender: stops under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -1633,6 +1634,7 @@ Observed: FRONTIER (plan cd5dead2): C0 cd5dead2-043 RUNNING, sound from 5.59 s; 
 Expected: as on C0 (rule 1).
 Label (item 6): SSF2T: LACKS-FIX: 1d1a7ae0-001 the base differs first by state (state differs, sound differs, level not read)
 Label (item 6): FRONTIER: LACKS-FIX: dcf071c4-011 the base differs first by state (state differs, sound differs, level differs)
+Read again 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): on 0.9.5-a2 FRONTIER passed on state, sound, level and time until its recordings were compared; against the game's own second control, which repeats itself, and with two further takes it is CANDIDATE_UCDD_SFX by wave (FAM-38): reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-043, ef6e74bc-044): READ_DIFFERS back 154 over 130; jumps 183 over 174 | READ_DIFFERS back 163 over 130; jumps 183 over 174 | READ_DIFFERS back 171 over 130; jumps 183 over 174; pieces of sound compared: 1494, 1443, 1455. The row holds both builds from today.
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-SSF2T (plan db8eed0f), SWP-P133-C2-FRONTIER (plan cd5dead2).
 Hypothesis: none. Evidence: emulator (plans cd5dead2, db8eed0f), dynarec off; one emulator. Hardware: UNCONFIRMED.
 
@@ -1966,6 +1968,7 @@ Controls: C0 as below, each game's own A6 take; C1 not a disc game.
 Observed: ISHAR1 (plan ebdee792): C0 ebdee792-130 RUNNING, sound from 4.15 s; a2 ebdee792-132 RUNNING, silent; 824f772f: reproduced (3 takes: differs, differs, differs; the sweep's first); a2 takes 3 of 3.
 Expected: as on C0 (rule 1).
 Label (item 4 of the decision on the 22:11Z report): ISHAR1: FORK-FIX: 1d1a7ae0-019 the base differs first by sound (state agrees, sound differs, level differs)
+Read again 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): on the pin ISHAR1 passed on state and sound until its recordings were compared; against the game's own second control, which repeats itself, and with two further takes it is CANDIDATE_UCDD_SFX by wave (FAM-40): reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-045, ef6e74bc-046): READ_DIFFERS match 0.25 | READ_DIFFERS match 0.25 | READ_DIFFERS match 0.18; pieces of sound compared: 3, 3, 2. The row holds both builds from today.
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-ISHAR1 (plan ebdee792).
 Hypothesis: none. Evidence: emulator (plans ebdee792), dynarec off; one emulator. Hardware: UNCONFIRMED.
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): ISHAR1 (2cb24606-012): RUNNING, silent; on 0.9.5-a2 CANDIDATE_UCDD_SFX by sound, on a3 CANDIDATE_UCDD_SFX by sound.
@@ -2464,6 +2467,7 @@ Controls: C0 as below, each game's own A6 take; C1 not read.
 Observed: SIMCITY2 (plan c87998b0): C0 c87998b0-124 RUNNING, sound from 3.90 s; pin c87998b0-125 RUNNING, sound from 4.84 s, level -1.47 dB; 824f772f: reproduced (3 takes: differs, differs, differs; the sweep's first); pin takes 3 of 3.
 Expected: as on C0 (rule 1).
 Label (item 6): SIMCITY2: UNKNOWN: dcf071c4-036 the base differs first by level (state agrees, sound agrees, level differs; gap -6.21 dB against the pin's -1.47)
+Read again 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): on 0.9.5-a2 SIMCITY2 passed on state, sound, level and time until its recordings were compared; against the game's own second control, which repeats itself, and with two further takes it is CANDIDATE_UCDD_SFX by wave (FAM-41): reproduced, 2 of 3 (the sweep's pair first, then ef6e74bc-055, ef6e74bc-056): READ_DIFFERS cover 0.58; gaps 17 over 12 | READ_SAME | READ_DIFFERS gaps 14 over 12; pieces of sound compared: 1081, 1672, 1325. The row holds both builds from today.
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-SIMCITY2 (plan c87998b0).
 Hypothesis: none. Evidence: emulator (plans c87998b0), dynarec off; one emulator. Hardware: UNCONFIRMED.
 
@@ -3198,6 +3202,7 @@ Affected: DOS_ACT/METLTECE (Metaltech Earthsiege (1994)).
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: METLTECE (plan cd5dead2): C0 cd5dead2-130 RUNNING, sound from 5.10 s; a2 cd5dead2-132 RUNNING, sound from 2.95 s, level +7.82 dB; a2 takes 1 of 1.
 Expected: as on C0 (rule 1).
+Read again 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): on the pin METLTECE passed on state, sound and time until its recordings were compared; against the game's own second control, which repeats itself, and with two further takes it is CANDIDATE_UCDD_SFX by wave: reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-025, ef6e74bc-026): READ_DIFFERS match 0.86; speed 0.96 | READ_DIFFERS match 0.85 | READ_DIFFERS match 0.85; pieces of sound compared: 1665, 1638, 1639. The row holds both builds from today.
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-METLTECE (plan cd5dead2).
 Hypothesis: none. Evidence: emulator (plans cd5dead2), dynarec off; one emulator. Hardware: UNCONFIRMED.
 
@@ -3433,6 +3438,7 @@ Affected: DOS_THNK/PIZZATYC (Pizza Tycoon (1994)).
 Controls: C0 as below, each game's own A6 take; C1 not a disc game.
 Observed: PIZZATYC (plan b3894b8a): C0 b3894b8a-067 RUNNING, sound from 7.42 s; pin b3894b8a-068 RUNNING, sound from 13.04 s, level +0.01 dB; wave the calibration, 3 of 3: READ_DIFFERS back 23 over 20; jumps 55 over 31 | READ_DIFFERS back 26 over 20; jumps 49 over 31 | READ_DIFFERS jumps 42 over 31; the calibration, 3 of 3: READ_DIFFERS back 23 over 20; jumps 55 over 31 | READ_DIFFERS back 26 over 20; jumps 49 over 31 | READ_DIFFERS jumps 42 over 31; pin takes 1 of 1.
 Expected: as on C0 (rule 1).
+Read again 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): on 0.9.5-a2 its sound differs as well as its first sound's time, against the game's own second control, which repeats itself: reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-051, ef6e74bc-052): READ_DIFFERS back 38 over 20; jumps 77 over 31 | READ_DIFFERS back 28 over 20; jumps 68 over 31 | READ_DIFFERS back 38 over 20; jumps 80 over 31; pieces of sound compared: 1607, 1632, 1634. Its bin stays CANDIDATE_UCDD_HOSTLOAD by time, the measure read first.
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-PIZZATYC (plan b3894b8a).
 Hypothesis: none. Evidence: emulator (plans b3894b8a), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Read again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 3: cover counted from each take's own first loud sound where the two open with the same material, the late start read by itself): on 0.9.5-a2 its cover reads 1.00 (0.79 before) and it starts 17.60 s late where its limit is 10.00: CANDIDATE_UCDD_HOSTLOAD by time, one take, where it was a PASS whose wave had never been set beside its time; its steps back and jumps are over the control's there too (38 over 20, 77 over 31). On the pin nothing moves (FAM-36); on 0.9.5-a2 its family is FAM-17.
@@ -3585,6 +3591,327 @@ How it came to be a row (the owner's decision of that day on the 03:07Z report, 
 Expected: as on C0 (rule 1): "WRONG DISK" too. The game does not start on this bench without uCDD either, so nothing a player would hear or see is lost by this row; it is a difference the driver makes, no more.
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-ULTIMA2, SWP-P133-A2-ULTIMA2 (plan b3894b8a).
 Hypothesis: none. The CD-only build does not crash it; that build has neither the resident audio nor the DPMI host, so the difference comes with one of the two (corrected 22 Dec 2026; before, "comes with the resident audio driver"). Evidence: emulator (plans b3894b8a, 824f772f and 8439670a), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-171 A7 triage, ADVTIN (Adventures of Tintin, The - Prisoners of the Sun (1997)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; both builds)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3, a2 3 of 3.
+Cell: hmi-sos x DOS/4GW, 54 games, 3 share this outcome, scope ISOLATED.
+Affected: DOS_ACT/ADVTIN (Adventures of Tintin, The - Prisoners of the Sun (1997)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: ADVTIN (plan cd5dead2): C0 cd5dead2-052 RUNNING, sound from 46.56 s; pin cd5dead2-053 RUNNING, sound from 62.02 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-003, ef6e74bc-004): READ_DIFFERS back 50 over 49; jumps 89 over 58 | READ_DIFFERS jumps 65 over 58 | READ_DIFFERS jumps 88 over 58; pieces of sound compared: 683, 681, 683; a2 cd5dead2-054 RUNNING, sound from 56.04 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-001, ef6e74bc-002): READ_DIFFERS back 61 over 49; jumps 77 over 58 | READ_DIFFERS back 63 over 49; jumps 73 over 58 | READ_DIFFERS back 62 over 49; jumps 81 over 58; pieces of sound compared: 832, 833, 832. 0.9.5-a3: PASS, its own take, the sound's shape not read.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-ADVTIN, SWP-P133-A2-ADVTIN (plan cd5dead2); two more takes of each build in block A7K.
+Where it comes from: a pass on state, sound, level and time since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan cd5dead2 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-172 A7 triage, BARONBAL (Baron Baldric - A Grave Adventure (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; both builds)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3, a2 3 of 3.
+Cell: own-code x REALMODE, 147 games, 4 share this outcome, scope ISOLATED.
+Affected: DOS_ACT/BARONBAL (Baron Baldric - A Grave Adventure (1993)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: BARONBAL (plan 6d5d7c39): C0 6d5d7c39-082 HANG, sound from 1.11 s; pin 6d5d7c39-083 HANG, sound from 1.21 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-007, ef6e74bc-008): READ_DIFFERS match 0.93 | READ_DIFFERS match 0.93 | READ_DIFFERS match 0.93; pieces of sound compared: 14, 14, 13; a2 6d5d7c39-084 HANG, sound from 1.21 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-005, ef6e74bc-006): READ_DIFFERS match 0.93 | READ_DIFFERS match 0.93 | READ_DIFFERS match 0.93; pieces of sound compared: 14, 14, 14. 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-BARONBAL, SWP-P133-A2-BARONBAL (plan 6d5d7c39); two more takes of each build in block A7K.
+Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan 6d5d7c39 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-173 A7 triage, DUKE3D (Duke Nukem 3D (1996)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, a2 3 of 3.
+Cell: apogee x DOS/4GW, 11 games, 1 share this outcome, scope SINGLETON.
+Family (item 5): FAM-42 (by rule; the bench's reports/families.md).
+Affected: DOS_ACT/DUKE3D (Duke Nukem 3D (1996)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: DUKE3D (plan b3894b8a): C0 b3894b8a-061 RUNNING, sound from 8.17 s; a2 b3894b8a-063 RUNNING, sound from 9.98 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-009, ef6e74bc-010): READ_DIFFERS gaps 8 over 5 | READ_DIFFERS gaps 6 over 5 | READ_DIFFERS gaps 6 over 5; pieces of sound compared: 958, 941, 954. The other build: the pin CANDIDATE_UCDD_LEVEL by level (FAM-1). 0.9.5-a3: PASS, its own take, the sound's shape not read.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-DUKE3D (plan b3894b8a); two more takes of each build in block A7K.
+Where it comes from: a pass on state, sound, level and time since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan b3894b8a and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-174 A7 triage, FLY1984 (Fly (1984)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; the pin only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3.
+Cell: UNKNOWN x REALMODE, 39 games, 2 share this outcome, scope ISOLATED.
+Family (item 5): FAM-40 (by rule; the bench's reports/families.md).
+Affected: DOS_ACT/FLY1984 (Fly (1984)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: FLY1984 (plan e6399b69): C0 e6399b69-100 HANG, sound from 1.39 s; pin e6399b69-101 HANG, sound from 1.40 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-011, ef6e74bc-012): READ_DIFFERS match 0.89 | READ_DIFFERS match 0.88 | READ_DIFFERS match 0.80; pieces of sound compared: 8, 7, 8. The other build: 0.9.5-a2 NO_CONTROL.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-FLY1984 (plan e6399b69); two more takes of each build in block A7K.
+Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan e6399b69 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-175 A7 triage, GALACTIX (Galactix (1992)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; both builds)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3, a2 3 of 3.
+Cell: own-code x REALMODE, 147 games, 4 share this outcome, scope ISOLATED.
+Affected: DOS_ACT/GALACTIX (Galactix (1992)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: GALACTIX (plan 6d5d7c39): C0 6d5d7c39-127 RUNNING, sound from 9.01 s; pin 6d5d7c39-128 RUNNING, sound from 9.08 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-015, ef6e74bc-016): READ_DIFFERS cover 0.74 | READ_DIFFERS cover 0.74 | READ_DIFFERS cover 0.74; pieces of sound compared: 49, 49, 49; a2 6d5d7c39-129 RUNNING, sound from 9.09 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-013, ef6e74bc-014): READ_DIFFERS cover 0.35 | READ_DIFFERS cover 0.35 | READ_DIFFERS cover 0.38; pieces of sound compared: 20, 20, 19. 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-GALACTIX, SWP-P133-A2-GALACTIX (plan 6d5d7c39); two more takes of each build in block A7K.
+Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan 6d5d7c39 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-176 A7 triage, GREATESC (Great Escape, The (1987)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; both builds)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3, a2 3 of 3.
+Cell: UNKNOWN x REALMODE, 39 games, 2 share this outcome, scope ISOLATED.
+Family (item 5): FAM-40 on the pin (by rule; the bench's reports/families.md).
+Affected: DOS_ACT/GREATESC (Great Escape, The (1987)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: GREATESC (plan e6399b69): C0 e6399b69-106 RUNNING, sound from 1.32 s; pin e6399b69-107 RUNNING, sound from 1.34 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-019, ef6e74bc-020): READ_DIFFERS match 0.59 | READ_DIFFERS match 0.59 | READ_DIFFERS match 0.59; pieces of sound compared: 1289, 1297, 1306; a2 e6399b69-108 RUNNING, sound from 1.10 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-017, ef6e74bc-018): READ_DIFFERS match 0.12; speed 0.00 | READ_DIFFERS match 0.11; speed 0.00 | READ_DIFFERS match 0.12; speed 0.00; pieces of sound compared: 262, 251, 255. 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-GREATESC, SWP-P133-A2-GREATESC (plan e6399b69); two more takes of each build in block A7K.
+Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan e6399b69 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-177 A7 triage, HERETICS (Heretic - Shadow of the Serpent Riders (1996)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, a2 3 of 3.
+Cell: dmx x DOS/4GW, 8 games, 1 share this outcome, scope SINGLETON.
+Affected: DOS_ACT/HERETICS (Heretic - Shadow of the Serpent Riders (1996)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: HERETICS (plan cd5dead2): C0 cd5dead2-025 RUNNING, sound from 3.86 s; a2 cd5dead2-027 RUNNING, sound from 6.31 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-021, ef6e74bc-022): READ_DIFFERS match 0.76; back 19 over 16 | READ_DIFFERS match 0.79 | READ_DIFFERS match 0.76; pieces of sound compared: 716, 733, 726. The other build: the pin CANDIDATE_UCDD_LEVEL by level (FAM-1). 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-HERETICS (plan cd5dead2); two more takes of each build in block A7K.
+Where it comes from: a pass on state, sound, level and time since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan cd5dead2 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-178 A7 triage, MACH3 (Mach 3 (1987)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, a2 3 of 3.
+Cell: UNKNOWN x UNKNOWN, 23 games, 2 share this outcome, scope ISOLATED.
+Affected: DOS_ACT/MACH3 (Mach 3 (1987)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: MACH3 (plan b3894b8a): C0 b3894b8a-028 RUNNING, sound from 3.73 s; a2 b3894b8a-030 RUNNING, sound from 3.56 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-023, ef6e74bc-024): READ_DIFFERS match 0.70; speed 0.94; back 27 over 15 | READ_DIFFERS match 0.71; speed 0.90; back 26 over 15 | READ_DIFFERS match 0.71; speed 0.65; gaps 8 over 4; back 24 over 15; pieces of sound compared: 1224, 1230, 1226. The other build: the pin PASS. 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-MACH3 (plan b3894b8a); two more takes of each build in block A7K.
+Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan b3894b8a and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-179 A7 triage, PACIN-T (Pac-in-Time (1994)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, a2 3 of 3.
+Cell: own-code x REALMODE, 147 games, 7 share this outcome, scope ISOLATED.
+Family (item 5): FAM-44 (by rule; the bench's reports/families.md).
+Affected: DOS_ACT/PACIN-T (Pac-in-Time (1994)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: PACIN-T (plan ebdee792): C0 ebdee792-016 RUNNING, sound from 1.54 s; a2 ebdee792-018 RUNNING, sound from 1.64 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-027, ef6e74bc-028): READ_DIFFERS speed 1.21; back 25 over 20; jumps 49 over 30 | READ_DIFFERS speed 1.19; back 31 over 20; jumps 54 over 30 | READ_DIFFERS speed 1.21; back 28 over 20; jumps 46 over 30; pieces of sound compared: 2028, 2021, 2025. The other build: the pin PASS. 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-PACIN-T (plan ebdee792); two more takes of each build in block A7K.
+Where it comes from: a pass on state, sound, level and time since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan ebdee792 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-180 A7 triage, THESMURF (Smurfs, The (1996)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; the pin only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3.
+Cell: hmi-sos x DOS/4GW, 54 games, 3 share this outcome, scope ISOLATED.
+Family (item 5): FAM-36 (by rule; the bench's reports/families.md).
+Affected: DOS_ACT/THESMURF (Smurfs, The (1996)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: THESMURF (plan cd5dead2): C0 cd5dead2-082 RUNNING, sound from 48.84 s; pin cd5dead2-083 RUNNING, sound from 60.06 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-029, ef6e74bc-030): READ_DIFFERS back 37 over 21; jumps 55 over 36 | READ_DIFFERS back 36 over 21; jumps 49 over 36 | READ_DIFFERS back 34 over 21; jumps 50 over 36; pieces of sound compared: 732, 732, 731. The other build: 0.9.5-a2 PASS.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-THESMURF (plan cd5dead2); two more takes of each build in block A7K.
+Where it comes from: a pass on state, sound, level and time since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan cd5dead2 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-181 A7 triage, TNFSSE (Need for Speed, The - Special Edition (1996)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, a2 2 of 3.
+Cell: own-code x DOS/4GW, 30 games, 1 share this outcome, scope SINGLETON.
+Family (item 5): FAM-42 (by rule; the bench's reports/families.md).
+Affected: DOS_ACT/TNFSSE (Need for Speed, The - Special Edition (1996)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: TNFSSE (plan acca1005): C0 acca1005-091 RUNNING, sound from 4.85 s; a2 acca1005-093 RUNNING, sound from 6.78 s; wave reproduced, 2 of 3 (the sweep's pair first, then ef6e74bc-031, ef6e74bc-032): READ_DIFFERS gaps 3 over 2 | READ_SAME | READ_DIFFERS gaps 4 over 2; pieces of sound compared: 1370, 1360, 1598. The other build: the pin CANDIDATE_UCDD_LEVEL by level (FAM-1). 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-TNFSSE (plan acca1005); two more takes of each build in block A7K.
+Where it comes from: a pass on state, sound, level and time since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan acca1005 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-182 A7 triage, TRAFFICD (Traffic Department 2192 (1994)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, a2 2 of 3.
+Cell: own-code x REALMODE, 147 games, 7 share this outcome, scope ISOLATED.
+Family (item 5): FAM-43 (by rule; the bench's reports/families.md).
+Affected: DOS_ACT/TRAFFICD (Traffic Department 2192 (1994)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: TRAFFICD (plan ebdee792): C0 ebdee792-049 RUNNING, sound from 2.59 s; a2 ebdee792-051 RUNNING, sound from 2.68 s; wave reproduced, 2 of 3 (the sweep's pair first, then ef6e74bc-033, ef6e74bc-034): READ_DIFFERS match 0.94; gaps 6 over 2 | READ_SAME | READ_DIFFERS match 0.94; pieces of sound compared: 214, 213, 214. The other build: the pin PASS. 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-TRAFFICD (plan ebdee792); two more takes of each build in block A7K.
+Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan ebdee792 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-183 A7 triage, WIZBALL (Wizball (1987)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; both builds)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3, a2 3 of 3.
+Cell: NONE x REALMODE, 137 games, 1 share this outcome, scope SINGLETON.
+Family (item 5): FAM-45 on the pin, FAM-39 on 0.9.5-a2 (by rule; the bench's reports/families.md).
+Affected: DOS_ACT/WIZBALL (Wizball (1987)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: WIZBALL (plan a86ada3a): C0 a86ada3a-145 RUNNING, sound from 1.49 s; pin a86ada3a-146 RUNNING, sound from 1.51 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-037, ef6e74bc-038): READ_DIFFERS speed 0.93 | READ_DIFFERS speed 0.96 | READ_DIFFERS speed 0.80; pieces of sound compared: 95, 96, 96; a2 a86ada3a-147 RUNNING, sound from 1.29 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-035, ef6e74bc-036): READ_DIFFERS match 0.87 | READ_DIFFERS speed 0.89 | READ_DIFFERS match 0.91; speed 0.86; pieces of sound compared: 87, 95, 91. 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-WIZBALL, SWP-P133-A2-WIZBALL (plan a86ada3a); two more takes of each build in block A7K.
+Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan a86ada3a and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-184 A7 triage, DUMAST1 (Dungeon Master (1992)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; both builds)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3, a2 3 of 3.
+Cell: UNKNOWN x UNKNOWN, 23 games, 1 share this outcome, scope SINGLETON.
+Affected: DOS_THNK/DUMAST1 (Dungeon Master (1992)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: DUMAST1 (plan b3894b8a): C0 b3894b8a-046 RUNNING, sound from 1.18 s; pin b3894b8a-047 RUNNING, sound from 1.26 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-041, ef6e74bc-042): READ_DIFFERS match 0.63; speed 0.82; back 95 over 15; jumps 63 over 25 | READ_DIFFERS match 0.64; speed 0.82; gaps 3 over 2; back 82 over 15; jumps 52 over 25 | READ_DIFFERS match 0.62; back 87 over 15; jumps 55 over 25; pieces of sound compared: 1250, 1267, 1232; a2 b3894b8a-048 RUNNING, sound from 1.26 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-039, ef6e74bc-040): READ_DIFFERS match 0.83; speed 1.03; back 16 over 15 | READ_DIFFERS match 0.83 | READ_DIFFERS match 0.83; pieces of sound compared: 1661, 1655, 1640. 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-DUMAST1, SWP-P133-A2-DUMAST1 (plan b3894b8a); two more takes of each build in block A7K.
+Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan b3894b8a and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-185 A7 triage, KQ2 (King's Quest II - Romancing the Throne (1987)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; the pin only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 2 of 3.
+Cell: sierra-sci x REALMODE, 35 games, 1 share this outcome, scope SINGLETON.
+Family (item 5): FAM-45 (by rule; the bench's reports/families.md).
+Affected: DOS_THNK/KQ2 (King's Quest II - Romancing the Throne (1987)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: KQ2 (plan 5f654686): C0 5f654686-022 RUNNING, sound from 1.49 s; pin 5f654686-023 RUNNING, sound from 1.55 s; wave reproduced, 2 of 3 (the sweep's pair first, then e51ec1c1-001, e51ec1c1-002): READ_DIFFERS speed 0.96 | READ_DIFFERS speed 0.96 | READ_SAME; pieces of sound compared: 1614, 1624, 1614. The other build: 0.9.5-a2 PASS.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-KQ2 (plan 5f654686); two more takes of each build in block A7K.
+Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan 5f654686 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-186 A7 triage, MAGCAND1 (Magic Candle, The (1989)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, a2 3 of 3.
+Cell: sierra-sci x REALMODE, 35 games, 1 share this outcome, scope SINGLETON.
+Family (item 5): FAM-39 (by rule; the bench's reports/families.md).
+Affected: DOS_THNK/MAGCAND1 (Magic Candle, The (1989)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: MAGCAND1 (plan 5f654686): C0 5f654686-043 HANG, sound from 1.19 s; a2 5f654686-045 HANG, sound from 1.36 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-049, ef6e74bc-050): READ_DIFFERS match 0.88 | READ_DIFFERS match 0.73 | READ_DIFFERS match 0.73; pieces of sound compared: 23, 19, 19. The other build: the pin PASS. 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-MAGCAND1 (plan 5f654686); two more takes of each build in block A7K.
+Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan 5f654686 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-187 A7 triage, SIDALS (Sid and Al's Incredible Toons (1993)): its sound under uCDD differed from the bare card's on one take of three, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; the pin only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: FLAKY_CANDIDATE_UCDD_SFX by wave, pin 1 of 3.
+Cell: sierra-sci x REALMODE, 35 games, 1 share this outcome, scope SINGLETON.
+Affected: DOS_THNK/SIDALS (Sid and Al's Incredible Toons (1993)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: SIDALS (plan 5f654686): C0 5f654686-067 RUNNING, sound from 3.18 s; pin 5f654686-068 RUNNING, sound from 3.30 s; wave not reproduced, 1 of 3 (the sweep's pair first, then ef6e74bc-053, ef6e74bc-054): READ_DIFFERS speed 0.93 | READ_SAME | READ_SAME; pieces of sound compared: 926, 923, 926. The other build: 0.9.5-a2 PASS.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-SIDALS (plan 5f654686); two more takes of each build in block A7K.
+Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan 5f654686 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-188 A7 triage, SMRAILTD (Sid Meier's Railroad Tycoon Deluxe (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, a2 3 of 3.
+Cell: own-code x REALMODE, 147 games, 7 share this outcome, scope ISOLATED.
+Family (item 5): FAM-39 (by rule; the bench's reports/families.md).
+Affected: DOS_THNK/SMRAILTD (Sid Meier's Railroad Tycoon Deluxe (1993)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: SMRAILTD (plan 0978ab15): C0 0978ab15-034 RUNNING, sound from 5.04 s; a2 0978ab15-036 RUNNING, sound from 1.40 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-057, ef6e74bc-058): READ_DIFFERS match 0.84 | READ_DIFFERS match 0.87 | READ_DIFFERS match 0.92; pieces of sound compared: 21, 20, 22. The other build: the pin PASS. 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-SMRAILTD (plan 0978ab15); two more takes of each build in block A7K.
+Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan 0978ab15 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-189 A7 triage, SQ1 (Space Quest I - The Sarien Encounter (1986)): its sound under uCDD differed from the bare card's on one take of three, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: FLAKY_CANDIDATE_UCDD_SFX by wave, a2 1 of 3.
+Cell: sierra-sci x UNKNOWN, 12 games, 1 share this outcome, scope SINGLETON.
+Affected: DOS_THNK/SQ1 (Space Quest I - The Sarien Encounter (1986)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: SQ1 (plan 5f654686): C0 5f654686-103 RUNNING, sound from 1.99 s; a2 5f654686-105 RUNNING, sound from 2.06 s; wave not reproduced, 1 of 3 (the sweep's pair first, then e51ec1c1-003, e51ec1c1-004): READ_DIFFERS speed 1.03 | READ_SAME | READ_SAME; pieces of sound compared: 2019, 2008, 2010. The other build: the pin PASS. 0.9.5-a3: FLAKY_CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-SQ1 (plan 5f654686); two more takes of each build in block A7K.
+Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan 5f654686 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-190 A7 triage, STARCON2 (Star Control II (1992)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; both builds)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3, a2 3 of 3.
+Cell: own-code x REALMODE, 147 games, 4 share this outcome, scope ISOLATED.
+Family (item 5): FAM-43 on 0.9.5-a2 (by rule; the bench's reports/families.md).
+Affected: DOS_THNK/STARCON2 (Star Control II (1992)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: STARCON2 (plan 0978ab15): C0 0978ab15-040 RUNNING, sound from 8.11 s; pin 0978ab15-041 RUNNING, sound from 8.23 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-063, ef6e74bc-064): READ_DIFFERS match 0.83; speed 1.05; gaps 6 over 2 | READ_DIFFERS match 0.84; speed 1.03; gaps 7 over 2 | READ_DIFFERS match 0.83; gaps 6 over 2; pieces of sound compared: 1195, 1222, 1209; a2 0978ab15-042 RUNNING, sound from 8.23 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-061, ef6e74bc-062): READ_DIFFERS match 0.84; gaps 5 over 2 | READ_DIFFERS match 0.84; gaps 5 over 2 | READ_DIFFERS match 0.84; gaps 5 over 2; pieces of sound compared: 1208, 1201, 1217. 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-STARCON2, SWP-P133-A2-STARCON2 (plan 0978ab15); two more takes of each build in block A7K.
+Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan 0978ab15 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-191 A7 triage, SWORDOFA (Sword of Aragon (1989)): its sound under uCDD differed from the bare card's on one take of three, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: FLAKY_CANDIDATE_UCDD_SFX by wave, a2 1 of 3.
+Cell: own-code x REALMODE, 147 games, 1 share this outcome, scope SINGLETON.
+Affected: DOS_THNK/SWORDOFA (Sword of Aragon (1989)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: SWORDOFA (plan 0978ab15): C0 0978ab15-052 HANG, sound from 1.07 s; a2 0978ab15-054 HANG, sound from 1.11 s; wave not reproduced, 1 of 3 (the sweep's pair first, then ef6e74bc-065, ef6e74bc-066): READ_DIFFERS speed 0.93 | READ_SAME | READ_SAME; pieces of sound compared: 182, 182, 182. The other build: the pin PASS. 0.9.5-a3: FLAKY_CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-SWORDOFA (plan 0978ab15); two more takes of each build in block A7K.
+Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan 0978ab15 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-192 A7 triage, TINCM1 (Incredible Machine, The (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, a2 3 of 3.
+Cell: own-code x REALMODE, 147 games, 7 share this outcome, scope ISOLATED.
+Family (item 5): FAM-41 (by rule; the bench's reports/families.md).
+Affected: DOS_THNK/TINCM1 (Incredible Machine, The (1993)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Observed: TINCM1 (plan 0978ab15): C0 0978ab15-058 RUNNING, sound from 5.22 s; a2 0978ab15-060 RUNNING, sound from 5.37 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-067, ef6e74bc-068): READ_DIFFERS cover 0.84; gaps 6 over 2 | READ_DIFFERS gaps 3 over 2 | READ_DIFFERS cover 0.84; gaps 6 over 2; pieces of sound compared: 97, 99, 99. The other build: the pin PASS. 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-TINCM1 (plan 0978ab15); two more takes of each build in block A7K.
+Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plan 0978ab15 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
 
 ### FAM-1 A7 family: pin only, CANDIDATE_UCDD_LEVEL by level: under the control, class 2 of 3 (-8.31 to -3.92 dB) (81 games; by rule, 11 Nov 2026; open)
 
@@ -3921,12 +4248,13 @@ Their rows: CAND-53, CAND-81.
 Split test (the charter's 10.5): multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 105 of 168.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-36 A7 family: pin only, CANDIDATE_UCDD_SFX by wave: steps back and jumps (2 games; by rule, 11 Nov 2026; open)
+### FAM-36 A7 family: pin only, CANDIDATE_UCDD_SFX by wave: steps back and jumps (3 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: DESCENT, PIZZATYC.
-Their rows: CAND-104, CAND-160.
+Members: DESCENT, PIZZATYC, THESMURF.
+Their rows: CAND-104, CAND-160, CAND-180.
+Changed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): 2 games to 3. THESMURF joined on the pin (CAND-180): a pass until its sound was compared, over the limit on all three takes.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
@@ -3941,14 +4269,85 @@ Changed 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, i
 Split test (the charter's 10.5): image_type ISO: members 3 of 3, the other evaluable games of their cells 23 of 62; data_mode ISO/2048: members 3 of 3, the other evaluable games of their cells 23 of 62; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 50 of 62.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-38 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: steps back and jumps (2 games; by rule, 24 Dec 2026; open)
+### FAM-38 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: steps back and jumps (3 games; by rule, 24 Dec 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: PQ4, XCOMUF.
-Their rows: CAND-161, CAND-162.
+Members: FRONTIER, PQ4, XCOMUF.
+Their rows: CAND-36, CAND-161, CAND-162.
 Filed 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 2): PQ4's first take read a speed of exactly 0.98 as over the limit of 0.02 by a rounding error of the reader; without it the game fails on steps back alone (36, 37 and 31 over 23 on its three takes), as XCOMUF does.
-Split test (the charter's 10.5): image_type ISO: members 2 of 2, the other evaluable games of their cells 9 of 12; data_mode ISO/2048: members 2 of 2, the other evaluable games of their cells 9 of 12; multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 10 of 12.
+Changed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): 2 games to 3. FRONTIER joined on 0.9.5-a2 (CAND-36): a pass until its sound was compared, over the limit on all three takes.
+Split test (the charter's 10.5): image_type ISO: members 3 of 3, the other evaluable games of their cells 9 of 13; data_mode ISO/2048: members 3 of 3, the other evaluable games of their cells 9 of 13; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 11 of 13.
+Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+
+### FAM-39 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: match (3 games; by rule, 25 Dec 2026; open)
+
+- decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
+- searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
+Members: MAGCAND1, SMRAILTD, WIZBALL.
+Their rows: CAND-183, CAND-186, CAND-188.
+Filed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): each member was a pass until its sound was compared with its control's; read against the game's own second control, with two further takes.
+Split test (the charter's 10.5): driver_file none: members 3 of 3, the other evaluable games of their cells 123 of 147.
+Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+
+### FAM-40 A7 family: pin only, CANDIDATE_UCDD_SFX by wave: match (3 games; by rule, 25 Dec 2026; open)
+
+- decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
+- searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
+Members: FLY1984, GREATESC, ISHAR1.
+Their rows: CAND-59, CAND-174, CAND-176.
+Filed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): each member was a pass until its sound was compared with its control's; read against the game's own second control, with two further takes.
+Split test (the charter's 10.5): driver_file none: members 3 of 3, the other evaluable games of their cells 86 of 89.
+Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+
+### FAM-41 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: cover, gaps (2 games; by rule, 25 Dec 2026; open)
+
+- decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
+- searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
+Members: SIMCITY2, TINCM1.
+Their rows: CAND-94, CAND-192.
+Filed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): each member was a pass until its sound was compared with its control's; read against the game's own second control, with two further takes.
+Split test (the charter's 10.5): driver_file none: members 2 of 2, the other evaluable games of their cells 79 of 138.
+Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+
+### FAM-42 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: gaps (2 games; by rule, 25 Dec 2026; open)
+
+- decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
+- searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
+Members: DUKE3D, TNFSSE.
+Their rows: CAND-173, CAND-181.
+Filed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): each member was a pass until its sound was compared with its control's; read against the game's own second control, with two further takes.
+Split test (the charter's 10.5): driver_file none: members 2 of 2, the other evaluable games of their cells 18 of 20.
+Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+
+### FAM-43 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: gaps, match (2 games; by rule, 25 Dec 2026; open)
+
+- decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
+- searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
+Members: STARCON2, TRAFFICD.
+Their rows: CAND-182, CAND-190.
+Filed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): each member was a pass until its sound was compared with its control's; read against the game's own second control, with two further takes.
+Split test (the charter's 10.5): sound_engine own: SB + AdLib: members 2 of 2, the other evaluable games of their cells 58 of 76; driver_file none: members 2 of 2, the other evaluable games of their cells 73 of 76.
+Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+
+### FAM-44 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: speed slow, steps back and jumps (2 games; by rule, 25 Dec 2026; open)
+
+- decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
+- searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
+Members: DESCENT, PACIN-T.
+Their rows: CAND-104, CAND-179.
+Filed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): PACIN-T was a pass until its sound was compared with its control's; read against the game's own second control, with two further takes. DESCENT was a family of one before.
+Split test (the charter's 10.5): none found.
+Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+
+### FAM-45 A7 family: pin only, CANDIDATE_UCDD_SFX by wave: speed fast (2 games; by rule, 25 Dec 2026; open)
+
+- decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
+- searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
+Members: KQ2, WIZBALL.
+Their rows: CAND-183, CAND-185.
+Filed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): each member was a pass until its sound was compared with its control's; read against the game's own second control, with two further takes.
+Split test (the charter's 10.5): driver_file none: members 2 of 2, the other evaluable games of their cells 49 of 70.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
 ### CTRL-ONLY A6 sweep: games that run under uCDD and not under the control (a list, no verdict; from 5 Nov 2026)
