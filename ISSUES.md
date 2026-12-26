@@ -1640,6 +1640,7 @@ Label (item 6): FRONTIER: LACKS-FIX: dcf071c4-011 the base differs first by stat
 Read again 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): on 0.9.5-a2 FRONTIER passed on state, sound, level and time until its recordings were compared; against the game's own second control, which repeats itself, and with two further takes it is CANDIDATE_UCDD_SFX by wave (FAM-38): reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-043, ef6e74bc-044): READ_DIFFERS back 154 over 130; jumps 183 over 174 | READ_DIFFERS back 163 over 130; jumps 183 over 174 | READ_DIFFERS back 171 over 130; jumps 183 over 174; pieces of sound compared: 1494, 1443, 1455. The row holds both builds from today.
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-SSF2T (plan db8eed0f), SWP-P133-C2-FRONTIER (plan cd5dead2).
 Hypothesis: none. Evidence: emulator (plans cd5dead2, db8eed0f), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. FRONTIER on 0.9.5-a2, takes cd5dead2-045, ef6e74bc-043, ef6e74bc-044: steps back and jumps together 337, 346, 354; of them where the control repeats itself 93, 108, 106, where chance alone would give 43, 46, 53; of one 40 ms piece 4, 2, 5, the rest larger; the net shift at the window's end -0.82, -0.82, -0.30 s. The control against its own second take: 264 steps, 103 of them in its repeats. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 
 ### CAND-37 A7 triage, own-code x Phar Lap: stops under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -1744,6 +1745,7 @@ Observed: SPIREXC (plan a06419fc): C0 a06419fc-040 RUNNING, sound from 13.38 s; 
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-SPIREXC (plan a06419fc), SWP-P133-A2-SPIREXC (plan a06419fc); two more takes each in plan 531c872d (the charter's 11.3): SPIREXC.
 Hypothesis: none. Evidence: emulator (plans a06419fc), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. SPIREXC on the pin, takes 531c872d-123, 531c872d-124, a06419fc-041: steps back and jumps together 233, 238, 313; of them where the control repeats itself 159, 164, 204, where chance alone would give 45, 43, 59; of one 40 ms piece 7, 6, 11, the rest larger; the net shift at the window's end +0.00, +0.00, +0.00 s. No second control is stored. SPIREXC on 0.9.5-a2, takes 531c872d-121, 531c872d-122, a06419fc-042: steps back and jumps together 394, 396, 372; of them where the control repeats itself 228, 232, 194, where chance alone would give 79, 83, 78; of one 40 ms piece 20, 15, 21, the rest larger; the net shift at the window's end +0.00, +0.00, -0.00 s. No second control is stored. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 
 ### CAND-44 A7 triage, ST25 (Star Trek - 25th Anniversary (1992)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -2059,6 +2061,7 @@ Observed: CARMAGED (plan fce952ae): C0 fce952ae-112 RUNNING, sound from 10.13 s;
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-CARMAGED (plan fce952ae).
 Hypothesis: none. Evidence: emulator (plans fce952ae), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): the pin 21.67 and 2.63 s, the limit 10.55 s, 1 of 2: FLAKY_CANDIDATE_UCDD_HOSTLOAD, as before; its family is FAM-46.
 
 ### CAND-66 A7 triage, DARKLIGH (Darklight Conflict (1997)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -2088,6 +2091,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-EXTREMEA (plan fce952ae).
 Hypothesis: none. Evidence: emulator (plans fce952ae), dynarec off; one emulator. Hardware: UNCONFIRMED.
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): EXTREMEA (2cb24606-008): RUNNING, sound from 15.77 s; level -0.47 dB (differs); first sound +4.72 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS back 73 over 31; jumps 99 over 44; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_LEVEL by level.
+Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. EXTREMEA on 0.9.5-a2, takes d8ea93b5-011, d8ea93b5-012, fce952ae-126: steps back and jumps together 458, 189, 426; of them where the control repeats itself 91, 96, 86, where chance alone would give 36, 25, 31; of one 40 ms piece 6, 7, 5, the rest larger; the net shift at the window's end +0.06, +0.06, +0.06 s. No second control is stored. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 
 ### CAND-68 A7 triage, LBA (Little Big Adventure (1994)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -2103,6 +2107,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-LBA (plan 012e9f79), SWP-P133-A2-LBA (plan 012e9f79).
 Hypothesis: none. Evidence: emulator (plans 012e9f79), dynarec off; one emulator. Hardware: UNCONFIRMED.
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): LBA (2cb24606-002): RUNNING, sound from 3.08 s; level -5.18 dB (differs); first sound +1.23 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS gaps 18 over 2; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_LEVEL by level.
+Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. LBA on the pin, takes e28c5588-133, e28c5588-134: steps back and jumps together 24, 15; of them where the control repeats itself 2, 0, where chance alone would give 2, 1; of one 40 ms piece 0, 0, the rest larger; the net shift at the window's end -0.36, -0.39 s. No second control is stored. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 
 ### CAND-69 A7 triage, MASSDEST (Mass Destruction (1997)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -2248,7 +2253,7 @@ Hypothesis: none. Evidence: emulator (plans c87998b0), dynarec off; one emulator
 - searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
 Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_HOSTLOAD by time, a2 4 of 4; the pin FLAKY_, 1 of 2.
 Cell: digpak x DOS/4GW, 8 games, 1 share this outcome, scope SINGLETON; miles x DOS/4GW, 75 games, 1 share this outcome, scope SINGLETON.
-Family (item 5): FAM-17 (by rule; the bench's reports/families.md).
+Family (item 5): FAM-17 on 0.9.5-a2 and FAM-46 on the pin (by rule; the bench's reports/families.md).
 Affected: DOS_THNK/CAPTLSM (Capitalism (1995)).
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: CAPTLSM (plan db8eed0f): C0 db8eed0f-172 RUNNING, sound from 4.03 s; a2 db8eed0f-174 RUNNING, sound from 22.95 s, level -0.29 dB; 8439670a: reproduced (3 takes: differs, agrees, differs; 1 first in 824f772f); a2 takes 3 of 4.
@@ -2626,6 +2631,7 @@ Observed: DESCENT (plan c8b067d9): C0 c8b067d9-007 RUNNING, sound from 6.34 s; p
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-DESCENT (plan c8b067d9), SWP-P133-A2-DESCENT (plan c8b067d9); two more takes each in plan 531c872d (the charter's 11.3): DESCENT.
 Hypothesis: none. Evidence: emulator (plans c8b067d9), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. DESCENT on the pin, takes 531c872d-093, 531c872d-094, c8b067d9-008: steps back and jumps together 134, 117, 114; of them where the control repeats itself 9, 16, 14, where chance alone would give 2, 2, 1; of one 40 ms piece 2, 1, 1, the rest larger; the net shift at the window's end -0.38, -0.30, -0.28 s. No second control is stored. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 
 ### CAND-105 A7 triage, STELLAR7 (Stellar 7 (1990)): its sound is +0.87 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -2655,6 +2661,7 @@ Observed: TINCM2 (plan db8eed0f): C0 db8eed0f-046 RUNNING, sound from 17.11 s; p
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-TINCM2 (plan db8eed0f), SWP-P133-A2-TINCM2 (plan db8eed0f).
 Hypothesis: none. Evidence: emulator (plans db8eed0f), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. TINCM2 on the pin, takes e28c5588-127, e28c5588-128: steps back and jumps together 173, 174; of them where the control repeats itself 4, 4, where chance alone would give 2, 2; of one 40 ms piece 6, 6, the rest larger; the net shift at the window's end -0.00, -0.00 s. No second control is stored. TINCM2 on 0.9.5-a2, takes d8ea93b5-079, d8ea93b5-080, db8eed0f-048: steps back and jumps together 152, 138, 127; of them where the control repeats itself 5, 3, 2, where chance alone would give 2, 2, 2; of one 40 ms piece 2, 5, 5, the rest larger; the net shift at the window's end -0.17, -0.18, -0.18 s. No second control is stored. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 
 ### CAND-107 A7 triage, FREDDY (Freddy Pharkas Frontier Pharmacist (1993)): its sound is -3.92 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -3405,6 +3412,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-HEXENBEY (plan fce952ae), SWP-P133-A2-HEXENBEY (plan fce952ae).
 Hypothesis: none. Evidence: emulator (plans fce952ae), dynarec off; one emulator. Hardware: UNCONFIRMED.
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): HEXENBEY (2cb24606-009): RUNNING, sound from 16.85 s; level -5.99 dB (agrees); first sound +8.99 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS back 101 over 57; jumps 100 over 98; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_AUDIO by wave.
+Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. HEXENBEY on the pin, takes e28c5588-131, e28c5588-132: steps back and jumps together 227, 211; of them where the control repeats itself 1, 2, where chance alone would give 1, 0; of one 40 ms piece 1, 2, the rest larger; the net shift at the window's end -3.07, -2.52 s. No second control is stored. HEXENBEY on 0.9.5-a2, takes d8ea93b5-015, d8ea93b5-016, fce952ae-096: steps back and jumps together 198, 192, 200; of them where the control repeats itself 4, 2, 3, where chance alone would give 1, 0, 0; of one 40 ms piece 3, 0, 2, the rest larger; the net shift at the window's end -4.29, -4.34, -4.42 s. No second control is stored. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 
 ### CAND-158 A7 triage, THEPATRI (Patrician, The (1993)): its sound is -6.03 to -6.03 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -3451,6 +3459,7 @@ Read again 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-PIZZATYC (plan b3894b8a).
 Hypothesis: none. Evidence: emulator (plans b3894b8a), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Read again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 3: cover counted from each take's own first loud sound where the two open with the same material, the late start read by itself): on 0.9.5-a2 its cover reads 1.00 (0.79 before) and it starts 17.60 s late where its limit is 10.00: CANDIDATE_UCDD_HOSTLOAD by time, one take, where it was a PASS whose wave had never been set beside its time; its steps back and jumps are over the control's there too (38 over 20, 77 over 31). On the pin nothing moves (FAM-36); on 0.9.5-a2 its family is FAM-17.
+Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. PIZZATYC on the pin, takes e28c5588-135, e28c5588-136: steps back and jumps together 72, 79; of them where the control repeats itself 50, 47, where chance alone would give 15, 17; of one 40 ms piece 3, 8, the rest larger; the net shift at the window's end -0.00, +0.00 s. No second control is stored. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 
 ### CAND-161 A7 triage, XCOMUF (X-COM - UFO Defense (1994)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -3467,6 +3476,7 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-XCOMUF 
 Hypothesis: none. Evidence: emulator (plans c8b067d9), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Read again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 2; a speed of exactly 1.02 or 0.98 is within the limit of 0.02): its family FAM-38, with PQ4. Nothing else moves.
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): XCOMUF (2cb24606-018): RUNNING, sound from 11.25 s; level -0.04 dB (agrees); first sound +8.00 s against C0, allowed 10.00 (agrees); wave READ_DIFFERS jumps 53 over 43; on 0.9.5-a2 CANDIDATE_UCDD_SFX by wave, on a3 CANDIDATE_UCDD_SFX by wave.
+Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. XCOMUF on 0.9.5-a2, takes 531c872d-125, 531c872d-126, c8b067d9-006: steps back and jumps together 96, 86, 88; of them where the control repeats itself 45, 36, 39, where chance alone would give 30, 25, 26; of one 40 ms piece 4, 2, 5, the rest larger; the net shift at the window's end -0.00, -0.34, -0.00 s. No second control is stored. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 
 ### CAND-162 A7 triage, PQ4 (Police Quest 4 - Open Season (1993)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -3482,6 +3492,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-PQ4 (plan eecd58bf); two more takes each in plan 531c872d (the charter's 11.3): PQ4.
 Hypothesis: none. Evidence: emulator (plans eecd58bf), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Read again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 2; a speed of exactly 1.02 or 0.98 is within the limit of 0.02): its three takes fail on steps back alone (36, 37 and 31 over 23), 3 of 3; its family FAM-38, with XCOMUF. The verdict does not move.
+Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. PQ4 on 0.9.5-a2, takes 531c872d-119, 531c872d-120, eecd58bf-027: steps back and jumps together 70, 59, 70; of them where the control repeats itself 37, 36, 44, where chance alone would give 7, 5, 6; of one 40 ms piece 0, 0, 0, the rest larger; the net shift at the window's end -0.80, -0.60, +0.05 s. The control against its own second take: 16 steps, 16 of them in its repeats. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 
 ### CAND-163 A7 triage, QUARANT (Quarantine (1994)): sits still under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -3616,6 +3627,7 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-ADVTIN,
 Where it comes from: a pass on state, sound, level and time since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plan cd5dead2 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): on the pin it is a late start first: 15.46, 15.51 and 15.46 s after the control, the limit 10.79 s (a data disc, DOS/4GW, read from its own program), 3 of 3; its family there is FAM-7. Its sound differs on all three takes as before. On 0.9.5-a2 9.47 s, within 10.00 s: still a sound fault, FAM-38.
+Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. ADVTIN on the pin, takes cd5dead2-053, ef6e74bc-003, ef6e74bc-004: steps back and jumps together 139, 102, 136; of them where the control repeats itself 128, 86, 102, where chance alone would give 70, 52, 63; of one 40 ms piece 6, 2, 2, the rest larger; the net shift at the window's end -0.00, +0.01, +0.00 s. The control against its own second take: 67 steps, 62 of them in its repeats. ADVTIN on 0.9.5-a2, takes cd5dead2-054, ef6e74bc-001, ef6e74bc-002: steps back and jumps together 138, 136, 143; of them where the control repeats itself 97, 83, 87, where chance alone would give 59, 63, 60; of one 40 ms piece 2, 0, 0, the rest larger; the net shift at the window's end +0.02, +0.04, +0.07 s. The control against its own second take: 67 steps, 62 of them in its repeats. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 
 ### CAND-172 A7 triage, BARONBAL (Baron Baldric - A Grave Adventure (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; both builds)
 
@@ -3748,6 +3760,7 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-THESMUR
 Where it comes from: a pass on state, sound, level and time since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plan cd5dead2 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): on the pin it is a late start first: 11.22, 11.20 and 11.23 s after the control, the limit 10.79 s (a data disc, DOS/4GW, read from its own program), 3 of 3; its family FAM-7 (FAM-36 before). Its sound differs on all three takes as before. On 0.9.5-a2 4.26 s, within 10.00 s.
+Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. THESMURF on the pin, takes cd5dead2-083, ef6e74bc-029, ef6e74bc-030: steps back and jumps together 92, 85, 84; of them where the control repeats itself 23, 19, 17, where chance alone would give 5, 3, 4; of one 40 ms piece 4, 2, 4, the rest larger; the net shift at the window's end -0.01, -0.25, -0.03 s. The control against its own second take: 17 steps, 12 of them in its repeats. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 
 ### CAND-181 A7 triage, TNFSSE (Need for Speed, The - Special Edition (1996)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
 
@@ -4111,6 +4124,7 @@ Members: EXTREMEA, HEXENBEY, JURASSIC.
 Their rows: CAND-67, CAND-157.
 Split test (the charter's 10.5): cd_audio True: members 3 of 3, the other evaluable games of their cells 43 of 105; image_type CUE: members 3 of 3, the other evaluable games of their cells 41 of 105; data_mode MODE1/2352: members 3 of 3, the other evaluable games of their cells 33 of 105; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 79 of 105.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. JURASSIC on 0.9.5-a2, takes d8ea93b5-017, d8ea93b5-018, db8eed0f-042: steps back and jumps together 274, 297, 249; of them where the control repeats itself 237, 248, 208, where chance alone would give 152, 183, 147; of one 40 ms piece 0, 0, 0, the rest larger; the net shift at the window's end -0.22, -0.42, -0.42 s. The control against its own second take: 174 steps, 140 of them in its repeats. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 
 ### FAM-17 A7 family: a2 only, CANDIDATE_UCDD_HOSTLOAD by time: late (7 games; by rule, 11 Nov 2026; open)
 
@@ -4287,6 +4301,7 @@ Members: HIST1914, MM6.
 Their rows: none filed (each member reads as its row says).
 Split test (the charter's 10.5): driver_file none: members 2 of 2, the other evaluable games of their cells 123 of 126; cd_audio True: members 2 of 2, the other evaluable games of their cells 14 of 126.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. HIST1914 on the pin, takes d8ea93b5-065, d8ea93b5-066, fce952ae-011: steps back and jumps together 105, 102, 182; of them where the control repeats itself 76, 75, 118, where chance alone would give 37, 34, 64; of one 40 ms piece 3, 9, 11, the rest larger; the net shift at the window's end +0.07, +0.00, -0.11 s. The control against its own second take: 2 steps, 1 of them in its repeats. MM6 on the pin, takes c7cfcb37-116, d8ea93b5-071, d8ea93b5-072: steps back and jumps together 82, 70, 57; of them where the control repeats itself 52, 51, 36, where chance alone would give 8, 12, 10; of one 40 ms piece 0, 1, 0, the rest larger; the net shift at the window's end -0.14, -0.17, -0.33 s. The control against its own second take: 23 steps, 16 of them in its repeats. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 
 ### FAM-35 A7 family: pin only, CANDIDATE_UCDD_LEVEL by level: over the control, class 1 of 3 (0.08 to 2.99 dB) (2 games; by rule, 11 Nov 2026; open)
 
@@ -4399,6 +4414,16 @@ Members: KQ2, WIZBALL.
 Their rows: CAND-183, CAND-185.
 Filed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): each member was a pass until its sound was compared with its control's; read against the game's own second control, with two further takes.
 Split test (the charter's 10.5): driver_file none: members 2 of 2, the other evaluable games of their cells 49 of 70.
+Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+
+### FAM-46 A7 family: pin only, FLAKY_CANDIDATE_UCDD_HOSTLOAD by time: late (2 games; by rule, 26 Dec 2026; open)
+
+- decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
+- searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
+Members: CAPTLSM, CARMAGED.
+Their rows: CAND-65, CAND-79.
+Filed 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): CAPTLSM, a pass on the pin before, is late on one take of two (17.57 and 10.23 s, the limit 10.79 s) and joins CARMAGED (21.67 and 2.63 s, the limit 10.55 s), which stood alone.
+Split test (the charter's 10.5): extender_version 1.97: members 2 of 2, the other evaluable games of their cells 48 of 95.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
 ### CTRL-ONLY A6 sweep: games that run under uCDD and not under the control (a list, no verdict; from 5 Nov 2026)
