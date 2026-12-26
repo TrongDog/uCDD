@@ -1,6 +1,6 @@
 # Status: where the work stands
 
-Written by Claude. As of 25 December 2026. One page, updated at every
+Written by Claude. As of 26 December 2026. One page, updated at every
 stage: what is done, what each stage proved, what is in hand and what
 comes after. The evidence for every line is in the pages it links to and,
 behind them, in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md).
@@ -142,7 +142,7 @@ commit dates only, no code.
    and 21 on 0.9.5-a2 still differed against a second control take and were
    taken twice more: 31 held (27 on three takes of three, 4 on two) and
    are sound faults or, for one, a late start; 3 did not and are marked
-   flaky. Another 79 and 112 differ on one take, by their counts of gaps and
+   flaky. Another 72 and 103 differ on one take, by their counts of gaps and
    repeats; they were counted, not taken again, and keep their pass. The amount
    of sound is now counted from each recording's first sound, which moved
    ten readings of six games.
@@ -153,16 +153,20 @@ commit dates only, no code.
    extender that runs the game, one set for every build: eight games changed
    their verdict on a build, and five filed by level are late as well.
    [SWEEP.md](SWEEP.md#the-rows-that-moved-on-26-december-2026) names them.
+   Seventeen of the passes that differed on one take, 16 games, were taken
+   twice more, and every one is a sound fault now. In 9 of the 16 games the
+   pinned build's CD-only form, without the virtual sound card, is over the
+   limit by its steps too ([SWEEP.md](SWEEP.md#seventeen-passes-taken-again-and-the-cd-only-build)).
 
-   As of 26 December, on the pinned build 212 games pass and none runs with
-   sound unread; on 0.9.5-a2, 300 and 3; on 0.9.5-a3, 303 and 6. 313, 310
-   and 310 are silent in the control's first 90 seconds. Of the passes, 23 on
+   As of 26 December, on the pinned build 205 games pass and none runs with
+   sound unread; on 0.9.5-a2, 291 and 2; on 0.9.5-a3, 294 and 6. 313, 310
+   and 310 are silent in the control's first 90 seconds. Of the passes, 24 on
    the pinned build and 76 on 0.9.5-a2 were read by every measure.
 3. **The reports.** One per fault, or one per group of games where the
    whole group fails the same way, largest first. The candidate rows are
-   written in the notes (ISSUES.md, CAND-33 to CAND-194): 138 rows
+   written in the notes (ISSUES.md, CAND-33 to CAND-208): 138 rows
    for 203 faults (a game on a build), the PMODE/W games on 0.9.5-a2 one
-   row; 83 more joined rows that existed; 22 rows of 25 December; and 2 of 26 December. On 11 November every candidate
+   row; 83 more joined rows that existed; 22 rows of 25 December; and 16 of 26 December. On 11 November every candidate
    was given a family by rule (the builds, the verdict and the measure
    that differs first, the symptom); 41 families now hold two games or more,
    each a row of the register (FAM-1 to FAM-46, four of which are down to
@@ -184,12 +188,14 @@ commit dates only, no code.
    on the first emulator and runs on the second: a dispute (CAND-117). The
    expected behaviour is the control's, with no document cited; each
    quotes the author's release notes that a search finds on its symptom.
-   Of the 210 candidates on the pinned build and 119 on 0.9.5-a2, three
+   Of the 217 candidates on the pinned build and 129 on 0.9.5-a2 (4 and 7 of
+   them flaky), three
    rest on one take by the count, all late starts (Pizza Tycoon on 0.9.5-a2,
    where the two further takes made for its sound start as late; Spirou on
    the pinned build; Wake of the Ravager on 0.9.5-a2), 25 and 14 have a
    take on the second emulator, and the pinned build's CD-only form (C1) was
-   taken for 48 and 18 of them, read for 29 and 14.
+   taken for 48 and 18 of them, read for 29 and 14, and since then twice
+   for each of the 16 games of 26 December.
 4. **The label on the fork-only faults.** A fault the pinned build has and
    the author's release does not is one of two things: a fix the author
    made after the fork's base (0.9.3b; his line is 53 commits past it at
@@ -198,18 +204,19 @@ commit dates only, no code.
    measurement where a run on the base is cheap. The base is built (twice,
    the same), its settings file proven byte for byte against its own
    setup program's save. One take of it on each game where the two
-   builds differ: of the 107 that differ on the pinned build only, all
-   taken by 3 December, 77 read as the pinned build on 0.9.3b (a fix the
+   builds differed by 3 December (none was taken for the faults filed since):
+   of the
+   107 that differed on the pinned build only, 77 read as the pinned build on 0.9.3b (a fix the
    author made since), none as 0.9.5-a2, 30 neither; each family's line
-   counts its members' readings; of the 11 that differ on 0.9.5-a2 only, 7 read as
+   counts its members' readings; of the 11 that differed on 0.9.5-a2 only, 7 read as
    the pinned build (the author's line changed since 0.9.3b), 1 as
    0.9.5-a2, 3 neither. Of three conformance cases, ten runs each: CAND-6
    is the fork's own, CAND-22 a fix the fork lacks, CAND-19 unknown.
 5. **The kit for the real PC**: the conformance cases a real card must
    judge, and a short list of games, one passing and one failing from each
-   group, ranked by how many games the group holds. Built and tried in the
-   emulator, and put on the kit server on 11 November; the PC has not
-   fetched it yet.
+   group, ranked by how many games the group holds. Built again on 26
+   December, tried in the emulator and put on the kit server in place of the
+   one of 11 November; the PC has not fetched it yet.
 
 ## After that
 

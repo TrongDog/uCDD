@@ -137,14 +137,14 @@ only as much as this:
 
 | Of the games that pass | The pinned build | 0.9.5-a2 |
 |---|---|---|
-| All | 212 | 300 |
-| **State and sound**, with level and time both read | 39 | 118 |
-| with level or time read | 25 | 35 |
-| with neither read | 148 | 147 |
-| **The shape of the sound**: the same as the control's | 128 | 182 |
-| differs on one take, not taken again | 79 | 112 |
-| not read | 5 | 6 |
-| **Every measure** read, and none differs | 23 | 76 |
+| All | 205 | 291 |
+| **State and sound**, with level and time both read | 39 | 114 |
+| with level or time read | 25 | 36 |
+| with neither read | 141 | 141 |
+| **The shape of the sound**: the same as the control's | 129 | 183 |
+| differs on one take, not taken again | 72 | 103 |
+| not read | 4 | 5 |
+| **Every measure** read, and none differs | 24 | 76 |
 | **State and sound alone**, nothing else read | 4 | 3 |
 
 "The shape of the sound" is the comparison piece by piece described
@@ -152,31 +152,33 @@ above. It has been made for every pass on these two builds whose recordings
 hold sound. Where the sound differed, or a count was over what is allowed
 without knowing the control's own, the control was taken a second time and
 the pass read against it. "Not read" are eight passes whose control does not
-repeat itself, the two of Mortal Kombat II, whose second control could not
-be recorded, and one with no sound in the window.
+repeat itself, and one with no sound in the window.
 
-**"Differs on one take"** are passes over the limit on one recording: 79 on
-the pinned build and 112 on 0.9.5-a2, 129 games in all. Every one is
+**"Differs on one take"** are passes over the limit on one recording: 72 on
+the pinned build and 103 on 0.9.5-a2, 122 games in all. Every one is
 over it by its count of gaps, steps back or jumps; in each the pieces, the
 length and the speed agree with the control's. They were counted and not
-taken again, and they keep their pass. Of the passes, by sound engine:
+taken again, and they keep their pass. Seventeen others like them were taken
+again on 26 December, and none kept it
+([below](#seventeen-passes-taken-again-and-the-cd-only-build)). Of the
+passes, by sound engine:
 
 | Sound engine | The pinned build | 0.9.5-a2 |
 |---|---|---|
-| The game's own code | 28 of 62 | 36 of 76 |
-| None named | 16 of 48 | 21 of 50 |
-| Sierra's SCI | 11 of 25 | 17 of 35 |
-| Miles | 4 of 22 | 9 of 49 |
-| Creative's drivers | 7 of 11 | 6 of 12 |
-| Other engines | 6 of 18 | 6 of 21 |
-| HMI SOS | 0 of 9 | 9 of 34 |
-| Not known | 5 of 14 | 3 of 15 |
-| DigPak and MidPak | 3 of 11 | 4 of 13 |
-| DMX | 0 of 0 | 2 of 5 |
+| The game's own code | 27 of 61 | 35 of 76 |
+| None named | 15 of 47 | 20 of 49 |
+| Sierra's SCI | 10 of 23 | 16 of 33 |
+| Miles | 3 of 16 | 7 of 37 |
+| Creative's drivers | 6 of 10 | 5 of 11 |
+| Other engines | 5 of 16 | 6 of 19 |
+| HMI SOS | 0 of 9 | 8 of 32 |
+| Not known | 4 of 13 | 2 of 14 |
+| DigPak and MidPak | 2 of 8 | 3 of 11 |
+| DMX | 0 of 0 | 1 of 3 |
 | Apogee's | 0 of 2 | 0 of 5 |
-| LucasArts' | 0 of 0 | 0 of 2 |
+| LucasArts' | 0 of 0 | 0 of 1 |
 
-0.9.5-a3 is left out: 303 games pass there, most of them by 0.9.5-a2's
+0.9.5-a3 is left out: 294 games pass there, most of them by 0.9.5-a2's
 reading, and they were not compared for this.
 
 ### What "the same" says, and what it does not
@@ -291,11 +293,66 @@ first sound:
 | From a pass to a late start | `SPIROU` | `RAVAGER` | `WC4POF`, `RAVAGER` |
 | From a pass to flaky (late on one take of two) | `CAPTLSM` | - | - |
 | From flaky by level to a late start | - | `BUBBBRI` | - |
-| From a late start to "runs with sound" | - | `CHASMTHE` | - |
+| From a late start to a pass (its sound, compared the same day, is the control's) | - | `CHASMTHE` | - |
 | Filed by level as before, now late as well | `FADETOBL`, `PRIMALRA`, `PRIV2SE`, `TERMVEL`, `WC4POF` | - | - |
 
 `SPIROU` and `RAVAGER` rest on one take each. `RAVAGER` on 0.9.5-a3 is
 0.9.5-a2's reading carried over. The register's rows give each game's seconds.
+
+### Seventeen passes taken again, and the CD-only build
+
+Later that day 17 of the passes that differ on one take were taken twice
+more. They were not drawn at random: for nearly every sound engine on each
+build, the pass with the most steps left over its control's own once the steps
+that fall on repeating music are taken off, or the game that the hardware kit
+asks about (`LETHALWE`, `PQ3`, `AMBSORI` and `LEMM2`). All 17 are over the limit again, 15
+on three takes of three, `DOOM` and `LETHALWE` on two, and all are sound faults
+now. Sixteen are over it by steps back and jumps, `LEATHERG` by gaps too, and
+`TREASSAV` by gaps alone (5 on each take, where 2 are allowed). Of all the pairs
+taken again since November, those first over the limit by steps alone or by
+steps and gaps held every time, 32 of 32; those over it by gaps alone, 19 of
+21. How many of the passes still counted on one take would hold is not known.
+
+Each of the 16 games was also run twice under the CD-only build: the pinned
+build's source without the virtual sound card and without the DPMI host, so the
+game plays on the card itself. Steps back and jumps together, on each take:
+
+| Game | Under the driver | Build | CD-only build | The control against itself |
+|---|---|---|---|---|
+| `EPIC` | 350, 314, 484 | pinned | 480, 494 | 48 |
+| `EPIC` | 439, 477, 423 | 0.9.5-a2 | 480, 494 | 48 |
+| `GHOSTBU2` | 173, 184, 176 | 0.9.5-a2 | 192, 177 | 24 |
+| `IRONASSA` | 719, 165, 697 | 0.9.5-a2 | 801, 794 | 59 |
+| `LEATHERG` | 75, 86, 105 | 0.9.5-a2 | 50, 69 | 0 |
+| `LEMM2` | 111, 107, 114 | 0.9.5-a2 | 48, 103 | 0 |
+| `LETHALWE` | 331, 18, 109 | pinned | 297, 288 | 0 |
+| `PPERSIA2` | 264, 254, 288 | pinned | 84, 84 | 38 |
+| `PQ3` | 297, 309, 301 | pinned | 267, 226 | 20 |
+| `VINYLGOD` | 440, 354, 315 | 0.9.5-a2 | 344, 344 | 0 |
+| `AMBSORI` | 168, 181, 57 | 0.9.5-a2 | 2, 5 | 2 |
+| `DOOM` | 42, 31, 36 | 0.9.5-a2 | 20, 6 | 0 |
+| `DRAGONLO` | 339, 374, 351 | pinned | 76, 53 | 66 |
+| `MASTORI` | 424, 394, 393 | pinned | 90, 85 | 67 |
+| `SQ6` | 194, 199, 186 | 0.9.5-a2 | 51, 42 | 16 |
+| `THESMURF` | 235, 241, 236 | 0.9.5-a2 | 27, 16 | 17 |
+| `TREASSAV` (gaps) | 59, 51, 64 | pinned | 26, 28 | 26 |
+
+In nine games (`EPIC` to `VINYLGOD`) both CD-only takes are over the limit by
+their steps; `PPERSIA2` only just, with a third of the pinned build's. In the
+other seven both are within it; for `DOOM` that settles little, its first take
+being close to those of 0.9.5-a2. Neither `LEATHERG`'s gaps nor `TREASSAV`'s are
+there on the CD-only build.
+
+What this shows is about the pinned build's source, since 0.9.5-a2 has no
+CD-only build of its own. For `EPIC`, `LETHALWE`, `PQ3` and in part `PPERSIA2`,
+which fail on the pinned build, the steps do not need the virtual sound card.
+For `DRAGONLO`, `MASTORI` and `TREASSAV`, which fail there too, the fault is
+gone without the card and the host, and which of the two makes it is not
+separated. For the games that fail on 0.9.5-a2 alone it does not say where
+that build's steps come from. `GHOSTBU2` and `LEMM2` pass on the full pinned
+build, on one take each, and step on its CD-only form: taking the virtual
+sound card out can bring steps too. What a listener would hear of any of it
+is not known.
 
 ## Two groups that fail whole under a2
 
