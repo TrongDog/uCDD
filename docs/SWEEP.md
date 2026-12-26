@@ -29,10 +29,10 @@ rest.
 
 The library: 838 games, 368 of them on a disc image (196 plain ISO, 145
 CUE with one BIN, 26 multi-disc lists, 1 unread), 152 with CD-audio
-tracks. Four games were left out by ruling, each because it cannot start
-on this DOS at all (three launchers call LOADFIX, which the PC's DOS does
-not carry; one game fails with DOS's own "Packed file is corrupt" on every
-build). The sweep ran from 2 to 7 November in seventeen batches, one
+tracks. Four games were left out, because they cannot start on this DOS at
+all. `HEROMM`, `MM2` and `WCACAD` are started through LOADFIX, a DOS program
+that the PC's DOS does not carry. `THEXDER` stops at DOS's own message
+"Packed file is corrupt", without the driver as with the pinned build. The sweep ran from 2 to 7 November in seventeen batches, one
 recording at a time, and was closed on 9 November after its candidates'
 re-runs were judged.
 
@@ -131,27 +131,27 @@ a2. The ones that did not hold are kept with their counts, not dropped.
 
 ## What was read of the passes
 
-As of 25 December 2026. A game passes when no measure that was read
+As of 26 December 2026. A game passes when no measure that was read
 differs. Not every measure could be read for every pass, so a pass says
 only as much as this:
 
 | Of the games that pass | The pinned build | 0.9.5-a2 |
 |---|---|---|
-| All | 214 | 301 |
-| **State and sound**, with level and time both read | 40 | 118 |
-| with level or time read | 26 | 36 |
+| All | 212 | 300 |
+| **State and sound**, with level and time both read | 39 | 118 |
+| with level or time read | 25 | 35 |
 | with neither read | 148 | 147 |
-| **The shape of the sound**: the same as the control's | 129 | 183 |
+| **The shape of the sound**: the same as the control's | 128 | 182 |
 | differs on one take, not taken again | 79 | 112 |
-| not read | 6 | 6 |
-| **Every measure** read, and none differs | 24 | 76 |
+| not read | 5 | 6 |
+| **Every measure** read, and none differs | 23 | 76 |
 | **State and sound alone**, nothing else read | 4 | 3 |
 
 "The shape of the sound" is the comparison piece by piece described
 above. It has been made for every pass on these two builds whose recordings
 hold sound. Where the sound differed, or a count was over what is allowed
 without knowing the control's own, the control was taken a second time and
-the pass read against it. "Not read" are nine passes whose control does not
+the pass read against it. "Not read" are eight passes whose control does not
 repeat itself, the two of Mortal Kombat II, whose second control could not
 be recorded, and one with no sound in the window.
 
@@ -166,17 +166,17 @@ taken again, and they keep their pass. Of the passes, by sound engine:
 | The game's own code | 28 of 62 | 36 of 76 |
 | None named | 16 of 48 | 21 of 50 |
 | Sierra's SCI | 11 of 25 | 17 of 35 |
-| Miles | 4 of 23 | 9 of 50 |
+| Miles | 4 of 22 | 9 of 49 |
 | Creative's drivers | 7 of 11 | 6 of 12 |
 | Other engines | 6 of 18 | 6 of 21 |
-| HMI SOS | 0 of 10 | 9 of 34 |
+| HMI SOS | 0 of 9 | 9 of 34 |
 | Not known | 5 of 14 | 3 of 15 |
 | DigPak and MidPak | 3 of 11 | 4 of 13 |
 | DMX | 0 of 0 | 2 of 5 |
 | Apogee's | 0 of 2 | 0 of 5 |
 | LucasArts' | 0 of 0 | 0 of 2 |
 
-0.9.5-a3 is left out: 305 games pass there, most of them by 0.9.5-a2's
+0.9.5-a3 is left out: 303 games pass there, most of them by 0.9.5-a2's
 reading, and they were not compared for this.
 
 ### What "the same" says, and what it does not
@@ -234,12 +234,16 @@ mode; the program its starter runs holds Borland's extender.
 | Origin's own | 0.9.5-a2 | 1 | 15.1 s | - | 15.1 s, `WC4POF` |
 | Origin's own | 0.9.5-a3 | 1 | 14.9 s | - | 14.9 s, `WC4POF` |
 
-Five seconds or more, in seconds; a star marks the ones the sorting files
-as a late start:
+Five seconds or more, in seconds. A star marks the ones the sorting files as
+a late start, a plus the ones it files under another fault that differs
+first and that are late as well. `FADETOBL`, late on the pinned build and
+filed by its level, and `RAVAGER` and `CAPTLSM`, below, are not all here:
+their sound does not open as the control's does, or stays under five
+seconds.
 
-- **The pinned build, 37 games:** `MEGAMANX` 65.9*, `CHASMTHE` 61.8*, `SCRMRAL` 32.1, `FIROKLAW` 24.4*, `SCREAMR2` 23.3*, `CARMAGED` 21.7*, `TERMVEL` 18.6, `PRIV2SE` 16.4, `ALIENTRI` 16.2*, `PRIMALRA` 15.9, `ADVTIN` 15.4, `SYNDWARS` 14.6*, `SCREAMER` 14.0*, `SWIV3D` 13.2*, `WC4POF` 12.8, `REDRAM` 11.9*, `SPIROU` 11.4, `THESMURF` 11.2, `EXTREMEA` 10.9, `FRANKOTH` 10.7, `TINTININ` 10.2, `WALTDISN` 10.0, `ESDAGGER` 9.2, `COMCONRA` 9.0, `RARKANI3` 8.9, `LSL7DOS` 8.8, `WACKYWHE` 8.7, `LEGENDS` 7.7, `BUBBBRI` 7.2, `LUCKYLUK` 6.8, `MASSDEST` 6.7, `DARKLIGH` 6.3, `PIZZATYC` 5.6, `NOVASTOR` 5.4, `BCRACERS` 5.3, `HEXENBEY` 5.1, `SHADOWWA` 5.1.
-- **0.9.5-a2, 23 games:** `COMCONRA` 23.6*, `SCREAMR2` 19.2*, `CAPTLSM` 18.9*, `PIZZATYC` 17.6*, `WC4POF` 15.1*, `SHADOWWA` 12.8*, `BUBBBRI` 12.5, `RARKANI3` 12.1*, `SCREAMER` 12.0*, `ALIENTRI` 10.2*, `ADVTIN` 9.5, `CHASMTHE` 9.2*, `FRONTIER` 9.1, `BCRACERS` 8.6, `XCOMUF` 8.0, `LEGENDS` 7.7, `TYRIAN` 7.0, `LSL7DOS` 6.6, `WACKYWHE` 6.1, `AMOK` 6.1, `ESDAGGER` 5.8, `XCOMTE` 5.6, `PROJECTP` 5.5.
-- **0.9.5-a3, 9 games:** `COMCONRA` 23.6, `SCREAMR2` 18.8, `WC4POF` 14.9, `SHADOWWA` 12.8*, `BUBBBRI` 12.5*, `RARKANI3` 12.0, `ALIENTRI` 10.3, `BCRACERS` 8.6, `XCOMUF` 8.0.
+- **The pinned build, 37 games:** `MEGAMANX` 65.9*, `CHASMTHE` 61.8*, `SCRMRAL` 32.1, `FIROKLAW` 24.4*, `SCREAMR2` 23.3*, `CARMAGED` 21.7*, `TERMVEL` 18.6+, `PRIV2SE` 16.4+, `ALIENTRI` 16.2*, `PRIMALRA` 15.9+, `ADVTIN` 15.4*, `SYNDWARS` 14.6*, `SCREAMER` 14.0*, `SWIV3D` 13.2*, `WC4POF` 12.8+, `REDRAM` 11.9*, `SPIROU` 11.4*, `THESMURF` 11.2*, `EXTREMEA` 10.9+, `FRANKOTH` 10.7, `TINTININ` 10.2, `WALTDISN` 10.0, `ESDAGGER` 9.2, `COMCONRA` 9.0, `RARKANI3` 8.9, `LSL7DOS` 8.8, `WACKYWHE` 8.7, `LEGENDS` 7.7, `BUBBBRI` 7.2, `LUCKYLUK` 6.8, `MASSDEST` 6.7, `DARKLIGH` 6.3, `PIZZATYC` 5.6, `NOVASTOR` 5.4, `BCRACERS` 5.3, `HEXENBEY` 5.1, `SHADOWWA` 5.1.
+- **0.9.5-a2, 23 games:** `COMCONRA` 23.6*, `SCREAMR2` 19.2*, `CAPTLSM` 18.9*, `PIZZATYC` 17.6*, `WC4POF` 15.1*, `SHADOWWA` 12.8*, `BUBBBRI` 12.5*, `RARKANI3` 12.1*, `SCREAMER` 12.0*, `ALIENTRI` 10.2*, `ADVTIN` 9.5, `CHASMTHE` 9.2, `FRONTIER` 9.1, `BCRACERS` 8.6, `XCOMUF` 8.0, `LEGENDS` 7.7, `TYRIAN` 7.0, `LSL7DOS` 6.6, `WACKYWHE` 6.1, `AMOK` 6.1, `ESDAGGER` 5.8, `XCOMTE` 5.6, `PROJECTP` 5.5.
+- **0.9.5-a3, 9 games:** `COMCONRA` 23.6+, `SCREAMR2` 18.8, `WC4POF` 14.9*, `SHADOWWA` 12.8*, `BUBBBRI` 12.5*, `RARKANI3` 12.0+, `ALIENTRI` 10.3+, `BCRACERS` 8.6, `XCOMUF` 8.0.
 
 The builds were not all read on the same games, so the middle values do not
 compare one build with another. 0.9.5-a3 above all was run on a chosen few.
@@ -264,6 +268,34 @@ differed, of the 48 first found, was taken twice more.
 On 0.9.5-a3 the last two lines are 0.9.5-a2's readings carried over; those
 games have no take of their own there. What a listener would hear of any of
 these differences is not known.
+
+## The rows that moved on 26 December 2026
+
+A late start has an allowance, which depends on the DOS extender: a
+protected-mode program starts later under the driver. Until 25 December some
+games were held to the allowance of the program their launcher starts, or of
+their disc's kind, instead of the extender of the program that runs the game.
+Now one set of allowances serves every build, in seconds after the control's
+first sound:
+
+| Allowance | The pinned build | 0.9.5-a2 and 0.9.5-a3 |
+|---|---|---|
+| Disc with CD audio, protected mode | 10.55 | 9.91 |
+| Disc with CD audio, real mode | 5.67 | 3.77 |
+| Any other game, protected mode | 10.79 | 10.00 |
+| Any other game, real mode | 3.40 | 3.20 |
+
+| Moved | The pinned build | 0.9.5-a2 | 0.9.5-a3 |
+|---|---|---|---|
+| From a sound fault to a late start (the sound fault stands beside it) | `ADVTIN`, `THESMURF` | - | - |
+| From a pass to a late start | `SPIROU` | `RAVAGER` | `WC4POF`, `RAVAGER` |
+| From a pass to flaky (late on one take of two) | `CAPTLSM` | - | - |
+| From flaky by level to a late start | - | `BUBBBRI` | - |
+| From a late start to "runs with sound" | - | `CHASMTHE` | - |
+| Filed by level as before, now late as well | `FADETOBL`, `PRIMALRA`, `PRIV2SE`, `TERMVEL`, `WC4POF` | - | - |
+
+`SPIROU` and `RAVAGER` rest on one take each. `RAVAGER` on 0.9.5-a3 is
+0.9.5-a2's reading carried over. The register's rows give each game's seconds.
 
 ## Two groups that fail whole under a2
 

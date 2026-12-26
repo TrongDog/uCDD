@@ -149,24 +149,29 @@ commit dates only, no code.
    [SWEEP.md](SWEEP.md#what-was-read-of-the-passes) splits the passes by
    what was read of them and names every row that moved.
 
-   As of 25 December, on the pinned build 214 games pass and none runs with
-   sound unread; on 0.9.5-a2, 301 and 2; on 0.9.5-a3, 305 and 6. 313, 310
-   and 310 are silent in the control's first 90 seconds. Of the passes, 24 on
+   On 26 December a late start came to be judged on the allowance of the
+   extender that runs the game, one set for every build: eight games changed
+   their verdict on a build, and five filed by level are late as well.
+   [SWEEP.md](SWEEP.md#the-rows-that-moved-on-26-december-2026) names them.
+
+   As of 26 December, on the pinned build 212 games pass and none runs with
+   sound unread; on 0.9.5-a2, 300 and 3; on 0.9.5-a3, 303 and 6. 313, 310
+   and 310 are silent in the control's first 90 seconds. Of the passes, 23 on
    the pinned build and 76 on 0.9.5-a2 were read by every measure.
 3. **The reports.** One per fault, or one per group of games where the
    whole group fails the same way, largest first. The candidate rows are
-   written in the notes (ISSUES.md, CAND-33 to CAND-192): 138 rows
+   written in the notes (ISSUES.md, CAND-33 to CAND-194): 138 rows
    for 203 faults (a game on a build), the PMODE/W games on 0.9.5-a2 one
-   row; 83 more joined rows that existed; and 22 rows of 25 December. On 11 November every candidate
+   row; 83 more joined rows that existed; 22 rows of 25 December; and 2 of 26 December. On 11 November every candidate
    was given a family by rule (the builds, the verdict and the measure
-   that differs first, the symptom); 40 families now hold two games or more,
-   each a row of the register (FAM-1 to FAM-45, four of which are down to
+   that differs first, the symptom); 41 families now hold two games or more,
+   each a row of the register (FAM-1 to FAM-46, four of which are down to
    one game and one to none) that its members' rows
    point to; [KNOWN-ISSUES.md](KNOWN-ISSUES.md) lists them. The reports
-   are written, met in part: one per family and one per cell row, 43 in
+   are written, met in part: one per family and one per cell row, 44 in
    all, largest first. They are the tables set out in the reports'
    template, and they say so. In each, the trace and the hypothesis are
-   empty (the driver is frozen); the evidence is one emulator in 41 and
+   empty (the driver is frozen); the evidence is one emulator in 42 and
    two in 2. One game of most reports was run on the second emulator, with
    its control, and is judged there only where that emulator could have
    shown the opposite: two reports show the same fault on both (FAM-3,
@@ -179,9 +184,10 @@ commit dates only, no code.
    on the first emulator and runs on the second: a dispute (CAND-117). The
    expected behaviour is the control's, with no document cited; each
    quotes the author's release notes that a search finds on its symptom.
-   Of the 208 candidates on the pinned build and 119 on 0.9.5-a2, one
-   rests on one take by the count (Pizza Tycoon on 0.9.5-a2, a late start;
-   the two further takes made for its sound start as late), 25 and 14 have a
+   Of the 210 candidates on the pinned build and 119 on 0.9.5-a2, three
+   rest on one take by the count, all late starts (Pizza Tycoon on 0.9.5-a2,
+   where the two further takes made for its sound start as late; Spirou on
+   the pinned build; Wake of the Ravager on 0.9.5-a2), 25 and 14 have a
    take on the second emulator, and the pinned build's CD-only form (C1) was
    taken for 48 and 18 of them, read for 29 and 14.
 4. **The label on the fork-only faults.** A fault the pinned build has and

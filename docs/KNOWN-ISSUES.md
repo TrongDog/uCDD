@@ -106,32 +106,30 @@ listed so that nobody is surprised by them.
 
 ## Filed by the sorting, 10 November 2026, and grouped into families
 
-The sorting gave every game one verdict per build and filed a row for each candidate that had none: **CAND-33 to CAND-170**, 138 rows, and CAND-171 to CAND-192 on 25 December, in the register ([ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md)), each with its builds, its takes and its control. On 11 November every candidate was given a family by rule: the builds it shows on, its verdict and the measure that differs first, and its symptom (a level's sign and size class; which limits of the matched sound failed; a stop's state and last message). One line per family of two games or more; a candidate in no such family stands as its own row. The rule, the size classes and the split test are on the bench's families page; each family is a row of the register (FAM-n), and each member's row points to it.
+The sorting gave every game one verdict per build and filed a row for each candidate that had none: **CAND-33 to CAND-170**, 138 rows, CAND-171 to CAND-192 on 25 December and CAND-193 to CAND-194 on 26 December, in the register ([ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md)), each with its builds, its takes and its control. On 11 November every candidate was given a family by rule: the builds it shows on, its verdict and the measure that differs first, and its symptom (a level's sign and size class; which limits of the matched sound failed; a stop's state and last message). One line per family of two games or more; a candidate in no such family stands as its own row. The rule, the size classes and the split test are on the bench's families page; each family is a row of the register (FAM-n), and each member's row points to it.
 
 | Family | Games | Fault | Builds | Rows |
 |---|---|---|---|---|
 | FAM-1 | 81 | LEVEL level, under the control, class 2 of 3 (-8.31 to -3.92 dB) | pin only | CAND-32, CAND-34, CAND-45, CAND-48, CAND-50, CAND-64, CAND-87, CAND-88, CAND-90, CAND-91, CAND-92, CAND-103, CAND-107, CAND-125, CAND-141, CAND-154, CAND-155, CAND-156, CAND-159 |
 | FAM-2 | 21 | LEVEL level, under the control, class 3 of 3 (-3.71 to -0.57 dB) | pin only | CAND-34, CAND-46, CAND-47, CAND-49, CAND-52, CAND-54, CAND-55, CAND-57, CAND-89, CAND-93, CAND-94, CAND-108, CAND-113, CAND-115, CAND-134, CAND-149, CAND-150, CAND-151, CAND-167, CAND-168 |
 | FAM-3 | 12 | HOST state, EXITED; last message: C:\> | a2 only | CAND-33, CAND-35, CAND-37, CAND-40, CAND-41, CAND-164 |
+| FAM-7 | 10 | HOSTLOAD time, late | pin only | CAND-23, CAND-78, CAND-171, CAND-180, CAND-193 |
+| FAM-17 | 7 | HOSTLOAD time, late | a2 only | CAND-24, CAND-79, CAND-90, CAND-101, CAND-160, CAND-194 |
 | FAM-4 | 6 | LEVEL level, under the control, class 3 of 3 (-3.71 to -0.57 dB) | a2 only | CAND-45, CAND-83, CAND-84, CAND-120, CAND-125, CAND-155 |
 | FAM-5 | 6 | AUDIO wave, gaps | both | CAND-38, CAND-39, CAND-66, CAND-72 |
 | FAM-6 | 6 | HOST state, HANG; last message: none read | pin only | CAND-31, CAND-33, CAND-35, CAND-124, CAND-131 |
-| FAM-7 | 6 | HOSTLOAD time, late | pin only | CAND-23, CAND-78 |
 | FAM-8 | 5 | AUDIO wave, gaps | a2 only | CAND-68, CAND-70, CAND-152, CAND-165 |
 | FAM-9 | 5 | AUDIO wave, gaps | pin only | CAND-140, CAND-147 |
 | FAM-10 | 5 | SFX sound, silent where the control sounds | pin only | CAND-62, CAND-110, CAND-116, CAND-142, CAND-143 |
 | FAM-12 | 5 | HOST state, HANG; last message: none read | both | CAND-76, CAND-77, CAND-133, CAND-153, CAND-163 |
-| FAM-17 | 5 | HOSTLOAD time, late | a2 only | CAND-24, CAND-79, CAND-101, CAND-160 |
 | FAM-11 | 4 | LEVEL level, over the control, class 2 of 3 (4.70 to 9.16 dB) | a2 only | CAND-49, CAND-56, CAND-144, CAND-151 |
 | FAM-13 | 4 | LEVEL level, under the control, class 2 of 3 (-8.31 to -3.92 dB) | both | CAND-51, CAND-80, CAND-85, CAND-158 |
+| FAM-38 | 4 | SFX wave, steps back and jumps | a2 only | CAND-36, CAND-161, CAND-162, CAND-171 |
 | FAM-14 | 3 | SFX state, HANG; last message: none read | pin only | CAND-60, CAND-111, CAND-121 |
 | FAM-16 | 3 | AUDIO wave, steps back and jumps | a2 only | CAND-67, CAND-157 |
 | FAM-18 | 3 | LEVEL level, over the control, class 3 of 3 (11.85 to 13.87 dB) | a2 only | CAND-53, CAND-54, CAND-55 |
 | FAM-21 | 3 | LEVEL level, over the control, class 1 of 3 (0.08 to 2.99 dB) | a2 only | CAND-105, CAND-113, CAND-119 |
-| FAM-28 | 3 | HOSTLOAD time, late | both | CAND-23, CAND-24, CAND-97 |
-| FAM-36 | 3 | SFX wave, steps back and jumps | pin only | CAND-104, CAND-160, CAND-180 |
 | FAM-37 | 3 | HOST state, EXITED; last message: C:\> | both | CAND-25, CAND-26, CAND-109 |
-| FAM-38 | 3 | SFX wave, steps back and jumps | a2 only | CAND-36, CAND-161, CAND-162 |
 | FAM-39 | 3 | SFX wave, match | a2 only | CAND-183, CAND-186, CAND-188 |
 | FAM-40 | 3 | SFX wave, match | pin only | CAND-59, CAND-174, CAND-176 |
 | FAM-15 | 2 | AUDIO wave, cover | a2 only | CAND-100, CAND-129 |
@@ -139,17 +137,20 @@ The sorting gave every game one verdict per build and filed a row for each candi
 | FAM-23 | 2 | FLAKY_AUDIO wave, gaps | a2 only | CAND-42 |
 | FAM-24 | 2 | FLAKY_HOSTLOAD time, late | a2 only | CAND-24, CAND-122 |
 | FAM-27 | 2 | AUDIO wave, steps back and jumps | both | CAND-43, CAND-106 |
+| FAM-28 | 2 | HOSTLOAD time, late | both | CAND-23, CAND-24, CAND-97 |
 | FAM-29 | 2 | LEVEL level, under the control, class 3 of 3 (-3.71 to -0.57 dB) | both | CAND-86, CAND-136 |
 | FAM-30 | 2 | AUDIO sound, silent where the control sounds | pin only | CAND-99, CAND-128 |
 | FAM-32 | 2 | AUDIO wave, gaps, steps back and jumps | pin only | CAND-68, CAND-157 |
 | FAM-33 | 2 | AUDIO wave, speed slow | pin only | CAND-73, CAND-139 |
 | FAM-34 | 2 | AUDIO wave, steps back and jumps | pin only | - |
 | FAM-35 | 2 | LEVEL level, over the control, class 1 of 3 (0.08 to 2.99 dB) | pin only | CAND-53, CAND-81 |
+| FAM-36 | 2 | SFX wave, steps back and jumps | pin only | CAND-104, CAND-160 |
 | FAM-41 | 2 | SFX wave, cover, gaps | a2 only | CAND-94, CAND-192 |
 | FAM-42 | 2 | SFX wave, gaps | a2 only | CAND-173, CAND-181 |
 | FAM-43 | 2 | SFX wave, gaps, match | a2 only | CAND-182, CAND-190 |
 | FAM-44 | 2 | SFX wave, speed slow, steps back and jumps | a2 only | CAND-104, CAND-179 |
 | FAM-45 | 2 | SFX wave, speed fast | pin only | CAND-183, CAND-185 |
+| FAM-46 | 2 | FLAKY_HOSTLOAD time, late | pin only | CAND-65, CAND-79 |
 
 FAM-19, FAM-20, FAM-25, FAM-26 and FAM-31 are not in the table: on 22 December the DOS
 extenders of 14 games were corrected and some stored screens read again,
@@ -168,7 +169,9 @@ the late starts, FAM-17 and FAM-28. On 25 December the games that had
 passed without their sound being compared were read against second control
 takes: 23 of them (30 counted per build) are now sound faults. They fill
 FAM-39 to FAM-45, add one game each to FAM-36 and FAM-38, or stand alone.
-Three more are marked flaky. [SWEEP.md](SWEEP.md#the-rows-that-moved-on-24-and-25-december-2026)
+Three more are marked flaky. On 26 December every late start came to be
+judged on the allowance of the extender that runs the game: FAM-7, FAM-17 and
+FAM-38 grew, FAM-28 and FAM-36 shrank, FAM-46 is new. [SWEEP.md](SWEEP.md#the-rows-that-moved-on-24-and-25-december-2026)
 names every row that moved.
 
 ## Stated limits of the driver, seen in the sweep
