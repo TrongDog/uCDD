@@ -1312,6 +1312,7 @@ Pin: CAND-23 (+1.22 s).
 Evidence: emulator (plan a06419fc, dynarec off), one take per game and configuration. Hardware: UNCONFIRMED (A7).
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): SHADOWWA (2cb24606-010): RUNNING, sound from 32.52 s; level -6.02 dB (agrees); first sound +12.87 s against C0, allowed 9.91 (differs); wave READ_DIFFERS cover 0.82; on 0.9.5-a2 CANDIDATE_UCDD_HOSTLOAD by time, on a3 CANDIDATE_UCDD_HOSTLOAD by time. COMCONRA (2cb24606-011): RUNNING, sound from 44.80 s; level -0.02 dB (differs); first sound +23.63 s against C0, allowed 9.91 (differs); wave READ_DIFFERS cover 0.67; on 0.9.5-a2 CANDIDATE_UCDD_HOSTLOAD by time, on a3 CANDIDATE_UCDD_LEVEL by level.
 Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): CHASMTHE leaves this row: its program PS10.EXE runs in protected mode (read by hand; CHASM.EXE only starts it), so its limit on 0.9.5-a2 is 9.91 s, not the 3.77 s of real mode, and its four takes (9.17, 4.3, 4.4 and 7.6 s) are within it: RUNS_WITH_SOUND. BLOOD is read as protected mode too (BLOOD.EXE, by hand); it was within its limit either way.
+Read again 26 Dec 2026, later (the owner's decision of 26 Dec 2026, item 5's reading): CHASMTHE on 0.9.5-a2, its sound compared now (c7cfcb37-078 against c7cfcb37-076), is the control's: PASS.
 
 ### CAND-25 A6 sweep, memory: on the same 64 MB machine and the same JemmEx line, a DOS extender's program sees about 31 MB without uCDD and about 62 MB under it, and some games fail on one side only (found 4 Nov 2026 in b06 and b07; open; both builds; a finding by the owner's ruling)
 
@@ -1589,15 +1590,15 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-BLASTER
 Hypothesis: none. Evidence: emulator (plans 012e9f79, a06419fc, acca1005, 0b2299c9, 531c872d), dynarec off; one emulator. Hardware: UNCONFIRMED.
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): RAYMAN (2cb24606-015): EXITED, silent; on 0.9.5-a2 CANDIDATE_UCDD_HOST by state, on a3 CANDIDATE_UCDD_HOST by state. RAYMANF (2cb24606-016): EXITED, silent; on 0.9.5-a2 CANDIDATE_UCDD_HOST by state, on a3 CANDIDATE_UCDD_HOST by state.
 
-### CAND-34 A7 triage, sierra-sci x DOS/4GW: its sound is -5.00 to -2.52 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
+### CAND-34 A7 triage, sierra-sci x DOS/4GW: its sound is -5.00 to -2.52 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; the pin only by level; SQ6 on 0.9.5-a2 too, by its sound)
 
 - decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
 - searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
-Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_LEVEL by level, 1 of 1, 3 of 3.
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_LEVEL by level, 1 of 1, 3 of 3; SQ6 on a2 CANDIDATE_UCDD_SFX by wave, 3 of 3.
 Cell: sierra-sci x DOS/4GW, 7 games, 5 share this outcome, scope MAJORITY.
-Family (item 5): FAM-1, FAM-2 (by rule; the bench's reports/families.md).
+Family (item 5): FAM-1, FAM-2, FAM-38 (by rule; the bench's reports/families.md).
 Affected: DOS_THNK/LSL6CD (Leisure Suit Larry 6 - Shape Up or Slip Out (1993)), DOS_THNK/QG4CD (Quest for Glory IV - Shadows of Darkness (Enhanced) (1993)), DOS_THNK/SQ6 (Space Quest VI - Roger Wilco in the Spinal Frontier (1995)).
-Controls: C0 as below, each game's own A6 take; C1 not read, not run.
+Controls: C0 as below, each game's own A6 take; C1 not read, not run; for SQ6 two takes, below.
 Observed: LSL6CD (plan eecd58bf): C0 eecd58bf-019 RUNNING, sound from 8.06 s; pin eecd58bf-020 RUNNING, sound from 10.77 s, level -5.00 dB; pin takes 1 of 1.
 Observed: QG4CD (plan eecd58bf): C0 eecd58bf-028 RUNNING, sound from 2.29 s; pin eecd58bf-029 RUNNING, sound from 4.61 s, level -2.65 dB; 824f772f: reproduced (3 takes: differs, differs, differs; the sweep's first); pin takes 3 of 3.
 Observed: SQ6 (plan 9068b37f): C0 9068b37f-004 RUNNING, sound from 6.46 s; pin 9068b37f-005 RUNNING, sound from 9.20 s, level -2.52 dB; pin takes 1 of 1.
@@ -1605,8 +1606,9 @@ Expected: as on C0 (rule 1).
 Label (item 6): LSL6CD: UNKNOWN: no base take of its own; its family's base readings: FAM-1 (reports/families.md)
 Label (item 6): QG4CD: LACKS-FIX: dcf071c4-035 the base differs first by level (state agrees, sound agrees, level differs; gap -2.66 dB against the pin's -2.65)
 Label (item 6): SQ6: UNKNOWN: dcf071c4-038 the base differs first by level (state agrees, sound agrees, level differs; gap -3.16 dB against the pin's -2.52)
+Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 5): SQ6 on 0.9.5-a2 passed on state, sound, level and time; its sound differed on one take and was counted; with two further takes it is CANDIDATE_UCDD_SFX by wave (FAM-38): reproduced, 3 of 3 (the sweep's pair first, then d39077e5-039, d39077e5-040): READ_DIFFERS back 74 over 22; jumps 120 over 34 | READ_DIFFERS back 84 over 22; jumps 115 over 34 | READ_DIFFERS back 66 over 22; jumps 120 over 34. 0.9.5-a3: CANDIDATE_UCDD_SFX, carried from 0.9.5-a2. The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-063 and d39077e5-064): steps back 18, jumps 33, gaps 0 and steps back 15, jumps 27, gaps 0. By the same limits both takes read as the bare card: the steps are not there without the virtual sound card and the host. That build is the pin's source: it does not say where 0.9.5-a2's own come from. The steps on 0.9.5-a2: steps back and jumps together 194, 199 and 186; of them where the control repeats itself 90, 93 and 87, where chance alone would give 45, 48 and 40; the net shift at the window's end -2.082, -9.485 and -2.152 s; the control against its own second take: 16, of them 9, its net shift 0.005 s.
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-LSL6CD (plan eecd58bf), SWP-P133-C2-QG4CD (plan eecd58bf), SWP-P133-C2-SQ6 (plan 9068b37f).
-Hypothesis: none. Evidence: emulator (plans 9068b37f, eecd58bf), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Hypothesis: none. Evidence: emulator (plans 9068b37f, eecd58bf, d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
 
 ### CAND-35 A7 triage, digpak x Phar Lap: stops under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -3745,20 +3747,21 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-PACIN-T
 Where it comes from: a pass on state, sound, level and time since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plan ebdee792 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
 
-### CAND-180 A7 triage, THESMURF (Smurfs, The (1996)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; the pin only)
+### CAND-180 A7 triage, THESMURF (Smurfs, The (1996)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; both builds)
 
 - decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
 - searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
-Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_HOSTLOAD by time, pin 3 of 3 (its sound differs too, 3 of 3).
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_HOSTLOAD by time, pin 3 of 3 (its sound differs too, 3 of 3); a2 CANDIDATE_UCDD_SFX by wave, 3 of 3.
 Cell: hmi-sos x DOS/4GW, 54 games, 3 share this outcome, scope ISOLATED.
-Family (item 5): FAM-7 (by rule; the bench's reports/families.md).
+Family (item 5): FAM-7, FAM-38 (by rule; the bench's reports/families.md).
 Affected: DOS_ACT/THESMURF (Smurfs, The (1996)).
-Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 two takes, below.
 Observed: THESMURF (plan cd5dead2): C0 cd5dead2-082 RUNNING, sound from 48.84 s; pin cd5dead2-083 RUNNING, sound from 60.06 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-029, ef6e74bc-030): READ_DIFFERS back 37 over 21; jumps 55 over 36 | READ_DIFFERS back 36 over 21; jumps 49 over 36 | READ_DIFFERS back 34 over 21; jumps 50 over 36; pieces of sound compared: 732, 732, 731. The other build: 0.9.5-a2 PASS.
 Expected: as on C0 (rule 1).
-Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-THESMURF (plan cd5dead2); two more takes of each build in block A7K.
+Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 5): THESMURF on 0.9.5-a2 passed on state, sound, level and time; its sound differed on one take and was counted; with two further takes it is CANDIDATE_UCDD_SFX by wave (FAM-38): reproduced, 3 of 3 (the sweep's pair first, then d39077e5-029, d39077e5-030): READ_DIFFERS back 108 over 21; jumps 127 over 36 | READ_DIFFERS back 115 over 21; jumps 126 over 36 | READ_DIFFERS back 112 over 21; jumps 124 over 36. 0.9.5-a3: CANDIDATE_UCDD_SFX, carried from 0.9.5-a2. The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-053 and d39077e5-054): steps back 10, jumps 17, gaps 0 and steps back 4, jumps 12, gaps 0. By the same limits both takes read as the bare card: the steps are not there without the virtual sound card and the host. That build is the pin's source: it does not say where 0.9.5-a2's own come from. The steps on 0.9.5-a2: steps back and jumps together 235, 241 and 236; of them where the control repeats itself 46, 42 and 40, where chance alone would give 17, 16 and 15; the net shift at the window's end -0.013, -0.007 and 0.009 s; the control against its own second take: 17, of them 12, its net shift 0.0 s.
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-THESMURF (plan cd5dead2); two more takes of the pin in block A7K; two of 0.9.5-a2 and two of the CD-only build in block A7L (plan d39077e5).
 Where it comes from: a pass on state, sound, level and time since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
-Hypothesis: none. Evidence: emulator (plan cd5dead2 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Hypothesis: none. Evidence: emulator (plan cd5dead2, block A7K's and plan d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): on the pin it is a late start first: 11.22, 11.20 and 11.23 s after the control, the limit 10.79 s (a data disc, DOS/4GW, read from its own program), 3 of 3; its family FAM-7 (FAM-36 before). Its sound differs on all three takes as before. On 0.9.5-a2 4.26 s, within 10.00 s.
 Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. THESMURF on the pin, takes cd5dead2-083, ef6e74bc-029, ef6e74bc-030: steps back and jumps together 92, 85, 84; of them where the control repeats itself 23, 19, 17, where chance alone would give 5, 3, 4; of one 40 ms piece 4, 2, 4, the rest larger; the net shift at the window's end -0.01, -0.25, -0.03 s. The control against its own second take: 17 steps, 12 of them in its repeats. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 
@@ -3971,6 +3974,240 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-RAVAGER
 Where it comes from: a pass since the sweep; the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build. One take, so grade 1: no further take is made for it by that decision.
 Hypothesis: none. Evidence: emulator (plan c7cfcb37), dynarec off; one emulator. Hardware: UNCONFIRMED.
 
+### CAND-195 A7 triage, DOOM (DOOM (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; 0.9.5-a2 only so far)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, a2 2 of 3.
+Cell: dmx x DOS/4GW, 8 games, 2 share this outcome, scope ISOLATED.
+Family (item 5): FAM-38 (by rule; the bench's reports/families.md).
+Affected: DOS_ACT/DOOM (DOOM (1993)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 two takes, below.
+Observed: DOOM (plan 310ed652): C0 310ed652-010 RUNNING, sound from 3.76 s; a2 310ed652-012 RUNNING, sound from 6.04 s; wave reproduced, 2 of 3 (the sweep's pair first, then d39077e5-017, d39077e5-018): READ_DIFFERS back 20 over 15 | READ_SAME | READ_DIFFERS back 16 over 15. The other build: the pin CANDIDATE_UCDD_LEVEL by level; its sound was not compared. 0.9.5-a3: PASS, its own take, the sound's shape not compared.
+The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-043 and d39077e5-044): steps back 11, jumps 9, gaps 0 and steps back 3, jumps 3, gaps 0. Both takes are within the limits, but the first has 11 steps back where the bare card has none against itself, and one of 0.9.5-a2's three takes, with 12, is within them too: for this game the CD-only takes settle nothing.
+The steps (arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): 0.9.5-a2, steps back and jumps together 42, 31 and 36; of them where the control repeats itself 3, 1 and 0, where chance alone would give 0, 0 and 0; the net shift at the window's end -9.622, -0.383 and -0.435 s; the control against its own second take: 0, of them 0, its net shift -0.0 s.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-DOOM (plan 310ed652); two more takes of 0.9.5-a2 and two of the CD-only build in block A7L (plan d39077e5).
+Where it comes from: a pass on state, sound, level and time since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plans 310ed652 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-196 A7 triage, EPIC (Epic (1992)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; both builds)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3, a2 3 of 3.
+Cell: creative x REALMODE, 22 games, 1 share this outcome, scope SINGLETON.
+Affected: DOS_ACT/EPIC (Epic (1992)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 two takes, below.
+Observed: EPIC (plan b3894b8a): C0 b3894b8a-073 RUNNING, sound from 4.80 s; pin b3894b8a-074 RUNNING, sound from 4.89 s; wave reproduced, 3 of 3 (the sweep's pair first, then d39077e5-021, d39077e5-022): READ_DIFFERS back 153 over 39; jumps 197 over 49 | READ_DIFFERS back 136 over 39; jumps 178 over 49 | READ_DIFFERS back 233 over 39; jumps 251 over 49; a2 b3894b8a-075 RUNNING, sound from 4.89 s; wave reproduced, 3 of 3 (the sweep's pair first, then d39077e5-019, d39077e5-020): READ_DIFFERS back 199 over 39; jumps 240 over 49 | READ_DIFFERS back 227 over 39; jumps 250 over 49 | READ_DIFFERS back 187 over 39; jumps 236 over 49. 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-045 and d39077e5-046): steps back 212, jumps 268, gaps 0 and steps back 235, jumps 259, gaps 0. By the same limits both takes differ from the bare card (back 212 over 39; jumps 268 over 49; back 235 over 39; jumps 259 over 49): steps are there without the virtual sound card and the host too. That build is the pin's source: it does not say where 0.9.5-a2's own come from.
+The steps (arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): the pin, steps back and jumps together 350, 314 and 484; of them where the control repeats itself 53, 49 and 42, where chance alone would give 23, 17 and 24; the net shift at the window's end 0.038, 0.008 and -12.212 s; the control against its own second take: 48, of them 19, its net shift -2.105 s; 0.9.5-a2, steps back and jumps together 439, 477 and 423; of them where the control repeats itself 56, 54 and 59, where chance alone would give 23, 23 and 22; the net shift at the window's end -4.773, 0.177 and 0.096 s; the control against its own second take: 48, of them 19, its net shift -2.105 s.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-EPIC, SWP-P133-A2-EPIC (plan b3894b8a); two more takes of each build and two of the CD-only build in block A7L (plan d39077e5).
+Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plans b3894b8a and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-197 A7 triage, GHOSTBU2 (Ghostbusters II (1989)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; 0.9.5-a2 only so far)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, a2 3 of 3.
+Cell: others x REALMODE, 22 games, 1 share this outcome, scope SINGLETON.
+Family (item 5): FAM-38 (by rule; the bench's reports/families.md).
+Affected: DOS_ACT/GHOSTBU2 (Ghostbusters II (1989)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 two takes, below.
+Observed: GHOSTBU2 (plan 310ed652): C0 310ed652-055 RUNNING, sound from 1.59 s; a2 310ed652-057 RUNNING, sound from 1.17 s; wave reproduced, 3 of 3 (the sweep's pair first, then d39077e5-023, d39077e5-024): READ_DIFFERS back 80 over 24; jumps 93 over 40 | READ_DIFFERS back 86 over 24; jumps 98 over 40 | READ_DIFFERS back 89 over 24; jumps 87 over 40. The other build: the pin PASS; its one take reads as the bare card's (steps back 16, jumps 24). 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-047 and d39077e5-048): steps back 93, jumps 99, gaps 0 and steps back 90, jumps 87, gaps 0. By the same limits both takes differ from the bare card (back 93 over 24; jumps 99 over 40; back 90 over 24; jumps 87 over 40): steps are there without the virtual sound card and the host too. That build is the pin's source: it does not say where 0.9.5-a2's own come from.
+The steps (arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): 0.9.5-a2, steps back and jumps together 173, 184 and 176; of them where the control repeats itself 36, 26 and 12, where chance alone would give 14, 20 and 8; the net shift at the window's end 0.333, 0.03 and -0.742 s; the control against its own second take: 24, of them 14, its net shift -0.084 s.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-GHOSTBU2 (plan 310ed652); two more takes of 0.9.5-a2 and two of the CD-only build in block A7L (plan d39077e5).
+Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plans 310ed652 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-198 A7 triage, IRONASSA (Iron Assault (1995)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; 0.9.5-a2 only so far)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, a2 3 of 3.
+Cell: own-code x REALMODE, 147 games, 8 share this outcome, scope ISOLATED.
+Family (item 5): FAM-38 (by rule; the bench's reports/families.md).
+Affected: DOS_ACT/IRONASSA (Iron Assault (1995)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 two takes, below.
+Observed: IRONASSA (plan acca1005): C0 acca1005-079 RUNNING, sound from 4.79 s; a2 acca1005-081 RUNNING, sound from 5.01 s; wave reproduced, 3 of 3 (the sweep's pair first, then d39077e5-025, d39077e5-026): READ_DIFFERS back 317 over 44; jumps 402 over 55 | READ_DIFFERS back 78 over 44; jumps 87 over 55 | READ_DIFFERS back 314 over 44; jumps 383 over 55. The other build: the pin PASS; its one take differs too (back 275 over 44; jumps 296 over 55), counted, not taken again. 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-049 and d39077e5-050): steps back 371, jumps 430, gaps 0 and steps back 373, jumps 421, gaps 0. By the same limits both takes differ from the bare card (back 371 over 44; jumps 430 over 55; back 373 over 44; jumps 421 over 55): steps are there without the virtual sound card and the host too. That build is the pin's source: it does not say where 0.9.5-a2's own come from.
+The steps (arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): 0.9.5-a2, steps back and jumps together 709, 165 and 697; of them where the control repeats itself 321, 113 and 323, where chance alone would give 105, 36 and 104; the net shift at the window's end -0.0, 0.0 and 0.004 s; the control against its own second take: 59, of them 47, its net shift 0.0 s; the first take is 719 in the stored comparison, 709 in this recount.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-IRONASSA (plan acca1005); two more takes of 0.9.5-a2 and two of the CD-only build in block A7L (plan d39077e5).
+Where it comes from: a pass on state, sound, level and time since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plans acca1005 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-199 A7 triage, LETHALWE (Lethal Weapon (1992)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; the pin only so far)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 2 of 3.
+Cell: own-code x REALMODE, 147 games, 5 share this outcome, scope ISOLATED.
+Family (item 5): FAM-36 (by rule; the bench's reports/families.md).
+Affected: DOS_ACT/LETHALWE (Lethal Weapon (1992)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 two takes, below.
+Observed: LETHALWE (plan 6d5d7c39): C0 6d5d7c39-145 RUNNING, sound from 8.72 s; pin 6d5d7c39-146 RUNNING, sound from 8.76 s; wave reproduced, 2 of 3 (the sweep's pair first, then d39077e5-001, d39077e5-002): READ_DIFFERS back 145 over 15; jumps 186 over 25 | READ_SAME | READ_DIFFERS back 32 over 15; jumps 77 over 25. The other build: 0.9.5-a2 PASS; its one take differs too (back 37 over 15; jumps 76 over 25), counted, not taken again.
+The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-009 and d39077e5-010): steps back 130, jumps 167, gaps 0 and steps back 124, jumps 164, gaps 0. By the same limits both takes differ from the bare card (back 130 over 15; jumps 167 over 25; back 124 over 15; jumps 164 over 25): steps are there without the virtual sound card and the host too.
+The steps (arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): the pin, steps back and jumps together 331, 18 and 109; of them where the control repeats itself 46, 7 and 27, where chance alone would give 6, 1 and 4; the net shift at the window's end -0.0, -0.0 and 0.0 s; the control against its own second take: 0, of them 0, its net shift 0.0 s.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-LETHALWE (plan 6d5d7c39); two more takes of the pin and two of the CD-only build in block A7L (plan d39077e5).
+Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plans 6d5d7c39 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-200 A7 triage, PPERSIA2 (Prince of Persia 2 - The Shadow and The Flame (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; the pin only so far)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3.
+Cell: others x REALMODE, 22 games, 1 share this outcome, scope SINGLETON.
+Family (item 5): FAM-36 (by rule; the bench's reports/families.md).
+Affected: DOS_ACT/PPERSIA2 (Prince of Persia 2 - The Shadow and The Flame (1993)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 two takes, below.
+Observed: PPERSIA2 (plan 310ed652): C0 310ed652-061 RUNNING, sound from 1.26 s; pin 310ed652-062 RUNNING, sound from 1.33 s; wave reproduced, 3 of 3 (the sweep's pair first, then d39077e5-027, d39077e5-028): READ_DIFFERS back 109 over 32; jumps 155 over 46 | READ_DIFFERS back 102 over 32; jumps 152 over 46 | READ_DIFFERS back 115 over 32; jumps 173 over 46. The other build: 0.9.5-a2 PASS; its one take differs too (back 81 over 32; jumps 128 over 46), counted, not taken again.
+The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-051 and d39077e5-052): steps back 37, jumps 47, gaps 0 and steps back 37, jumps 47, gaps 0. Both takes are over the limits by a little (back 37 over 32; jumps 47 over 46): about a third of the pin's steps are there without the virtual sound card and the host.
+The steps (arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): the pin, steps back and jumps together 264, 254 and 288; of them where the control repeats itself 73, 82 and 94, where chance alone would give 26, 29 and 30; the net shift at the window's end -0.253, -0.282 and -0.265 s; the control against its own second take: 38, of them 17, its net shift 0.0 s.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-PPERSIA2 (plan 310ed652); two more takes of the pin and two of the CD-only build in block A7L (plan d39077e5).
+Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plans 310ed652 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-201 A7 triage, VINYLGOD (Vinyl Goddess from Mars (1995)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; 0.9.5-a2 only so far)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, a2 3 of 3.
+Cell: NONE x REALMODE, 137 games, 2 share this outcome, scope ISOLATED.
+Family (item 5): FAM-38 (by rule; the bench's reports/families.md).
+Affected: DOS_ACT/VINYLGOD (Vinyl Goddess from Mars (1995)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 two takes, below.
+Observed: VINYLGOD (plan a86ada3a): C0 a86ada3a-136 RUNNING, sound from 1.18 s; a2 a86ada3a-138 RUNNING, sound from 1.27 s; wave reproduced, 3 of 3 (the sweep's pair first, then d39077e5-031, d39077e5-032): READ_DIFFERS back 170 over 15; jumps 270 over 25 | READ_DIFFERS back 131 over 15; jumps 223 over 25 | READ_DIFFERS back 111 over 15; jumps 204 over 25. The other build: the pin PASS; its one take differs too (back 47 over 15; jumps 87 over 25), counted, not taken again. 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-055 and d39077e5-056): steps back 141, jumps 203, gaps 0 and steps back 118, jumps 226, gaps 0. By the same limits both takes differ from the bare card (back 141 over 15; jumps 203 over 25; back 118 over 15; jumps 226 over 25): steps are there without the virtual sound card and the host too. That build is the pin's source: it does not say where 0.9.5-a2's own come from.
+The steps (arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): 0.9.5-a2, steps back and jumps together 440, 354 and 315; of them where the control repeats itself 37, 59 and 61, where chance alone would give 11, 12 and 11; the net shift at the window's end 0.01, -0.029 and -0.0 s; the control against its own second take: 0, of them 0, its net shift 0.0 s.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-VINYLGOD (plan a86ada3a); two more takes of 0.9.5-a2 and two of the CD-only build in block A7L (plan d39077e5).
+Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plans a86ada3a and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-202 A7 triage, AMBSORI (Ambush at Sorinor (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; 0.9.5-a2 only so far)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, a2 3 of 3.
+Cell: digpak x REALMODE, 17 games, 1 share this outcome, scope SINGLETON.
+Family (item 5): FAM-38 (by rule; the bench's reports/families.md).
+Affected: DOS_THNK/AMBSORI (Ambush at Sorinor (1993)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 two takes, below.
+Observed: AMBSORI (plan b3894b8a): C0 b3894b8a-130 RUNNING, sound from 4.74 s; a2 b3894b8a-132 RUNNING, sound from 5.06 s; wave reproduced, 3 of 3 (the sweep's pair first, then d39077e5-003, d39077e5-004): READ_DIFFERS back 45 over 15; jumps 123 over 27 | READ_DIFFERS back 77 over 15; jumps 104 over 27 | READ_DIFFERS back 18 over 15; jumps 39 over 27. The other build: the pin PASS; its one take reads as the bare card's (steps back 0, jumps 1). 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-011 and d39077e5-012): steps back 1, jumps 1, gaps 0 and steps back 2, jumps 3, gaps 0. By the same limits both takes read as the bare card: the steps are not there without the virtual sound card and the host. That build is the pin's source: it does not say where 0.9.5-a2's own come from.
+The steps (arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): 0.9.5-a2, steps back and jumps together 168, 181 and 57; of them where the control repeats itself 24, 12 and 22, where chance alone would give 12, 6 and 4; the net shift at the window's end -0.0, -28.929 and -0.0 s; the control against its own second take: 2, of them 1, its net shift -28.932 s.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-AMBSORI (plan b3894b8a); two more takes of 0.9.5-a2 and two of the CD-only build in block A7L (plan d39077e5).
+Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plans b3894b8a and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-203 A7 triage, DRAGONLO (Dragon Lord (1990)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; the pin only so far)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3.
+Cell: NONE x REALMODE, 137 games, 2 share this outcome, scope ISOLATED.
+Family (item 5): FAM-36 (by rule; the bench's reports/families.md).
+Affected: DOS_THNK/DRAGONLO (Dragon Lord (1990)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 two takes, below.
+Observed: DRAGONLO (plan 76a89c63): C0 76a89c63-052 RUNNING, sound from 27.47 s; pin 76a89c63-053 RUNNING, sound from 27.48 s; wave reproduced, 3 of 3 (the sweep's pair first, then d39077e5-033, d39077e5-034): READ_DIFFERS back 155 over 48; jumps 184 over 58 | READ_DIFFERS back 175 over 48; jumps 199 over 58 | READ_DIFFERS back 162 over 48; jumps 189 over 58. The other build: 0.9.5-a2 PASS; its one take differs too (back 185 over 48; jumps 208 over 58), counted, not taken again.
+The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-057 and d39077e5-058): steps back 38, jumps 38, gaps 0 and steps back 27, jumps 26, gaps 0. By the same limits both takes read as the bare card: the steps are not there without the virtual sound card and the host.
+The steps (arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): the pin, steps back and jumps together 339, 374 and 351; of them where the control repeats itself 142, 192 and 181, where chance alone would give 43, 51 and 48; the net shift at the window's end 0.034, -0.012 and -0.07 s; the control against its own second take: 66, of them 51, its net shift 0.003 s.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-DRAGONLO (plan 76a89c63); two more takes of the pin and two of the CD-only build in block A7L (plan d39077e5).
+Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plans 76a89c63 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-204 A7 triage, LEATHERG (Leather Goddesses of Phobos 2 (1992)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; 0.9.5-a2 only so far)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, a2 3 of 3.
+Cell: UNKNOWN x REALMODE, 39 games, 2 share this outcome, scope ISOLATED.
+Affected: DOS_THNK/LEATHERG (Leather Goddesses of Phobos 2 (1992)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 two takes, below.
+Observed: LEATHERG (plan e6399b69): C0 e6399b69-142 RUNNING, sound from 27.39 s; a2 e6399b69-144 RUNNING, sound from 27.77 s; wave reproduced, 3 of 3 (the sweep's pair first, then d39077e5-035, d39077e5-036): READ_DIFFERS gaps 8 over 2; back 33 over 15; jumps 42 over 25 | READ_DIFFERS gaps 7 over 2; back 35 over 15; jumps 51 over 25 | READ_DIFFERS gaps 8 over 2; back 43 over 15; jumps 62 over 25. The other build: the pin PASS; its one take differs too (gaps 8 over 2; back 18 over 15), counted, not taken again. 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-059 and d39077e5-060): steps back 14, jumps 36, gaps 0 and steps back 23, jumps 46, gaps 0. By the same limits both takes differ from the bare card by their steps (jumps 36 over 25; back 23 over 15; jumps 46 over 25); the gaps are not there. That build is the pin's source: it does not say where 0.9.5-a2's own come from.
+The steps (arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): 0.9.5-a2, steps back and jumps together 75, 86 and 105; of them where the control repeats itself 21, 24 and 33, where chance alone would give 8, 7 and 8; the net shift at the window's end -16.087, -18.244 and -16.736 s; the control against its own second take: 0, of them 0, its net shift -0.0 s.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-LEATHERG (plan e6399b69); two more takes of 0.9.5-a2 and two of the CD-only build in block A7L (plan d39077e5).
+Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plans e6399b69 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-205 A7 triage, LEMM2 (Lemmings 2 - The Tribes (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; 0.9.5-a2 only so far)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, a2 3 of 3.
+Cell: miles x UNKNOWN, 6 games, 1 share this outcome, scope SINGLETON.
+Family (item 5): FAM-38 (by rule; the bench's reports/families.md).
+Affected: DOS_THNK/LEMM2 (Lemmings 2 - The Tribes (1993)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 two takes, below.
+Observed: LEMM2 (plan 310ed652): C0 310ed652-034 RUNNING, sound from 1.92 s; a2 310ed652-036 RUNNING, sound from 2.19 s; wave reproduced, 3 of 3 (the sweep's pair first, then d39077e5-005, d39077e5-006): READ_DIFFERS back 46 over 15; jumps 65 over 25 | READ_DIFFERS back 37 over 15; jumps 70 over 25 | READ_DIFFERS back 44 over 15; jumps 70 over 25. The other build: the pin PASS; its one take reads as the bare card's (steps back 14, jumps 13). 0.9.5-a3: CANDIDATE_UCDD_SFX by wave, carried from 0.9.5-a2, no take of its own.
+The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-013 and d39077e5-014): steps back 21, jumps 27, gaps 0 and steps back 37, jumps 66, gaps 0. By the same limits both takes differ from the bare card (back 21 over 15; jumps 27 over 25; back 37 over 15; jumps 66 over 25): steps are there without the virtual sound card and the host too. That build is the pin's source: it does not say where 0.9.5-a2's own come from.
+The steps (arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): 0.9.5-a2, steps back and jumps together 111, 107 and 114; of them where the control repeats itself 7, 5 and 8, where chance alone would give 1, 2 and 1; the net shift at the window's end 0.0, -1.262 and -1.013 s; the control against its own second take: 0, of them 0, its net shift 0.0 s.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-LEMM2 (plan 310ed652); two more takes of 0.9.5-a2 and two of the CD-only build in block A7L (plan d39077e5).
+Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plans 310ed652 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-206 A7 triage, MASTORI (Master of Orion (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; the pin only so far)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3.
+Cell: UNKNOWN x REALMODE, 39 games, 3 share this outcome, scope ISOLATED.
+Family (item 5): FAM-36 (by rule; the bench's reports/families.md).
+Affected: DOS_THNK/MASTORI (Master of Orion (1993)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 two takes, below.
+Observed: MASTORI (plan e6399b69): C0 e6399b69-145 RUNNING, sound from 9.41 s; pin e6399b69-146 RUNNING, sound from 9.10 s; wave reproduced, 3 of 3 (the sweep's pair first, then d39077e5-037, d39077e5-038): READ_DIFFERS back 188 over 48; jumps 236 over 59 | READ_DIFFERS back 180 over 48; jumps 214 over 59 | READ_DIFFERS back 179 over 48; jumps 214 over 59. The other build: 0.9.5-a2 PASS; its one take reads as the bare card's (steps back 33, jumps 50).
+The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-061 and d39077e5-062): steps back 38, jumps 52, gaps 0 and steps back 38, jumps 47, gaps 0. By the same limits both takes read as the bare card: the steps are not there without the virtual sound card and the host.
+The steps (arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): the pin, steps back and jumps together 424, 394 and 393; of them where the control repeats itself 123, 122 and 123, where chance alone would give 69, 65 and 69; the net shift at the window's end 0.014, 0.003 and 0.014 s; the control against its own second take: 67, of them 44, its net shift 0.015 s.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-MASTORI (plan e6399b69); two more takes of the pin and two of the CD-only build in block A7L (plan d39077e5).
+Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plans e6399b69 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-207 A7 triage, PQ3 (Police Quest 3 - The Kindred (1991)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; the pin only so far)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3.
+Cell: sierra-sci x REALMODE, 35 games, 2 share this outcome, scope ISOLATED.
+Family (item 5): FAM-36 (by rule; the bench's reports/families.md).
+Affected: DOS_THNK/PQ3 (Police Quest 3 - The Kindred (1991)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 two takes, below.
+Observed: PQ3 (plan 5f654686): C0 5f654686-055 RUNNING, sound from 2.51 s; pin 5f654686-056 RUNNING, sound from 2.60 s; wave reproduced, 3 of 3 (the sweep's pair first, then d39077e5-007, d39077e5-008): READ_DIFFERS back 126 over 24; jumps 171 over 36 | READ_DIFFERS back 128 over 24; jumps 181 over 36 | READ_DIFFERS back 119 over 24; jumps 182 over 36. The other build: 0.9.5-a2 PASS; its one take differs too (back 79 over 24; jumps 103 over 36), counted, not taken again.
+The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-015 and d39077e5-016): steps back 112, jumps 155, gaps 0 and steps back 97, jumps 129, gaps 0. By the same limits both takes differ from the bare card (back 112 over 24; jumps 155 over 36; back 97 over 24; jumps 129 over 36): steps are there without the virtual sound card and the host too.
+The steps (arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): the pin, steps back and jumps together 297, 309 and 301; of them where the control repeats itself 150, 182 and 186, where chance alone would give 50, 63 and 58; the net shift at the window's end -0.067, -0.05 and -0.033 s; the control against its own second take: 20, of them 14, its net shift -0.0 s.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-PQ3 (plan 5f654686); two more takes of the pin and two of the CD-only build in block A7L (plan d39077e5).
+Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plans 5f654686 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+### CAND-208 A7 triage, TREASSAV (Treasures of the Savage Frontier (1992)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; the pin only so far)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3.
+Cell: digpak x UNKNOWN, 5 games, 1 share this outcome, scope SINGLETON.
+Affected: DOS_THNK/TREASSAV (Treasures of the Savage Frontier (1992)).
+Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 two takes, below.
+Observed: TREASSAV (plan 310ed652): C0 310ed652-007 RUNNING, sound from 5.21 s; pin 310ed652-008 RUNNING, sound from 5.33 s; wave reproduced, 3 of 3 (the sweep's pair first, then d39077e5-041, d39077e5-042): READ_DIFFERS gaps 5 over 2 | READ_DIFFERS gaps 5 over 2 | READ_DIFFERS gaps 5 over 2. The other build: 0.9.5-a2 PASS; its one take differs too (gaps 7 over 2), counted, not taken again.
+The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-065 and d39077e5-066): steps back 11, jumps 15, gaps 1 and steps back 10, jumps 18, gaps 1. Both takes are within the limits, gaps too (2 are allowed), so the gaps this row stands on are not there without the virtual sound card and the host.
+The steps (arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): the pin, steps back and jumps together 59, 51 and 64; of them where the control repeats itself 28, 20 and 27, where chance alone would give 15, 14 and 16; the net shift at the window's end -9.823, -6.689 and -5.893 s; the control against its own second take: 26, of them 9, its net shift -3.365 s.
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-TREASSAV (plan 310ed652); two more takes of the pin and two of the CD-only build in block A7L (plan d39077e5).
+Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
+Hypothesis: none. Evidence: emulator (plans 310ed652 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
 
 ### FAM-1 A7 family: pin only, CANDIDATE_UCDD_LEVEL by level: under the control, class 2 of 3 (-8.31 to -3.92 dB) (81 games; by rule, 11 Nov 2026; open)
 
@@ -4312,14 +4549,15 @@ Their rows: CAND-53, CAND-81.
 Split test (the charter's 10.5): multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 105 of 168.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-36 A7 family: pin only, CANDIDATE_UCDD_SFX by wave: steps back and jumps (2 games; by rule, 11 Nov 2026; open)
+### FAM-36 A7 family: pin only, CANDIDATE_UCDD_SFX by wave: steps back and jumps (7 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: DESCENT, PIZZATYC.
-Their rows: CAND-104, CAND-160.
+Members: DESCENT, DRAGONLO, LETHALWE, MASTORI, PIZZATYC, PPERSIA2, PQ3.
+Their rows: CAND-104, CAND-160, CAND-199, CAND-200, CAND-203, CAND-206, CAND-207.
 Changed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): 2 games to 3. THESMURF joined on the pin (CAND-180): a pass until its sound was compared, over the limit on all three takes.
 Changed 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): 3 games to 2. THESMURF left for FAM-7: on the pin it starts late on all three takes, and a late start is read before the sound. Its sound still differs on all three (CAND-180).
+Changed 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 5): 2 games to 7. Each a pass whose sound differed on one take; with two further takes it is over the limit on two or three of three: DRAGONLO (CAND-203, 3 of 3), LETHALWE (CAND-199, 2 of 3), MASTORI (CAND-206, 3 of 3), PPERSIA2 (CAND-200, 3 of 3), PQ3 (CAND-207, 3 of 3). Two takes each of the CD-only build (the pin's source without the virtual sound card and the DPMI host): over the limits there too, LETHALWE and PQ3; as the bare card, DRAGONLO and MASTORI; PPERSIA2 over them by a little, with a third of the pin's steps.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
@@ -4334,16 +4572,17 @@ Changed 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, i
 Split test (the charter's 10.5): image_type ISO: members 3 of 3, the other evaluable games of their cells 23 of 62; data_mode ISO/2048: members 3 of 3, the other evaluable games of their cells 23 of 62; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 50 of 62.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-38 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: steps back and jumps (4 games; by rule, 24 Dec 2026; open)
+### FAM-38 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: steps back and jumps (12 games; by rule, 24 Dec 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: ADVTIN, FRONTIER, PQ4, XCOMUF.
-Their rows: CAND-36, CAND-161, CAND-162, CAND-171.
+Members: ADVTIN, AMBSORI, DOOM, FRONTIER, GHOSTBU2, IRONASSA, LEMM2, PQ4, SQ6, THESMURF, VINYLGOD, XCOMUF.
+Their rows: CAND-34, CAND-36, CAND-161, CAND-162, CAND-171, CAND-180, CAND-195, CAND-197, CAND-198, CAND-201, CAND-202, CAND-205.
 Filed 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 2): PQ4's first take read a speed of exactly 0.98 as over the limit of 0.02 by a rounding error of the reader; without it the game fails on steps back alone (36, 37 and 31 over 23 on its three takes), as XCOMUF does.
 Changed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): 2 games to 3. FRONTIER joined on 0.9.5-a2 (CAND-36): a pass until its sound was compared, over the limit on all three takes.
 Changed 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): 3 games to 4. ADVTIN joined on 0.9.5-a2: its two builds had one row for the same fault, but on the pin it is now a late start first (FAM-7).
-Split test (the charter's 10.5): image_type ISO: members 4 of 4, the other evaluable games of their cells 23 of 48; data_mode ISO/2048: members 4 of 4, the other evaluable games of their cells 22 of 48; multi_disc_n 1: members 4 of 4, the other evaluable games of their cells 40 of 48.
+Changed 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 5): 4 games to 12. Each a pass whose sound differed on one take; with two further takes it is over the limit on two or three of three: AMBSORI (CAND-202, 3 of 3), DOOM (CAND-195, 2 of 3), GHOSTBU2 (CAND-197, 3 of 3), IRONASSA (CAND-198, 3 of 3), LEMM2 (CAND-205, 3 of 3), SQ6 (CAND-34, 3 of 3), THESMURF (CAND-180, 3 of 3), VINYLGOD (CAND-201, 3 of 3). Two takes each of the CD-only build (the pin's source without the virtual sound card and the DPMI host): over the limits there too, GHOSTBU2, IRONASSA, LEMM2 and VINYLGOD; as the bare card, AMBSORI, SQ6 and THESMURF; DOOM within them, but not settled. 0.9.5-a2 has no such build, so this does not say where its steps come from.
+Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
 ### FAM-39 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: match (3 games; by rule, 25 Dec 2026; open)
