@@ -1292,6 +1292,7 @@ Hypothesis (labelled, not tested; mine): two parts, not separated. The launcher 
 0.9.5-a2: CAND-24, the same family on a2: median +1.27 s, largest +4.74 s (ADARK1), so the delay is upstream's as much as the fork's.
 Evidence: emulator (plan a06419fc, dynarec off), one take per game and configuration. Hardware: UNCONFIRMED (A7: the same titles' first sound on the PC from the UCDD boot against a real CD in the JEMM boot).
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): REDRAM (2cb24606-004): RUNNING, sound from 13.89 s; level -0.04 dB (differs); first sound +4.44 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS gaps 14 over 4; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_LEVEL by level.
+Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): CHASMTHE on the pin: 61.83, 69.97, 70.40 and 60.44 s, the limit 10.55 s, 4 of 4: late as before, its family FAM-7 (FAM-28 before).
 
 ### CAND-24 A6 sweep, first sound: a CD-audio game's first sound comes 1.27 s later on 0.9.5-a2 than without uCDD (median of 14; ADARK1 the largest, 4.74 s) (found 4 Nov 2026 in the baseline's runs; a finding for the PC at A7, open; the author's build)
 
@@ -1310,6 +1311,7 @@ Hypothesis (labelled, not tested; mine): two parts, not separated. The launcher 
 Pin: CAND-23 (+1.22 s).
 Evidence: emulator (plan a06419fc, dynarec off), one take per game and configuration. Hardware: UNCONFIRMED (A7).
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): SHADOWWA (2cb24606-010): RUNNING, sound from 32.52 s; level -6.02 dB (agrees); first sound +12.87 s against C0, allowed 9.91 (differs); wave READ_DIFFERS cover 0.82; on 0.9.5-a2 CANDIDATE_UCDD_HOSTLOAD by time, on a3 CANDIDATE_UCDD_HOSTLOAD by time. COMCONRA (2cb24606-011): RUNNING, sound from 44.80 s; level -0.02 dB (differs); first sound +23.63 s against C0, allowed 9.91 (differs); wave READ_DIFFERS cover 0.67; on 0.9.5-a2 CANDIDATE_UCDD_HOSTLOAD by time, on a3 CANDIDATE_UCDD_LEVEL by level.
+Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): CHASMTHE leaves this row: its program PS10.EXE runs in protected mode (read by hand; CHASM.EXE only starts it), so its limit on 0.9.5-a2 is 9.91 s, not the 3.77 s of real mode, and its four takes (9.17, 4.3, 4.4 and 7.6 s) are within it: RUNS_WITH_SOUND. BLOOD is read as protected mode too (BLOOD.EXE, by hand); it was within its limit either way.
 
 ### CAND-25 A6 sweep, memory: on the same 64 MB machine and the same JemmEx line, a DOS extender's program sees about 31 MB without uCDD and about 62 MB under it, and some games fail on one side only (found 4 Nov 2026 in b06 and b07; open; both builds; a finding by the owner's ruling)
 
@@ -1557,6 +1559,7 @@ Label (item 6): DOOM, a pick: UNKNOWN: dcf071c4-042 the base differs first by st
 Label (item 6): XCOMAP, a pick: LACKS-FIX: dcf071c4-043 the base differs first by level (state agrees, sound agrees, level differs; gap -6.02 dB against the pin's -6.01); a confirmation pick of CAND-32, standing for the family
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): DUKE3D (2cb24606-020): RUNNING, sound from 9.90 s; level -0.23 dB (agrees); wave READ_DIFFERS gaps 7 over 5; on 0.9.5-a2 PASS, on a3 PASS (its stored a2 take b3894b8a-063, matched beside it the same day, reads the same: gaps 8 over 5, one take. Its PASS there stands on state, sound, level and time: its wave was not read, as the owner ruled for the pairs without CD audio on 10 Nov 2026). SUPERKAR (2cb24606-021): RUNNING, sound from 2.54 s; level -0.11 dB (agrees); first sound +0.59 s against C0, allowed 9.91 (agrees); wave READ_SAME; on 0.9.5-a2 PASS, on a3 RUNS_WITH_SOUND.
 Duke Nukem 3D on 0.9.5-a2, 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): the note above ends. Its two further takes read gaps 6 and 6 over the 5 its own control allows, after the 8 of its first: 3 of 3, CANDIDATE_UCDD_SFX by wave, CAND-173 and FAM-42. On 0.9.5-a3 it has one take of its own whose wave is not read; it stays a pass there on state and sound.
+Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): TERMVEL is read as protected mode (TV.EXE only starts GAME.EXE, which carries DOS/4GW; read by hand): on the pin it starts late as well, 18.5 s after the control, the limit 10.79 s, on all 3 takes. Its level reading does not move.
 
 ### CAND-33 A7 triage, the PMODE/W extender: stops under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -2239,11 +2242,11 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-MEGAMANX (plan c87998b0).
 Hypothesis: none. Evidence: emulator (plans c87998b0), dynarec off; one emulator. Hardware: UNCONFIRMED.
 
-### CAND-79 A7 triage, CAPTLSM (Capitalism (1995)): its first sound comes later than the bare card's, over its limit (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
+### CAND-79 A7 triage, CAPTLSM (Capitalism (1995)): its first sound comes later than the bare card's, over its limit (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2, and the pin on one take of two)
 
 - decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
 - searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
-Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_HOSTLOAD by time, 3 of 4.
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_HOSTLOAD by time, a2 4 of 4; the pin FLAKY_, 1 of 2.
 Cell: digpak x DOS/4GW, 8 games, 1 share this outcome, scope SINGLETON; miles x DOS/4GW, 75 games, 1 share this outcome, scope SINGLETON.
 Family (item 5): FAM-17 (by rule; the bench's reports/families.md).
 Affected: DOS_THNK/CAPTLSM (Capitalism (1995)).
@@ -2252,6 +2255,7 @@ Observed: CAPTLSM (plan db8eed0f): C0 db8eed0f-172 RUNNING, sound from 4.03 s; a
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-CAPTLSM (plan db8eed0f).
 Hypothesis: none. Evidence: emulator (plans db8eed0f), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): 0.9.5-a2: 18.92, 16.49, 13.91 and 15.05 s, the limit 10.00 s, 4 of 4 (3 of 4 before). The pin, a pass before: 17.57 and 10.23 s, the limit 10.79 s, 1 of 2: FLAKY_CANDIDATE_UCDD_HOSTLOAD. 0.9.5-a3: late beside its level, 1 of 1.
 
 ### CAND-80 A7 triage, DEDERBY (Destruction Derby (1996)): its sound is -6.24 to -6.01 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -2294,6 +2298,7 @@ Observed: FADETOBL (plan c87998b0): C0 c87998b0-034 RUNNING, sound from 8.72 s; 
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-FADETOBL (plan c87998b0), SWP-P133-A2-FADETOBL (plan c87998b0).
 Hypothesis: none. Evidence: emulator (plans c87998b0), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): on the pin it starts late as well: 22.66, 31.1 and 22.8 s after the control, the limit 10.79 s (DOS/4GW), 3 of 3; on 0.9.5-a2 it was late already. Its bin is by level as before.
 
 ### CAND-83 A7 triage, GTA (Grand Theft Auto (1997)): its sound is -2.96 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -2352,6 +2357,7 @@ Observed: PRIMALRA (plan c87998b0): C0 c87998b0-046 RUNNING, sound from 17.26 s;
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-PRIMALRA (plan c87998b0), SWP-P133-A2-PRIMALRA (plan c87998b0).
 Hypothesis: none. Evidence: emulator (plans c87998b0), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): on the pin it starts late as well: 15.92 s after the control on the sweep's take, the limit 10.79 s (DOS/4GW), and over it on both further takes. Its bin is by level as before.
 
 ### CAND-87 A7 triage, SYSTEMSH (System Shock (1994)): its sound is -5.93 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -2403,13 +2409,14 @@ Hypothesis: none. Evidence: emulator (plans c87998b0), dynarec off; one emulator
 - searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
 Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_LEVEL by level, 1 of 1.
 Cell: miles x DOS/4GW, 75 games, 32 share this outcome, scope ISOLATED.
-Family (item 5): FAM-1, FAM-4 (by rule; the bench's reports/families.md).
+Family (item 5): FAM-1, FAM-17 (by rule; the bench's reports/families.md).
 Affected: DOS_THNK/BUBBBRI (Bubble Bobble also featuring Rainbow Islands (1996)).
 Controls: C0 as below, each game's own A6 take; C1 not run.
 Observed: BUBBBRI (plan c87998b0): C0 c87998b0-076 RUNNING, sound from 60.03 s; pin c87998b0-077 RUNNING, sound from 67.22 s, level -5.76 dB; pin takes 1 of 1; a2 c87998b0-078 RUNNING, sound from 72.58 s, level -1.13 dB; a2 takes 1 of 1.
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-BUBBBRI (plan c87998b0), SWP-P133-A2-BUBBBRI (plan c87998b0).
 Hypothesis: none. Evidence: emulator (plans c87998b0), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): on 0.9.5-a2 it is a late start: 12.49, 11.88 and 12.52 s after the control, the limit 10.00 s (DOS/4GW), 3 of 3; FAM-17. The level reading that filed its a2 here was not repeated (1 of 3 takes) and stands beside it as that. 0.9.5-a3: 12.47 s on one take. The pin keeps its level, 3 of 3, FAM-1.
 
 ### CAND-91 A7 triage, CAESAR2 (Caesar 2 (1995)): its sound is -5.11 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -2885,6 +2892,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-WC4POF (plan cd5dead2).
 Hypothesis: none. Evidence: emulator (plans cd5dead2), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Read again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 3: cover counted from each take's own first loud sound where the two open with the same material, the late start read by itself): on 0.9.5-a3 its cover reads 1.00 (0.82 before) and it starts 14.95 s late (limit 14.99): PASS on one take, at the limit's edge. On 0.9.5-a2 15.05 s, over it on one take of two: nothing moves.
+Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): its extender is Origin's JEMM, protected mode, so its limits are 10.79 s on the pin and 10.00 s on the author's builds (14.99 s before, by its kind of disc). The pin: a late start beside its level, 12.08, 2.38, 12.80 and 12.75 s, 3 of 4 takes over. 0.9.5-a2: 15.04 and 2.20 s, 1 of 2, as before. 0.9.5-a3: 14.95 s on one take, no longer at the edge of a limit but over it: CANDIDATE_UCDD_HOSTLOAD, 1 of 1, where the line above says PASS.
 
 ### CAND-123 A7 triage, ALIENBRT (Alien Breed - Tower Assault (1994)): crashes under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -3366,6 +3374,7 @@ Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, i
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-PRIV2SE (plan acca1005), SWP-P133-A2-PRIV2SE (plan acca1005).
 Hypothesis: none. Evidence: emulator (plans acca1005), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): on the pin it starts late as well: 16.37 s after the control, the limit 10.79 s (DOS/4GW), on all 3 takes. Its bin is by level as before.
 
 ### CAND-156 A7 triage, ROTTDW (Rise of the Triad - Dark War (1995)): its sound is -4.74 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -3596,8 +3605,9 @@ Hypothesis: none. The CD-only build does not crash it; that build has neither th
 
 - decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
 - searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
-Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3, a2 3 of 3.
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: pin CANDIDATE_UCDD_HOSTLOAD by time, 3 of 3 (its sound differs too, 3 of 3); a2 CANDIDATE_UCDD_SFX by wave, 3 of 3.
 Cell: hmi-sos x DOS/4GW, 54 games, 3 share this outcome, scope ISOLATED.
+Family (item 5): FAM-7, FAM-38 (by rule; the bench's reports/families.md).
 Affected: DOS_ACT/ADVTIN (Adventures of Tintin, The - Prisoners of the Sun (1997)).
 Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
 Observed: ADVTIN (plan cd5dead2): C0 cd5dead2-052 RUNNING, sound from 46.56 s; pin cd5dead2-053 RUNNING, sound from 62.02 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-003, ef6e74bc-004): READ_DIFFERS back 50 over 49; jumps 89 over 58 | READ_DIFFERS jumps 65 over 58 | READ_DIFFERS jumps 88 over 58; pieces of sound compared: 683, 681, 683; a2 cd5dead2-054 RUNNING, sound from 56.04 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-001, ef6e74bc-002): READ_DIFFERS back 61 over 49; jumps 77 over 58 | READ_DIFFERS back 63 over 49; jumps 73 over 58 | READ_DIFFERS back 62 over 49; jumps 81 over 58; pieces of sound compared: 832, 833, 832. 0.9.5-a3: PASS, its own take, the sound's shape not read.
@@ -3605,6 +3615,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-ADVTIN, SWP-P133-A2-ADVTIN (plan cd5dead2); two more takes of each build in block A7K.
 Where it comes from: a pass on state, sound, level and time since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plan cd5dead2 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): on the pin it is a late start first: 15.46, 15.51 and 15.46 s after the control, the limit 10.79 s (a data disc, DOS/4GW, read from its own program), 3 of 3; its family there is FAM-7. Its sound differs on all three takes as before. On 0.9.5-a2 9.47 s, within 10.00 s: still a sound fault, FAM-38.
 
 ### CAND-172 A7 triage, BARONBAL (Baron Baldric - A Grave Adventure (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; both builds)
 
@@ -3726,9 +3737,9 @@ Hypothesis: none. Evidence: emulator (plan ebdee792 and block A7K's), dynarec of
 
 - decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
 - searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
-Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3.
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_HOSTLOAD by time, pin 3 of 3 (its sound differs too, 3 of 3).
 Cell: hmi-sos x DOS/4GW, 54 games, 3 share this outcome, scope ISOLATED.
-Family (item 5): FAM-36 (by rule; the bench's reports/families.md).
+Family (item 5): FAM-7 (by rule; the bench's reports/families.md).
 Affected: DOS_ACT/THESMURF (Smurfs, The (1996)).
 Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 not run.
 Observed: THESMURF (plan cd5dead2): C0 cd5dead2-082 RUNNING, sound from 48.84 s; pin cd5dead2-083 RUNNING, sound from 60.06 s; wave reproduced, 3 of 3 (the sweep's pair first, then ef6e74bc-029, ef6e74bc-030): READ_DIFFERS back 37 over 21; jumps 55 over 36 | READ_DIFFERS back 36 over 21; jumps 49 over 36 | READ_DIFFERS back 34 over 21; jumps 50 over 36; pieces of sound compared: 732, 732, 731. The other build: 0.9.5-a2 PASS.
@@ -3736,6 +3747,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-THESMURF (plan cd5dead2); two more takes of each build in block A7K.
 Where it comes from: a pass on state, sound, level and time since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plan cd5dead2 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): on the pin it is a late start first: 11.22, 11.20 and 11.23 s after the control, the limit 10.79 s (a data disc, DOS/4GW, read from its own program), 3 of 3; its family FAM-7 (FAM-36 before). Its sound differs on all three takes as before. On 0.9.5-a2 4.26 s, within 10.00 s.
 
 ### CAND-181 A7 triage, TNFSSE (Need for Speed, The - Special Edition (1996)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
 
@@ -3913,6 +3925,40 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-TINCM1 
 Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plan 0978ab15 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
 
+### CAND-193 A7 triage, SPIROU (Spirou (1996)): its first sound comes later than the bare card's, over its limit (a pass until its limit was its extender's; a row 26 Dec 2026; open; the pin only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_HOSTLOAD by time, pin 1 of 1.
+Cell: hmi-sos x DOS/4GW, 54 games, 5 share this outcome, scope ISOLATED.
+Family (item 5): FAM-7 (by rule; the bench's reports/families.md).
+Affected: DOS_ACT/SPIROU (Spirou (1996)).
+Controls: C0 as below, the game's own A6 take; C1 not run.
+Observed: SPIROU (plan cd5dead2): C0 cd5dead2-076, pin cd5dead2-077, the first sound 11.45 s after C0's by the alignment. 0.9.5-a2: 4.32 s, a pass.
+Its limit: 10.79 s, a data disc under DOS/4GW, read from the game's own program (extender_read.csv).
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-SPIROU (plan cd5dead2).
+Where it comes from: a pass since the sweep; the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build. One take, so grade 1: no further take is made for it by that decision.
+Hypothesis: none. Evidence: emulator (plan cd5dead2), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+
+### CAND-194 A7 triage, RAVAGER (Dark Sun II - Wake of the Ravager (1994)): its first sound comes later than the bare card's, over its limit (a pass until its limit was its extender's; a row 26 Dec 2026; open; 0.9.5-a2 only)
+
+- decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
+- searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_HOSTLOAD by time, a2 1 of 1.
+Cell: miles x REALMODE, 31 games, 1 shares this outcome, scope SINGLETON.
+Family (item 5): FAM-17 (by rule; the bench's reports/families.md).
+Affected: DOS_THNK/RAVAGER (Dark Sun II - Wake of the Ravager (1994)).
+Controls: C0 as below, the game's own A6 take; C1 not run.
+Observed: RAVAGER (plan c7cfcb37): C0 c7cfcb37-010, sound from 4.0 s; a2 c7cfcb37-012, sound from 8.77 s, 4.77 s later. The pin: a pass. 0.9.5-a3: not taken, carried from a2.
+Its limit: 3.77 s, a disc with CD-audio tracks in real mode: DSUN.EXE is itself the game, with no extender in it (read by hand, since the reading tool could not say).
+Expected: as on C0 (rule 1).
+Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-RAVAGER (plan c7cfcb37).
+Where it comes from: a pass since the sweep; the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build. One take, so grade 1: no further take is made for it by that decision.
+Hypothesis: none. Evidence: emulator (plan c7cfcb37), dynarec off; one emulator. Hardware: UNCONFIRMED.
+
+
 ### FAM-1 A7 family: pin only, CANDIDATE_UCDD_LEVEL by level: under the control, class 2 of 3 (-8.31 to -3.92 dB) (81 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
@@ -3971,13 +4017,14 @@ Their rows: CAND-31, CAND-33, CAND-35, CAND-124, CAND-131.
 Split test (the charter's 10.5): multi_disc_n 1: members 6 of 6, the other evaluable games of their cells 14 of 26.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-7 A7 family: pin only, CANDIDATE_UCDD_HOSTLOAD by time: late (6 games; by rule, 11 Nov 2026; open)
+### FAM-7 A7 family: pin only, CANDIDATE_UCDD_HOSTLOAD by time: late (10 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: ALIENTRI, FIROKLAW, MEGAMANX, REDRAM, SWIV3D, SYNDWARS.
-Their rows: CAND-23, CAND-78.
-Split test (the charter's 10.5): multi_disc_n 1: members 6 of 6, the other evaluable games of their cells 49 of 60.
+Members: ADVTIN, ALIENTRI, CHASMTHE, FIROKLAW, MEGAMANX, REDRAM, SPIROU, SWIV3D, SYNDWARS, THESMURF.
+Their rows: CAND-23, CAND-78, CAND-171, CAND-180, CAND-193.
+Changed 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): 6 games to 10. ADVTIN (15.46, 15.51 and 15.46 s) and THESMURF (11.22, 11.20 and 11.23 s) joined from the sound faults: over 10.79 s on all three takes, and their sound differs too (CAND-171, CAND-180). SPIROU joined from the pin's passes: 11.45 s on its one take (CAND-193). CHASMTHE joined from FAM-28: its game runs in protected mode, so its start on 0.9.5-a2 is within the limit and only the pin's is late.
+Split test (the charter's 10.5): multi_disc_n 1: members 10 of 10, the other evaluable games of their cells 104 of 169.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
 ### FAM-8 A7 family: a2 only, CANDIDATE_UCDD_AUDIO by wave: gaps (5 games; by rule, 11 Nov 2026; open)
@@ -4065,13 +4112,14 @@ Their rows: CAND-67, CAND-157.
 Split test (the charter's 10.5): cd_audio True: members 3 of 3, the other evaluable games of their cells 43 of 105; image_type CUE: members 3 of 3, the other evaluable games of their cells 41 of 105; data_mode MODE1/2352: members 3 of 3, the other evaluable games of their cells 33 of 105; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 79 of 105.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-17 A7 family: a2 only, CANDIDATE_UCDD_HOSTLOAD by time: late (5 games; by rule, 11 Nov 2026; open)
+### FAM-17 A7 family: a2 only, CANDIDATE_UCDD_HOSTLOAD by time: late (7 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: CAPTLSM, COMCONRA, PIZZATYC, RARKANI3, SHADOWWA.
-Their rows: CAND-24, CAND-79, CAND-101, CAND-160.
+Members: BUBBBRI, CAPTLSM, COMCONRA, PIZZATYC, RARKANI3, RAVAGER, SHADOWWA.
+Their rows: CAND-24, CAND-79, CAND-90, CAND-101, CAND-160, CAND-194.
 Changed again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 3: cover counted from each take's own first loud sound where the two open with the same material, the late start read by itself): 3 games to 5. RARKANI3 joined from FAM-26 and PIZZATYC from its a2's pass: both play everything the bare card plays, later than their limit.
+Changed 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): 5 games to 7. BUBBBRI joined from its a2's level reading, which its further takes did not repeat (1 of 3): 12.49, 11.88 and 12.52 s, over 10.00 s on all three (CAND-90). RAVAGER joined from a2's passes: 4.77 s over the 3.77 s of real mode on its one take (CAND-194). CAPTLSM was in it on 3 of 4 takes and is now over on all 4.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
@@ -4173,14 +4221,15 @@ Their rows: CAND-43, CAND-106.
 Split test (the charter's 10.5): cd_audio True: members 2 of 2, the other evaluable games of their cells 14 of 103; image_type CUE: members 2 of 2, the other evaluable games of their cells 13 of 103; data_mode MODE1/2352: members 2 of 2, the other evaluable games of their cells 12 of 103; multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 40 of 103.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-28 A7 family: both, CANDIDATE_UCDD_HOSTLOAD by time: late (3 games; by rule, 11 Nov 2026; open)
+### FAM-28 A7 family: both, CANDIDATE_UCDD_HOSTLOAD by time: late (2 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: CHASMTHE, SCREAMER, SCREAMR2.
+Members: SCREAMER, SCREAMR2.
 Their rows: CAND-23, CAND-24, CAND-97.
 Changed again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 3: cover counted from each take's own first loud sound where the two open with the same material, the late start read by itself): 2 games to 3. SCREAMR2 joined from FAM-26: from its first loud sound nothing is missing, and it starts 15.77 to 20.40 s late.
-Split test (the charter's 10.5): cd_audio True: members 3 of 3, the other evaluable games of their cells 29 of 114; image_type CUE: members 3 of 3, the other evaluable games of their cells 27 of 114; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 59 of 114.
+Changed 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): 3 games to 2. CHASMTHE left for FAM-7: CHASM.EXE only starts PS10.EXE, a protected-mode program (Borland's extender; read by hand), and against that mode's limit of 9.91 s its four takes on 0.9.5-a2 (9.17, 4.3, 4.4 and 7.6 s) are not late.
+Split test (the charter's 10.5): driver_file HMIDET.386 HMIDRV.386 HMIMDRV.386: members 2 of 2, the other evaluable games of their cells 18 of 37; cd_audio True: members 2 of 2, the other evaluable games of their cells 18 of 37; image_type CUE: members 2 of 2, the other evaluable games of their cells 17 of 37; data_mode MODE1/2352: members 2 of 2, the other evaluable games of their cells 15 of 37; multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 30 of 37.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
 ### FAM-29 A7 family: both, CANDIDATE_UCDD_LEVEL by level: under the control, class 3 of 3 (-3.71 to -0.57 dB) (2 games; by rule, 11 Nov 2026; open)
@@ -4248,13 +4297,14 @@ Their rows: CAND-53, CAND-81.
 Split test (the charter's 10.5): multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 105 of 168.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-36 A7 family: pin only, CANDIDATE_UCDD_SFX by wave: steps back and jumps (3 games; by rule, 11 Nov 2026; open)
+### FAM-36 A7 family: pin only, CANDIDATE_UCDD_SFX by wave: steps back and jumps (2 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: DESCENT, PIZZATYC, THESMURF.
-Their rows: CAND-104, CAND-160, CAND-180.
+Members: DESCENT, PIZZATYC.
+Their rows: CAND-104, CAND-160.
 Changed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): 2 games to 3. THESMURF joined on the pin (CAND-180): a pass until its sound was compared, over the limit on all three takes.
+Changed 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): 3 games to 2. THESMURF left for FAM-7: on the pin it starts late on all three takes, and a late start is read before the sound. Its sound still differs on all three (CAND-180).
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
@@ -4269,15 +4319,16 @@ Changed 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, i
 Split test (the charter's 10.5): image_type ISO: members 3 of 3, the other evaluable games of their cells 23 of 62; data_mode ISO/2048: members 3 of 3, the other evaluable games of their cells 23 of 62; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 50 of 62.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-38 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: steps back and jumps (3 games; by rule, 24 Dec 2026; open)
+### FAM-38 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: steps back and jumps (4 games; by rule, 24 Dec 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: FRONTIER, PQ4, XCOMUF.
-Their rows: CAND-36, CAND-161, CAND-162.
+Members: ADVTIN, FRONTIER, PQ4, XCOMUF.
+Their rows: CAND-36, CAND-161, CAND-162, CAND-171.
 Filed 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 2): PQ4's first take read a speed of exactly 0.98 as over the limit of 0.02 by a rounding error of the reader; without it the game fails on steps back alone (36, 37 and 31 over 23 on its three takes), as XCOMUF does.
 Changed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): 2 games to 3. FRONTIER joined on 0.9.5-a2 (CAND-36): a pass until its sound was compared, over the limit on all three takes.
-Split test (the charter's 10.5): image_type ISO: members 3 of 3, the other evaluable games of their cells 9 of 13; data_mode ISO/2048: members 3 of 3, the other evaluable games of their cells 9 of 13; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 11 of 13.
+Changed 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): 3 games to 4. ADVTIN joined on 0.9.5-a2: its two builds had one row for the same fault, but on the pin it is now a late start first (FAM-7).
+Split test (the charter's 10.5): image_type ISO: members 4 of 4, the other evaluable games of their cells 23 of 48; data_mode ISO/2048: members 4 of 4, the other evaluable games of their cells 22 of 48; multi_disc_n 1: members 4 of 4, the other evaluable games of their cells 40 of 48.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
 ### FAM-39 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: match (3 games; by rule, 25 Dec 2026; open)
