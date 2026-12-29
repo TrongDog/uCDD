@@ -246,6 +246,7 @@ changed volumes.
   Adventure, each froze at the DOS prompt after the game was left. Both launchers' logs end with "launcher finished", so
   the game and the unmount had returned. Eight other games' launchers finished with the pin in and no
   freeze was told of. Without uCDD neither was tried on the PC.
+  On the bench since 29 Dec 2026, after Little Big Adventure only: CAND-211.
 - Mortal Kombat Trilogy hangs at the Battle screen, at a CD track change.
   Understood on `host-gauntlet` (docs/host-cdrom-spec.md, D-7 and section
   7): the game leaves interrupts off and relies on its keyboard poll to turn
@@ -1015,6 +1016,7 @@ Hypothesis (labelled, not tested): following MSCDEX:319-322 as C0 does (fail a r
 0.9.5-a2 (the owner, 2 Nov 2026: a2 replaces a1 as the second build; every candidate row's a1 line joined by an a2 line from a 10-run plan): the author's 0.9.5-a2 built as the bench's second build (fork main 245759c, fixtures/a2/MANIFEST.txt; step-aside off, UCDD.CFG version 5), plan 0f027f1c, recompiler off: T1-LOAD-A2 `pass: 10` (0f027f1c-091 to 100), harness retakes not counted. The same result and the same lines as a1.
 Label (item 6), measured: FORK-REGRESSION by the owner's rule (the decision of 10 Nov 2026 on the 11:15Z report, item 6: LACKS-FIX where the base reads as the pin reads, FORK-REGRESSION where it reads as the control and a2 read, otherwise UNKNOWN with its reading named). The base, upstream's 0.9.3b (the pin's merge base; the bench's fixtures/base/MANIFEST.txt, UCDD.EXE f3058ba7; its UCDD.CFG layout proven byte for byte, run cfgsave-base), plan c593f936, recompiler off: T1-LOAD-BASE `pass: 10` (c593f936-011 to 020; "PASS LOAD (CHECK.TXT read 4 times in 1-sector requests during play, CRC32 A3A46D5C each; the sound is tonecheck's)"), as a2 (`pass: 10`) and C0 read; the pin fails 9 of 10. Evidence: emulator, one emulator.
 Run again on the Logo=0 bench (the owner, 26 Oct 2026; the notes' IOSYS08): 0cf7cb43-071 to -080, 26 Oct 12:08Z, pass 1, fail 9, every failure a gap of the guest's shape (ringing), 33 to 136 ms, at +0.64 to +1.39 s after PLAY (four runs the same 45 ms at +1.39 s), no HARNESS_ERROR. The IO.SYS logo hook was not its cause; the row stands, not deterministic (5/10, 2/10, 1/10 passing over three sets). The gaps are shorter than the Logo=1 set's (22 to 463 ms): noted, not judged.
+Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): not seen: T1-LOAD's 1000 Hz tone was heard with the pin and no drop-out was told of (B12, one run, by ear; the program's own check passed). The bench's gaps are 20 to 330 ms in five to nine runs of ten, so one run without one clears nothing.
 
 ### CAND-7 Tier 2, T2X-PICWORD: a 16-bit OUT to port 20h is dropped whole under the driver's trap, so the mask byte it carries for 21h never lands (found 26 Oct 2026; the fork line lacks the upstream fix, B's backlog, 27 Oct; LACKS-FIX, 28 Oct)
 
@@ -1056,7 +1058,7 @@ Trace: by reading, at the pinned SHA: src/audio/trap.asm, at the DSP command tha
 Hypothesis (labelled, not tested): the author's Beta 0.9.4-a6 (fork main 8252786, RELEASE-NOTES.md:6): "Play 8-bit sound blocks that run past the end of a 64 KiB DMA page. The DMA address wraps to the start of the same page, as on the hardware. This fixes the missing sound and the stop at the Kremlin picture in the intro of The Big Red Adventure." The pinned line predates it; merge-a6 carries his sample fetch with the page wrap (ISSUES.md UPA6, mix.asm sb_dma_sample: his), built, not run. Under the merging rule his fix is taken, not rewritten; T2X-SC8PAGE1 and SC8PAGE2 are its checks once merge-a6 is the build under test. Evidence: emulator (plans 5fb0d861 and 49b66842), dynarec off. Hardware: UNCONFIRMED.
 0.9.5-a1 (the owner, 27 Oct 2026, rules-bot's fold: the reading-grade line replaced by a plan; rule 7, the old line: "0.9.5-a1: none (reading, a1 c5531c8 against a6 8252786: no hunk touches the page, src/audio/mix.asm sb_dma_sample at a1 785 untouched; his fix is 0.9.4-a6, in the Hypothesis)."): the author's 0.9.5-a1 built as the bench's option a1 (fork main c5531c8, fixtures/a1/MANIFEST.txt), T2X-SC8PAGE1-A1, plan 1f8ca693 `pass: 10` (P0 and P1: 4 and 8 blocks, an interrupt each, the address after them 0800h, wrapped within the page). Label (rule 7: the old, CANDIDATE_UCDD_SFX against the pinned C2): the fork line lacks the upstream fix: the author's 0.9.4-a6 note (RELEASE-NOTES.md:48 at c5531c8, quoted in the Hypothesis); moved to B's backlog. Evidence: emulator (plans 5fb0d861, 49b66842, 1f8ca693), dynarec off.
 0.9.5-a2 (the owner, 2 Nov 2026: a2 replaces a1 as the second build; every candidate row's a1 line joined by an a2 line from a 10-run plan): the author's 0.9.5-a2 built as the bench's second build (fork main 245759c, fixtures/a2/MANIFEST.txt; step-aside off, UCDD.CFG version 5), plan 0f027f1c, recompiler off: T2X-SC8PAGE1-A2 `pass: 10` (0f027f1c-061 to 070), harness retakes not counted. The same result and the same lines as a1.
-Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): confirmed: without uCDD the card plays every block (A02: 4 of 4 and 8 of 8, an interrupt each); the pin refuses them (B02: 0 blocks, the address still F800h). The wrap itself is not settled: 86DMAPAGE.
+Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): confirmed: without uCDD the card plays every block (A02: 4 of 4 and 8 of 8, an interrupt each); the pin refuses them (B02: 0 blocks, the address still F800h). The address the PC read after the block is JemmEx's doing on both emulators (86DMAPAGE, 29 Dec 2026); the PC was not run without JemmEx.
 
 ### CAND-10 Tier 2, T2X-AI8 (A2, A3) and T2X-S16AI (SS44, SU44, SS48, SU48): auto-init DMA buffers over 32 KB refused, 8-bit or 16-bit, whatever the rate, so a 64 KB double buffer never plays, nor 0.2 s of 16-bit stereo at 44100 or 48000 Hz (found 26 Oct 2026, open; the size, not the rate, 27 Oct; split on a1, 27 Oct; split into CAND-10A and CAND-10B, 28 Oct, below)
 
@@ -4248,6 +4250,22 @@ Trace: by reading, count-position src/audio/trap.asm, 2727 ("its count times 409
 Hypothesis (labelled, not tested): none is needed for the difference; whether it is mended is for the fix gate (B), not decided here.
 Evidence: hardware (the PC, 28 Dec 2026; one run of A10, 256 measurements against the PC's own timer).
 
+### CAND-211 AKIT on the PC, LBA (Little Big Adventure (1994)): once the game is left by its own menu, the DOS prompt takes no key (found on the PC 28 Dec 2026, on the bench 29 Dec 2026; open; the pin only)
+
+- decides = "silent: the same game left without uCDD on the same set-up, where the prompt takes keys; no document says what a resident driver may leave behind when a game ends"
+- searched = "terms: keyboard interrupt, command prompt, IRQ 1; hits: 153 in 48 documents (496 20, PORTS_B 12, 5582 8, 5597 8, INTEL96 8, 586A 6); 29 Dec 2026"
+Pinned: count-position 546b389 (UCDD.EXE 03d92066).
+Affected: DOS_ACT/LBA. On the PC DOS_THNK/COMCON (Command and Conquer) froze the same way; on the bench it does not (below). Hexen's freeze after exit (the older entry above, "Hexen: the machine sometimes freezes after the game exits") may be the same: not tried.
+Controls: no uCDD, 3 of 3 alive. The CD-only build of the pin (C1), 3 of 3 alive. The author's 0.9.5-a4 (3a72480), 3 of 3 alive.
+Observed: the pin, 3 of 3 dead. The game goes back to DOS, its launcher finishes (DONE.TXT is written), "C:\>" is on the screen, and nothing typed shows or runs: a line to write a file, then VER, leave neither text nor file. The same with the recompiler on at a Pentium MMX 233 while the second kit was tried: the pin 3 of 3 dead, a4 4 of 4 alive.
+COMCON on the bench: the pin, 3 of 3 alive; at the PC's own CPU (Pentium MMX 233, the recompiler on) 3 of 3 alive. The PC's freeze after it (AKIT run 16) is not reproduced.
+Expected: as without uCDD (rule 1).
+Label, by named comparisons: FORK-REGRESSION: the base (0.9.3b, 90ad361) reads as the control and 0.9.5-a4 read, 3 of 3 alive (0.9.5-a2 not run).
+Release notes: a search of 0.9.5-a4's RELEASE-NOTES.md on the symptom (keyboard, prompt, exit, freeze, hang) finds no line that names it.
+Trace: none (B is frozen). Minimal reproduction: DOS_ACT/LBA under the pin; Escape past the films, Up to "Quit", Enter; type at the prompt.
+Hypothesis (labelled, not tested): it is in the virtual sound card or the DPMI host, the two parts the CD-only build leaves out, and among the fork's own commits after 90ad361.
+Evidence: hardware for the sight (AKIT run 21, one run); on the bench a named comparison, the recompiler off, a Pentium 133, each run by hand script and none in the ledger. The sweep could not find it: it never leaves a game.
+
 ### FAM-1 A7 family: pin only, CANDIDATE_UCDD_LEVEL by level: under the control, class 2 of 3 (-8.31 to -3.92 dB) (81 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
@@ -4577,7 +4595,7 @@ Their rows: CAND-73, CAND-139.
 Changed 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 2: three faults of the reader corrected): the symptom reads "speed slow" where it read "speed fast". The figures are as before (QUAKEM1 1.03 to 1.04, WARCRAFD 1.10): they are the build's time over the control's, so above 1.00 the build plays slower. The members and the number stay.
 Split test (the charter's 10.5): cd_audio True: members 2 of 2, the other evaluable games of their cells 33 of 63.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
-Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): not seen: QUAKEM1, no drag heard; 3 to 4 percent is small for an ear.
+Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): not seen: QUAKEM1, no drag heard. The bench's three takes read 1.03, 1.04 and 1.15; 3 to 4 percent is small for an ear.
 
 ### FAM-34 A7 family: pin only, CANDIDATE_UCDD_AUDIO by wave: steps back and jumps (2 games; by rule, 11 Nov 2026; open)
 
@@ -4807,7 +4825,7 @@ Closed (the owner, 27 Oct 2026): a missed refill cannot move the closing beep; o
   during it). 86Box is wrong here. With the pin the same case fails on the same PC (B03, B14), so "Nothing in uCDD
   changes" above no longer stands (the old text kept, rule 7): CAND-209.
 
-### 86DMAPAGE: 86Box's own 8-bit DMA crosses the 64 KB page in this build; DOSBox-X wraps (an emulator disagreement; found 26 Oct 2026)
+### 86DMAPAGE: with JemmEx loaded, an 8-bit block that crosses the 64 KB page reads back 1000h on 86Box, on DOSBox-X and on the PC; without it both emulators wrap (found 26 Oct 2026 as an emulator disagreement; answered on the bench 29 Dec 2026)
 
 - Seen [86Box] writing Project A's T2.EXE SC8 (gate A3), development runs
   t2dev-sc8c0 and t2dev-page (not recorded; 86Box 6.0 build 9001, dynarec
@@ -4875,6 +4893,19 @@ Closed (the owner, 27 Oct 2026): a missed refill cannot move the closing beep; o
   not left with what the case wrote. JemmEx is in every one of these boots, traps the DMA ports and has a buffer it can put
   in place of a block that crosses a page: the likely cause, by inference, not shown. The case in a boot without JemmEx
   decides, on 86Box first.
+- Answered on the bench (29 Dec 2026; plan ff55c3ff, nine runs, no uCDD; emulator). The boot decides it, not the emulator:
+  one CONFIG.SYS line differs, `DEVICE=C:\JEMMEX.EXE`.
+  With it, 86Box: 1000h after both blocks and the second half of each silent (T2C0-SC8PAGE2-JEMM, 3 of 3 fail).
+  Without it, 86Box: 0800h after both, the 2 kHz tone whole (T2C0-SC8PAGE2-NOJ, 3 of 3 pass).
+  Without it, DOSBox-X: the same (T2C0-SC8PAGE2-NOJ-DBX, 3 of 3 pass).
+  That is what the data sheet asks (8237:405-410), and what both emulators' sources read as. The DOSBox-X runs of 3 Nov 2026
+  that read 1000h (plan 74def8fa) had JemmEx in their boot too, so neither emulator is at fault, and T2.EXE's read is right.
+- Jemm's readme names a DMA buffer of its own, 64 kB unless D= sets it (JEMM:69, 108). That it stands in for a block that
+  crosses a page is by inference: its code was not read. With JemmEx, DOSBox-X plays the block whole and 86Box does not;
+  why was not traced.
+- The ruling of 26 Oct 2026 (question 13), a build-specific regression of 86Box's, rested on runs with JemmEx in the boot.
+  These runs do not bear it out. It is the owner's to withdraw. CAND-9 stands: uCDD refuses the block, with a boot that is
+  otherwise the same. The PC has not run the case without JemmEx.
 
 ### 86ODDSC: 86Box's own SB16 gives no interrupt for a 16-bit stereo single-cycle block of an odd count of samples; DOSBox-X carries the odd sample (an emulator disagreement; found 26 Oct 2026; uCDD's own behaviour is CAND-13)
 
@@ -4922,6 +4953,21 @@ Closed (the owner, 27 Oct 2026): a missed refill cannot move the closing beep; o
   uCDD changes (CAND-13 is uCDD's own).
 - Hardware (AKIT, 28 Dec 2026): the CT2291 gives an interrupt for every odd block (A01: 15, 15, 30 and 30). 86Box is wrong
   here; DOSBox-X and uCDD are right. What the card does with the odd sample was not heard.
+
+### 86TCRATE: 86Box's own SB16 plays the manual's formula for every time constant; the CT2291 plays its table (an emulator difference; found 29 Dec 2026)
+
+- decides = "silent: the CT2291's own table (TCTABLE, AKIT case A10), as for CAND-210; the formula 1000000/(256-TC) is the guide's (SBG:1249-1257)"
+- searched = "terms: time constant; hits: 82 in 17 documents (SBDK 20, SBG 20, INTEL486_1995 6, PBOOK 6, 630 4, DOC_I2C 4); 29 Dec 2026"
+- Seen: TCTABLE.EXE on 86Box's bare card (development runs t2dev-ttx0 and akit-try-a2, not recorded; 86Box 6.0 build 9001) against the
+  PC's (A10, 28 Dec 2026). 86Box gives the formula to two decimals for all 256 constants, up to 999994 Hz at FFh; the card gives a
+  multiple of 177.80 Hz and holds 45338.9 Hz from EBh up. From 00h to EBh they differ by -0.01 to +5.03 percent; 73 of
+  the 236 are within 0.5 percent. At A5h (11 kHz) 86Box plays 1.32 percent faster than the card.
+- What it touches: C0 is this card, and uCDD plays the table (0.16 percent high, CAND-210). So a game that sets its rate by 40h may
+  play up to 5 percent slower under uCDD than on C0 with uCDD right. Past the wave reader's 2 percent: 46 constants, 45 of them
+  under 8 kHz and EBh. A row that rests on speed alone has to be read with this beside it; no bin moves by this line.
+- Not the cause of the steps in three pairs tried (audiocmp on DRAGONLO 76a89c63-052/-053, MASTORI e6399b69-145/-146, PQ3
+  5f654686-055/-056, a scratch reading): within each sound the speed reads 1.00.
+- Evidence: hardware for the card's side, a named comparison for 86Box's.
 
 ### DBXPIT2: DOSBox-X 2025.02.01 restarts PIT channel 2's mode 0 count as if 65536 had been loaded when the gate goes high; short counts end at once (an emulator disagreement with the data sheet; found 2 Nov 2026)
 
@@ -6478,17 +6524,25 @@ seen with the driver in, and not without it where a run without it exists. Not s
 seen or heard; one run, by ear, so nothing is cleared by it. Not judged: it fails without uCDD too, or no driver was in. A
 row keeps its bench verdict beside the word. The emulator rows (86SMM, 86ODDSC) say which side the card is on instead.
 
-- The small cases: 28 of 30 answer as 86Box does. The two that differ are A01 (86ODDSC) and A03 (86SMM), where the card is
+- The small cases: 27 of 30 answer as 86Box does (this line said 28 until later on 29 Dec 2026: A10 was counted as alike because
+  both printed 256 lines; the tables differ, 86TCRATE). Of the other two, A01 (86ODDSC) and A03 (86SMM), the PC is
   right and 86Box is not.
 - The rate of each time constant (question 30, TCTABLE, A10): the CT2291 plays the DSP 4.13 firmware's table, all 256
   constants. Its step is 177.80 Hz (177.798 to 177.800 over the table's 236 entries, against the PC's own timer), uCDD's
   4096/23 = 178.09 Hz, 0.16 percent high: CAND-210.
+  The table judges 40h pitches on the bench since 29 Dec 2026 (within 0.5 percent). T2X-TCROUND, held for it, was then run:
+  pass, 10 of 10 (plan 4104f379), its seven pitches 0.14 to 0.16 percent above the card's. Its planted fault, and
+  ADPCM4's two, fail as they must (plan e58239e8, 3 of 3). Of 77 stored recordings judged both ways, none moved.
 - A crackle that grows (run 20, CREATURE, the pin, Sound Blaster 16 with General MIDI): in no row before. X-COM freezes on
   this PC with General MIDI and no uCDD at all (run 35), so General MIDI is to be ruled out first. Open.
 - Faults that are not uCDD's, since they are there without it: DESERT (freezes at the start), LEMM2 (halts at its memory
   manager), SIMLIFE (page fault), PIZZATYC (garbled or silent), CONTZACK (title samples cut off), LETHALWE (dead keyboard),
   AMBSORI (intro too fast), ISHAR1 (sound from the PC speaker), XCOMUF (freezes with General MIDI). DESERT and LEMM2 go on
   to run on the bench's bare card: the PC's speed, memory or settings, not known which.
+  Both were then run on the bench's bare card as a Pentium MMX 233, the PC's own speed (plan dd358b43, 29 Dec 2026): both
+  start and run on, DESERT to its first question, LEMM2 to its menu. The host could not keep that speed with the
+  recompiler off (48 and 64 percent of the sound had to be filled), so the takes are HARNESS_ERROR: a named comparison of
+  what the screen shows, no verdict on the sound. The emulated CPU's speed alone does not make either fail.
 - Late output: after the last session of the pin's games (5.3 minutes) its counters read 108 periods refilled late and 584 a
   whole period late, of 446236. Which game was running is not in the file; PQ3 was the last.
 - Evidence: hardware, one PC, one run each, by ear and by the programs' own lines.
