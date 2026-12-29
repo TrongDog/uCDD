@@ -1,7 +1,7 @@
 # μCDD fork: a CD drive in software for DOS, and a harness that checks it game by game
 
 **Nearly all of this fork's changes were written by an AI (Claude); one
-person directed and tested them.** As of 11 November 2026.
+person directed and tested them.** As of 29 December 2026.
 
 ## What this is, in half a minute
 
@@ -50,13 +50,15 @@ All credit for the driver is the upstream author's.
 
 - The harness has run its unit, driver and sound-card tests, calibrated
   itself on 84 games known to work, and swept the 838-game library.
-- It has 169 rows of candidate faults on record, in this fork's driver, in
+- It has 211 numbered candidate faults on record, in this fork's driver, in
   the author's releases, or in both, and groups them into families by what
   they share ([docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md)).
-- **No candidate fault has been confirmed on real hardware yet.** The
-  harness's results were measured in an emulator; the fork's own testing
-  before the harness, on the real PC, is in
-  [docs/FEATURES.md](docs/FEATURES.md).
+- **A real PC has now been asked, once.** Eight of the recorded faults were
+  seen there too, others were not, and some could not be judged:
+  [docs/HARDWARE.md](docs/HARDWARE.md). That was this fork's driver only;
+  no release of the author's has a hardware answer yet. The harness's other
+  results were measured in an emulator; the fork's own testing before the
+  harness, on the real PC, is in [docs/FEATURES.md](docs/FEATURES.md).
 
 The page that changes as the work moves is [docs/STATUS.md](docs/STATUS.md).
 
@@ -83,6 +85,7 @@ The page that changes as the work moves is [docs/STATUS.md](docs/STATUS.md).
 | look up a command, an option, a build or a term | [docs/REFERENCE.md](docs/REFERENCE.md) |
 | see every fault found, and in which version | [docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md) |
 | understand how the driver and the harness are put together | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| see what a real PC showed | [docs/HARDWARE.md](docs/HARDWARE.md) |
 | judge whether a result can be trusted | [docs/METHOD.md](docs/METHOD.md) |
 | read the experiments, with their numbers | [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) |
 | know why things were done this way, and what was tried and dropped | [docs/DECISIONS.md](docs/DECISIONS.md) |

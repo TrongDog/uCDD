@@ -116,10 +116,14 @@ instrument is suspected first and the screenshots are looked at.
 
 ## What the bench cannot say
 
-It cannot say what a real card does with an odd half frame, how the
-CT1345's stereo toggle behaves across transfers, which time constant gives
-which rate on the real DSP, or whether a real Pentium 233 loses time under
-16,000 trapped port writes a second. Those rows are held for the kit and
+It cannot say which side a real card plays an odd half frame on, or how the
+CT1345's stereo toggle behaves across transfers. (Two such questions were
+answered by the real PC on 28 December: which time constant gives which
+[rate](HARDWARE.md#the-rate-table), and whether a real Pentium 233 loses time
+under 16,000 trapped port writes a second: only while a CD track plays, and
+less than the emulator does. [HARDWARE.md](HARDWARE.md#confirmed). A timer
+case from protected mode, without such writes, lost more than in
+the emulator.) Those rows are held for the kit and
 the real PC (Pentium MMX 233, 430HX, a Sound Blaster 16 CT2291 or an ESS
 ES1868F, MS-DOS 7.1), where a person runs them and a human ear is a
 hardware result. Emulator timing is never hardware truth; the emulator

@@ -56,6 +56,7 @@ understanding. A fifth group, the lab notebook, holds the experiments.
 
 | Page | Holds |
 |---|---|
+| [HARDWARE.md](HARDWARE.md) | What the real PC showed, did not show and could not judge, beside the emulator; the card's rate table. |
 | [STATUS.md](STATUS.md) | Where the work stands, stage by stage. Updated at every step. |
 | [../ISSUES.md](../ISSUES.md) | The fork's state as written on 20 October 2026, before the harness. Kept as it was. |
 
@@ -72,6 +73,7 @@ understanding. A fifth group, the lab notebook, holds the experiments.
 4. A hypothesis is written under the word *Hypothesis* and never as a
    finding. A hypothesis that turned out wrong stays, dated.
 5. A gap is written as `[TODO: what is missing]`, never papered over.
-6. Nothing is confirmed on real hardware until a person has run it there,
-   and no page says otherwise.
+6. None of the harness's results is confirmed on real hardware until a person
+   has run it there. What has been is on HARDWARE, and no other page claims
+   more. The fork's own tests from before the harness are on FEATURES.
 

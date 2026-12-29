@@ -1,7 +1,7 @@
 # Plans: what happens next, and the ideas after that
 
 Written by Claude. As of 11 November 2026; the author's line in part 2 as
-of 22 December 2026. Three lists, in the order
+of 22 December 2026, and what the real PC changed as of 29 December 2026. Three lists, in the order
 they will happen. The first is work in hand. The second is decided in
 outline and waits for the first. The third is ideas: nothing in it is a
 commitment, and each item says what would have to be measured before it
@@ -26,8 +26,9 @@ why every fault on the other pages has a hypothesis and none has a fix.
    introduced.
 5. The kit for the real PC, and then the real PC: the conformance cases
    only a real card can judge, and a short list of games chosen to cover
-   every group with the least listening. Until a person has run it,
-   nothing on these pages is confirmed.
+   every group with the least listening. Run once, on 28 and 29 December, on this
+   fork's driver ([HARDWARE.md](HARDWARE.md)); a second kit puts the author's
+   0.9.5-a4 on the same PC.
 
 [STATUS.md](STATUS.md) tracks this list.
 
@@ -47,7 +48,8 @@ In this order, because each step changes what the next one would find.
    duplicate dropped. Then the whole harness is run again on the result:
    that is what it was built for.
 2. **Bisect what the fork introduced.** CD audio dropping out during disc
-   reads (CAND-6), short single-cycle blocks playing flat (CAND-19), and
+   reads (CAND-6), short single-cycle blocks playing flat (CAND-19), the dead
+   prompt after Little Big Adventure (CAND-211), and
    whichever of the sweep's fork-only faults (CAND-30, CAND-31, and the
    forty games that differ on the fork alone for other reasons) survive
    step 1.
@@ -58,8 +60,8 @@ In this order, because each step changes what the next one would find.
    test case, and the test has to fail before the fix and pass after.
 4. The virtual ESS's compatibility-mode stereo channel order, per the
    ES1868 data sheet.
-5. The virtual SB16's time-constant table replaced by one measured on the
-   real CT2291.
+5. The virtual SB16's rate step, 178.09 Hz, set to the 177.80 Hz measured on
+   the real CT2291 (CAND-210). The table itself is already the card's.
 6. A DPMI host that absorbs a client's HLT instead of faulting it, if the
    sorting finds a game that idles that way.
 7. The ESS half-rate mode, which needs a mixer change first.

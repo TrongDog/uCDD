@@ -1,6 +1,6 @@
 # Status: where the work stands
 
-Written by Claude. As of 26 December 2026. One page, updated at every
+Written by Claude. As of 29 December 2026. One page, updated at every
 stage: what is done, what each stage proved, what is in hand and what
 comes after. The evidence for every line is in the pages it links to and,
 behind them, in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md).
@@ -214,9 +214,12 @@ commit dates only, no code.
    is the fork's own, CAND-22 a fix the fork lacks, CAND-19 unknown.
 5. **The kit for the real PC**: the conformance cases a real card must
    judge, and a short list of games, one passing and one failing from each
-   group, ranked by how many games the group holds. Built again on 26
-   December, tried in the emulator and put on the kit server in place of the
-   one of 11 November; the PC has not fetched it yet.
+   group, ranked by how many games the group holds. A person ran it on the
+   PC on 28 and 29 December. The 30 small cases and the first 27 game runs (21
+   games) stand as evidence; the round meant for 0.9.5-a2 ran without a driver
+   ([HARDWARE.md](HARDWARE.md)). A second, shorter kit on the author's
+   0.9.5-a4 is built, tried in the emulator and on the kit server; the PC has
+   not run it yet.
 
 ## After that
 
@@ -226,14 +229,16 @@ reaches. [PLANS.md](PLANS.md) has the list.
 
 ## What has not been done
 
-- Nothing has been confirmed on real hardware. Every candidate is
-  emulator-grade until the kit has been run by a person on the real PC.
-- No game has been played. The sweep launches a game and leaves it alone
-  for 90 seconds; a game that waits for a key is judged on whether it
-  waited rather than crashed.
+- One PC has run one kit, once, on this fork's driver
+  ([HARDWARE.md](HARDWARE.md)). No release of the author's has a hardware
+  answer, and every candidate not named there is emulator-grade.
+- No game has been played through on the bench. The sweep launches a game and
+  leaves it alone for 90 seconds; a game that waits for a key is judged on
+  whether it waited rather than crashed. Two games were left by their own
+  menus, by script ([HARDWARE.md](HARDWARE.md#the-prompt-after-a-game)).
 - The author's 0.9.5-a3 has been run on 120 games only, one take each.
-- His 0.9.5-a4 (11 December 2026) has been run on seven conformance cases,
-  ten runs each, and on 21 games, one take each. The sweep has not been run
+- His 0.9.5-a4 (11 December 2026) has been run on seven conformance cases
+  ten times each, on twelve more three times each, and on 29 games. The sweep has not been run
   on it, and the pinned build has not moved. Its rotating end-of-interrupt
   fix passes where every earlier build failed (CAND-8).
 - A second emulator has run a dozen controls that fail on the first and one

@@ -175,7 +175,7 @@ For a fault only one of the two drivers has. Set by running the base
 | Plan | A saved list of takes, run as one. Its id (eight hex digits) is quoted in the rows. |
 | Ledger | The append-only record of every take, with the hashes of what it used and produced. |
 | Row | One entry in the register, [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md): a claim with its evidence. |
-| Candidate | A fault found in an emulator, not yet confirmed on real hardware. Numbered `CAND-n`. |
+| Candidate | A fault found by the harness or on the real PC, not yet fixed. Numbered `CAND-n`. [HARDWARE.md](HARDWARE.md) says which the real PC has shown. |
 | Cell | The games that share a sound engine and a DOS extender. |
 | Family | Candidates that share builds, bin and symptom, across cells. |
 | Grade | How well a row is supported: one take, or three that agree. |

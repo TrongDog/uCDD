@@ -5,8 +5,8 @@ them assume the driver is built and installed as in
 [QUICKSTART.md](QUICKSTART.md), from the `count-position` line. The
 commands are tabled in [REFERENCE.md](REFERENCE.md#commands).
 
-Where a recipe says "measured", the harness measured it in the emulator;
-none of it has been confirmed on real hardware yet.
+Where a recipe says "measured", the harness measured it in the emulator.
+What a real PC has shown is on [HARDWARE.md](HARDWARE.md).
 
 ## Mount and unmount an image
 
@@ -96,10 +96,16 @@ rest, the stop without `-vcpi` is a candidate fault of the DPMI host, and
    ([FEATURES.md](FEATURES.md#ess-audiodrive)).
 
 The ESS path was the reason this fork began, and it was tested on a real
-ES1868 before the harness existed. The harness's game sweep ran on the
-Sound Blaster 16 only. [TODO: Name the card models the conformance plans
-ran (the test matrix offers SB16, SB Pro, SB 2.0 and an ESS model), from
-the ledger.]
+ES1868 before the harness existed. The harness has not run it with an ESS card. What it
+has run, by card:
+
+| Physical card | Virtual card | What ran |
+|---|---|---|
+| Sound Blaster 16, emulated | Sound Blaster 16 | The whole sweep and every conformance case but those below |
+| Sound Blaster 16, emulated | Sound Blaster Pro | One case, 8-bit stereo, in two forms and with CD music |
+| Sound Blaster Pro and Sound Blaster 2.0, emulated | Sound Blaster 16 | One case, the pitch of a CD tone |
+| Sound Blaster 16 CT2291, real | Sound Blaster 16 | The cases and games on [HARDWARE.md](HARDWARE.md) |
+| Any ESS | any | Nothing |
 
 ## Read the driver's interrupt counters
 
@@ -142,4 +148,5 @@ Every number on a page comes from a row, and every row names the recorded
 runs behind it. Follow the page's link to the row in the register. The
 recordings and the run ledger are on the bench, which is private (it
 holds game files); the row quotes what a reader needs from them. Nothing
-on any page is a hardware result unless it says "hardware".
+is a hardware result unless it is on [HARDWARE.md](HARDWARE.md) or says
+"hardware".

@@ -3,13 +3,14 @@
 A plain list of every fault the test harness has found in the driver, and
 whether each is in this fork, in the upstream project, or both. Written by
 Claude from the rows in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md), which hold the
-evidence. Status as of 26 December 2026.
+evidence. Status as of 29 December 2026.
 
-**How to read it.** Each row is one fault, reproduced in an emulator: ten
+**How to read it.** Each row but those of the third table is one fault,
+reproduced in an emulator: ten
 runs out of ten for the conformance tests; for the game sweep, two takes
 of three or better up to CAND-32, and from CAND-33 each row says how many
-takes it rests on. None has yet been confirmed on real hardware; that is
-what the hardware kit is for.
+takes it rests on. Which of them a real PC has shown, and which it has
+not, is on HARDWARE.md.
 
 - **Fault**: what the driver does wrong, in one line.
 - **In this fork**: whether the fault is present in this fork's driver at
@@ -30,8 +31,9 @@ what the hardware kit is for.
   which test found it, what the driver should do, which document or data
   sheet says so, and what the working hypothesis is where there is one.
 
-The first four tables are the conformance tests' findings (the driver
-driven by test programs). The fifth is the game sweep's.
+The third table came from the real PC. The other four of the first five are
+the conformance tests' findings (the driver driven by test programs). The
+sixth is the game sweep's.
 
 ## In this fork and in upstream
 
@@ -48,7 +50,7 @@ design rather than of the fork's changes.
 | Odd-count 16-bit stereo single-cycle blocks swap channels every other block | Present | Present; the unsigned case is refused outright | [CAND-13](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-13) |
 | SB Pro stereo: the first data byte after the silent byte goes left; two data sheets say right | Present | Present | [CAND-15](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-15) |
 | After an 8237 master clear and re-setup, the block interrupt comes at once, not after the block's remainder | Present | Present | [CAND-17](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-17) |
-| Direct DAC at 8 kHz plays 1 to 3 % slow under the port trap | Present | Present, further off; the real PC decides whether the platform shares it | [CAND-18](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-18) |
+| Direct DAC at 8 kHz plays 1 to 3 % slow under the port trap | Present; on the real PC time is lost only while a CD track plays, about 1 %; the pitch was not recorded | Present in the emulator, further off; not run on the PC | [CAND-18](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-18) |
 | While the DMA channel is masked, the virtual transfer runs on and the interrupt arrives early | Present | Present | [CAND-20](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-20) |
 
 ## In this fork only, fixed in upstream
@@ -68,10 +70,26 @@ fork's backlog: the plan is to bring the fixes in when development resumes.
 | CD audio stalls for 307 ms when a real-mode game stops the timer | Present | Fixed | [CAND-16](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#fixed-upstream) |
 | An auto-init transfer from a buffer above 1 MB gives no sound | Present | Fixed | [CAND-21](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#fixed-upstream) |
 
+## In this fork, found on the real PC
+
+Found on 28 December 2026 on a real PC with a real Sound Blaster 16. The
+author's driver has not been run there. The first rests on three runs of one
+small case (one without the driver, two with it). The second is the card's own
+rates, timed on that PC, against the driver's, read from its source and heard
+at seven rates in the emulator. The third was seen once on the PC and three
+times of three in the emulator.
+
+| Fault | In this fork | In upstream | More |
+|---|---|---|---|
+| The interrupt controller's special mask mode is dropped, so an interrupt that should come through waits | Present | Not run on a PC. *By reading*, 0.9.5-a2 passes the command to the controller | CAND-209, HARDWARE.md |
+| The virtual Sound Blaster 16 plays every rate 0.16 percent above the real card's | Present | Not known | CAND-210, HARDWARE.md |
+| After Little Big Adventure is left, the DOS prompt takes no key | Present, and the fork's own: 0.9.3b, its base, does not do it | Not in 0.9.5-a4 | CAND-211, HARDWARE.md |
+
 ## In this fork only, introduced by the fork
 
 The fork's own work created these; upstream never had them. To be found and
-fixed by bisecting the fork's commits when development resumes.
+fixed by bisecting the fork's commits when development resumes. CAND-211, in
+the table above, is one more.
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
@@ -195,12 +213,11 @@ the README says PMODE/W takes the driver's DPMI host when VCPI is hidden.
 
 ## Held for hardware
 
-Cases whose judge is the real card and which the hardware kit carries: the
-8237 page wrap on an 8-bit block; the 8259's special mask mode, which the
-emulator does not have; the DSP's time-constant table, measured in full by
-a self-timing program on the card; odd-count 16-bit stereo and the 48 kHz
-16-bit stereo case; the DAC and timer-stop cases at 8 kHz; the mixer 81h
-write. CAND-15's next-transfer question needs an SB Pro 2.
+Cases whose judge is the real card. Most were judged on 28 December 2026
+(HARDWARE.md).
+Still open: which side an odd 16-bit stereo block sounds on; the 8237 page wrap on an 8-bit block, which needs a run there
+without JemmEx; the 48 kHz 16-bit stereo case; the 2.6-bit ADPCM decoder
+(CAND-3); and CAND-15's next-transfer question, which needs an SB Pro 2.
 
 ## Not driver faults
 

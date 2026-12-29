@@ -1,11 +1,14 @@
-# Findings: the candidate faults, as of 22 December 2026
+# Findings: the candidate faults, as of 29 December 2026
 
 Written by Claude from the rows in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md),
 which are the record; this page is a readable view of them. Each row there
 names its plan in the ledger, the document that decides its expected
-result, and its hardware status. Every finding on this page was measured
-in an emulator, and every one is UNCONFIRMED on real hardware until the
-kit has been run on the real PC.
+result, and its hardware status. Every finding on this page but the last
+three (CAND-209 to CAND-211) was measured in an emulator first. A real PC was
+asked once, on 28 and 29 December 2026: of the
+findings below it confirmed CAND-9, CAND-14, CAND-17 and CAND-18 (this one at
+less than half the size), and did not show CAND-6, CAND-13 and CAND-22. [HARDWARE.md](HARDWARE.md) has those answers and
+what each is worth; a finding not named there is UNCONFIRMED on hardware.
 
 Three words used throughout. The **pin** is the fork's driver at the
 pinned commit, an older base than the author's releases. **a1** and **a2**
@@ -21,15 +24,18 @@ the date it was withdrawn.
 
 ## The count
 
-192 rows of candidates have a number (25 December 2026). The first 32 are
-described on this page; the 160 filed by the sorting, 137 on 10 November, one
-on 22 December and 22 on 25 December, are in the register and are grouped into families there.
+211 candidates have a number (29 December 2026). The first 32 are described
+on this page; the 176 filed by the sorting, 137 on 10 November, one on 22
+December, 22 on 25 December and 16 on 26 December, are in the register and
+are grouped into families there. The last three came from the real PC.
 
 | Where found | Numbers | How they sort |
 |---|---|---|
 | Unit tests, driver conformance, virtual card conformance | CAND-1 to CAND-21 | Ten in both the fork and the author's release, nine fixed upstream and still in the fork's line, two read on 28 October as introduced by the fork, one undetermined. (CAND-10 was split in two and sits in two lists.) Measured on 0.9.3b on 10 November: CAND-6 is the fork's (FORK-REGRESSION); CAND-19 fails there another way (UNKNOWN). |
 | The sweep of 838 games | CAND-22 to CAND-32 | Four on the pin only, six on both builds, one a class with no member yet. CAND-22 measured on 0.9.3b: the author's fix the fork lacks (LACKS-FIX). |
 | The sorting of the sweep, game by game | CAND-33 to CAND-192 | One row for the five PMODE/W games, four for small groups, 155 for single games. Grouped into families by what they share; see [KNOWN-ISSUES.md](KNOWN-ISSUES.md). |
+| Passes read again on 26 December | CAND-193 to CAND-208 | Sixteen games: two start later than their DOS extender's limit allows, fourteen differ from the control when the recordings are compared piece by piece. |
+| The real PC, 28 December | CAND-209 to CAND-211 | The interrupt controller's special mask mode dropped; the virtual card's rate step 0.16 percent above the card's; a dead keyboard at the prompt after one game is left. All in this fork's driver; the author's was not run on the PC. [HARDWARE.md](HARDWARE.md) |
 
 The table of all of them, with the version each is open in, is
 [KNOWN-ISSUES.md](KNOWN-ISSUES.md). How a finding is produced and what it
@@ -105,7 +111,8 @@ card carries the odd word so the next block's first word lands on the
 channel it should. The virtual card starts every other block on the right,
 so the channels alternate block by block. Signed: the same on both builds.
 Unsigned: a1 refuses the block where the pin plays it. The real CT2291
-decides how the half frame is handled; it is in the kit.
+gives an interrupt for every such block (28 December 2026); which side the
+sound is on was not listened for.
 Decides: Creative's programming guide, the stereo data order.
 
 <a id="cand-15"></a>
@@ -139,9 +146,11 @@ Tier 2. A game writing samples one at a time with DSP command 10h from an
 1 % of its time on the pin (17 ms in a 2 s phase, measured by the
 program's own time-stamp counter) and more while CD audio plays; a1 loses
 more. The symptom is pitch; the cause is the trap's cost per write
-against the interrupt period. Whether a real Pentium 233 loses the same
-time without μCDD decides whether this is the driver's or the platform's;
-it is in the kit as a measured case. Decides: Creative's guide, direct
+against the interrupt period. A real Pentium MMX 233 loses none without a CD
+track, driver or not, and 23 ms with the pin and a track playing, about 1.1 % if
+all of it fell in the 2.0 s of sound (28 December 2026, one run each; the
+pitch was not recorded). A track without the driver was not run
+there, so whether this is the driver's or the platform's is still open. Decides: Creative's guide, direct
 mode; the expected result is the bare card's own timing.
 
 <a id="cand-20"></a>
@@ -194,8 +203,8 @@ its development resumes.
   from DOSBox-X's in 1475 of 1920 samples of a reference stream; the 4-bit
   and 2-bit decoders match. a1's decoder cannot be unit-tested without
   patching its source, which the harness does not do, so its a1 line is a
-  reading only. No public document defines the 2.6-bit table; the kit
-  carries the case for the real CT2291.
+  reading only. No public document defines the 2.6-bit table; the
+  real CT2291 decides, and neither kit carries the case.
 
 # Part two: the sweep's candidates, CAND-22 to CAND-32
 
@@ -403,13 +412,17 @@ shows why.
 
 ## Held for hardware
 
-Rows whose judge is the real card and which the kit carries: the 8237 page
-wrap on an 8-bit block (SC8PAGE2); the 8259's special mask mode
-(PICSMM2), which 86Box does not emulate; the DSP's time-constant table
-(TCROUND), measured in full by a self-timing program on the CT2291;
-S16ODD2 and the 48 kHz 16-bit stereo case; the DAC and timer-stop cases at
-8 kHz; the mixer 81h write. CAND-15's next-transfer question needs an SB
-Pro 2, which the person does not have.
+Rows whose judge is the real card. Judged on 28 December 2026, each on
+[HARDWARE.md](HARDWARE.md): the 8259's special mask mode (PICSMM2), which
+86Box does not emulate; the DSP's time-constant table (TCROUND), measured in
+full; the interrupts of odd 16-bit stereo blocks (S16ODD2); the time lost by
+the DAC and timer-stop cases at 8 kHz; the mixer 81h write.
+
+Still open: which side an odd stereo block sounds on, which nobody listened
+for; the 8237 page wrap on an 8-bit block (SC8PAGE2), which needs a run on the
+PC without JemmEx; the 48 kHz 16-bit stereo case; the 2.6-bit
+ADPCM decoder (CAND-3); and CAND-15's next-transfer question, which needs an SB Pro 2, which the person does not
+have.
 
 ## Findings about the environment, not the driver
 
@@ -443,12 +456,23 @@ would otherwise be mistaken for a driver fault. Several were, for a time.
 - **Where the emulators disagree with each other or with the data
   sheets.** The emulator's own CD-ROM drive misreads a CUE sheet whose
   data track has 2048-byte sectors; its interrupt controller has no
-  special mask mode; its 8-bit DMA crosses a 64 KB page where the second
-  emulator wraps; its Sound Blaster gives no interrupt for a 16-bit
+  special mask mode; its Sound Blaster gives no interrupt for a 16-bit
   stereo single-cycle block of an odd sample count; its mixer keeps 0 dB
   after a reset where the data sheet's defaults are lower; and both
   emulators read two mixer registers unlike the real card. Each has a row,
-  and each case it touches is held for the real card.
+  and each case it touches is held for the real card. The real PC has
+  answered for two: its special mask mode works as the data sheet says, and its
+  card gives an interrupt for an odd stereo block, on which the documents are
+  silent ([HARDWARE.md](HARDWARE.md)).
+- **The first emulator plays the manual's sample rate formula (86TCRATE).** The
+  real card plays a table of its own, up to 5 percent slower for constants up
+  to EBh. So does the driver, and a game's speed with the driver in is measured against this
+  emulator's card ([HARDWARE.md](HARDWARE.md#the-rate-table)).
+- **JemmEx decides what a block across a 64 KB page reads back (86DMAPAGE).**
+  This page used to say that the first emulator's 8-bit DMA crosses the page.
+  It wraps, as the data sheet says, when JemmEx is not in the boot; so does
+  the second (29 December 2026). With JemmEx both read back 1000h, an address no
+  such block can end at.
 - **The second emulator has no EMS page frame under this memory
   manager.** One of the twelve failed controls could not be judged on it
   for that reason, three more because the run there did not stand, and one

@@ -11,8 +11,8 @@ through the sound card.
 
 > [!WARNING]
 > This fork is a test bed. Its driver has known faults
-> ([KNOWN-ISSUES.md](KNOWN-ISSUES.md)), and none of the harness's results
-> has been confirmed on real hardware. To play games, the
+> ([KNOWN-ISSUES.md](KNOWN-ISSUES.md)), some of them seen on a real PC too
+> ([HARDWARE.md](HARDWARE.md)). To play games, the
 > [author's release](https://github.com/vorvek/uCDD) is the maintained
 > driver, and its README is the manual.
 
@@ -122,8 +122,30 @@ C:\UCDD\UCDD -status
 ```
 
 It prints the sound interrupt counts and, under them, what healthy counts
-look like. [TODO: Confirm the lines `UCDD -status` prints from a run of
-the pinned build; the sentence above is read from the source.]
+look like. This is what the pinned build printed on a Pentium MMX 233 with a
+Sound Blaster 16 (CT2291), after the small test cases of 28 December 2026. It
+is a sample of the lines, not of healthy counts: some of those cases provoke
+faults, and 18 periods came a whole period late.
+
+```text
+Sound interrupts since uCDD started (or the last -status -reset):
+  Output periods (card interrupts)   287036
+  Spurious IRQ 7                     0
+  Output periods refilled late       4
+    a whole period late              18
+  Timer ticks (18.2 a second)        3781
+  Virtual card interrupts raised     283
+    taken by the game's handler      283
+    ended by the game's EOI          283
+    blocks ended unacknowledged      0
+    raised again, no acknowledge     0
+    EOIs taken as stray              2
+  Fault codes                        3 0 0 0
+
+Healthy: taken and ended close to raised; the four below them and
+the fault codes near 0; few periods refilled late, none a whole
+period; periods close to what the ticks give at the output rate.
+```
 
 ## If it did not work
 
