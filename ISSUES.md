@@ -1059,6 +1059,7 @@ Hypothesis (labelled, not tested): the author's Beta 0.9.4-a6 (fork main 8252786
 0.9.5-a1 (the owner, 27 Oct 2026, rules-bot's fold: the reading-grade line replaced by a plan; rule 7, the old line: "0.9.5-a1: none (reading, a1 c5531c8 against a6 8252786: no hunk touches the page, src/audio/mix.asm sb_dma_sample at a1 785 untouched; his fix is 0.9.4-a6, in the Hypothesis)."): the author's 0.9.5-a1 built as the bench's option a1 (fork main c5531c8, fixtures/a1/MANIFEST.txt), T2X-SC8PAGE1-A1, plan 1f8ca693 `pass: 10` (P0 and P1: 4 and 8 blocks, an interrupt each, the address after them 0800h, wrapped within the page). Label (rule 7: the old, CANDIDATE_UCDD_SFX against the pinned C2): the fork line lacks the upstream fix: the author's 0.9.4-a6 note (RELEASE-NOTES.md:48 at c5531c8, quoted in the Hypothesis); moved to B's backlog. Evidence: emulator (plans 5fb0d861, 49b66842, 1f8ca693), dynarec off.
 0.9.5-a2 (the owner, 2 Nov 2026: a2 replaces a1 as the second build; every candidate row's a1 line joined by an a2 line from a 10-run plan): the author's 0.9.5-a2 built as the bench's second build (fork main 245759c, fixtures/a2/MANIFEST.txt; step-aside off, UCDD.CFG version 5), plan 0f027f1c, recompiler off: T2X-SC8PAGE1-A2 `pass: 10` (0f027f1c-061 to 070), harness retakes not counted. The same result and the same lines as a1.
 Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): confirmed: without uCDD the card plays every block (A02: 4 of 4 and 8 of 8, an interrupt each); the pin refuses them (B02: 0 blocks, the address still F800h). The address the PC read after the block is JemmEx's doing on both emulators (86DMAPAGE, 29 Dec 2026); the PC was not run without JemmEx.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): not seen, by the program's own check: his build plays every block and each gives its interrupt, and the address after it is 0800h, wrapped inside the page, with JemmEx in the boot (K02: 4 of 4 and 8 of 8). His fix, named in the Hypothesis above, does on the PC what it does on the bench. One run.
 
 ### CAND-10 Tier 2, T2X-AI8 (A2, A3) and T2X-S16AI (SS44, SU44, SS48, SU48): auto-init DMA buffers over 32 KB refused, 8-bit or 16-bit, whatever the rate, so a 64 KB double buffer never plays, nor 0.2 s of 16-bit stereo at 44100 or 48000 Hz (found 26 Oct 2026, open; the size, not the rate, 27 Oct; split on a1, 27 Oct; split into CAND-10A and CAND-10B, 28 Oct, below)
 
@@ -1137,6 +1138,7 @@ Observed, a1 (the owner, 27 Oct 2026, rules-bot's fold: the reading-grade line r
 0.9.5-a2 (the owner, 2 Nov 2026: a2 replaces a1 as the second build; every candidate row's a1 line joined by an a2 line from a 10-run plan): the author's 0.9.5-a2 built as the bench's second build (fork main 245759c, fixtures/a2/MANIFEST.txt; step-aside off, UCDD.CFG version 5), plan 0f027f1c, recompiler off: T2X-S16ODD2-A2 `fail: 10` (0f027f1c-131 to 140), harness retakes not counted. The same result and the same lines as a1.
 Hypothesis, a1 (labelled, not tested; by reading, in part): signed, the same swap as the pin, mechanism not read on a1. Unsigned, the mechanism differs: the pin plays the unsigned case that a1 refuses (`SU22: 0 blocks`), so on that half a1 is behind the pin. a1's single-cycle checks (src/audio/trap.asm:1364-1390 at c5531c8) refuse a block when the channel's remaining count is zero (1381-1384) or the 16-bit buffer is over 64 KB (1370-1371); why the unsigned block meets one of them, or another, was not traced. The upstream report: the swap (signed) and the refusal (unsigned) as two lines.
 Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): not seen: the case ran with the driver in (B01, B13), and which side the tone is on after an odd block was not listened for. The card gives an interrupt for every odd block (A01: 15, 15, 30 and 30), as uCDD does.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): his refusal of unsigned blocks is confirmed (K01, and K13 with a CD track): SU22 and SU44 give 0 blocks and no interrupt, where the card without uCDD gives 15 and 30 (A01). The signed blocks play, 15 and 30 interrupts; which side they are on was not listened for, so of the swap this kit says nothing, as AKIT did not. One run each; the bench's a4: the same lines, 3 of 3 (plan 090fb4f5).
 
 ### CAND-14 Tier 2, T2X-S16ON8: mixer 81h written with no 16-bit channel bit is ignored, and 16-bit samples cannot move on the 8-bit channel: no sound, no interrupt (found 26 Oct 2026; the fork line lacks the upstream fix, B's backlog, 27 Oct; LACKS-FIX, 28 Oct)
 
@@ -1154,6 +1156,7 @@ Hypothesis (labelled, not tested): the author's Beta 0.9.3d (fork main, RELEASE-
 0.9.5-a1 (the owner, 27 Oct 2026, rules-bot's fold: the reading-grade line replaced by a plan; rule 7, the old line: "0.9.5-a1: none new (reading, a1 c5531c8 against a6 8252786: no hunk touches `.dma_select`; his fix is 0.9.3d, in the Hypothesis)."): the author's 0.9.5-a1 built as the bench's option a1 (fork main c5531c8, fixtures/a1/MANIFEST.txt), T2X-S16ON8-A1, plan 1f4c4a00 `pass: 10` (81h written 02h reads 02h; every format plays on channel 1, the tone at 2000.0 Hz). Label (rule 7: the old, CANDIDATE_UCDD_SFX against the pinned C2): the fork line lacks the upstream fix: the author's 0.9.3d note (fork main 8252786, RELEASE-NOTES.md:136, quoted above); moved to B's backlog. Evidence: emulator (plans dc6405c7, 1f4c4a00), dynarec off.
 0.9.5-a2 (the owner, 2 Nov 2026: a2 replaces a1 as the second build; every candidate row's a1 line joined by an a2 line from a 10-run plan): the author's 0.9.5-a2 built as the bench's second build (fork main 245759c, fixtures/a2/MANIFEST.txt; step-aside off, UCDD.CFG version 5), plan 0f027f1c, recompiler off: T2X-S16ON8-A2 `pass: 10` (0f027f1c-071 to 080), harness retakes not counted. The same result and the same lines as a1.
 Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): confirmed: without uCDD 81h takes 02h and all four formats give their 15 interrupts on channel 1 (A06); with the pin 81h stays 22h and none comes (B06). The sound was not judged.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): not seen, by the program's own check: 81h takes 02h and all four formats give their 15 interrupts (K06), as the card does without uCDD (A06). One run; the bench's a4 passes 3 of 3 (plan 090fb4f5).
 
 ### CAND-15 Tier 2, T2X-PROST: on the virtual SB Pro the data's first byte after the procedure's silent byte goes left, where the guide read literally and both emulators send it right: the channels swapped (found 26 Oct 2026, open; upstream candidate: fails on a1 too, 27 Oct)
 
@@ -1198,6 +1201,7 @@ Hypothesis (labelled, not tested; mine): the virtual DSP's bytes into its block 
 
 Line to check at the re-pin (the owner, 27 Oct 2026): the author's 0.9.5-a1, RELEASE-NOTES.md:15-17 (c5531c8): "Start a single-cycle block that is longer than the DMA count, as a real card does"; "Send the interrupt of a single-cycle block that starts a stream after one output period, not during the start command" (an interrupt one output period after a start is what C2 gave here, though this is auto-init after a set-up); "At the exact start of a new lap of an auto-initialize transfer, report the DMA count of the end of the previous lap". Whether a1 keeps the DSP's block across a master clear: DMAMCR on the re-pinned build says.
 Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): confirmed: without uCDD the interrupt came 92311 us after the set-up, due 92380 (A04); with the pin 282 us, due 91156 (B04). 86Box was right here.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): confirmed on his build too: the interrupt came 714 us after the set-up, due 92154 (K04). One run; the bench's a4: 0, 417 and 495 us of 92154 in its three takes, fail 3 of 3 (plan 090fb4f5).
 
 ### CAND-18 Tier 2, T2X-DAC-M: direct DAC output (10h) paced from IRQ 0 at 8 kHz plays 2.4 to 3.0 % slow while uCDD plays a CD track (found 27 Oct 2026, open; bin pending the PC; upstream candidate: fails on a1 too, 27 Oct)
 
@@ -1214,6 +1218,7 @@ Plain variant under question 31 (the owner, 28 Oct 2026: a late closing beep jud
 0.9.5-a1 (the owner, 27 Oct 2026, rules-bot's fold: each candidate's C2 case on a1, 10 runs; this row had no a1 line): the author's 0.9.5-a1 built as the bench's option a1 (fork main c5531c8, fixtures/a1/MANIFEST.txt). With the CD, T2X-DAC-M-A1, plan 8e4b82b8 `fail: 10`, further off than the pin: the tone 1910 to 1913 Hz (4.4 to 4.6 % slow; measured by hand on -001 and -005, tonecheck `D8000+0.1-1.1 s 2001 Hz among others: 0/1 windows (SNR 24 to 29 dB, -34.5 dBFS) FAIL`), ticks_lost 101.5 to 103.9 ms over 117 ticks, the closing beep +0.100 or +0.110 s with a clean host record, T2.TXT PASS (status reads that found the DSP busy 4575). Without the CD, T2X-DAC-A1, plan 563f449b `fail: 10`: the tone 1946.5 to 1947.6 Hz (2.7 % slow), ticks_lost 55.4 to 56.2 ms over 77 ticks, the closing beep +0.050 or +0.060 s, clean record. Label: upstream candidate, both variants; on a1 the guest's IRQ 0 loses about three times the pin's time. The bin stays pending the PC (question 17). Evidence: emulator (plans 98a5b358, d376fe5b, 8e4b82b8, 563f449b), dynarec off.
 0.9.5-a2 (the owner, 2 Nov 2026: a2 replaces a1 as the second build; every candidate row's a1 line joined by an a2 line from a 10-run plan): the author's 0.9.5-a2 built as the bench's second build (fork main 245759c, fixtures/a2/MANIFEST.txt; step-aside off, UCDD.CFG version 5), plan 0f027f1c, recompiler off: T2X-DAC-A2 `fail: 10` (0f027f1c-191 to 200); T2X-DAC-M-A2 `fail: 10` (0f027f1c-171 to 180), harness retakes not counted. DAC closing beep +0.050 s as on a1; DAC-M +0.100 s (a1 +0.110 s): the same failure
 Hardware (AKIT, 28 Dec 2026; read from the PC's files 29 Dec 2026, late: the first reading of the answers left these stamps unread): confirmed for the time lost with a CD track, at less than half the bench's size; the pitch itself was not recorded. tonecheck's own ticks_lost on the PC's T2.TXT files, one run each: DAC 8000 plain, no driver (A05) -0.8 ms over 77 ticks and with the pin (B05) -0.9 (the bench: C0 -1.4, C2 16.7 to 17.4), so the plain variant's loss is not seen on the PC; DAC 8000 MIX with the pin (B15) 23.5 ms over 117 ticks, 23.0 of them between the sound's start and the CD's stop, about 1.1 percent of its 2.0 s (the bench: 58.2 to 59.4); TIMERSTOP 8000 MIX, the same timer and CD without the DAC's writes (B16) 0.1 over 184. From protected mode, W-TIMERSTOP MIX under DOS/4GW (B18) 73.3 ms over 182 ticks, 62.7 of them in the 2.0 s at 8 kHz (the bench: 63.5 to 64.2). Not run on the PC: a CD variant without uCDD, which is what EXPECTED_PERF was to rest on. The bin stays pending: the owner's.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): confirmed on his build for the time lost, with and without a CD track, and larger than on the pin; the pitch itself was not recorded (the bench's a4 plays it at 1945.6 to 1945.8 Hz of 2001 without a CD, plan 090fb4f5), and no CD variant has been run on the PC without a driver. Time lost by the same sum as above, one run each: DAC 8000 plain (K05) 49.8 ms over 77 ticks (the bench's a4 53.0 to 53.4, plan 090fb4f5; the PC without a driver -0.8, with the pin -0.9); DAC 8000 MIX (K15) 105.2 over 117, 106.2 of them between the sound's start and the CD's stop (the bench's a4 100.0 to 101.3; the PC's pin 23.5); TIMERSTOP 8000 MIX (K16) 6.4 over 184 (the bench's a4 2.9 to 3.1, plan c462fe9c; the PC's pin 0.1); W-TIMERSTOP MIX under DOS/4GW (K18) 174.0 over 182, 171.6 of them in the 2.0 s at 8 kHz (the bench's a4 55.2 to 56.1; the PC's pin 73.3). In real mode the PC comes near the bench's a4 with the DAC (within 7 percent) and loses twice as much without it, though little (TIMERSTOP); from protected mode it loses three times the bench's. Why is not known. The bench's figures are three runs each, for TIMERSTOP and W-TIMERSTOP the last three of ten. The bin stays pending: the owner's.
 
 ### CAND-19 Tier 2, T2X-SC8-M: 8-bit single-cycle blocks of 256 bytes at 22050 Hz play 1.9 % low, with sidebands near +-40 Hz, while uCDD plays a CD track (found 27 Oct 2026; UNKNOWN, measured on the base 10 Nov 2026 (item 6; rule 7: was "FORK-REGRESSION, B's backlog, 28 Oct", a reading); B's backlog, 28 Oct (rule 7: was "the fork line lacks the upstream fix, B's backlog, 27 Oct"; no note of the author's names it, so a1 is read as never having had it; bisected over the fork's own commits when B unfreezes))
 
@@ -1602,6 +1607,7 @@ Label (item 4 of the decision on the 22:11Z report): RAYMAN: UPSTREAM-REGRESSION
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-BLASTER! (plan 012e9f79), SWP-P133-A2-DEATHRAL (plan acca1005), SWP-P133-A2-RAYMAN (plan a06419fc); two more takes each in plan 531c872d (the charter's 11.3): BLASTER!, DEATHRAL.
 Hypothesis: none. Evidence: emulator (plans 012e9f79, a06419fc, acca1005, 0b2299c9, 531c872d), dynarec off; one emulator. Hardware: UNCONFIRMED.
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): RAYMAN (2cb24606-015): EXITED, silent; on 0.9.5-a2 CANDIDATE_UCDD_HOST by state, on a3 CANDIDATE_UCDD_HOST by state. RAYMANF (2cb24606-016): EXITED, silent; on 0.9.5-a2 CANDIDATE_UCDD_HOST by state, on a3 CANDIDATE_UCDD_HOST by state.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): confirmed: DEATHRAL stops and is back at DOS after its loading line and "Stack Overflow!" (a photo). On the bench 0.9.5-a4 stops too, with no message read (250e6848-002, the recompiler off); the words were seen there with a4 in the kit's try (the recompiler on), and with the pin and 0.9.3b. Without a driver it plays on this PC (AKIT, run 29).
 
 ### CAND-34 A7 triage, sierra-sci x DOS/4GW: its sound is -5.00 to -2.52 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; the pin only by level; SQ6 on 0.9.5-a2 too, by its sound)
 
@@ -1638,6 +1644,7 @@ Second emulator (22 Dec 2026; the owner's rule of that day, item 2 of the decisi
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-TRANSPOR (plan db8eed0f), SWP-P133-A2-TRANSPOR (plan db8eed0f), SWP-P133-C2-TRANTDLX (plan db8eed0f), SWP-P133-A2-TRANTDLX (plan db8eed0f); two more takes each in plan 531c872d (the charter's 11.3): TRANSPOR, TRANTDLX.
 Hypothesis: none. Evidence: emulator (plans db8eed0f), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): confirmed: TRANSPOR gives up by itself after some seconds, as on both emulators. No run without uCDD with its disc.
 
 ### CAND-36 A7 triage, hmi-sos x Borland RTM: stops under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -1992,6 +1999,7 @@ Read again 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-ISHAR1 (plan ebdee792).
 Hypothesis: none. Evidence: emulator (plans ebdee792), dynarec off; one emulator. Hardware: UNCONFIRMED.
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): ISHAR1 (2cb24606-012): RUNNING, silent; on 0.9.5-a2 CANDIDATE_UCDD_SFX by sound, on a3 CANDIDATE_UCDD_SFX by sound.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): not seen as filed: some PC speaker sound in the intro before the game crashed (from memory, the evening of the run), where the bench has card and speaker both silent; sound from the card was not reported, so the card's half has no answer. The crash is CAND-212.
 
 ### CAND-60 A7 triage, MI2 (Monkey Island 2 - LeChuck's Revenge (1991)): sits still under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -2151,6 +2159,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-XMENCHI (plan 012e9f79).
 Hypothesis: none. Evidence: emulator (plans 012e9f79), dynarec off; one emulator. Hardware: UNCONFIRMED.
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): XMENCHI (2cb24606-003): RUNNING, sound from 5.74 s; level -5.56 dB (agrees); first sound +2.37 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS gaps 4 over 2; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_AUDIO by wave.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): not seen: no drop-outs heard in XMENCHI in about 80 seconds, its loading included. No run without uCDD with its disc.
 
 ### CAND-71 A7 triage, BUSTMOV2 (Bust-A-Move 2 (1996)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -2178,6 +2187,7 @@ Observed: STARCOMM (plan 012e9f79): C0 012e9f79-127 RUNNING, sound from 3.90 s; 
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-STARCOMM (plan 012e9f79), SWP-P133-A2-STARCOMM (plan 012e9f79).
 Hypothesis: none. Evidence: emulator (plans 012e9f79), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): not seen: STARCOMM's film and menu play without a drop (the bench: 8 or 9 gaps in the minute where the control has 2). No fair run without uCDD.
 
 ### CAND-73 A7 triage, WARCRAFD (Warcraft II - Tides of Darkness (1995)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -2588,6 +2598,7 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-XCAREXP
 Hypothesis: none. Evidence: emulator (plans 012e9f79), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Read again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 3: cover counted from each take's own first loud sound where the two open with the same material, the late start read by itself): on the pin its cover reads 0.91 from the first loud sound (0.84 before, inside the reader's own edge, not read): PASS where it was RUNS_WITH_SOUND. On 0.9.5-a2 nothing moves.
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): XCAREXPE (2cb24606-007): RUNNING, sound from 17.87 s; level -2.09 dB (differs); first sound +3.89 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS cover 0.56; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_LEVEL by level.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): not seen: XCAREXPE's menu sounds about 9 s after its opening film; the bench is silent there for 40 s with uCDD and for 20 without.
 
 ### CAND-101 A7 triage, RARKANI3 (Realms of Arkania 3 - Shadows over Riva (1996)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -2885,6 +2896,7 @@ Observed: CONTZACK (plan b3894b8a): C0 b3894b8a-133 RUNNING, sound from 1.76 s; 
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-CONTZACK (plan b3894b8a).
 Hypothesis: none. Evidence: emulator (plans b3894b8a), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): the level is not one an ear can judge. Its late first sound (the bench: 22 s) is not seen: CONTZACK sounds in under 1 s.
 
 ### CAND-121 A7 triage, CONTZACK (Contraption Zack (1992)): sits still under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -3493,6 +3505,7 @@ Hypothesis: none. Evidence: emulator (plans c8b067d9), dynarec off; one emulator
 Read again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 2; a speed of exactly 1.02 or 0.98 is within the limit of 0.02): its family FAM-38, with PQ4. Nothing else moves.
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): XCOMUF (2cb24606-018): RUNNING, sound from 11.25 s; level -0.04 dB (agrees); first sound +8.00 s against C0, allowed 10.00 (agrees); wave READ_DIFFERS jumps 53 over 43; on 0.9.5-a2 CANDIDATE_UCDD_SFX by wave, on a3 CANDIDATE_UCDD_SFX by wave.
 Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. XCOMUF on 0.9.5-a2, takes 531c872d-125, 531c872d-126, c8b067d9-006: steps back and jumps together 96, 86, 88; of them where the control repeats itself 45, 36, 39, where chance alone would give 30, 25, 26; of one 40 ms piece 4, 2, 5, the rest larger; the net shift at the window's end -0.00, -0.34, -0.00 s. No second control is stored. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): not seen: nothing repeated heard in XCOMUF in under two minutes, its loading included; the kit asked for Sound Blaster FM for the music.
 
 ### CAND-162 A7 triage, PQ4 (Police Quest 4 - Open Season (1993)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -3760,6 +3773,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-PACIN-T (plan ebdee792); two more takes of each build in block A7K.
 Where it comes from: a pass on state, sound, level and time since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plan ebdee792 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): not seen: PACIN-T's music is not slow by ear (the bench, 0.9.5-a2: it takes 1.19 to 1.21 times as long, about a sixth slow; the kit's question said a seventh). By ear alone: nothing measured it.
 
 ### CAND-180 A7 triage, THESMURF (Smurfs, The (1996)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; both builds)
 
@@ -4123,6 +4137,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-AMBSORI (plan b3894b8a); two more takes of 0.9.5-a2 and two of the CD-only build in block A7L (plan d39077e5).
 Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plans b3894b8a and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): not seen: no jumps heard in AMBSORI. Its intro runs too fast here with and without a driver.
 
 ### CAND-203 A7 triage, DRAGONLO (Dragon Lord (1990)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; the pin only so far)
 
@@ -4237,6 +4252,7 @@ Expected: "when a mask bit is set in OCW1, it inhibits further interrupts at tha
 Trace: by reading. virtual_pic_write (src/audio/irq.asm, 453-466) decodes OCW3 and leaves at `.done` for 68h; its comment keeps the mode for the physical controller, which serves the mixer too. At the fork's base (90ad361) the command was a fault; 340e949 (12 Oct 2026) made it a no-op. The author's 0.9.5-a2 sends 48h and 68h to the physical controller (src/audio/irq.asm, 424-427). Minimal reproduction: `T2.EXE PICSMM2` on a PC with the pin.
 Hypothesis (labelled, not tested): his pass-through is the fix, taken under the merging rule, not rewritten. Whether his passes on the PC is not known: part D was not run.
 Evidence: hardware (the PC, 28 Dec 2026; one run each of A03, B03 and B14).
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): confirmed on his build too: K03, and K14 with a CD track playing, print the pin's own line, 0 interrupts during it where 1 is wanted. His build does send 68h on to the physical controller (his src/audio/irq.asm, 424-427), and that is not enough. **The Hypothesis above is refuted**, and with it the title's "the fork line lacks the upstream fix, by reading" (rule 7: kept as written, withdrawn here): upstream candidate, fails on 0.9.5-a4 too. Hypothesis (labelled, not tested): F2h's interrupt is the virtual card's, which uCDD delivers by itself, and it may wait there for the interrupt in service without asking the mode. One run each.
 
 ### CAND-210 AKIT on the PC, TCTABLE: the virtual SB16's rate step is 0.16 percent above the CT2291's, for every rate (found 29 Dec 2026, open; a measured difference from the card; hardware)
 
@@ -4250,6 +4266,7 @@ Expected: the card's step, 177.80 Hz. uCDD's is 4096/23 = 178.087 Hz, taken from
 Trace: by reading, count-position src/audio/trap.asm, 2727 ("its count times 4096/23 Hz"). uCDD's side is its source's figure; it was not timed on the PC.
 Hypothesis (labelled, not tested): none is needed for the difference; whether it is mended is for the fix gate (B), not decided here.
 Evidence: hardware (the PC, 28 Dec 2026; one run of A10, 256 measurements against the PC's own timer).
+0.9.5-a4, read 29 Dec 2026 from plan 090fb4f5 (emulator, the recompiler off): his virtual card is off by more, at the one constant a tone was read for. ADPCM4 at A5h plays its 2 kHz tone at 1999.9 Hz, 3 of 3: the manual's 10989.01 Hz. The CT2291's table gives 10845.8, so 1973.9 Hz: 1.3 percent high (the pin 0.16). Not measured on the PC: nothing recorded it there.
 
 ### CAND-211 AKIT on the PC, LBA (Little Big Adventure (1994)): once the game is left by its own menu, the DOS prompt takes no key (found on the PC 28 Dec 2026, on the bench 29 Dec 2026; open; the pin only)
 
@@ -4266,6 +4283,23 @@ Release notes: a search of 0.9.5-a4's RELEASE-NOTES.md on the symptom (keyboard,
 Trace: none (B is frozen). Minimal reproduction: DOS_ACT/LBA under the pin; Escape past the films, Up to "Quit", Enter; type at the prompt.
 Hypothesis (labelled, not tested): it is in the virtual sound card or the DPMI host, the two parts the CD-only build leaves out, and among the fork's own commits after 90ad361.
 Evidence: hardware for the sight (AKIT run 21, one run); on the bench a named comparison, the recompiler off, a Pentium 133, each run by hand script and none in the ledger. The sweep could not find it: it never leaves a game.
+Hardware, the second kit (A4KIT, 29 Dec 2026): 0.9.5-a4, three runs, the prompt took the next line each time. The pin, three runs: dead once (the first), alive twice (65 s and 13 s at the prompt, then the start line). With 28 Dec the pin is dead 2 of 4 on the PC, where the bench has it dead 3 of 3. So on the PC it comes and goes; what differs between the runs is not known. a4 alive 3 of 3 on the PC does not clear it by itself at that rate, and stands beside the bench's 3 of 3. The two builds did not start alike: a4's three runs shared one boot, after PACIN-T, CONTZACK and AMBSORI; the pin's dead run was the first game after a restart, and so was its second, which lived. LBA was not run on this PC without a driver.
+
+### CAND-212 A4KIT on the PC, ISHAR1 (Ishar - Legend of the Fortress (1992)): crashes during its opening pictures, after a key is pressed (found on the PC and reproduced on the bench 29 Dec 2026; open; upstream's own, 0.9.5-a1 to a4; not with the pin, on the bench)
+
+- decides = "silent: the same game with the same keys without uCDD on the same set-up, where it goes on to its language menu (rule 1); no document says what a resident driver may do to a game's own flow"
+- searched = "terms: general protection, invalid opcode, exception 6, exception 13; hits: 95 in 15 documents (I386 20, INTEL486_1995 20, DOC_OPCODES 12, AWE 9, DOC_86BUGS 9, PBOOK 7); 29 Dec 2026"
+Pinned: count-position 546b389 (UCDD.EXE 03d92066); 0.9.5-a4 3a72480 (UCDD.EXE 580a1619).
+Affected: DOS_THNK/ISHAR1. Not surveyed further (rule 10): the engine is the game's own code, and the sweep presses no key, so no other game's take says whether it shares this.
+Controls, on the bench, the same keys: no uCDD, 3 of 3 went on to the language menu; the pin, 4 of 4; 0.9.3b (90ad361), 4 of 4. On the PC without a driver it played (AKIT, run 37, 28 Dec 2026); the pin was not played with this game there.
+Observed on the PC, 0.9.5-a4, one run: after Space at the first title JemmEx printed exception 0D (general protection) at 9B2D:AEA7, a photo; the machine had to be restarted. The bytes it showed there do not look like program code.
+Observed on the bench: 0.9.5-a4 crashed 4 of 4, a3 2 of 3, a2 3 of 3, a1 2 of 3, within the first six key presses. In the other two, one of a3 and one of a1, the game was still at its title at the last picture, never at the menu; a3's took a further key there and did not move. JemmEx's exception is 06 (invalid opcode) in nine of the eleven crashes and 0D in two. The eleven stop at eight addresses, two of them more than once: 19C0:16DB on a2, a3 and a4, and 05E9:BE9D on a1 and a4; none is the PC's 9B2D:AEA7. In five the code segment is the one the data register holds, and in two it is 0000, low memory above the interrupt table (0C0Fh and D313h): read from the pictures, not traced, it looks in these seven as if something that is not the game's code is being run. In the last run of each of the six builds the driver's own install message and its file's hash were read off the disk: each was the build named. The other fifteen runs with a driver were not checked that way. Every run: the bench's results/hardware/A4KIT/20261229/ISHAR.tsv.
+Expected: as without uCDD (rule 1).
+Label, by named comparisons: UPSTREAM-REGRESSION after 0.9.3b, by 0.9.5-a1 at the latest (the nine releases between, 0.9.3c, 0.9.3d, 0.9.4 and 0.9.4-a1 to a6, not run).
+Release notes: a search of 0.9.5-a4's RELEASE-NOTES.md on the symptom (crash, exception, invalid opcode, general protection, the game's name) finds no line that names it.
+Trace: none (B is frozen). Minimal reproduction: DOS_THNK/ISHAR1 under 0.9.5-a4 at 32 frames; from the first title, a key every 12 to 15 s.
+Hypothesis: none. It is not the silence of CAND-59 alone: 0.9.3b is silent in this game too (plan 1d1a7ae0, 1d1a7ae0-019) and does not crash.
+Evidence: hardware for the crash (A4KIT run G09, one run); on the bench a named comparison, the recompiler off, a Pentium 133, read from pictures, none in the ledger. For the merge of his release: to be checked before it is taken.
 
 ### FAM-1 A7 family: pin only, CANDIDATE_UCDD_LEVEL by level: under the control, class 2 of 3 (-8.31 to -3.92 dB) (81 games; by rule, 11 Nov 2026; open)
 
@@ -4426,6 +4460,7 @@ Their rows: CAND-67, CAND-157.
 Split test (the charter's 10.5): cd_audio True: members 3 of 3, the other evaluable games of their cells 43 of 105; image_type CUE: members 3 of 3, the other evaluable games of their cells 41 of 105; data_mode MODE1/2352: members 3 of 3, the other evaluable games of their cells 33 of 105; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 79 of 105.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. JURASSIC on 0.9.5-a2, takes d8ea93b5-017, d8ea93b5-018, db8eed0f-042: steps back and jumps together 274, 297, 249; of them where the control repeats itself 237, 248, 208, where chance alone would give 152, 183, 147; of one 40 ms piece 0, 0, 0, the rest larger; the net shift at the window's end -0.22, -0.42, -0.42 s. The control against its own second take: 174 steps, 140 of them in its repeats. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): not seen for JURASSIC: it runs well; a figure of the intro's percussion repeats and was taken for the music's own. No run without uCDD with its disc.
 
 ### FAM-17 A7 family: a2 only, CANDIDATE_UCDD_HOSTLOAD by time: late (7 games; by rule, 11 Nov 2026; open)
 
@@ -4566,6 +4601,7 @@ Their rows: CAND-99, CAND-128.
 Split test (the charter's 10.5): cd_audio True: members 2 of 2, the other evaluable games of their cells 18 of 47.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): not seen: CREATURE sounds with the pin once its own setup has named the card (Sound Blaster 16, General MIDI for music). The bench's takes run the library's file, so the two are not the same run. New: a crackle that grows during the intro (below, AKIT on the PC).
+Hardware, the second kit (A4KIT, 29 Dec 2026): CREATURE's crackle on the pin again: "A4KIT on the PC", below.
 
 ### FAM-31 A7 family: pin only, CANDIDATE_UCDD_AUDIO by wave: cover (1 game; by rule, 11 Nov 2026; open)
 
@@ -4641,6 +4677,7 @@ Filed 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8
 Changed 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): 2 games to 3. METLTECB joined from FAM-19: the catalogue now has a signature for its extender, X-32 by its author's line, so its bin is CANDIDATE_UCDD_HOST where it was CANDIDATE_UCDD_SFX; its message is a third, "Memory::expand: Hole found in memory". The number stays.
 Split test (the charter's 10.5): image_type ISO: members 3 of 3, the other evaluable games of their cells 23 of 62; data_mode ISO/2048: members 3 of 3, the other evaluable games of their cells 23 of 62; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 50 of 62.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): confirmed for WINGCOMM: it gives up by itself after some seconds, as on the bench. Without a driver it plays on this PC (AKIT, run 34).
 
 ### FAM-38 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: steps back and jumps (12 games; by rule, 24 Dec 2026; open)
 
@@ -6547,3 +6584,30 @@ row keeps its bench verdict beside the word. The emulator rows (86SMM, 86ODDSC) 
 - Late output: after the last session of the pin's games (5.3 minutes) its counters read 108 periods refilled late and 584 a
   whole period late, of 446236. Which game was running is not in the file; PQ3 was the last.
 - Evidence: hardware, one PC, one run each, by ear and by the programs' own lines.
+
+## A4KIT on the PC (29 Dec 2026): the second kit, and what it showed beside the rows above
+
+The same PC; the bench's results/hardware/A4KIT/20261229 (CASES.tsv, READING.tsv). The author's 0.9.5-a4 (3a72480) on 18 small
+cases and 15 game runs, then the pin on 5 game runs, both at 32 frames, each checked to be loaded before its round. The three
+words are those of the section above.
+
+- The small cases: 18 of 18 answer as the bench's own runs of 0.9.5-a4 do, by the programs' own checks (plans 090fb4f5 and
+  c462fe9c, the recompiler off; K02, K03, K09 and K14 only against the kit's try on the bench, the recompiler on). Four of them fail in
+  the ledger all the same, 3 of 3, by the sound the bench records and the PC does not: K05 and K15 (the DAC's tone low, CAND-18)
+  and K08 and K17 (the ADPCM tone at A5h's rate as the manual gives it, not as the card plays it: CAND-210).
+- CREATURE's crackle, the pin: heard in the intro film again with Sound Blaster music (G19), where the menu that follows is
+  badly distorted too, and with General MIDI (G20), where the menu's music is clean. So General MIDI is not its cause, the point
+  left open above. The driver's own counters for the two runs: 2 periods refilled late and 14 a whole period late of 281607, and
+  2 and 134 of 251839. Hypothesis (labelled, not tested): those late periods are the crackle in the film. Against it: the run that sounded worse has a
+  tenth of the other's, and the counters do not say when in a run they fell. G19's distorted menu is new, heard once (AKIT's run
+  used General MIDI), and they do not explain it. No run without uCDD: open.
+- Late sound of the bench is not seen on this PC in three games now: the late first sound of CHASM (the pin) and CONTZACK
+  (0.9.5-a4), and XCAREXPE's long silence after its film (0.9.5-a4). On the bench it comes with uCDD (CONTZACK 22 s with it, 2
+  without; XCAREXPE 40 and 20), so uCDD has a part in it there; the bench is a Pentium 133 with the recompiler off, the PC a
+  Pentium MMX 233, and which of these brings it out is not known.
+- CONTZACK leaves the old keyboard handler's address in interrupt 60h when it ends, with no uCDD loaded (the bench, one run;
+  61h is free in the same boot). The PC's network driver would not load on 60h after it, five times, until a restart. Neither
+  build of uCDD writes that vector. - decides = "silent: the run without uCDD"; searched = "terms: interrupt 60h, INT 60h, user
+  interrupt; hits: 57 in 7 documents (DOC_OVERVIEW 20, RBIL_R 14, RBIL_O 11, RBIL_P 8, PORTS_B 2, RBIL_B 1); 29 Dec 2026"
+- Conventional memory with 0.9.5-a4 loaded: 578 KB free.
+- Evidence: hardware, one PC, one run each but where a number is given, by eye and ear and by the programs' own lines.
