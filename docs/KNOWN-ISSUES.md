@@ -10,7 +10,7 @@ reproduced in an emulator: ten
 runs out of ten for the conformance tests; for the game sweep, two takes
 of three or better up to CAND-32, and from CAND-33 each row says how many
 takes it rests on. Which of them a real PC has shown, and which it has
-not, is on HARDWARE.md.
+not, is on [HARDWARE.md](HARDWARE.md).
 
 - **Fault**: what the driver does wrong, in one line.
 - **In this fork**: whether the fault is present in this fork's driver at
@@ -81,9 +81,9 @@ times of three in the emulator.
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
-| The interrupt controller's special mask mode is dropped, so an interrupt that should come through waits | Present | Not run on a PC. *By reading*, 0.9.5-a2 passes the command to the controller | CAND-209, HARDWARE.md |
-| The virtual Sound Blaster 16 plays every rate 0.16 percent above the real card's | Present | Not known | CAND-210, HARDWARE.md |
-| After Little Big Adventure is left, the DOS prompt takes no key | Present, and the fork's own: 0.9.3b, its base, does not do it | Not in 0.9.5-a4 | CAND-211, HARDWARE.md |
+| The interrupt controller's special mask mode is dropped, so an interrupt that should come through waits | Present | Not run on a PC. *By reading*, 0.9.5-a2 passes the command to the controller | CAND-209, [HARDWARE.md](HARDWARE.md#confirmed) |
+| The virtual Sound Blaster 16 plays every rate 0.16 percent above the real card's | Present | Not known | CAND-210, [HARDWARE.md](HARDWARE.md#the-rate-table) |
+| After Little Big Adventure is left, the DOS prompt takes no key | Present, and the fork's own: 0.9.3b, its base, does not do it | Not in 0.9.5-a4 | CAND-211, [HARDWARE.md](HARDWARE.md#the-prompt-after-a-game) |
 
 ## In this fork only, introduced by the fork
 
@@ -214,7 +214,7 @@ the README says PMODE/W takes the driver's DPMI host when VCPI is hidden.
 ## Held for hardware
 
 Cases whose judge is the real card. Most were judged on 28 December 2026
-(HARDWARE.md).
+([HARDWARE.md](HARDWARE.md)).
 Still open: which side an odd 16-bit stereo block sounds on; the 8237 page wrap on an 8-bit block, which needs a run there
 without JemmEx; the 48 kHz 16-bit stereo case; the 2.6-bit ADPCM decoder
 (CAND-3); and CAND-15's next-transfer question, which needs an SB Pro 2.
