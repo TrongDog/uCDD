@@ -1,7 +1,7 @@
 # Hardware: what the real PC showed
 
-Written by Claude. As of 29 December 2026. One kit, run once on one real PC
-over two days, beside what the emulator had said. The rows behind it are in
+Written by Claude. As of 29 December 2026. Two kits, each run once on one real
+PC on two days, beside what the emulator had said. The rows behind it are in
 [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md).
 
 ## What was run, and what it is worth
@@ -16,9 +16,15 @@ first hardware kit ran:
   to by one person.
 
 A third round, meant for the author's 0.9.5-a2, ran without any driver and
-without a disc. No release of the author's has a hardware answer yet.
+without a disc, so 0.9.5-a2 has no hardware answer.
 
-One PC, one run each. The small cases judge themselves by interrupts,
+The second kit, on the evening of 29 December, ran the author's **0.9.5-a4**,
+built unchanged from his source: 18 of the small cases, 12 games, and Little
+Big Adventure three times. Then the pinned build again, for that game and one
+more. It checked before each round that the driver was loaded. Its answers are
+under [The author's 0.9.5-a4](#the-authors-095-a4).
+
+One PC, one run each, but where a number is given. The small cases judge themselves by interrupts,
 addresses and times; nothing recorded the sound. The games were judged by
 eye and ear.
 
@@ -37,7 +43,7 @@ Three words are used for the answers, here and in the register:
 | [CAND-9](FINDINGS.md) | An 8-bit block that crosses a 64 KB page is refused: no interrupt, nothing played | An interrupt for every block |
 | [CAND-14](FINDINGS.md) | 16-bit sound on an 8-bit DMA channel is refused: the mixer keeps its old channel, no interrupt in four formats | All four formats give their 15 interrupts |
 | [CAND-17](FINDINGS.md#cand-17) | After a DMA master clear in mid-block the interrupt comes at once: 0.28 ms, where 91.2 ms was due | 92.3 ms, where 92.4 ms was due |
-| [CAND-18](FINDINGS.md#cand-18) | Direct output at 8 kHz during a CD track: 23 ms lost between the start of its 2.0 s of sound and the CD's stop, about 1.1 percent if all of it fell in the sound. The emulator lost 58 ms and played 2.4 to 3.0 percent slow | Not run with a CD. Without one no time is lost, driver or not; the emulator lost 17 ms there with the driver |
+| [CAND-18](FINDINGS.md#cand-18) | Direct output at 8 kHz during a CD track: 23 ms lost between the start of its 2.0 s of sound and the CD's stop, about 1.1 percent if all of it fell in the sound. The emulator lost 58 ms and played 2.4 to 3.0 percent slow | Not run with a CD. Without one no time is lost, with the pinned build or with no driver; the emulator lost 17 ms there with the driver |
 | CAND-209, new | The special mask mode of the PC's interrupt controller is taken and dropped: an interrupt that should come through waits | It comes through |
 | FAM-6, Transport Tycoon | Its title line, then DOS again; once with a memory message | Not run: its disc needs the driver |
 | FAM-7, Mega Man X | The intro film is silent; the menu has sound | Not run |
@@ -46,6 +52,83 @@ Three words are used for the answers, here and in the register:
 
 Transport Tycoon fails here as it does on the second emulator, not as it
 does on the first, where it stands still.
+
+## The author's 0.9.5-a4
+
+**All 18 small cases answered the same on the PC as on the emulator** with
+this build, by the programs' own checks. For four of them (the block across a
+page, special mask mode with and without CD music, the seven sample rates) the
+emulator's side is one trial run of the kit with its recompiler on: a
+comparison, not a ledger result. Four others pass their own check and still
+fail in the ledger, by the sound the emulator records and the PC does not:
+direct output at 8 kHz plays low, and the 4-bit ADPCM tone plays at the
+manual's rate instead of the card's. Beside the pinned build:
+
+| Case | 0.9.5-a4 on the PC | Pinned build on the PC |
+|---|---|---|
+| Odd 16-bit stereo blocks, with and without CD music (CAND-13) | **fail**: unsigned blocks are refused | pass |
+| A block across a 64 KB page (CAND-9) | pass | **fail** |
+| 16-bit sound on the 8-bit channel (CAND-14) | pass | **fail** |
+| Special mask mode, with and without CD music (CAND-209) | **fail** | **fail** |
+| DMA master clear in mid-block (CAND-17) | **fail**: 0.71 ms, where 92.2 ms was due | **fail** |
+| The other eleven | pass | pass |
+
+**Special mask mode.** These pages used to say, by reading, that his build
+passes that command on to the controller and so may hold the fix. It does pass
+it on, and the case fails all the same. What would mend it is not known.
+
+**Time lost at 8 kHz (CAND-18).** The cases pass their own check; the
+processor's clock against the PC's timer shows what they lose. Milliseconds
+over the whole case, of which about 2 seconds are sound:
+
+| Case | No driver, the PC | Pinned build, the PC | 0.9.5-a4, the PC | 0.9.5-a4, the emulator |
+|---|---|---|---|---|
+| Direct output | none | none | 49.8 | 53.0 to 53.4 |
+| The same with CD music | not run | 23.5 | 105.2 | 100.0 to 101.3 |
+| The timer alone at 8 kHz, CD music, no direct output | not run | 0.1 | 6.4 | 2.9 to 3.1 |
+| The same from protected mode | not run | 73.3 | 174.0 | 55.2 to 56.1 |
+
+One run each on the PC, three on the emulator. The cases with CD music were
+never run on the PC without a driver, so how much of the last row is the
+memory manager's and the DOS extender's own cost is not known.
+
+**The games.** What the harness had found on the author's builds, asked of the
+PC:
+
+| Game | On the emulator | On the PC | |
+|---|---|---|---|
+| Transport Tycoon (CAND-35) | Gives up with an error | The same | **confirmed**; not run without the driver, its disc needs it |
+| Death Rally (CAND-33) | Gives up | "Stack Overflow!", then DOS | **confirmed**; it plays without the driver |
+| Wing Commander: Armada (FAM-37) | Gives up at its memory check | The same | **confirmed**; it plays without the driver |
+| Star Command (CAND-72), X-Men (CAND-70) | The sound drops out | No drop heard | not seen |
+| Jurassic Park (FAM-16) | Scraps of sound repeat | A figure of the intro's percussion repeats; it was taken for the music's own. No run without the driver to compare | not seen |
+| X-COM (CAND-161) | Scraps of sound repeat | None heard | not seen |
+| Ambush at Sorinor (CAND-202) | Small jumps in the music | None heard | not seen |
+| Pac-in-Time (CAND-179) | About a sixth slow | Not slow by ear | not seen |
+| XCar (CAND-100) | Silent for 40 s after its opening film; 20 s without the driver | About 9 s | not seen |
+| Contraption Zack (CAND-120) | First sound after 22 s; 2 s without the driver. The row's own fault, a level 1.3 dB low, is not one an ear can judge | Under 1 s | the late start not seen; the level has no answer |
+| Ishar (CAND-59) | Silent, sound card and PC speaker both | Some sound from the PC speaker, then a crash; whether the card sounded is not known | not seen as far as it got; the crash is new |
+
+### Ishar's crash
+
+In its opening pictures, after a key, the memory manager stopped the PC with an
+exception. This is now CAND-212. The harness then drove the game with
+the same keys, on the emulator:
+
+| Build | What happened |
+|---|---|
+| No driver | On to its language menu, 3 of 3 |
+| The pinned build | the same, 4 of 4 |
+| The author's 0.9.3b, the fork's base | the same, 4 of 4 |
+| 0.9.5-a1 | crashed, 2 of 3; the third was still at its title at the last picture |
+| 0.9.5-a2 | crashed, 3 of 3 |
+| 0.9.5-a3 | crashed, 2 of 3; the third stood still at its title |
+| 0.9.5-a4 | crashed, 4 of 4 |
+
+No run on a 0.9.5 release reached the menu. So the crash came into the author's
+line after 0.9.3b, by 0.9.5-a1 at the latest; the nine releases between were not
+tried. The sweep could not see it: it presses no key, so whether other games
+crash the same way is not known. These are comparisons, not ledger results.
 
 ## The prompt after a game
 
@@ -74,14 +157,23 @@ cause is in the virtual sound card or the DPMI host, the two parts the CD-only
 build leaves out. Command and Conquer's freeze was seen on the PC only. These
 are comparisons, not ledger results: each run was driven by a script.
 
+The second kit asked the PC again. With 0.9.5-a4 the prompt lived, 3 of 3.
+With the pinned build it was dead the first time and alive the next two, so
+2 of 4 with the first kit's: on the PC the fault comes and goes. What differs
+between those runs is not known. The game has not been run on this PC without a
+driver.
+
 ## Not seen
+
+With the pinned build. What was not seen with 0.9.5-a4 is in
+[its own section](#the-authors-095-a4), and CAND-13 answers differently there.
 
 | Row or family | Game or case | What was heard |
 |---|---|---|
 | FAM-7 | Chasm: The Rift | Sound after 15 s (below, "Late starts") |
 | FAM-9 | Command and Conquer | No gaps |
 | FAM-27 | The Incredible Machine 2 | No stutter |
-| FAM-30 | Creature Shock | It has sound, once its own setup has named the card; the harness runs it with the setup it came with. A crackle grows during the intro, which no row had: open |
+| FAM-30 | Creature Shock | It has sound, once its own setup has named the card; the harness runs it with the setup it came with. A crackle grows during the intro, which no row had. The second kit heard it again, with Sound Blaster music and with General MIDI, so the MIDI is not its cause. With Sound Blaster music the menu that follows was badly distorted as well; with General MIDI it was clean. That is new, heard once. No run without the driver exists: open |
 | FAM-32 | Little Big Adventure | No gaps |
 | FAM-33 | Quake Mission Pack 1 | No drag. The harness's three takes ran 3, 4 and 15 percent slow |
 | FAM-34 | Historyline 1914-1918 | No repeats. Some sounds of the intro are cut short |
@@ -116,6 +208,8 @@ either: Contraption Zack (the title's samples are cut off), Ambush at Sorinor
 PC speaker).
 
 ## The emulator against the card
+
+This part is the first kit's; the second kit's 18 cases agreed in all 18.
 
 **27 of the 30 small cases answered the same on the PC as on the emulator.**
 The three that differ all ran without the driver:
@@ -210,7 +304,9 @@ in. Two of them were played on the PC with the pinned build:
 | Chasm: The Rift | 60 to 70 s later than without the driver, in four takes | Sound after 15 s |
 | Mega Man X | 66 s later, in three takes | Silent through the intro film; sound in the menu after a key at 54 s |
 
-Chasm's late start was not seen on the PC; Mega Man X's silence was. Pizza
+Chasm's late start was not seen on the PC, nor was Contraption Zack's, played
+there with 0.9.5-a4; nor was XCar's long silence after its film. Mega Man X's
+silence was. Pizza
 Tycoon, which starts late on 0.9.5-a2 in the harness, starts after 7 s on the
 PC both without the driver and with the pinned build. The emulated machine is a
 Pentium 133 with an emulated disk, the PC a Pentium MMX 233 with its own.
@@ -223,12 +319,16 @@ own counters read 446,236 output periods, 108 of them refilled late and 584 a
 whole period late: 0.16 percent together. Which game was running is not in
 the file.
 
+For Creature Shock, in the second kit, it is: 2 refilled late and 14 a whole
+period late, of 281,607, with Sound Blaster music, and 2 and 134, of 251,839,
+with General MIDI. *Hypothesis*: those are its crackle. Against it: the run that
+sounded worse has a tenth of the other's, and the counters do not say when in a
+run they fell.
+
 ## What is next
 
-A second kit, on the author's 0.9.5-a4 from his unchanged source, runs the 18
-small cases again and the third round's games with the driver in, but for
-SimLife, Pizza Tycoon and Lemmings 2, which fail on this PC without it. It
-leaves Little Big Adventure three times and types at the prompt. A last part,
-if there is time, does that on the pinned build too, and plays Creature Shock's
-intro twice. The kit loads each driver from its own folder and leaves the PC's
-own installation alone.
+No third kit is planned yet. It would be needed for the block across a page
+without JemmEx, a CD track in direct output without the driver (which needs a
+real drive), Creature Shock and Little Big Adventure without the driver, Hexen's
+freeze after exit, and the cases still open under
+[Held for hardware](KNOWN-ISSUES.md#held-for-hardware).

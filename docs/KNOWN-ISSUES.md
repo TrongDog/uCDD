@@ -5,7 +5,7 @@ whether each is in this fork, in the upstream project, or both. Written by
 Claude from the rows in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md), which hold the
 evidence. Status as of 29 December 2026.
 
-**How to read it.** Each row but those of the third table is one fault,
+**How to read it.** Each row but those of the third and fourth tables is one fault,
 reproduced in an emulator: ten
 runs out of ten for the conformance tests; for the game sweep, two takes
 of three or better up to CAND-32, and from CAND-33 each row says how many
@@ -21,9 +21,11 @@ not, is on [HARDWARE.md](HARDWARE.md).
   past a2: a margin in the DPMI host's free-memory answer, and the version
   number); it has been run on 120 selected games, and where a row below
   differs on a3 the row says so. The author released 0.9.5-a4 on 11
-  December 2026 (three changes, two of them taken from this fork). Seven
-  conformance cases, ten runs each, and 21 of the sweep's games, one take
-  each, have been run on it; the sweep has not. Where a row below differs
+  December 2026 (three changes, two of them taken from this fork). Nineteen
+  conformance cases (seven ten times each, twelve three times each) and 29
+  games have been run on it in the emulator, and 18 small cases and 13 games
+  on a real PC ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)); the sweep has
+  not. Where a row below differs
   on a4 the row says so.
   "Fixed" means the case passes there; "Never present" means upstream
   never had it.
@@ -31,9 +33,9 @@ not, is on [HARDWARE.md](HARDWARE.md).
   which test found it, what the driver should do, which document or data
   sheet says so, and what the working hypothesis is where there is one.
 
-The third table came from the real PC. The other four of the first five are
-the conformance tests' findings (the driver driven by test programs). The
-sixth is the game sweep's.
+The third and fourth tables came from the real PC. The other four of the first
+six are the conformance tests' findings (the driver driven by test programs).
+The seventh is the game sweep's.
 
 ## In this fork and in upstream
 
@@ -50,7 +52,7 @@ design rather than of the fork's changes.
 | Odd-count 16-bit stereo single-cycle blocks swap channels every other block | Present | Present; the unsigned case is refused outright | [CAND-13](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-13) |
 | SB Pro stereo: the first data byte after the silent byte goes left; two data sheets say right | Present | Present | [CAND-15](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-15) |
 | After an 8237 master clear and re-setup, the block interrupt comes at once, not after the block's remainder | Present | Present | [CAND-17](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-17) |
-| Direct DAC at 8 kHz plays 1 to 3 % slow under the port trap | Present; on the real PC time is lost only while a CD track plays, about 1 %; the pitch was not recorded | Present in the emulator, further off; not run on the PC | [CAND-18](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-18) |
+| Direct DAC at 8 kHz plays 1 to 3 % slow under the port trap | Present; on the real PC time is lost only while a CD track plays, about 1 %; the pitch was not recorded | Present, further off. On the real PC 0.9.5-a4 loses 50 ms without a CD track and 105 ms with one, where the pinned build loses none and 23.5 ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)); the pitch was not recorded | [CAND-18](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-18) |
 | While the DMA channel is masked, the virtual transfer runs on and the interrupt arrives early | Present | Present | [CAND-20](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-20) |
 
 ## In this fork only, fixed in upstream
@@ -73,23 +75,30 @@ fork's backlog: the plan is to bring the fixes in when development resumes.
 ## In this fork, found on the real PC
 
 Found on 28 December 2026 on a real PC with a real Sound Blaster 16. The
-author's driver has not been run there. The first rests on three runs of one
-small case (one without the driver, two with it). The second is the card's own
+author's 0.9.5-a4 was run there the day after. The first rests on five runs of
+one small case (one without the driver, two with each build). The second is the card's own
 rates, timed on that PC, against the driver's, read from its source and heard
-at seven rates in the emulator. The third was seen once on the PC and three
-times of three in the emulator.
+at seven rates in the emulator. The third was seen on the PC in two runs of four,
+and three times of three in the emulator.
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
-| The interrupt controller's special mask mode is dropped, so an interrupt that should come through waits | Present | Not run on a PC. *By reading*, 0.9.5-a2 passes the command to the controller | CAND-209, [HARDWARE.md](HARDWARE.md#confirmed) |
-| The virtual Sound Blaster 16 plays every rate 0.16 percent above the real card's | Present | Not known | CAND-210, [HARDWARE.md](HARDWARE.md#the-rate-table) |
+| The interrupt controller's special mask mode is dropped, so an interrupt that should come through waits | Present | Present: 0.9.5-a4 fails the same case on the same PC. *By reading* its source, it passes the command to the controller; that alone does not mend it | CAND-209, [HARDWARE.md](HARDWARE.md#confirmed) |
+| The virtual Sound Blaster 16 plays every rate 0.16 percent above the real card's | Present | Another difference: at the one constant measured 0.9.5-a4 plays the manual's rate, 1.3 percent above the card's (in the emulator) | CAND-210, [HARDWARE.md](HARDWARE.md#the-rate-table) |
 | After Little Big Adventure is left, the DOS prompt takes no key | Present, and the fork's own: 0.9.3b, its base, does not do it | Not in 0.9.5-a4 | CAND-211, [HARDWARE.md](HARDWARE.md#the-prompt-after-a-game) |
+
+## In upstream only, found on the real PC
+
+| Fault | In this fork | In upstream | More |
+|---|---|---|---|
+| Ishar crashes in its opening pictures, after a key | Not there, in the emulator | Present in 0.9.5-a1 to a4 in the emulator, and in 0.9.5-a4 on the PC; not in 0.9.3b; the nine releases between not tried | CAND-212, [HARDWARE.md](HARDWARE.md#ishars-crash) |
 
 ## In this fork only, introduced by the fork
 
 The fork's own work created these; upstream never had them. To be found and
 fixed by bisecting the fork's commits when development resumes. CAND-211, in
-the table above, is one more.
+the table [found on the real PC](#in-this-fork-found-on-the-real-pc), is one
+more.
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
@@ -100,7 +109,7 @@ the table above, is one more.
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
-| 2.6-bit ADPCM decodes differently from DOSBox-X | Present | Not testable without changing its source; the real card decides | [CAND-3](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#undetermined) |
+| 2.6-bit ADPCM decodes differently from DOSBox-X | Present | *By reading* only: not testable without changing its source; the real card decides | [CAND-3](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#undetermined) |
 
 ## Found by the game sweep
 
@@ -120,7 +129,7 @@ listed so that nobody is surprised by them.
 | Gabriel Knight 2 (a five-disc set) stops at a disc read error | Present | Present | [CAND-29](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-29) |
 | Ultimate Domain plays no sound | Present | Not present | [CAND-30](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-30) |
 | Gabriel Knight 1 falls silent at its menu | Present | Not present | [CAND-31](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-31) |
-| Game samples are 6.0 dB quieter than on the bare card; 67 games | Present | Fixed (the author doubles them while no disc plays) | [CAND-32](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-32) |
+| Game samples are 6.0 dB quieter than on the bare card; 67 games | Present | Fixed: level with the bare card on 0.9.5-a2. *By reading* its source, the author doubles them while no disc plays | [CAND-32](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-32) |
 
 ## Filed by the sorting, 10 November 2026, and grouped into families
 

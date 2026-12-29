@@ -50,13 +50,13 @@ All credit for the driver is the upstream author's.
 
 - The harness has run its unit, driver and sound-card tests, calibrated
   itself on 84 games known to work, and swept the 838-game library.
-- It has 211 numbered candidate faults on record, in this fork's driver, in
+- It has 212 numbered candidate faults on record, in this fork's driver, in
   the author's releases, or in both, and groups them into families by what
   they share ([docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md)).
-- **A real PC has now been asked, once.** Eight of the recorded faults were
-  seen there too, others were not, and some could not be judged:
-  [docs/HARDWARE.md](docs/HARDWARE.md). That was this fork's driver only;
-  no release of the author's has a hardware answer yet. The harness's other
+- **A real PC has now been asked, twice:** with this fork's driver, and with
+  the author's 0.9.5-a4, unchanged. Some of the recorded faults were seen
+  there too, others were not, and some could not be judged:
+  [docs/HARDWARE.md](docs/HARDWARE.md). The harness's other
   results were measured in an emulator; the fork's own testing before the
   harness, on the real PC, is in [docs/FEATURES.md](docs/FEATURES.md).
 

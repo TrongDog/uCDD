@@ -391,7 +391,15 @@ the prompt under a2, and it runs with `-vcpi`.
 
 - Whether any of it is so on a real card. Emulator timing is not hardware
   timing; a real Pentium with a real Sound Blaster decides.
-- What happens after the first 90 seconds, or after a key is pressed.
+- What happens after the first 90 seconds, after a key is pressed, or when a
+  game is left. This is a limit with a price that has been measured. The sweep
+  is one run of each game, 90 seconds long, with no key pressed, and no game is
+  ever left by its own menu. Two faults have been found since that only a key
+  or an exit brings out: the DOS prompt that takes no key after Little Big
+  Adventure is left (CAND-211), and Ishar's crash after a key in its opening
+  (CAND-212). The sweep ran both games and showed neither fault. How
+  many more games have such a fault is not known, and a pass here does not
+  say that a game has none.
 - Anything about a game whose control fails on this bench.
 - In a game whose sound was matched, a short repeat, a gap in a quiet
   place, or another sound that fills the window as fully would not show

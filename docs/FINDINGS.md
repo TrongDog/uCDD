@@ -4,10 +4,10 @@ Written by Claude from the rows in [ISSUES.md on `notes`](https://github.com/Tro
 which are the record; this page is a readable view of them. Each row there
 names its plan in the ledger, the document that decides its expected
 result, and its hardware status. Every finding on this page but the last
-three (CAND-209 to CAND-211) was measured in an emulator first. A real PC was
-asked once, on 28 and 29 December 2026: of the
-findings below it confirmed CAND-9, CAND-14, CAND-17 and CAND-18 (this one at
-less than half the size), and did not show CAND-6, CAND-13 and CAND-22. [HARDWARE.md](HARDWARE.md) has those answers and
+four (CAND-209 to CAND-212) was measured in an emulator first. A real PC was
+asked twice, on 28 and 29 December 2026: of the
+findings below it confirmed, with the pin, CAND-9, CAND-14, CAND-17 and CAND-18 (this one at
+less than half the size), and did not show CAND-6, CAND-13 and CAND-22. With the author's 0.9.5-a4 it confirmed CAND-17, CAND-18 and one half of CAND-13 (unsigned blocks are refused; whether the signed ones swap sides was not listened for), and CAND-9 and CAND-14 pass there. [HARDWARE.md](HARDWARE.md) has those answers and
 what each is worth; a finding not named there is UNCONFIRMED on hardware.
 
 Three words used throughout. The **pin** is the fork's driver at the
@@ -24,10 +24,10 @@ the date it was withdrawn.
 
 ## The count
 
-211 candidates have a number (29 December 2026). The first 32 are described
+212 candidates have a number (29 December 2026). The first 32 are described
 on this page; the 176 filed by the sorting, 137 on 10 November, one on 22
 December, 22 on 25 December and 16 on 26 December, are in the register and
-are grouped into families there. The last three came from the real PC.
+are grouped into families there. The last four came from the real PC.
 
 | Where found | Numbers | How they sort |
 |---|---|---|
@@ -35,7 +35,7 @@ are grouped into families there. The last three came from the real PC.
 | The sweep of 838 games | CAND-22 to CAND-32 | Four on the pin only, six on both builds, one a class with no member yet. CAND-22 measured on 0.9.3b: the author's fix the fork lacks (LACKS-FIX). |
 | The sorting of the sweep, game by game | CAND-33 to CAND-192 | One row for the five PMODE/W games, four for small groups, 155 for single games. Grouped into families by what they share; see [KNOWN-ISSUES.md](KNOWN-ISSUES.md). |
 | Passes read again on 26 December | CAND-193 to CAND-208 | Sixteen games: two start later than their DOS extender's limit allows, fourteen differ from the control when the recordings are compared piece by piece. |
-| The real PC, 28 December | CAND-209 to CAND-211 | The interrupt controller's special mask mode dropped; the virtual card's rate step 0.16 percent above the card's; a dead keyboard at the prompt after one game is left. All in this fork's driver; the author's was not run on the PC. [HARDWARE.md](HARDWARE.md) |
+| The real PC, 28 and 29 December | CAND-209 to CAND-212 | The interrupt controller's special mask mode dropped; the virtual card's rate step 0.16 percent above the card's; a dead keyboard at the prompt after one game is left. The first three are in this fork's driver, and the first in the author's 0.9.5-a4 too. The fourth, Ishar's crash, is in his 0.9.5 releases only. [HARDWARE.md](HARDWARE.md) |
 
 The table of all of them, with the version each is open in, is
 [KNOWN-ISSUES.md](KNOWN-ISSUES.md). How a finding is produced and what it
@@ -147,9 +147,10 @@ Tier 2. A game writing samples one at a time with DSP command 10h from an
 program's own time-stamp counter) and more while CD audio plays; a1 loses
 more. The symptom is pitch; the cause is the trap's cost per write
 against the interrupt period. A real Pentium MMX 233 loses none without a CD
-track, driver or not, and 23 ms with the pin and a track playing, about 1.1 % if
+track, with the pin or with no driver, and 23 ms with the pin and a track playing, about 1.1 % if
 all of it fell in the 2.0 s of sound (28 December 2026, one run each; the
-pitch was not recorded). A track without the driver was not run
+pitch was not recorded). With the author's 0.9.5-a4 the same PC loses 50 ms
+without a track and 105 ms with one (29 December, one run each). A track without the driver was not run
 there, so whether this is the driver's or the platform's is still open. Decides: Creative's guide, direct
 mode; the expected result is the bare card's own timing.
 
@@ -480,7 +481,7 @@ would otherwise be mistaken for a driver fault. Several were, for a time.
 - **One game's card test (Heart of China)** waits a fixed number of loop
   passes for the interrupt of a one-byte block. Whether it passes is a
   question of how fast the machine is, and the real PC decides.
-- **A fidelity note on a2.** The author's virtual mixer reads two status
+- **A fidelity note on a2.** The virtual mixer of 0.9.5-a2 reads two status
   registers with their reserved bits clear where the real card (and the
   pin) reads them set. No game is known to care; it is recorded.
 - **386 Spys.** Its Phar Lap extender refuses to run in virtual 8086 mode

@@ -26,9 +26,8 @@ why every fault on the other pages has a hypothesis and none has a fix.
    introduced.
 5. The kit for the real PC, and then the real PC: the conformance cases
    only a real card can judge, and a short list of games chosen to cover
-   every group with the least listening. Run once, on 28 and 29 December, on this
-   fork's driver ([HARDWARE.md](HARDWARE.md)); a second kit puts the author's
-   0.9.5-a4 on the same PC.
+   every group with the least listening. Run on 28 and 29 December, on this
+   fork's driver and then on the author's 0.9.5-a4 ([HARDWARE.md](HARDWARE.md)).
 
 [STATUS.md](STATUS.md) tracks this list.
 
@@ -45,7 +44,9 @@ In this order, because each step changes what the next one would find.
    fault (CAND-22). Three of the fork's features (disk controller IRQs,
    stepping aside, fast DMA) now exist upstream in the author's own form,
    so the fork's versions of those are compared with his and the
-   duplicate dropped. Then the whole harness is run again on the result:
+   duplicate dropped. The PC says what may come in with his release: unsigned
+   odd-length blocks refused (CAND-13), more time lost at 8 kHz (CAND-18) and
+   Ishar's crash (CAND-212). Each is checked in this step. Then the whole harness is run again on the result:
    that is what it was built for.
 2. **Bisect what the fork introduced.** CD audio dropping out during disc
    reads (CAND-6), short single-cycle blocks playing flat (CAND-19), the dead

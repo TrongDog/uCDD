@@ -217,9 +217,8 @@ commit dates only, no code.
    group, ranked by how many games the group holds. A person ran it on the
    PC on 28 and 29 December. The 30 small cases and the first 27 game runs (21
    games) stand as evidence; the round meant for 0.9.5-a2 ran without a driver
-   ([HARDWARE.md](HARDWARE.md)). A second, shorter kit on the author's
-   0.9.5-a4 is built, tried in the emulator and on the kit server; the PC has
-   not run it yet.
+   ([HARDWARE.md](HARDWARE.md)). A second, shorter kit put the author's
+   0.9.5-a4 on the same PC on 29 December: 18 small cases and 15 game runs.
 
 ## After that
 
@@ -229,13 +228,18 @@ reaches. [PLANS.md](PLANS.md) has the list.
 
 ## What has not been done
 
-- One PC has run one kit, once, on this fork's driver
-  ([HARDWARE.md](HARDWARE.md)). No release of the author's has a hardware
-  answer, and every candidate not named there is emulator-grade.
+- One PC has run two kits, once each, on this fork's driver and on the author's
+  0.9.5-a4 ([HARDWARE.md](HARDWARE.md)). Every candidate not named there is
+  emulator-grade, and no other release of his has a result from this PC.
 - No game has been played through on the bench. The sweep launches a game and
   leaves it alone for 90 seconds; a game that waits for a key is judged on
-  whether it waited rather than crashed. Two games were left by their own
-  menus, by script ([HARDWARE.md](HARDWARE.md#the-prompt-after-a-game)).
+  whether it waited rather than crashed. One run a game, no key pressed, no
+  game left by its own menu. Two faults were found only by pressing a key or
+  leaving a game: CAND-212 (Ishar) and CAND-211 (Little Big Adventure). The
+  sweep ran both games and showed neither, so its passes say nothing about faults of that kind
+  ([SWEEP.md](SWEEP.md#what-the-sweep-cannot-say)). Two games were left by
+  their own menus, by script
+  ([HARDWARE.md](HARDWARE.md#the-prompt-after-a-game)).
 - The author's 0.9.5-a3 has been run on 120 games only, one take each.
 - His 0.9.5-a4 (11 December 2026) has been run on seven conformance cases
   ten times each, on twelve more three times each, and on 29 games. The sweep has not been run
