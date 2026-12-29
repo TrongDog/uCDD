@@ -229,6 +229,8 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    "a4", "rerun-a9",
                    # the second kit, on a4 (the owner, 29 Dec 2026, question 88, item 3)
                    "a4kit", "rerun-a10",
+                   # what the PC's answers of 28 Dec left to the bench (the owner, 29 Dec 2026, question 88, items 7 and 8)
+                   "afterakit", "rerun-a11",
                    # the host check after a host change (the owner, 3 Nov 2026, question 52; first used 14 Dec 2026)
                    "hostchk"]
 
@@ -2630,7 +2632,6 @@ fixed = { build = "pinC2", vmodel = "sb16" }
 repeat = 10
 secs = 120
 note = "the time constant (40h) down a ladder of seven rates, 5000, 8000, 11025, 16000, 22050, 32000, 44100 Hz (rule 7: the old text said \"from 4000 to 44100 Hz\"; DSP 4.xx's normal mode plays 8-bit mono from 5000 Hz, SBG:1424, and 4000 puts a 2 kHz tone at Nyquist), each the high byte of 65536 - 256000000/rate (SBG:1249-1257, 3553-3568): 38h, 83h, A5h, C1h, D2h, E0h, E9h; each step a tone of round(2000 x 8192 / rate) whole cycles over the 8 KB buffer, 4 KB auto-init blocks, TICK TCnn 27 ticks, DAh, the block's end, TICK DONE. Judged in T2.TXT: each step's interrupts within 2 of the blocks completed at 1000000/(256-TC) bytes a second (SBG:1590-1591); tonecheck: each step's pitch against its own card's rate, no gap of 20 ms or more. On C2 the virtual SB16 plays the DSP 4.13's rate register by its table (VSB:285-304); tonecheck's sb16_tc_plays reckons it as the floor of 23 x rate / 4096, which the 4.13's table (src/audio/trap.asm sb16_time_table at 546b389, [fw]) contradicts in 28 of its 236 entries, 83h among them (45, not 44: dev run t2dev-tr2, TC08 2003.1 Hz against 1958): no key independent of the driver decides each step's rate (A3, C2). Question 30 (the owner, 28 Oct 2026): the CT2291's measured table decides (TCTABLE.EXE in AKIT, ingested by tools/import_hardware.py; tonecheck takes runs/rec/hw/tctable-ct2291.json when it is there); meanwhile tonecheck's model is the 4.13 firmware table, the closer one, recorded as a firmware-grade observation, not a verdict. The 28 constants where the 4.13 table and the old floor of 23 x rate / 4096 disagree: 16h, 28h, 30h, 64h, 68h, 6Ch, 70h, 77h, 83h, 8Bh, 94h, 96h, 98h, B2h, B3h, B7h, B8h, CAh, CBh, CCh, D0h, D7h, D9h, DCh, E5h, E6h, E8h, EBh (of this row's seven, 83h). The observation (a), firmware grade, not a verdict: the dev capture t2dev-tr2 judged under the table model, every step on its mark, TC08 2003.1 Hz against 2003.5 (the floor had wanted 1958)"
-todo = "A3: held until the hardware table exists (the owner, 28 Oct 2026, question 30: TCTABLE.EXE on the CT2291 in AKIT decides)"
 
 [[test]]
 name = "T2C0-TCROUND"
@@ -60465,3 +60466,75 @@ repeat = 1
 fixed = { build = "a4", vmodel = "sb16" }
 env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a"
 note = "a4 once, DOS_THNK/AMBSORI: a game of the second kit; its a3 (else a2) take's settings"
+
+# what the PC's answers of 28 Dec 2026 left to the bench (the owner, 29 Dec 2026, question 88, items 7 and 8)
+
+[[test]]
+name = "T2L4-TCROUND-C2"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE TCROUND L4'"
+groups = ["afterakit"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted: T2L4-TCROUND's fault (the stereo formula's time constants, every step at twice the rate) on the pinned C2, where tonecheck's due pitch is the CT2291's own table (runs/rec/hw/tctable-ct2291.json, question 30): the pitch checks must FAIL before T2X-TCROUND is taken (the owner, 29 Dec 2026, question 88, item 8)"
+
+[[test]]
+name = "T2C0-SC8PAGE2-JEMM"
+decides = "8237:405-410, SBG:1285-1294"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE SC8PAGE2 C0'"
+groups = ["afterakit"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 3
+secs = 120
+note = "the 4096-byte block programmed at F800h on 86Box's own card (T2C0-SC8PAGE2, its note there), in the bench's boot with JemmEx: the pair of T2C0-SC8PAGE2-NOJ (question 88, item 7). Predicted: the address after it 1000h and the second half silent, as in the runs of 26 Oct 2026"
+
+[[test]]
+name = "T2C0-SC8PAGE2-NOJ"
+decides = "8237:405-410, SBG:1285-1294"
+runner = "probewav"
+env = "PROBE_CONFIG='DOS=HIGH,UMB,NOAUTO|FILES=40|BUFFERS=20|LASTDRIVE=J' PROBE_WAV=1 PROBE_RUN='T2:T2.EXE SC8PAGE2 C0'"
+groups = ["afterakit"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 3
+secs = 120
+note = "the 4096-byte block programmed at F800h on 86Box's own card (T2C0-SC8PAGE2, its note there), in a boot without JemmEx, which traps the DMA ports and may put a buffer of its own in place of a block that crosses a page (86DMAPAGE; question 88, item 7). Predicted: the address after it 0800h and the tone through both halves, if JemmEx is the cause; unchanged if 86Box is"
+
+[[test]]
+name = "T2C0-SC8PAGE2-NOJ-DBX"
+decides = "8237:405-410, SBG:1285-1294"
+runner = "dbxwav"
+env = "PROBE_CONFIG='DOS=HIGH,UMB,NOAUTO|FILES=40|BUFFERS=20|LASTDRIVE=J' PROBE_WAV=1 PROBE_RUN='T2:T2.EXE SC8PAGE2 C0'"
+groups = ["afterakit"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 3
+secs = 120
+note = "T2C0-SC8PAGE2-NOJ on DOSBox-X, whose runs with JemmEx played the wrap and read back 1000h (plan 74def8fa). Predicted: 0800h, if JemmEx answers the port there too"
+
+[[test]]
+name = "RRN-A11-MMX233-C0-DESERT"
+decides = "silent: a reference take with no expected result of its own: the control at the PC's own CPU speed: whether the PC's failure without uCDD is the speed's (the owner's decision of 29 Dec 2026 on question 88 item 7)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "DESERT"
+library = "DOS_ACT"
+groups = ["rerun", "rerun-a11"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RIG_CPU=pentium_p55c:233333333:3.5 RERUN_OF=0978ab15"
+note = "A11 (question 88, item 7), DOS_ACT/DESERT: C0 at MMX 233 (pentium_p55c:233333333:3.5), the PC's CPU: on the PC it froze on a black screen without uCDD; at the Tier 3 CPU the bench reaches the title with sound"
+
+[[test]]
+name = "RRN-A11-MMX233-C0-LEMM2"
+decides = "silent: a reference take with no expected result of its own: the control at the PC's own CPU speed: whether the PC's failure without uCDD is the speed's (the owner's decision of 29 Dec 2026 on question 88 item 7)"
+searched = "terms: reference take, control take, second control, control pair; hits: 2 in 2 documents (RBIL_N 1, VCPI 1); 24 Dec 2026"
+runner = "sweep"
+game = "LEMM2"
+library = "DOS_THNK"
+groups = ["rerun", "rerun-a11"]
+repeat = 1
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RIG_CPU=pentium_p55c:233333333:3.5 RERUN_OF=310ed652"
+note = "A11 (question 88, item 7), DOS_THNK/LEMM2: C0 at MMX 233 (pentium_p55c:233333333:3.5), the PC's CPU: on the PC it halted at its memory manager's text without uCDD; at the Tier 3 CPU the bench goes on"
