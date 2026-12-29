@@ -227,6 +227,8 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    "referee-vcpi",
                    # the author's 0.9.5-a4: its cases, and one take of each game its notes bear on (the same decision, item 9)
                    "a4", "rerun-a9",
+                   # the second kit, on a4 (the owner, 29 Dec 2026, question 88, item 3)
+                   "a4kit", "rerun-a10",
                    # the host check after a host change (the owner, 3 Nov 2026, question 52; first used 14 Dec 2026)
                    "hostchk"]
 
@@ -60220,3 +60222,246 @@ fixed = { mode = "base", vmodel = "sb16" }
 env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
 note = "A7J3 (question 87.2), DOS_ACT/MK2: C0 a second time once more, v2; its passed pairs stored and unread, no control pair: pin, a2"
 # END A7 runs a7j3
+
+# the kit on a4 (the owner, 29 Dec 2026, question 88, item 3): the small cases, three runs each, and its games, one take each
+
+[[test]]
+name = "T2X-S16ODD2-A4"
+decides = "SBG:1230-1237, SBG:3864, SBG:2161-2164, silent: the guide gives the 16-bit stereo order (left word then right) and the count in 16-bit samples but nothing on where a block of an odd count leaves the next one; the CT2291 decides (AKIT) with DOSBox-X the control at T6 (the owner 26 Oct 2026 question 14)"
+searched = "terms: odd number, odd count, odd length, multiple of 4, multiple of four; hits: 58 in 27 documents (RBIL_Q 6, 4031 5, VIPM 5, INTEL96 4, DOC_MEMORY 3, INTEL486_1995 3); 3 Nov 2026"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE S16ODD2'"
+groups = ["a4kit"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 3
+secs = 120
+note = "T2X-S16ODD2 on the author's 0.9.5-a4 (the owner, 29 Dec 2026, question 88, item 3; fixtures/a4/MANIFEST.txt): the bench's side of the second kit's case. The case is T2X-S16ODD2's own, its note there"
+
+[[test]]
+name = "T2X-DMAMCR-A4"
+decides = "8237:485-491, 8237:225-230, SBG:1590-1591, SBG:1652-1668, SBG:3604-3612, silent: the 2.00 ms window (mine: the CT2291 FIFO of 16 samples 0.73 ms at 22050 Hz; one output period at 32 frames under uCDD 0.73 ms; 0.5 ms for the count read and the polling)"
+searched = "terms: FIFO, interrupt latency, request latency; hits: 816 in 72 documents (1533 20, 1543 20, 5582 20, 5597 20, 596B 20, 630 20); 3 Nov 2026"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE DMAMCR'"
+groups = ["a4kit"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 3
+secs = 120
+note = "T2X-DMAMCR on the author's 0.9.5-a4 (the owner, 29 Dec 2026, question 88, item 3; fixtures/a4/MANIFEST.txt): the bench's side of the second kit's case. The case is T2X-DMAMCR's own, its note there"
+
+[[test]]
+name = "T2X-DAC-A4"
+decides = "SBG:3250-3261, SBG:1260-1273, SBG:1188-1199, SBG:983-1000, VSB:182"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE DAC 8000'"
+groups = ["a4kit"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 3
+secs = 120
+note = "T2X-DAC on the author's 0.9.5-a4 (the owner, 29 Dec 2026, question 88, item 3; fixtures/a4/MANIFEST.txt): the bench's side of the second kit's case. The case is T2X-DAC's own, its note there"
+
+[[test]]
+name = "T2X-S16ON8-A4"
+decides = "VSB:570-603, SBG:1100-1106, SBG:1131-1138, SBG:3837-3872, SBG:2108-2172, SBG:4020-4030, SBG:1029-1056, 8237:485-517"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE S16ON8'"
+groups = ["a4kit"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 3
+secs = 120
+note = "T2X-S16ON8 on the author's 0.9.5-a4 (the owner, 29 Dec 2026, question 88, item 3; fixtures/a4/MANIFEST.txt): the bench's side of the second kit's case. The case is T2X-S16ON8's own, its note there"
+
+[[test]]
+name = "T2X-S16AIH-A4"
+decides = "SBG:3837-3872, SBG:2108-2172, SBG:4020-4030, SBG:1029-1056, SBG:1424, SBG:3577, SBG:1285-1289, SBG:1309-1311, 82C206:1407-1440, 82C206:1660-1720, VSB:290-304"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE S16AIH'"
+groups = ["a4kit"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 3
+secs = 120
+note = "T2X-S16AIH on the author's 0.9.5-a4 (the owner, 29 Dec 2026, question 88, item 3; fixtures/a4/MANIFEST.txt): the bench's side of the second kit's case. The case is T2X-S16AIH's own, its note there"
+
+[[test]]
+name = "T2X-ADPCM4-A4"
+decides = "VSB:368-379, SBG:3637-3680, EMUSRC, VSB:292-304"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE ADPCM4'"
+groups = ["a4kit"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 3
+secs = 120
+note = "T2X-ADPCM4 on the author's 0.9.5-a4 (the owner, 29 Dec 2026, question 88, item 3; fixtures/a4/MANIFEST.txt): the bench's side of the second kit's case. The case is T2X-ADPCM4's own, its note there"
+
+[[test]]
+name = "T2X-W-HELLO-A4"
+decides = "DPMI09:270-271, DPMI09:2082-2101, HOSTCD:48"
+runner = "probe"
+env = "PROBE_RUN='D:!SET DOS4GPATH=C:\\DOS4GW.EXE,T2W:T2D4GW.EXE HELLO'"
+groups = ["a4kit"]
+fixed = { build = "a4", vmodel = "sb16" }
+client = "dos4gw"
+repeat = 3
+secs = 90
+note = "T2X-W-HELLO on the author's 0.9.5-a4 (the owner, 29 Dec 2026, question 88, item 3; fixtures/a4/MANIFEST.txt): the bench's side of the second kit's case. The case is T2X-W-HELLO's own, its note there"
+
+[[test]]
+name = "T2X-WP-HELLO-A4"
+decides = "DPMI09:270-271, DPMI09:2082-2101, HOSTCD:48"
+runner = "probe"
+env = "PROBE_RUN='T2W:T2PMW.EXE HELLO'"
+groups = ["a4kit"]
+fixed = { build = "a4", vmodel = "sb16" }
+client = "pmodew"
+repeat = 3
+secs = 90
+note = "T2X-WP-HELLO on the author's 0.9.5-a4 (the owner, 29 Dec 2026, question 88, item 3; fixtures/a4/MANIFEST.txt): the bench's side of the second kit's case. The case is T2X-WP-HELLO's own, its note there"
+
+[[test]]
+name = "T1-LOAD-A4"
+decides = "MSCDEX"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T1:T1.EXE LOAD'"
+groups = ["a4kit"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 3
+secs = 120
+note = "T1-LOAD on the author's 0.9.5-a4 (the owner, 29 Dec 2026, question 88, item 3; fixtures/a4/MANIFEST.txt): the bench's side of the second kit's case. The case is T1-LOAD's own, its note there"
+
+[[test]]
+name = "T2X-S16ODD2-M-A4"
+decides = "SBG:1230-1237, SBG:3864, SBG:2161-2164, silent: the guide gives the 16-bit stereo order (left word then right) and the count in 16-bit samples but nothing on where a block of an odd count leaves the next one; the CT2291 decides (AKIT) with DOSBox-X the control at T6 (the owner 26 Oct 2026 question 14)"
+searched = "terms: odd number, odd count, odd length, multiple of 4, multiple of four; hits: 58 in 27 documents (RBIL_Q 6, 4031 5, VIPM 5, INTEL96 4, DOC_MEMORY 3, INTEL486_1995 3); 3 Nov 2026"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T2:T2.EXE S16ODD2 MIX'"
+groups = ["a4kit"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 3
+secs = 120
+note = "T2X-S16ODD2-M on the author's 0.9.5-a4 (the owner, 29 Dec 2026, question 88, item 3; fixtures/a4/MANIFEST.txt): the bench's side of the second kit's case. The case is T2X-S16ODD2-M's own, its note there"
+
+[[test]]
+name = "T2X-DAC-M-A4"
+decides = "SBG:3250-3261, SBG:1260-1273, SBG:1188-1199, SBG:983-1000, VSB:182, VSB:285-348"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T2:T2.EXE DAC 8000 MIX'"
+groups = ["a4kit"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 3
+secs = 120
+note = "T2X-DAC-M on the author's 0.9.5-a4 (the owner, 29 Dec 2026, question 88, item 3; fixtures/a4/MANIFEST.txt): the bench's side of the second kit's case. The case is T2X-DAC-M's own, its note there"
+
+[[test]]
+name = "T2X-ADPCM4-M-A4"
+decides = "VSB:368-379, SBG:3637-3680, EMUSRC, VSB:285-348, VSB:292-304"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T2:T2.EXE ADPCM4 MIX'"
+groups = ["a4kit"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 3
+secs = 120
+note = "T2X-ADPCM4-M on the author's 0.9.5-a4 (the owner, 29 Dec 2026, question 88, item 3; fixtures/a4/MANIFEST.txt): the bench's side of the second kit's case. The case is T2X-ADPCM4-M's own, its note there"
+
+[[test]]
+name = "RRN-A10-P133-A4-TRANSPOR"
+decides = "silent: the owner's decision of 29 Dec 2026 on the 02:01Z report item 3 (a4 on each game of the kit against its control); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: second kit, kit on a4, played on the PC; hits: 0 in 0 documents; 29 Dec 2026"
+runner = "sweep"
+game = "TRANSPOR"
+library = "DOS_THNK"
+groups = ["rerun-a10"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f"
+note = "a4 once, DOS_THNK/TRANSPOR: a game of the second kit; its a3 (else a2) take's settings"
+
+[[test]]
+name = "RRN-A10-P133-A4-DEATHRAL"
+decides = "silent: the owner's decision of 29 Dec 2026 on the 02:01Z report item 3 (a4 on each game of the kit against its control); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: second kit, kit on a4, played on the PC; hits: 0 in 0 documents; 29 Dec 2026"
+runner = "sweep"
+game = "DEATHRAL"
+library = "DOS_ACT"
+groups = ["rerun-a10"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "a4 once, DOS_ACT/DEATHRAL: a game of the second kit; its a3 (else a2) take's settings"
+
+[[test]]
+name = "RRN-A10-P133-A4-STARCOMM"
+decides = "silent: the owner's decision of 29 Dec 2026 on the 02:01Z report item 3 (a4 on each game of the kit against its control); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: second kit, kit on a4, played on the PC; hits: 0 in 0 documents; 29 Dec 2026"
+runner = "sweep"
+game = "STARCOMM"
+library = "DOS_THNK"
+groups = ["rerun-a10"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79"
+note = "a4 once, DOS_THNK/STARCOMM: a game of the second kit; its a3 (else a2) take's settings"
+
+[[test]]
+name = "RRN-A10-P133-A4-JURASSIC"
+decides = "silent: the owner's decision of 29 Dec 2026 on the 02:01Z report item 3 (a4 on each game of the kit against its control); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: second kit, kit on a4, played on the PC; hits: 0 in 0 documents; 29 Dec 2026"
+runner = "sweep"
+game = "JURASSIC"
+library = "DOS_ACT"
+groups = ["rerun-a10"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f"
+note = "a4 once, DOS_ACT/JURASSIC: a game of the second kit; its a3 (else a2) take's settings"
+
+[[test]]
+name = "RRN-A10-P133-A4-WINGCOMM"
+decides = "silent: the owner's decision of 29 Dec 2026 on the 02:01Z report item 3 (a4 on each game of the kit against its control); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: second kit, kit on a4, played on the PC; hits: 0 in 0 documents; 29 Dec 2026"
+runner = "sweep"
+game = "WINGCOMM"
+library = "DOS_ACT"
+groups = ["rerun-a10"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005"
+note = "a4 once, DOS_ACT/WINGCOMM: a game of the second kit; its a3 (else a2) take's settings"
+
+[[test]]
+name = "RRN-A10-P133-A4-PACIN-T"
+decides = "silent: the owner's decision of 29 Dec 2026 on the 02:01Z report item 3 (a4 on each game of the kit against its control); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: second kit, kit on a4, played on the PC; hits: 0 in 0 documents; 29 Dec 2026"
+runner = "sweep"
+game = "PACIN-T"
+library = "DOS_ACT"
+groups = ["rerun-a10"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=ebdee792"
+note = "a4 once, DOS_ACT/PACIN-T: a game of the second kit; its a3 (else a2) take's settings"
+
+[[test]]
+name = "RRN-A10-P133-A4-CONTZACK"
+decides = "silent: the owner's decision of 29 Dec 2026 on the 02:01Z report item 3 (a4 on each game of the kit against its control); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: second kit, kit on a4, played on the PC; hits: 0 in 0 documents; 29 Dec 2026"
+runner = "sweep"
+game = "CONTZACK"
+library = "DOS_THNK"
+groups = ["rerun-a10"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a"
+note = "a4 once, DOS_THNK/CONTZACK: a game of the second kit; its a3 (else a2) take's settings"
+
+[[test]]
+name = "RRN-A10-P133-A4-AMBSORI"
+decides = "silent: the owner's decision of 29 Dec 2026 on the 02:01Z report item 3 (a4 on each game of the kit against its control); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: second kit, kit on a4, played on the PC; hits: 0 in 0 documents; 29 Dec 2026"
+runner = "sweep"
+game = "AMBSORI"
+library = "DOS_THNK"
+groups = ["rerun-a10"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a"
+note = "a4 once, DOS_THNK/AMBSORI: a game of the second kit; its a3 (else a2) take's settings"
