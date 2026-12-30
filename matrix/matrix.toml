@@ -65021,7 +65021,7 @@ game = "RAPTORCA"
 library = "DOS_ACT"
 groups = ["key-aside"]
 fixed = { build = "pinC2", vmodel = "sb16" }
-env = "GL_PCBOOT=1 GL_VOODOO=1 GL_CFG_V4=0,1 RIG_CFG_V4=0,1 GL_FILES='runs/aside/ASIDE0.BAT|C:\\ASIDE0.BAT;runs/aside/ASIDE1.BAT|C:\\ASIDE1.BAT;fixtures/synth/out/T1A.BIN|C:\\T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|C:\\T1\\T1A.CUE' GL_TSR='CALL C:\\ASIDE0.BAT' GL_AFTER='CALL C:\\ASIDE1.BAT'"
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_CFG_V4=0,1 RIG_CFG_V4=0,1 GL_FILES='dos/src/aside/ASIDE0.BAT|C:\\ASIDE0.BAT;dos/src/aside/ASIDE1.BAT|C:\\ASIDE1.BAT;fixtures/synth/out/T1A.BIN|C:\\T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|C:\\T1\\T1A.CUE' GL_TSR='CALL C:\\ASIDE0.BAT' GL_AFTER='CALL C:\\ASIDE1.BAT'"
 repeat = 2
 secs = 300
 note = "RAPTORCA with the driver free to step aside, the PC's own settings (always on off, fast DMA on): no disc; DOS/4GW; with the driver held on the prompt is dead after it in 6 runs of 6 (the owner, 30 Dec 2026 on the 21:18Z report, item 5). ASIDE0 before the game, ASIDE1 after it, ASIDE2 with a music disc mounted, ASIDE3 without: the driver's own words, by which the step aside and the step back in are read. Expected, by reading standby.asm: aside at 0, 1 and 3, in at 2, and the game and the prompt as without a driver"
@@ -65047,7 +65047,7 @@ game = "HERETICS"
 library = "DOS_ACT"
 groups = ["key-aside"]
 fixed = { build = "pinC2", vmodel = "sb16" }
-env = "GL_PCBOOT=1 GL_VOODOO=1 GL_CFG_V4=0,1 RIG_CFG_V4=0,1 GL_FILES='runs/aside/ASIDE0.BAT|C:\\ASIDE0.BAT;runs/aside/ASIDE1.BAT|C:\\ASIDE1.BAT;fixtures/synth/out/T1A.BIN|C:\\T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|C:\\T1\\T1A.CUE' GL_TSR='CALL C:\\ASIDE0.BAT' GL_AFTER='CALL C:\\ASIDE1.BAT'"
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_CFG_V4=0,1 RIG_CFG_V4=0,1 GL_FILES='dos/src/aside/ASIDE0.BAT|C:\\ASIDE0.BAT;dos/src/aside/ASIDE1.BAT|C:\\ASIDE1.BAT;fixtures/synth/out/T1A.BIN|C:\\T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|C:\\T1\\T1A.CUE' GL_TSR='CALL C:\\ASIDE0.BAT' GL_AFTER='CALL C:\\ASIDE1.BAT'"
 repeat = 2
 secs = 300
 note = "HERETICS with the driver free to step aside, the PC's own settings (always on off, fast DMA on): a data disc; DOS/4GW (the owner, 30 Dec 2026 on the 21:18Z report, item 5). ASIDE0 before the game, ASIDE1 after it, ASIDE2 with a music disc mounted, ASIDE3 without: the driver's own words, by which the step aside and the step back in are read. Expected, by reading standby.asm: aside at 0, 1 and 3, in at 2, and the game and the prompt as without a driver"
@@ -65073,7 +65073,7 @@ game = "DOOM"
 library = "DOS_ACT"
 groups = ["key-aside"]
 fixed = { build = "a4at128", vmodel = "sb16" }
-env = "GL_PCBOOT=1 GL_VOODOO=1 GL_CFG_V4=0,1 RIG_CFG_V4=0,1 GL_FILES='runs/aside/ASIDE0.BAT|C:\\ASIDE0.BAT;runs/aside/ASIDE1.BAT|C:\\ASIDE1.BAT;fixtures/synth/out/T1A.BIN|C:\\T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|C:\\T1\\T1A.CUE' GL_TSR='CALL C:\\ASIDE0.BAT' GL_AFTER='CALL C:\\ASIDE1.BAT'"
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_CFG_V4=0,1 RIG_CFG_V4=0,1 GL_FILES='dos/src/aside/ASIDE0.BAT|C:\\ASIDE0.BAT;dos/src/aside/ASIDE1.BAT|C:\\ASIDE1.BAT;fixtures/synth/out/T1A.BIN|C:\\T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|C:\\T1\\T1A.CUE' GL_TSR='CALL C:\\ASIDE0.BAT' GL_AFTER='CALL C:\\ASIDE1.BAT'"
 repeat = 2
 secs = 300
 note = "DOOM with the driver free to step aside, the PC's own settings (always on off, fast DMA on): no disc; DOS/4GW (the owner, 30 Dec 2026 on the 21:18Z report, item 5). ASIDE0 before the game, ASIDE1 after it, ASIDE2 with a music disc mounted, ASIDE3 without: the driver's own words, by which the step aside and the step back in are read. Expected, by reading standby.asm: aside at 0, 1 and 3, in at 2, and the game and the prompt as without a driver"
@@ -65099,7 +65099,7 @@ game = "BLAKESTP"
 library = "DOS_ACT"
 groups = ["key-aside"]
 fixed = { build = "a4at128", vmodel = "sb16" }
-env = "GL_PCBOOT=1 GL_VOODOO=1 GL_CFG_V4=0,1 RIG_CFG_V4=0,1 GL_FILES='runs/aside/ASIDE0.BAT|C:\\ASIDE0.BAT;runs/aside/ASIDE1.BAT|C:\\ASIDE1.BAT;fixtures/synth/out/T1A.BIN|C:\\T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|C:\\T1\\T1A.CUE' GL_TSR='CALL C:\\ASIDE0.BAT' GL_AFTER='CALL C:\\ASIDE1.BAT'"
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_CFG_V4=0,1 RIG_CFG_V4=0,1 GL_FILES='dos/src/aside/ASIDE0.BAT|C:\\ASIDE0.BAT;dos/src/aside/ASIDE1.BAT|C:\\ASIDE1.BAT;fixtures/synth/out/T1A.BIN|C:\\T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|C:\\T1\\T1A.CUE' GL_TSR='CALL C:\\ASIDE0.BAT' GL_AFTER='CALL C:\\ASIDE1.BAT'"
 repeat = 2
 secs = 300
 note = "BLAKESTP with the driver free to step aside, the PC's own settings (always on off, fast DMA on): a data disc; real mode (the owner, 30 Dec 2026 on the 21:18Z report, item 5). ASIDE0 before the game, ASIDE1 after it, ASIDE2 with a music disc mounted, ASIDE3 without: the driver's own words, by which the step aside and the step back in are read. Expected, by reading standby.asm: aside at 0, 1 and 3, in at 2, and the game and the prompt as without a driver"
