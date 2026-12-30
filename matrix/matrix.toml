@@ -25,7 +25,7 @@ midi = ["off", "gm"]
 # Which kind of program the test runs. A property of the test, not set by
 # the bench; the planner reports which clients a plan covers.
 client = ["real", "dos4gw", "dpmi16", "pmodew"]   # pmodew: T2W bound with PMODE/W (the owner, 28 Oct 2026)
-build = ["p32", "p128", "p256", "verify32", "verify128", "ess32", "ess128", "pinC1", "pinC2", "l4boot", "a1", "a2", "a3", "a4", "base093", "s9e1baaa", "s6a911e9", "sfedc465", "s3159fed", "a4at128", "pinat128"]
+build = ["p32", "p128", "p256", "verify32", "verify128", "ess32", "ess128", "pinC1", "pinC2", "l4boot", "a1", "a2", "a3", "a4", "base093", "s9e1baaa", "s6a911e9", "sfedc465", "s3159fed", "a4at128", "pinat128", "a4at64", "pinat64"]
 
 # Kept here, left out of every plan until taken off this list: the ESS work
 # is parked (20 Oct).
@@ -38,7 +38,7 @@ build = ["ess32", "ess128"]
 [opt_in]
 mode = ["base", "free"]
 # pinC1, pinC2: Project A's pinned build (A0); l4boot: its planted fault.
-build = ["verify32", "verify128", "pinC1", "pinC2", "l4boot", "a1", "a2", "a4", "base093", "s9e1baaa", "s6a911e9", "sfedc465", "s3159fed", "a4at128", "pinat128"]
+build = ["verify32", "verify128", "pinC1", "pinC2", "l4boot", "a1", "a2", "a4", "base093", "s9e1baaa", "s6a911e9", "sfedc465", "s3159fed", "a4at128", "pinat128", "a4at64", "pinat64"]
 
 # A run takes these unless its test or a varied axis sets them. The PC's
 # card: an SB16 (CT2291) at 220h, IRQ 5, DMA 1 and 5.
@@ -172,6 +172,10 @@ s3159fed = "--resident-audio --audio-period-frames 32"
 # owner's decision of 30 Dec 2026 on the 09:42Z report, item 2 b, d and e; fixtures/a4 and fixtures/pinned, MANIFEST.txt.)
 a4at128 = "--resident-audio"
 pinat128 = "--resident-audio --no-refill-hint --audio-period-frames 128"
+# a4at64, pinat64: both sources at 64 frames, named comparisons for the four 8 kHz cases and Ishar's opening alone (the owner's
+# decision of 30 Dec 2026 on the 21:18Z report, item 3; fixtures/a4/MANIFEST.txt and fixtures/pinned/MANIFEST.txt).
+a4at64 = "--resident-audio --audio-period-frames 64"
+pinat64 = "--resident-audio --no-refill-hint --audio-period-frames 64"
 
 [build_dirs]
 p32 = "$UCDD_TREE/build_32$UCDD_SUFFIX"
@@ -195,6 +199,8 @@ sfedc465 = "$UCDD_TREE/../search/fedc465/C2_32$UCDD_SUFFIX"
 s3159fed = "$UCDD_TREE/../search/3159fed/C2_32$UCDD_SUFFIX"
 a4at128 = "$UCDD_TREE/../a4/C2_128$UCDD_SUFFIX"
 pinat128 = "$UCDD_TREE/C2_128$UCDD_SUFFIX"
+a4at64 = "$UCDD_TREE/../a4/C2_64$UCDD_SUFFIX"
+pinat64 = "$UCDD_TREE/C2_64$UCDD_SUFFIX"
 
 [run]
 # Probes may share the machine; a recording never does (lesson L6).
@@ -256,7 +262,7 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    # proven (the owner, 29 Dec 2026, questions 89 and 90, item 6 a and c)
                    "finish89", "plants89", "finish90",
                    # the author's 0.9.5-a4 as he builds it, 128 frames, and the pin at 128 beside it (the owner, 30 Dec 2026, item 2 d and e)
-                   "key-128", "per128-dac", "per128", "per128-at32", "rerun-a14",
+                   "key-128", "per128-dac", "per128", "per128-at32", "rerun-a14", "key-64", "per64-dac", "key-aside", "key-lba128", "rerun-a16",
                    # the sound plants of before 30 Dec 2026 against today's sound check, and T2X-TCROUND with its mended allowance (the same decision, item 7 a and b)
                    "soundplants", "round7b",
                    # the pin at 128 where a4's pick moved between 32 and 128, and a2 twice more on three games (the same decision, item 2 e and 7 c)
@@ -64598,3 +64604,528 @@ repeat = 2
 fixed = { build = "a2", vmodel = "sb16" }
 env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=e6399b69 C0_REF=e6399b69-145"
 note = "0.9.5-a2 at 32 frames twice more; DOS_THNK/MASTORI; its first take reads PASS; SWP-P133-A2-MASTORI's settings"
+
+[[test]]
+name = "KEY-ISHAR1-a4at64"
+decides = "silent: the bare card's own run (the control row); the game waits twice for one vertical retrace and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "ISHAR1"
+library = "DOS_THNK"
+groups = ["key-64"]
+fixed = { build = "a4at64", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+repeat = 8
+secs = 300
+note = "The opening on 0.9.5-a4 at 64 frames, a named comparison between 32 and 128 (the owner, 30 Dec 2026 on the 21:18Z report, item 3; fixtures/a4/MANIFEST.txt). No prediction: at 32 frames 0.9.5-a4 crashes, at 128 it reached the menu 4 of 4; the pin reaches it at both"
+
+[[test]]
+name = "KEY-ISHAR1-pinat64"
+decides = "silent: the bare card's own run (the control row); the game waits twice for one vertical retrace and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "ISHAR1"
+library = "DOS_THNK"
+groups = ["key-64"]
+fixed = { build = "pinat64", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+repeat = 4
+secs = 300
+note = "The opening on the pin's source at 64 frames, a named comparison between 32 and 128 (the owner, 30 Dec 2026 on the 21:18Z report, item 3; fixtures/pinned/MANIFEST.txt). No prediction: at 32 frames 0.9.5-a4 crashes, at 128 it reached the menu 4 of 4; the pin reaches it at both"
+
+[[test]]
+name = "T2X-DAC-a4at64"
+decides = "SBG:3250-3261, SBG:1260-1273, SBG:1188-1199, SBG:983-1000, VSB:182"
+runner = "probewav"
+groups = ["per64-dac"]
+fixed = { build = "a4at64", vmodel = "sb16" }
+env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE DAC 8000'"
+repeat = 3
+secs = 120
+note = "T2X-DAC on 0.9.5-a4 at 64 frames, a named comparison between 32 and 128 (the owner, 30 Dec 2026 on the 21:18Z report, item 3; fixtures/a4/MANIFEST.txt). The case is T2X-DAC's own, its note there"
+
+[[test]]
+name = "T2X-DAC-pinat64"
+decides = "SBG:3250-3261, SBG:1260-1273, SBG:1188-1199, SBG:983-1000, VSB:182"
+runner = "probewav"
+groups = ["per64-dac"]
+fixed = { build = "pinat64", vmodel = "sb16" }
+env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE DAC 8000'"
+repeat = 3
+secs = 120
+note = "T2X-DAC on the pin's source at 64 frames, a named comparison between 32 and 128 (the owner, 30 Dec 2026 on the 21:18Z report, item 3; fixtures/pinned/MANIFEST.txt). The case is T2X-DAC's own, its note there"
+
+[[test]]
+name = "T2X-DAC-M-a4at64"
+decides = "SBG:3250-3261, SBG:1260-1273, SBG:1188-1199, SBG:983-1000, VSB:182, VSB:285-348"
+runner = "probewav"
+groups = ["per64-dac"]
+fixed = { build = "a4at64", vmodel = "sb16" }
+env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T2:T2.EXE DAC 8000 MIX'"
+repeat = 3
+secs = 120
+note = "T2X-DAC-M on 0.9.5-a4 at 64 frames, a named comparison between 32 and 128 (the owner, 30 Dec 2026 on the 21:18Z report, item 3; fixtures/a4/MANIFEST.txt). The case is T2X-DAC-M's own, its note there"
+
+[[test]]
+name = "T2X-DAC-M-pinat64"
+decides = "SBG:3250-3261, SBG:1260-1273, SBG:1188-1199, SBG:983-1000, VSB:182, VSB:285-348"
+runner = "probewav"
+groups = ["per64-dac"]
+fixed = { build = "pinat64", vmodel = "sb16" }
+env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T2:T2.EXE DAC 8000 MIX'"
+repeat = 3
+secs = 120
+note = "T2X-DAC-M on the pin's source at 64 frames, a named comparison between 32 and 128 (the owner, 30 Dec 2026 on the 21:18Z report, item 3; fixtures/pinned/MANIFEST.txt). The case is T2X-DAC-M's own, its note there"
+
+[[test]]
+name = "T2X-TIMERSTOP-a4at64"
+decides = "INTEL94:17304-17420, HOSTCD:94-95, silent: the gap check (thresholds.toml [gaps]; the owner 26 Oct 2026)"
+searched = "terms: dropout, audible gap, glitch; hits: 76 in 24 documents (PBOOK 19, INTEL486_1995 10, VIPM 9, FIRE 6, INTEL96 6, 756 4); 3 Nov 2026"
+runner = "probewav"
+groups = ["per64-dac"]
+fixed = { build = "a4at64", vmodel = "sb16" }
+env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T2:T2.EXE TIMERSTOP 8000 MIX'"
+repeat = 3
+secs = 120
+note = "T2X-TIMERSTOP on 0.9.5-a4 at 64 frames, a named comparison between 32 and 128 (the owner, 30 Dec 2026 on the 21:18Z report, item 3; fixtures/a4/MANIFEST.txt). The case is T2X-TIMERSTOP's own, its note there"
+
+[[test]]
+name = "T2X-TIMERSTOP-pinat64"
+decides = "INTEL94:17304-17420, HOSTCD:94-95, silent: the gap check (thresholds.toml [gaps]; the owner 26 Oct 2026)"
+searched = "terms: dropout, audible gap, glitch; hits: 76 in 24 documents (PBOOK 19, INTEL486_1995 10, VIPM 9, FIRE 6, INTEL96 6, 756 4); 3 Nov 2026"
+runner = "probewav"
+groups = ["per64-dac"]
+fixed = { build = "pinat64", vmodel = "sb16" }
+env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T2:T2.EXE TIMERSTOP 8000 MIX'"
+repeat = 3
+secs = 120
+note = "T2X-TIMERSTOP on the pin's source at 64 frames, a named comparison between 32 and 128 (the owner, 30 Dec 2026 on the 21:18Z report, item 3; fixtures/pinned/MANIFEST.txt). The case is T2X-TIMERSTOP's own, its note there"
+
+[[test]]
+name = "T2X-W-TIMERSTOP-a4at64"
+decides = "DPMI09:351-400, DPMI09:1613-1652, INTEL94:17304-17420, HOSTCD:94-95, MSCDEX:1030-1044, silent: the gap check (thresholds.toml [gaps]; the owner 26 Oct 2026)"
+searched = "terms: dropout, audible gap, glitch; hits: 76 in 24 documents (PBOOK 19, INTEL486_1995 10, VIPM 9, FIRE 6, INTEL96 6, 756 4); 3 Nov 2026"
+runner = "probewav"
+groups = ["per64-dac"]
+fixed = { build = "a4at64", vmodel = "sb16" }
+client = "dos4gw"
+env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,D:!SET DOS4GPATH=C:\\DOS4GW.EXE,T2W:T2D4GW.EXE TIMERSTOP MIX'"
+repeat = 3
+secs = 150
+note = "T2X-W-TIMERSTOP on 0.9.5-a4 at 64 frames, a named comparison between 32 and 128 (the owner, 30 Dec 2026 on the 21:18Z report, item 3; fixtures/a4/MANIFEST.txt). The case is T2X-W-TIMERSTOP's own, its note there"
+
+[[test]]
+name = "T2X-W-TIMERSTOP-pinat64"
+decides = "DPMI09:351-400, DPMI09:1613-1652, INTEL94:17304-17420, HOSTCD:94-95, MSCDEX:1030-1044, silent: the gap check (thresholds.toml [gaps]; the owner 26 Oct 2026)"
+searched = "terms: dropout, audible gap, glitch; hits: 76 in 24 documents (PBOOK 19, INTEL486_1995 10, VIPM 9, FIRE 6, INTEL96 6, 756 4); 3 Nov 2026"
+runner = "probewav"
+groups = ["per64-dac"]
+fixed = { build = "pinat64", vmodel = "sb16" }
+client = "dos4gw"
+env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,D:!SET DOS4GPATH=C:\\DOS4GW.EXE,T2W:T2D4GW.EXE TIMERSTOP MIX'"
+repeat = 3
+secs = 150
+note = "T2X-W-TIMERSTOP on the pin's source at 64 frames, a named comparison between 32 and 128 (the owner, 30 Dec 2026 on the 21:18Z report, item 3; fixtures/pinned/MANIFEST.txt). The case is T2X-W-TIMERSTOP's own, its note there"
+
+[[test]]
+name = "RRN-A16-P133-A4L-ALIENTRI"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "ALIENTRI"
+library = "DOS_ACT"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-025"
+note = "0.9.5-a4 at 128 frames; its answer moved between 32 and 128 frames on one take each: two more at 128; RRN-A14-P133-A4L-ALIENTRI's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4-ALIENTRI"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "ALIENTRI"
+library = "DOS_ACT"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-025"
+note = "0.9.5-a4 at 32 frames; its answer moved between 32 and 128 frames on one take each: two more at 32; RRN-A14-P133-A4L-ALIENTRI's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4L-AMBSORI"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "AMBSORI"
+library = "DOS_THNK"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-130"
+note = "0.9.5-a4 at 128 frames; its answer moved between 32 and 128 frames on one take each: two more at 128; RRN-A14-P133-A4L-AMBSORI's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4-AMBSORI"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "AMBSORI"
+library = "DOS_THNK"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-130"
+note = "0.9.5-a4 at 32 frames; its answer moved between 32 and 128 frames on one take each: two more at 32; RRN-A14-P133-A4L-AMBSORI's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4L-COMCON"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "COMCON"
+library = "DOS_THNK"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-019"
+note = "0.9.5-a4 at 128 frames; its answer moved between 32 and 128 frames on one take each: two more at 128; RRN-A14-P133-A4L-COMCON's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4L-JURASSIC"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "JURASSIC"
+library = "DOS_ACT"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-040"
+note = "0.9.5-a4 at 128 frames; its answer moved between 32 and 128 frames on one take each: two more at 128; RRN-A14-P133-A4L-JURASSIC's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4-JURASSIC"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "JURASSIC"
+library = "DOS_ACT"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-040"
+note = "0.9.5-a4 at 32 frames; its answer moved between 32 and 128 frames on one take each: two more at 32; RRN-A14-P133-A4L-JURASSIC's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4L-ULTIMA2"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "ULTIMA2"
+library = "DOS_THNK"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-139"
+note = "0.9.5-a4 at 128 frames; its answer moved between 32 and 128 frames on one take each: two more at 128; RRN-A14-P133-A4L-ULTIMA2's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4-ULTIMA2"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "ULTIMA2"
+library = "DOS_THNK"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-139"
+note = "0.9.5-a4 at 32 frames; its answer moved between 32 and 128 frames on one take each: two more at 32; RRN-A14-P133-A4L-ULTIMA2's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4L-XCOMUF"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "XCOMUF"
+library = "DOS_THNK"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c8b067d9 C0_REF=c8b067d9-004"
+note = "0.9.5-a4 at 128 frames; its answer moved between 32 and 128 frames on one take each: two more at 128; RRN-A14-P133-A4L-XCOMUF's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4-XCOMUF"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "XCOMUF"
+library = "DOS_THNK"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c8b067d9 C0_REF=c8b067d9-004"
+note = "0.9.5-a4 at 32 frames; its answer moved between 32 and 128 frames on one take each: two more at 32; RRN-A14-P133-A4L-XCOMUF's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4L-SWORDOFA"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "SWORDOFA"
+library = "DOS_THNK"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15 C0_REF=0978ab15-052"
+note = "0.9.5-a4 at 128 frames; its answer moved between 32 and 128 frames on one take each: two more at 128; RRN-A14-P133-A4L-SWORDOFA's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4-SWORDOFA"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "SWORDOFA"
+library = "DOS_THNK"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15 C0_REF=0978ab15-052"
+note = "0.9.5-a4 at 32 frames; its answer moved between 32 and 128 frames on one take each: two more at 32; RRN-A14-P133-A4L-SWORDOFA's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4L-LOLLYPOP"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "LOLLYPOP"
+library = "DOS_ACT"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae C0_REF=fce952ae-001"
+note = "0.9.5-a4 at 128 frames; its answer moved between 32 and 128 frames on one take each: two more at 128; RRN-A14-P133-A4L-LOLLYPOP's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4-LOLLYPOP"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "LOLLYPOP"
+library = "DOS_ACT"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae C0_REF=fce952ae-001"
+note = "0.9.5-a4 at 32 frames; its answer moved between 32 and 128 frames on one take each: two more at 32; RRN-A14-P133-A4L-LOLLYPOP's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4L-PRIMALRA"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "PRIMALRA"
+library = "DOS_ACT"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-046"
+note = "0.9.5-a4 at 128 frames; its answer moved between 32 and 128 frames on one take each: two more at 128; RRN-A14-P133-A4L-PRIMALRA's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4-PRIMALRA"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "PRIMALRA"
+library = "DOS_ACT"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-046"
+note = "0.9.5-a4 at 32 frames; its answer moved between 32 and 128 frames on one take each: two more at 32; RRN-A14-P133-A4L-PRIMALRA's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4L-SWDFORC"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "SWDFORC"
+library = "DOS_ACT"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-019"
+note = "0.9.5-a4 at 128 frames; its answer moved between 32 and 128 frames on one take each: two more at 128; RRN-A14-P133-A4L-SWDFORC's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4-SWDFORC"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "SWDFORC"
+library = "DOS_ACT"
+groups = ["rerun-a16"]
+repeat = 2
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-019"
+note = "0.9.5-a4 at 32 frames; its answer moved between 32 and 128 frames on one take each: two more at 32; RRN-A14-P133-A4L-SWDFORC's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4-CHASMTHE"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "CHASMTHE"
+library = "DOS_ACT"
+groups = ["rerun-a16"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37 C0_REF=c7cfcb37-076"
+note = "0.9.5-a4 at 32 frames; its take at 128 has none at 32 beside it: one; RRN-A14-P133-A4L-CHASMTHE's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4-MEGAMANX"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "MEGAMANX"
+library = "DOS_ACT"
+groups = ["rerun-a16"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-037"
+note = "0.9.5-a4 at 32 frames; its take at 128 has none at 32 beside it: one; RRN-A14-P133-A4L-MEGAMANX's settings"
+
+[[test]]
+name = "RRN-A16-P133-A4-QG3E"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 21:18Z report item 4; judged against its control by project_a.md's bins as A14's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "QG3E"
+library = "DOS_THNK"
+groups = ["rerun-a16"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=5f654686 C0_REF=5f654686-064"
+note = "0.9.5-a4 at 32 frames; its take at 128 has none at 32 beside it: one; RRN-A14-P133-A4L-QG3E's settings"
+
+[[test]]
+name = "KEY-RAPTORCA-pinC2-aside"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "RAPTORCA"
+library = "DOS_ACT"
+groups = ["key-aside"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_CFG_V4=0,1 RIG_CFG_V4=0,1 GL_FILES='runs/aside/ASIDE0.BAT|C:\\ASIDE0.BAT;runs/aside/ASIDE1.BAT|C:\\ASIDE1.BAT;fixtures/synth/out/T1A.BIN|C:\\T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|C:\\T1\\T1A.CUE' GL_TSR='CALL C:\\ASIDE0.BAT' GL_AFTER='CALL C:\\ASIDE1.BAT'"
+repeat = 2
+secs = 300
+note = "RAPTORCA with the driver free to step aside, the PC's own settings (always on off, fast DMA on): no disc; DOS/4GW; with the driver held on the prompt is dead after it in 6 runs of 6 (the owner, 30 Dec 2026 on the 21:18Z report, item 5). ASIDE0 before the game, ASIDE1 after it, ASIDE2 with a music disc mounted, ASIDE3 without: the driver's own words, by which the step aside and the step back in are read. Expected, by reading standby.asm: aside at 0, 1 and 3, in at 2, and the game and the prompt as without a driver"
+
+[[test]]
+name = "KEY-RAPTORCA-C0-aside"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "RAPTORCA"
+library = "DOS_ACT"
+groups = ["key-aside"]
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1"
+repeat = 1
+secs = 300
+note = "RAPTORCA without a driver, beside KEY-RAPTORCA-pinC2-aside (the owner, 30 Dec 2026 on the 21:18Z report, item 5)"
+
+[[test]]
+name = "KEY-HERETICS-pinC2-aside"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "HERETICS"
+library = "DOS_ACT"
+groups = ["key-aside"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_CFG_V4=0,1 RIG_CFG_V4=0,1 GL_FILES='runs/aside/ASIDE0.BAT|C:\\ASIDE0.BAT;runs/aside/ASIDE1.BAT|C:\\ASIDE1.BAT;fixtures/synth/out/T1A.BIN|C:\\T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|C:\\T1\\T1A.CUE' GL_TSR='CALL C:\\ASIDE0.BAT' GL_AFTER='CALL C:\\ASIDE1.BAT'"
+repeat = 2
+secs = 300
+note = "HERETICS with the driver free to step aside, the PC's own settings (always on off, fast DMA on): a data disc; DOS/4GW (the owner, 30 Dec 2026 on the 21:18Z report, item 5). ASIDE0 before the game, ASIDE1 after it, ASIDE2 with a music disc mounted, ASIDE3 without: the driver's own words, by which the step aside and the step back in are read. Expected, by reading standby.asm: aside at 0, 1 and 3, in at 2, and the game and the prompt as without a driver"
+
+[[test]]
+name = "KEY-HERETICS-C0-aside"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "HERETICS"
+library = "DOS_ACT"
+groups = ["key-aside"]
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1"
+repeat = 1
+secs = 300
+note = "HERETICS without a driver, beside KEY-HERETICS-pinC2-aside (the owner, 30 Dec 2026 on the 21:18Z report, item 5)"
+
+[[test]]
+name = "KEY-DOOM-a4at128-aside"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "DOOM"
+library = "DOS_ACT"
+groups = ["key-aside"]
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_CFG_V4=0,1 RIG_CFG_V4=0,1 GL_FILES='runs/aside/ASIDE0.BAT|C:\\ASIDE0.BAT;runs/aside/ASIDE1.BAT|C:\\ASIDE1.BAT;fixtures/synth/out/T1A.BIN|C:\\T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|C:\\T1\\T1A.CUE' GL_TSR='CALL C:\\ASIDE0.BAT' GL_AFTER='CALL C:\\ASIDE1.BAT'"
+repeat = 2
+secs = 300
+note = "DOOM with the driver free to step aside, the PC's own settings (always on off, fast DMA on): no disc; DOS/4GW (the owner, 30 Dec 2026 on the 21:18Z report, item 5). ASIDE0 before the game, ASIDE1 after it, ASIDE2 with a music disc mounted, ASIDE3 without: the driver's own words, by which the step aside and the step back in are read. Expected, by reading standby.asm: aside at 0, 1 and 3, in at 2, and the game and the prompt as without a driver"
+
+[[test]]
+name = "KEY-DOOM-C0-aside"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "DOOM"
+library = "DOS_ACT"
+groups = ["key-aside"]
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1"
+repeat = 1
+secs = 300
+note = "DOOM without a driver, beside KEY-DOOM-a4at128-aside (the owner, 30 Dec 2026 on the 21:18Z report, item 5)"
+
+[[test]]
+name = "KEY-BLAKESTP-a4at128-aside"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "BLAKESTP"
+library = "DOS_ACT"
+groups = ["key-aside"]
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 GL_CFG_V4=0,1 RIG_CFG_V4=0,1 GL_FILES='runs/aside/ASIDE0.BAT|C:\\ASIDE0.BAT;runs/aside/ASIDE1.BAT|C:\\ASIDE1.BAT;fixtures/synth/out/T1A.BIN|C:\\T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|C:\\T1\\T1A.CUE' GL_TSR='CALL C:\\ASIDE0.BAT' GL_AFTER='CALL C:\\ASIDE1.BAT'"
+repeat = 2
+secs = 300
+note = "BLAKESTP with the driver free to step aside, the PC's own settings (always on off, fast DMA on): a data disc; real mode (the owner, 30 Dec 2026 on the 21:18Z report, item 5). ASIDE0 before the game, ASIDE1 after it, ASIDE2 with a music disc mounted, ASIDE3 without: the driver's own words, by which the step aside and the step back in are read. Expected, by reading standby.asm: aside at 0, 1 and 3, in at 2, and the game and the prompt as without a driver"
+
+[[test]]
+name = "KEY-BLAKESTP-C0-aside"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "BLAKESTP"
+library = "DOS_ACT"
+groups = ["key-aside"]
+fixed = { mode = "base", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1"
+repeat = 1
+secs = 300
+note = "BLAKESTP without a driver, beside KEY-BLAKESTP-a4at128-aside (the owner, 30 Dec 2026 on the 21:18Z report, item 5)"
+
+[[test]]
+name = "KEY-LBA-a4at128"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "LBA"
+library = "DOS_ACT"
+groups = ["key-lba128"]
+fixed = { build = "a4at128", vmodel = "sb16" }
+repeat = 6
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "Little Big Adventure left by its menu, Return held 2.5 s through its ending, the prompt typed at, on 0.9.5-a4 as its author builds it: the build the third kit puts on the PC (the owner, 30 Dec 2026 on the 21:18Z report, item 2 e; the six runs on a4 were at 32 frames). Predicted: alive, as at 32"
