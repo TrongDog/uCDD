@@ -241,6 +241,8 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    "a4kit", "rerun-a10",
                    # what the PC's answers of 28 Dec left to the bench (the owner, 29 Dec 2026, question 88, items 7 and 8)
                    "afterakit", "rerun-a11",
+                   # 0.9.5-a4 where it can differ from a2 (the owner, 29 Dec 2026, questions 89 and 90, item 4)
+                   "rerun-a12",
                    # the two faults of question 90: the key runner's rows (the owner, 29 Dec 2026, questions 89 and 90, item 3)
                    "key", "key-known", "key-turn", "key-p211", "key-p212", "key-held", "key-again",
                    # the host check after a host change (the owner, 3 Nov 2026, question 52; first used 14 Dec 2026)
@@ -61425,3 +61427,835 @@ repeat = 2
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
 secs = 300
 note = "the same with 0.9.5-a4, which hands accepted interrupts on at a program's end. Predicted: ALIVE"
+
+[[test]]
+name = "RRN-A12-P133-A4-TIMECOMM"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "TIMECOMM"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37 C0_REF=c7cfcb37-019"
+note = "a4 once, DOS_THNK/TIMECOMM: family FAM-12; a2 reads CANDIDATE_UCDD_HOST; RRN-A7H-P133-A3-TIMECOMM's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-DUNE2"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "DUNE2"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005 C0_REF=acca1005-106"
+note = "a4 once, DOS_THNK/DUNE2: family FAM-11; a2 reads CANDIDATE_UCDD_LEVEL; RRN-A7H-P133-A3-DUNE2's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-DEDERBY"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "DEDERBY"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0605fc71 C0_REF=0605fc71-013"
+note = "a4 once, DOS_ACT/DEDERBY: family FAM-13; a2 reads CANDIDATE_UCDD_LEVEL; RRN-A7H-P133-A3-DEDERBY's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-KYRA1"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "KYRA1"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005 C0_REF=acca1005-124"
+note = "a4 once, DOS_THNK/KYRA1: family FAM-18; a2 reads CANDIDATE_UCDD_LEVEL; RRN-A7H-P133-A3-KYRA1's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-STELLAR7"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "STELLAR7"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0605fc71 C0_REF=0605fc71-001"
+note = "a4 once, DOS_ACT/STELLAR7: family FAM-21; a2 reads CANDIDATE_UCDD_LEVEL; RRN-A7H-P133-A3-STELLAR7's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-WIZBALL"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "WIZBALL"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=a86ada3a C0_REF=a86ada3a-145"
+note = "a4 once, DOS_ACT/WIZBALL: family FAM-39; a2 reads CANDIDATE_UCDD_SFX; RRN-A7K-P133-A2-WIZBALL's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-FANTGEN"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "FANTGEN"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79 C0_REF=012e9f79-112"
+note = "a4 once, DOS_THNK/FANTGEN: family FAM-23; a2 reads FLAKY_CANDIDATE_UCDD_AUDIO; RRN-A7H-P133-A3-FANTGEN's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-ALIENTRI"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "ALIENTRI"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-025"
+note = "a4 once, DOS_ACT/ALIENTRI: family FAM-24; a2 reads FLAKY_CANDIDATE_UCDD_HOSTLOAD; RRN-A7H-P133-A3-ALIENTRI's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-SPIREXC"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "SPIREXC"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=a06419fc C0_REF=a06419fc-040"
+note = "a4 once, DOS_THNK/SPIREXC: family FAM-27; a2 reads CANDIDATE_UCDD_AUDIO; RRN-A7H-P133-A3-SPIREXC's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-SCREAMR2"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "SCREAMR2"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae C0_REF=fce952ae-136"
+note = "a4 once, DOS_ACT/SCREAMR2: family FAM-28; a2 reads CANDIDATE_UCDD_HOSTLOAD; RRN-A7H-P133-A3-SCREAMR2's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-PRIMALRA"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "PRIMALRA"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-046"
+note = "a4 once, DOS_ACT/PRIMALRA: family FAM-29; a2 reads CANDIDATE_UCDD_LEVEL; RRN-A7H-P133-A3-PRIMALRA's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-TINCM1"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "TINCM1"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15 C0_REF=0978ab15-058"
+note = "a4 once, DOS_THNK/TINCM1: family FAM-41; a2 reads CANDIDATE_UCDD_SFX; RRN-A7K-P133-A2-TINCM1's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-STARCON2"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "STARCON2"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15 C0_REF=0978ab15-040"
+note = "a4 once, DOS_THNK/STARCON2: family FAM-43; a2 reads CANDIDATE_UCDD_SFX; RRN-A7K-P133-A2-STARCON2's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-STARCRUS"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "STARCRUS"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-115"
+note = "a4 once, DOS_ACT/STARCRUS: family FAM-19; a2 reads CANDIDATE_UCDD_SFX; RRN-A7H-P133-A3-STARCRUS's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-STONKEEP"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "STONKEEP"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-022"
+note = "a4 once, DOS_THNK/STONKEEP: family FAM-25; a2 reads CANDIDATE_UCDD_AUDIO; RRN-A7H-P133-A3-STONKEEP's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-MASSDEST"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "MASSDEST"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79 C0_REF=012e9f79-085"
+note = "a4 once, DOS_ACT/MASSDEST: family FAM-47; a2 reads CANDIDATE_UCDD_AUDIO; RRN-A7H-P133-A3-MASSDEST's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-SSF2T"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "SSF2T"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-004"
+note = "a4 once, DOS_ACT/SSF2T: family FAM-48; a2 reads CANDIDATE_UCDD_AUDIO; RRN-A7H-P133-A3-SSF2T's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-QUAKE"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "QUAKE"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37 C0_REF=c7cfcb37-025"
+note = "a4 once, DOS_ACT/QUAKE: family FAM-49; a2 reads CANDIDATE_UCDD_AUDIO; RRN-A7H-P133-A3-QUAKE's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-WARCRAFT"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "WARCRAFT"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-031"
+note = "a4 once, DOS_THNK/WARCRAFT: family FAM-50; a2 reads CANDIDATE_UCDD_AUDIO; RRN-A7H-P133-A3-WARCRAFT's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-GK2"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "GK2"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005 C0_REF=acca1005-055"
+note = "a4 once, DOS_THNK/GK2: family FAM-51; a2 reads CANDIDATE_UCDD_CDROM; RRN-RR-P133-A2-GK2's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-SEALTEAM"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "SEALTEAM"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2 C0_REF=cd5dead2-001"
+note = "a4 once, DOS_ACT/SEALTEAM: family FAM-52; a2 reads CANDIDATE_UCDD_CDROM; RRN-A7H-P133-A3-SEALTEAM's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-JAZZJACK"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "JAZZJACK"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15 C0_REF=0978ab15-103"
+note = "a4 once, DOS_ACT/JAZZJACK: family FAM-53; a2 reads CANDIDATE_UCDD_LEVEL; RRN-A7H-P133-A3-JAZZJACK's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-LEATHERG"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "LEATHERG"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=e6399b69 C0_REF=e6399b69-142"
+note = "a4 once, DOS_THNK/LEATHERG: family FAM-55; a2 reads CANDIDATE_UCDD_SFX; RRN-A7L-P133-A2-LEATHERG's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-GREATESC"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "GREATESC"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=e6399b69 C0_REF=e6399b69-106"
+note = "a4 once, DOS_ACT/GREATESC: family FAM-56; a2 reads CANDIDATE_UCDD_SFX; RRN-A7K-P133-A2-GREATESC's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-MACH3"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "MACH3"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-028"
+note = "a4 once, DOS_ACT/MACH3: family FAM-57; a2 reads CANDIDATE_UCDD_SFX; RRN-A7K-P133-A2-MACH3's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-DUMAST1"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "DUMAST1"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-046"
+note = "a4 once, DOS_THNK/DUMAST1: family FAM-58; a2 reads CANDIDATE_UCDD_SFX; RRN-A7K-P133-A2-DUMAST1's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-HERETICS"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "HERETICS"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2 C0_REF=cd5dead2-025"
+note = "a4 once, DOS_ACT/HERETICS: family FAM-59; a2 reads CANDIDATE_UCDD_SFX; RRN-A7K-P133-A2-HERETICS's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-SYSTEMSH"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "SYSTEMSH"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-052"
+note = "a4 once, DOS_ACT/SYSTEMSH: family FAM-61; a2 reads FLAKY_CANDIDATE_UCDD_SFX; RRN-A7H-P133-A3-SYSTEMSH's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-SWORDOFA"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "SWORDOFA"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15 C0_REF=0978ab15-052"
+note = "a4 once, DOS_THNK/SWORDOFA: family FAM-62; a2 reads FLAKY_CANDIDATE_UCDD_SFX; RRN-A7K-P133-A2-SWORDOFA's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-SQ1"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "SQ1"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=5f654686 C0_REF=5f654686-103"
+note = "a4 once, DOS_THNK/SQ1: family FAM-63; a2 reads FLAKY_CANDIDATE_UCDD_SFX; RRN-A7K-P133-A2-SQ1's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-INCA2"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "INCA2"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37 C0_REF=c7cfcb37-127"
+note = "a4 once, DOS_ACT/INCA2: family FAM-64; a2 reads CANDIDATE_UCDD_AUDIO; RRN-A7H-P133-A3-INCA2's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-BUSTMOV2"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "BUSTMOV2"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79 C0_REF=012e9f79-106"
+note = "a4 once, DOS_THNK/BUSTMOV2: family FAM-65; a2 reads CANDIDATE_UCDD_AUDIO; RRN-A7H-P133-A3-BUSTMOV2's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-LOLLYPOP"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "LOLLYPOP"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae C0_REF=fce952ae-001"
+note = "a4 once, DOS_ACT/LOLLYPOP: family FAM-66; a2 reads CANDIDATE_UCDD_AUDIO; RRN-A7H-P133-A3-LOLLYPOP's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-SUPERFRO"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "SUPERFRO"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=6d5d7c39 C0_REF=6d5d7c39-055"
+note = "a4 once, DOS_ACT/SUPERFRO: family FAM-67; a2 reads CANDIDATE_UCDD_HOST; RRN-RR-P133-A2-SUPERFRO's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-FADETOBL"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "FADETOBL"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-034"
+note = "a4 once, DOS_ACT/FADETOBL: family FAM-68; a2 reads CANDIDATE_UCDD_LEVEL; RRN-A7H-P133-A3-FADETOBL's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-PLANEDGE"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "PLANEDGE"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15 C0_REF=0978ab15-007"
+note = "a4 once, DOS_THNK/PLANEDGE: family FAM-69; a2 reads CANDIDATE_UCDD_SFX; RRN-A7H-P133-A3-PLANEDGE's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-ULTIMA2"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "ULTIMA2"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-139"
+note = "a4 once, DOS_THNK/ULTIMA2: family FAM-70; a2 reads CANDIDATE_UCDD_SFX; RRN-RR-P133-A2-ULTIMA2's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-LOSTEDEN"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "LOSTEDEN"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2 C0_REF=cd5dead2-040"
+note = "a4 once, DOS_THNK/LOSTEDEN: family FAM-71; a2 reads CANDIDATE_UCDD_SFX; RRN-A7H-P133-A3-LOSTEDEN's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-GALACTIX"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "GALACTIX"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=6d5d7c39 C0_REF=6d5d7c39-127"
+note = "a4 once, DOS_ACT/GALACTIX: family FAM-72; a2 reads CANDIDATE_UCDD_SFX; RRN-A7K-P133-A2-GALACTIX's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-BARONBAL"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "BARONBAL"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=6d5d7c39 C0_REF=6d5d7c39-082"
+note = "a4 once, DOS_ACT/BARONBAL: family FAM-73; a2 reads CANDIDATE_UCDD_SFX; RRN-A7K-P133-A2-BARONBAL's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-EPIC"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "EPIC"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-073"
+note = "a4 once, DOS_ACT/EPIC: family FAM-74; a2 reads CANDIDATE_UCDD_SFX; RRN-A7L-P133-A2-EPIC's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-IHNMAIMS"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "IHNMAIMS"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-094"
+note = "a4 once, DOS_THNK/IHNMAIMS: memory, could mend; a2 reads CANDIDATE_UCDD_HOST; RRN-A7N-P133-A2-IHNMAIMS's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-METLTECB"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "METLTECB"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2 C0_REF=cd5dead2-127"
+note = "a4 once, DOS_ACT/METLTECB: memory, could mend; a2 reads CANDIDATE_UCDD_HOST; RRN-A7H-P133-A3-METLTECB's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-QUAKEM1"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "QUAKEM1"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37 C0_REF=c7cfcb37-028"
+note = "a4 once, DOS_ACT/QUAKEM1: memory, could break; a2 reads PASS; SWP-P133-A2-QUAKEM1's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-TERRANOV"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "TERRANOV"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-133"
+note = "a4 once, DOS_THNK/TERRANOV: memory, could break; a2 reads PASS; SWP-P133-A2-TERRANOV's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-ADARK2"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "ADARK2"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37 C0_REF=c7cfcb37-070"
+note = "a4 once, DOS_ACT/ADARK2: rotating EOI, could mend; a2 reads CANDIDATE_UCDD_AUDIO; RRN-A7H-P133-A3-ADARK2's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-MASTORI"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "MASTORI"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=e6399b69 C0_REF=e6399b69-145"
+note = "a4 once, DOS_THNK/MASTORI: rotating EOI, could break; a2 reads PASS; SWP-P133-A2-MASTORI's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-TYRIAN"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "TYRIAN"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=310ed652 C0_REF=310ed652-121"
+note = "a4 once, DOS_ACT/TYRIAN: rotating EOI, could break; a2 reads PASS; SWP-P133-A2-TYRIAN's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-BLOOD"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "BLOOD"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae C0_REF=fce952ae-058"
+note = "a4 once, DOS_ACT/BLOOD: CD refill, could mend; a2 reads CANDIDATE_UCDD_AUDIO; RRN-A7H-P133-A3-BLOOD's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-DARKLIGH"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "DARKLIGH"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79 C0_REF=012e9f79-067"
+note = "a4 once, DOS_ACT/DARKLIGH: CD refill, could mend; a2 reads CANDIDATE_UCDD_AUDIO; RRN-A7H-P133-A3-DARKLIGH's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-MARBMAST"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "MARBMAST"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79 C0_REF=012e9f79-118"
+note = "a4 once, DOS_THNK/MARBMAST: CD refill, could mend; a2 reads CANDIDATE_UCDD_AUDIO; RRN-A7H-P133-A3-MARBMAST's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-RAVAGER"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "RAVAGER"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37 C0_REF=c7cfcb37-010"
+note = "a4 once, DOS_THNK/RAVAGER: CD refill, could mend; a2 reads CANDIDATE_UCDD_HOSTLOAD; SWP-P133-A2-RAVAGER's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-TOMBRAIG"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "TOMBRAIG"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=a06419fc C0_REF=a06419fc-019"
+note = "a4 once, DOS_ACT/TOMBRAIG: CD refill, could break; a2 reads PASS; SWP-P133-A2-TOMBRAIG's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-WARCRAFD"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "WARCRAFD"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79 C0_REF=012e9f79-136"
+note = "a4 once, DOS_THNK/WARCRAFD: CD refill, could break; a2 reads PASS; SWP-P133-A2-WARCRAFD's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-COMCON"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "COMCON"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-019"
+note = "a4 once, DOS_THNK/COMCON: CD refill, could break; a2 reads PASS; SWP-P133-A2-COMCON's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-WIPEOUT"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "WIPEOUT"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae C0_REF=fce952ae-043"
+note = "a4 once, DOS_ACT/WIPEOUT: CD refill, could break; a2 reads PASS; RRN-RR-P133-A2-WIPEOUT's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-SYNDWARS"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "SYNDWARS"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79 C0_REF=012e9f79-133"
+note = "a4 once, DOS_THNK/SYNDWARS: CD refill, could break; a2 reads PASS; RRN-RR-P133-A2-SYNDWARS's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-DESCNT2V"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "DESCNT2V"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0605fc71 C0_REF=0605fc71-004"
+note = "a4 once, DOS_ACT/DESCNT2V: CD refill, could break; a2 reads PASS; SWP-P133-A2-DESCNT2V's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-PROJECTP"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "PROJECTP"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37 C0_REF=c7cfcb37-055"
+note = "a4 once, DOS_ACT/PROJECTP: CD refill, could break; a2 reads PASS; RRN-RR-P133-A2-PROJECTP's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-PQ4"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "PQ4"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=eecd58bf C0_REF=eecd58bf-025"
+note = "a4 once, DOS_THNK/PQ4: direction flag, could mend; a2 reads CANDIDATE_UCDD_SFX; RRN-A7H-P133-A3-PQ4's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-LEMM2"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "LEMM2"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=310ed652 C0_REF=310ed652-034"
+note = "a4 once, DOS_THNK/LEMM2: direction flag, could mend; a2 reads CANDIDATE_UCDD_SFX; RRN-A7L-P133-A2-LEMM2's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-XCOMAP"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "XCOMAP"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-001"
+note = "a4 once, DOS_THNK/XCOMAP: direction flag, could break; a2 reads PASS; SWP-P133-A2-XCOMAP's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-HOCUSPOC"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "HOCUSPOC"
+library = "DOS_ACT"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005 C0_REF=acca1005-076"
+note = "a4 once, DOS_ACT/HOCUSPOC: direction flag, could break; a2 reads PASS; SWP-P133-A2-HOCUSPOC's settings"
+
+[[test]]
+name = "RRN-A12-P133-A4-KQ5"
+decides = "silent: the owner's decision of 29 Dec 2026 (22:10Z) item 4 (at most 80 takes on a4 read against the controls that exist); judged against its control by project_a.md's bins as A7's a3 takes; no document says what a4's changes do for this game"
+searched = "terms: taken on a4, refill above the cancel level, free memory answer keeps a margin; hits: 0 in 0 documents; 30 Dec 2026"
+runner = "sweep"
+game = "KQ5"
+library = "DOS_THNK"
+groups = ["rerun-a12"]
+repeat = 1
+fixed = { build = "a4", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=eecd58bf C0_REF=eecd58bf-046"
+note = "a4 once, DOS_THNK/KQ5: direction flag, could break; a2 reads PASS; SWP-P133-A2-KQ5's settings"
