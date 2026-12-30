@@ -247,7 +247,7 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    "rerun-a13",
                    # the leftovers of 2c on either emulator, and the plants for the checks no failure had
                    # proven (the owner, 29 Dec 2026, questions 89 and 90, item 6 a and c)
-                   "finish89", "plants89",
+                   "finish89", "plants89", "finish90",
                    # the two faults of question 90: the key runner's rows (the owner, 29 Dec 2026, questions 89 and 90, item 3)
                    "key", "key-known", "key-turn", "key-p211", "key-p212", "key-held", "key-again",
                    # the host check after a host change (the owner, 3 Nov 2026, question 52; first used 14 Dec 2026)
@@ -1772,7 +1772,7 @@ fixed = { build = "pinC2", vmodel = "sb16" }
 repeat = 10
 secs = 120
 note = "the same block's wrap: its second half from the page's start (silence beyond the page, so a read across it leaves a gap) and the address after it 0800h (split from SC8PAGE, the owner, 26 Oct 2026, question 13) (A3, C2)"
-todo = "A3: judged on the CT2291 in AKIT (the owner, 26 Oct 2026, question 13); grade data sheet (8237:405-410); DOSBox-X 2025.02.01's dma.cpp corroborates (DmaChannel::Read, dma_wrapping); this 86Box build cannot show it (ISSUES 86DMAPAGE, a build-specific regression)"
+todo = "A3: judged on the CT2291 (the owner, 26 Oct 2026, question 13), in a boot without JemmEx, not run there yet; grade data sheet (8237:405-410). Both emulators show the wrap without JemmEx: T2C0-SC8PAGE2-NOJ and T2C0-SC8PAGE2-NOJ-DBX, 10 of 10 each (plan 2327f295); with JemmEx in the boot neither does (ISSUES 86DMAPAGE). The ruling of question 13 that this 86Box build is at fault is withdrawn (the owner, 29 Dec 2026, on questions 89 and 90, item 7)"
 
 [[test]]
 name = "T2C0-SC8PAGE2"
@@ -1784,7 +1784,7 @@ fixed = { mode = "base", vmodel = "sb16" }
 repeat = 10
 secs = 120
 note = "the same block's wrap: its second half from the page's start (silence beyond the page, so a read across it leaves a gap) and the address after it 0800h (split from SC8PAGE, the owner, 26 Oct 2026, question 13) (A3, C0: the client validated on 86Box's own card before C2)"
-todo = "A3: judged on the CT2291 in AKIT (the owner, 26 Oct 2026, question 13); grade data sheet (8237:405-410); DOSBox-X 2025.02.01's dma.cpp corroborates (DmaChannel::Read, dma_wrapping); this 86Box build cannot show it (ISSUES 86DMAPAGE, a build-specific regression)"
+todo = "A3: judged on the CT2291 (the owner, 26 Oct 2026, question 13), in a boot without JemmEx, not run there yet; grade data sheet (8237:405-410). Both emulators show the wrap without JemmEx: T2C0-SC8PAGE2-NOJ and T2C0-SC8PAGE2-NOJ-DBX, 10 of 10 each (plan 2327f295); with JemmEx in the boot neither does (ISSUES 86DMAPAGE). The ruling of question 13 that this 86Box build is at fault is withdrawn (the owner, 29 Dec 2026, on questions 89 and 90, item 7)"
 [[test]]
 name = "T2X-AI8"
 decides = "SBG:1300-1326, SBG:1652-1690, SBG:3604-3612, SBG:4035-4041, VSB:325-348"
@@ -2533,7 +2533,7 @@ fixed = { mode = "base", vmodel = "sb16" }
 repeat = 10
 secs = 90
 note = "special mask mode: with IRQ 0 in service and masked and OCW3 68h written the card's lower request comes at once (split from PICSMM, the owner, 26 Oct 2026, question 12) (A3, the control: DOSBox-X, read)"
-todo = "A3: the control is DOSBox-X's special mask path, read (the owner, 26 Oct 2026, question 12; grade emulator); not run: 86Box cannot (86SMM) and DOSBox-X is not wired into the runners (tightening r3, T6). The CT2291 in AKIT judges"
+todo = "A3: 86Box cannot run it (86SMM); the control is DOSBox-X's special mask path (the owner, 26 Oct 2026, question 12), run as T2C0-PICSMM2-DBX (10 of 10, plan 2327f295) and T2C0-PICSMM2-M-DBX (with CD music). The CT2291 passes it bare, without music (AKIT, 28 Dec 2026)"
 
 [[test]]
 name = "T2X-PICSMM2-M"
@@ -2557,7 +2557,7 @@ fixed = { mode = "base", vmodel = "sb16" }
 repeat = 10
 secs = 120
 note = "mixed (T1A track 2 playing, both peaks in the capture): special mask mode: with IRQ 0 in service and masked and OCW3 68h written the card's lower request comes at once (split from PICSMM, the owner, 26 Oct 2026, question 12) (A3, the control: DOSBox-X, read)"
-todo = "A3: the control is DOSBox-X's special mask path, read (the owner, 26 Oct 2026, question 12; grade emulator); not run: 86Box cannot (86SMM) and DOSBox-X is not wired into the runners (tightening r3, T6). The CT2291 in AKIT judges"
+todo = "A3: 86Box cannot run it (86SMM); the control is DOSBox-X's special mask path (the owner, 26 Oct 2026, question 12), run as T2C0-PICSMM2-DBX (10 of 10, plan 2327f295) and T2C0-PICSMM2-M-DBX (with CD music). The CT2291 passes it bare, without music (AKIT, 28 Dec 2026)"
 
 [[test]]
 name = "T2X-PICSEOI"
@@ -4084,7 +4084,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T2:T2.EXE PICSEOI MIX'"
-groups = ["t2l4"]
+groups = ["finish90", "t2l4"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE PICSEOI MIX on T1AP (track 2 at 440 Hz) on the pinned C2; tonecheck's PIC+0.1-1.1 s 1000 Hz check must FAIL (A3, L4 for the four PIC cases' MIX, one wrapper and one set of checks in T2.EXE and tonecheck)"
@@ -62710,22 +62710,22 @@ name = "T2L4-PROST-P"
 decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
 runner = "probe"
-env = "PROBE_RUN='B:!SET BLASTER=A220 I7 D1 T4,T2:T2.EXE PROST'"
-groups = ["plants89"]
+env = "PROBE_RUN='B:!SET BLASTER=A220 I3 D1 T4,T2:T2.EXE PROST'"
+groups = ["finish90", "plants89"]
 fixed = { build = "pinC2", vmodel = "pro" }
 secs = 120
-note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the program listens on IRQ 7, the card is on 5, so its interrupts are never counted: PROST's own comparison must FAIL"
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the program listens on IRQ 3, the virtual SB Pro is on 7, so its interrupts are never counted: PROST's own comparison must FAIL (the first go, plan a647f913, named IRQ 7, which is where the virtual Pro is: no fault was planted, and it passed)"
 
 [[test]]
 name = "T2L4-PROST2-P"
 decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
 runner = "probe"
-env = "PROBE_RUN='B:!SET BLASTER=A220 I7 D1 T4,T2:T2.EXE PROST2'"
-groups = ["plants89"]
+env = "PROBE_RUN='B:!SET BLASTER=A220 I3 D1 T4,T2:T2.EXE PROST2'"
+groups = ["finish90", "plants89"]
 fixed = { build = "pinC2", vmodel = "pro" }
 secs = 120
-note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the program listens on IRQ 7, the card is on 5, so its interrupts are never counted: PROST2's own comparison must FAIL"
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the program listens on IRQ 3, the virtual SB Pro is on 7, so its interrupts are never counted: PROST2's own comparison must FAIL (the first go, plan a647f913, named IRQ 7, which is where the virtual Pro is: no fault was planted, and it passed)"
 
 [[test]]
 name = "T2L4-SLAVE"
@@ -62834,7 +62834,7 @@ name = "T2C0-PICSMM2-M-DBX"
 decides = "8259:669-681, 8259:589-599"
 runner = "dbxwav"
 env = "PROBE_WAV=1 PROBE_CDROM=fixtures/synth/out/T1B.CUE PROBE_RUN='CD:!C:\\MSCDEX.EXE /D:OAKCD001 /L:G > C:\\OUT\\CD.TXT,T2:T2.EXE PICSMM2 MIX C0'"
-groups = ["finish89"]
+groups = ["finish90", "finish89"]
 fixed = { mode = "base", vmodel = "sb16" }
 repeat = 10
 secs = 120
@@ -62846,7 +62846,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
 runner = "dbxwav"
 env = "PROBE_WAV=1 PROBE_CDROM=fixtures/synth/out/T1AP.CUE PROBE_RUN='CD:!C:\\MSCDEX.EXE /D:OAKCD001 /L:G > C:\\OUT\\CD.TXT,T2:T2.EXE PICSMM2 MIX C0'"
-groups = ["finish89"]
+groups = ["finish90", "finish89"]
 fixed = { mode = "base", vmodel = "sb16" }
 secs = 120
 note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the disc with tracks 2 and 3 swapped: the music check on DOSBox-X must FAIL"
