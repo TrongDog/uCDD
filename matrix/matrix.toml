@@ -242,7 +242,7 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    # what the PC's answers of 28 Dec left to the bench (the owner, 29 Dec 2026, question 88, items 7 and 8)
                    "afterakit", "rerun-a11",
                    # the two faults of question 90: the key runner's rows (the owner, 29 Dec 2026, questions 89 and 90, item 3)
-                   "key", "key-known", "key-turn", "key-p211", "key-p212",
+                   "key", "key-known", "key-turn", "key-p211", "key-p212", "key-held",
                    # the host check after a host change (the owner, 3 Nov 2026, question 52; first used 14 Dec 2026)
                    "hostchk"]
 
@@ -60563,7 +60563,7 @@ decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
 runner = "key"
 game = "LBA"
 library = "DOS_ACT"
-groups = ["key", "key-known"]
+groups = ["key", "key-known", "key-held"]
 fixed = { mode = "base", vmodel = "sb16" }
 repeat = 3
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -60576,7 +60576,7 @@ decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
 runner = "key"
 game = "LBA"
 library = "DOS_ACT"
-groups = ["key", "key-known"]
+groups = ["key", "key-known", "key-held"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 repeat = 3
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -60725,12 +60725,12 @@ decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
 runner = "key"
 game = "DOOM"
 library = "DOS_ACT"
-groups = ["key", "key-p211"]
+groups = ["key", "key-p211", "key-held"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 repeat = 3
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
 secs = 300
-note = "CAND-211's mechanism, written before the run: a protected-mode program, so the driver's host is there when it ends. Left by its menu, the last key held 2.5 s. Predicted: the prompt DEAD"
+note = "CAND-211's mechanism, written before the run: a protected-mode program, so the driver's host is there when it ends. Left by its menu, the last key held 2.5 s. Predicted: the prompt DEAD | CAND-211's second wording, 30 Dec 2026, after the first failed and a scratch copy of the pin had shown the host's state at each end: the prompt dies when the program ends with its interrupts off and the keyboard's interrupt already accepted and still held. Predicted: ALIVE, since it ends with nothing held"
 
 [[test]]
 name = "KEY-DOOM-C0"
@@ -60738,7 +60738,7 @@ decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
 runner = "key"
 game = "DOOM"
 library = "DOS_ACT"
-groups = ["key", "key-p211"]
+groups = ["key", "key-p211", "key-held"]
 fixed = { mode = "base", vmodel = "sb16" }
 repeat = 1
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -60803,12 +60803,12 @@ decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
 runner = "key"
 game = "DUKE3D"
 library = "DOS_ACT"
-groups = ["key", "key-p211"]
+groups = ["key", "key-p211", "key-held"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 repeat = 3
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
 secs = 300
-note = "CAND-211's mechanism, written before the run: a protected-mode program, so the driver's host is there when it ends. Left by its menu, the last key held 2.5 s. Predicted: the prompt DEAD"
+note = "CAND-211's mechanism, written before the run: a protected-mode program, so the driver's host is there when it ends. Left by its menu, the last key held 2.5 s. Predicted: the prompt DEAD | CAND-211's second wording, 30 Dec 2026, after the first failed and a scratch copy of the pin had shown the host's state at each end: the prompt dies when the program ends with its interrupts off and the keyboard's interrupt already accepted and still held. Predicted: DEAD"
 
 [[test]]
 name = "KEY-DUKE3D-C0"
@@ -60816,7 +60816,7 @@ decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
 runner = "key"
 game = "DUKE3D"
 library = "DOS_ACT"
-groups = ["key", "key-p211"]
+groups = ["key", "key-p211", "key-held"]
 fixed = { mode = "base", vmodel = "sb16" }
 repeat = 1
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -60829,12 +60829,12 @@ decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
 runner = "key"
 game = "ROTTDW"
 library = "DOS_ACT"
-groups = ["key", "key-p211"]
+groups = ["key", "key-p211", "key-held"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 repeat = 3
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
 secs = 300
-note = "CAND-211's mechanism, written before the run: a protected-mode program, so the driver's host is there when it ends. Left by its menu, the last key held 2.5 s. Predicted: the prompt DEAD"
+note = "CAND-211's mechanism, written before the run: a protected-mode program, so the driver's host is there when it ends. Left by its menu, the last key held 2.5 s. Predicted: the prompt DEAD | CAND-211's second wording, 30 Dec 2026, after the first failed and a scratch copy of the pin had shown the host's state at each end: the prompt dies when the program ends with its interrupts off and the keyboard's interrupt already accepted and still held. Predicted: DEAD"
 
 [[test]]
 name = "KEY-ROTTDW-C0"
@@ -60842,7 +60842,7 @@ decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
 runner = "key"
 game = "ROTTDW"
 library = "DOS_ACT"
-groups = ["key", "key-p211"]
+groups = ["key", "key-p211", "key-held"]
 fixed = { mode = "base", vmodel = "sb16" }
 repeat = 1
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -60881,12 +60881,12 @@ decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
 runner = "key"
 game = "RAPTORCA"
 library = "DOS_ACT"
-groups = ["key", "key-p211"]
+groups = ["key", "key-p211", "key-held"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 repeat = 3
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
 secs = 300
-note = "CAND-211's mechanism, written before the run: a protected-mode program, so the driver's host is there when it ends. Left by its menu, the last key held 2.5 s. Predicted: the prompt DEAD"
+note = "CAND-211's mechanism, written before the run: a protected-mode program, so the driver's host is there when it ends. Left by its menu, the last key held 2.5 s. Predicted: the prompt DEAD | CAND-211's second wording, 30 Dec 2026, after the first failed and a scratch copy of the pin had shown the host's state at each end: the prompt dies when the program ends with its interrupts off and the keyboard's interrupt already accepted and still held. Predicted: DEAD"
 
 [[test]]
 name = "KEY-RAPTORCA-C0"
@@ -60894,7 +60894,7 @@ decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
 runner = "key"
 game = "RAPTORCA"
 library = "DOS_ACT"
-groups = ["key", "key-p211"]
+groups = ["key", "key-p211", "key-held"]
 fixed = { mode = "base", vmodel = "sb16" }
 repeat = 1
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -60933,12 +60933,12 @@ decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
 runner = "key"
 game = "BLAKESTP"
 library = "DOS_ACT"
-groups = ["key", "key-p211"]
+groups = ["key", "key-p211", "key-held"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 repeat = 3
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
 secs = 300
-note = "CAND-211's mechanism, written before the run: a real-mode program, so no host of the driver's ends with it. Left by its menu, the last key held 2.5 s. Predicted: the prompt ALIVE"
+note = "CAND-211's mechanism, written before the run: a real-mode program, so no host of the driver's ends with it. Left by its menu, the last key held 2.5 s. Predicted: the prompt ALIVE | CAND-211's second wording, 30 Dec 2026, after the first failed and a scratch copy of the pin had shown the host's state at each end: the prompt dies when the program ends with its interrupts off and the keyboard's interrupt already accepted and still held. Predicted: ALIVE, a real-mode program"
 
 [[test]]
 name = "KEY-BLAKESTP-C0"
@@ -60946,7 +60946,7 @@ decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
 runner = "key"
 game = "BLAKESTP"
 library = "DOS_ACT"
-groups = ["key", "key-p211"]
+groups = ["key", "key-p211", "key-held"]
 fixed = { mode = "base", vmodel = "sb16" }
 repeat = 1
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -61274,7 +61274,7 @@ searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace du
 runner = "key"
 game = "SMRAILTD"
 library = "DOS_THNK"
-groups = ["key", "key-p212"]
+groups = ["key", "key-p212", "key-held"]
 fixed = { build = "s3159fed", vmodel = "sb16" }
 repeat = 3
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -61288,7 +61288,7 @@ searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace du
 runner = "key"
 game = "SMRAILTD"
 library = "DOS_THNK"
-groups = ["key", "key-p212"]
+groups = ["key", "key-p212", "key-held"]
 fixed = { build = "a4", vmodel = "sb16" }
 repeat = 3
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -61302,9 +61302,126 @@ searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace du
 runner = "key"
 game = "SMRAILTD"
 library = "DOS_THNK"
-groups = ["key", "key-p212"]
+groups = ["key", "key-p212", "key-held"]
 fixed = { mode = "base", vmodel = "sb16" }
 repeat = 2
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
 secs = 300
 note = "the same with no driver. Predicted: goes on"
+
+[[test]]
+name = "KEY-SHADOWWA-pinC2"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "SHADOWWA"
+library = "DOS_ACT"
+groups = ["key", "key-held"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-211's second wording, 30 Dec 2026, after the first failed and a scratch copy of the pin had shown the host's state at each end: the prompt dies when the program ends with its interrupts off and the keyboard's interrupt already accepted and still held. Predicted: DEAD"
+
+[[test]]
+name = "KEY-SHADOWWA-C0"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "SHADOWWA"
+library = "DOS_ACT"
+groups = ["key", "key-held"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 1
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-COMCON-pinC2"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "COMCON"
+library = "DOS_THNK"
+groups = ["key", "key-held"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-211's second wording, 30 Dec 2026, after the first failed and a scratch copy of the pin had shown the host's state at each end: the prompt dies when the program ends with its interrupts off and the keyboard's interrupt already accepted and still held. Predicted: DEAD"
+
+[[test]]
+name = "KEY-COMCON-C0"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "COMCON"
+library = "DOS_THNK"
+groups = ["key", "key-held"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 1
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-DUKE3D-a4"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "DUKE3D"
+library = "DOS_ACT"
+groups = ["key", "key-held"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 2
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with 0.9.5-a4, which hands accepted interrupts on at a program's end. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-ROTTDW-a4"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "ROTTDW"
+library = "DOS_ACT"
+groups = ["key", "key-held"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 2
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with 0.9.5-a4, which hands accepted interrupts on at a program's end. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-RAPTORCA-a4"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "RAPTORCA"
+library = "DOS_ACT"
+groups = ["key", "key-held"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 2
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with 0.9.5-a4, which hands accepted interrupts on at a program's end. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-SHADOWWA-a4"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "SHADOWWA"
+library = "DOS_ACT"
+groups = ["key", "key-held"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 2
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with 0.9.5-a4, which hands accepted interrupts on at a program's end. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-COMCON-a4"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "COMCON"
+library = "DOS_THNK"
+groups = ["key", "key-held"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 2
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with 0.9.5-a4, which hands accepted interrupts on at a program's end. Predicted: ALIVE"
