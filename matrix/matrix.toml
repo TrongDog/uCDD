@@ -3524,7 +3524,7 @@ groups = ["t6twin"]
 fixed = { mode = "base", vmodel = "sb16" }
 repeat = 10
 secs = 120
-note = "86DMAPAGE's twin (the owner, 26 Oct 2026, question 13: the wrap decided by 8237:405-410, judged on the CT2291 in AKIT, DOSBox-X corroborating): T2C0-SC8PAGE2 on DOSBox-X 2026.10.01 (runs/dbx_test.py, the runner proven by plan 797ac16e): the 4096-byte block programmed at F800h wraps to the page's start (the second half silent, the address after it 0800h); 86Box 6.0 build 9001 crosses the page instead (86DMAPAGE)"
+note = "86DMAPAGE's twin (the owner, 26 Oct 2026, question 13: the wrap decided by 8237:405-410, judged on the CT2291 in AKIT, DOSBox-X corroborating): T2C0-SC8PAGE2 on DOSBox-X 2026.10.01 (runs/dbx_test.py, the runner proven by plan 797ac16e): the 4096-byte block programmed at F800h wraps to the page's start (the second half silent, the address after it 0800h). Withdrawn (rule 7 form, 30 Dec 2026), old text: '86Box 6.0 build 9001 crosses the page instead (86DMAPAGE)'. That was JemmEx in the boot, not the build: without it 86Box wraps too, 10 of 10 (T2C0-SC8PAGE2-NOJ, plan 2327f295); the owner withdrew the ruling of question 13 on 29 Dec 2026 (item 7 on questions 89 and 90)"
 [[test]]
 name = "T2L4-SC8"
 decides = "silent: a planted fault (L4): the check it is planted for must fail"
