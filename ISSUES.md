@@ -3994,7 +3994,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-SWORDOFA (plan 0978ab15); two more takes of each build in block A7K.
 Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plan 0978ab15 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
-0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): SWORDOFA (98afa4fe-054) comes out worse than at 32, SFX; speed 1.07 at 128, as the control at 32. Not settled: over four builds its speed is 7 percent off in 3 takes of 7, now fast, now slow. The pin at 128 (d420f2ac-004): speed 0.93, as the control at 32; not settled, as for 0.9.5-a4.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): SWORDOFA (98afa4fe-054) comes out worse than at 32, SFX; speed 1.07 at 128, as the control at 32. Not settled: over five builds its speed is 7 percent off in 3 takes of 7, now fast, now slow. The pin at 128 (d420f2ac-004): speed 0.93, as the control at 32; not settled, as for 0.9.5-a4.
 
 ### CAND-192 A7 triage, TINCM1 (Incredible Machine, The (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
 
