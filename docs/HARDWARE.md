@@ -1,6 +1,6 @@
 # Hardware: what the real PC showed
 
-Written by Claude. As of 29 December 2026. Two kits, each run once on one real
+Written by Claude. As of 30 December 2026. Two kits, each run once on one real
 PC on two days, beside what the emulator had said. The rows behind it are in
 [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md).
 
@@ -130,12 +130,20 @@ line after 0.9.3b, by 0.9.5-a1 at the latest; the nine releases between were not
 tried. The sweep could not see it: it presses no key, so whether other games
 crash the same way is not known. These are comparisons, not ledger results.
 
+**The cause, 30 December.** Recorded runs, and the search through the releases
+between, name the version where it turns, 0.9.4-a4. The likely cause, by reading
+the game's program and its memory after a crash: it misses a screen signal of
+about 64 microseconds while the driver works. By that cause a second game,
+Ishar 2, should crash too, and it did not. 0.9.5-a4 never reached the menu,
+0 of 4 here and 0 of 4 in an unfinished round before. The lab note is
+[E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4).
+
 ## The prompt after a game
 
 On the PC two games, Command and Conquer and Little Big Adventure, ran and
 sounded well, and **the PC then froze at the DOS prompt after they were left**.
 The sweep never leaves a game, so it could not see this. The register had one
-older line like it, Hexen's freeze after exit, which has not been tried again.
+older line like it, Hexen's freeze after exit.
 This one is now CAND-211.
 
 The harness then left both games by their own menus and typed at the prompt:
@@ -150,17 +158,24 @@ The harness then left both games by their own menus and typed at the prompt:
 | Command and Conquer | the pinned build | alive, 3 of 3 |
 | | the pinned build, at the PC's CPU speed | alive, 3 of 3 |
 
-So one of the two is reproduced: after Little Big Adventure the pinned build
-leaves a prompt that takes no key. Neither 0.9.5-a4 nor the release this fork
-started from does, so the fork's own work introduced it. *Hypothesis*: the
-cause is in the virtual sound card or the DPMI host, the two parts the CD-only
-build leaves out. Command and Conquer's freeze was seen on the PC only. These
-are comparisons, not ledger results: each run was driven by a script.
+In those runs, on 29 December, the last key was tapped. They were comparisons,
+not ledger results, and what was read from them, that the fork introduced the
+fault, was wrong.
+
+**The cause, 30 December.** With the last key held down through the game's end,
+the release this fork started from, 0.9.3b, is dead 3 of 3 as well; the
+author's 0.9.4 and 0.9.5-a4 live. **Command and Conquer dies on the emulator
+too**, 2 of 3 with the pinned build, and so do Raptor, Shadow Warrior, Duke
+Nukem 3D and Rise of the Triad, in some of their runs. The driver has taken the
+key's interrupt and not yet passed it on when the game ends (by reading its
+source, and by its state at each end), and then nobody reads the keyboard again. Hexen, left the same way, lives 3 of 3: its older freeze is not
+reproduced. The lab note is
+[E-16](EXPERIMENTS.md#e-16-why-is-the-prompt-dead-after-little-big-adventure).
 
 The second kit asked the PC again. With 0.9.5-a4 the prompt lived, 3 of 3.
 With the pinned build it was dead the first time and alive the next two, so
-2 of 4 with the first kit's: on the PC the fault comes and goes. What differs
-between those runs is not known. The game has not been run on this PC without a
+2 of 4 with the first kit's: on the PC the fault comes and goes. That is what
+the cause predicts: it needs a key to arrive in the game's last moments. The game has not been run on this PC without a
 driver.
 
 ## Not seen

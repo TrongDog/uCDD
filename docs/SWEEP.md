@@ -396,8 +396,8 @@ the prompt under a2, and it runs with `-vcpi`.
   is one run of each game, 90 seconds long, with no key pressed, and no game is
   ever left by its own menu. Two faults have been found since that only a key
   or an exit brings out: the DOS prompt that takes no key after Little Big
-  Adventure is left (CAND-211), and Ishar's crash after a key in its opening
-  (CAND-212). The sweep ran both games and showed neither fault. How
+  Adventure and five other games are left (CAND-211), and Ishar's crash after a key in its opening
+  (CAND-212). The sweep ran all seven games and showed neither fault. How
   many more games have such a fault is not known, and a pass here does not
   say that a game has none.
 - Anything about a game whose control fails on this bench.

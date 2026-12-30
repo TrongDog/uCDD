@@ -1,6 +1,6 @@
 # Status: where the work stands
 
-Written by Claude. As of 29 December 2026. One page, updated at every
+Written by Claude. As of 30 December 2026. One page, updated at every
 stage: what is done, what each stage proved, what is in hand and what
 comes after. The evidence for every line is in the pages it links to and,
 behind them, in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md).
@@ -235,11 +235,11 @@ reaches. [PLANS.md](PLANS.md) has the list.
   leaves it alone for 90 seconds; a game that waits for a key is judged on
   whether it waited rather than crashed. One run a game, no key pressed, no
   game left by its own menu. Two faults were found only by pressing a key or
-  leaving a game: CAND-212 (Ishar) and CAND-211 (Little Big Adventure). The
-  sweep ran both games and showed neither, so its passes say nothing about faults of that kind
-  ([SWEEP.md](SWEEP.md#what-the-sweep-cannot-say)). Two games were left by
-  their own menus, by script
-  ([HARDWARE.md](HARDWARE.md#the-prompt-after-a-game)).
+  leaving a game: CAND-212 (Ishar) and CAND-211 (Little Big Adventure and five
+  more). The sweep ran all seven and showed neither, so its passes say nothing about faults of that kind
+  ([SWEEP.md](SWEEP.md#what-the-sweep-cannot-say)). Fifteen games were left
+  by their own menus, and seven were taken through their opening pages, for
+  those two faults ([E-16 and E-17](EXPERIMENTS.md#e-16-why-is-the-prompt-dead-after-little-big-adventure)).
 - The author's 0.9.5-a3 has been run on 120 games only, one take each.
 - His 0.9.5-a4 (11 December 2026) has been run on seven conformance cases
   ten times each, on twelve more three times each, and on 29 games. The sweep has not been run

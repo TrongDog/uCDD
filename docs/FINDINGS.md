@@ -1,4 +1,4 @@
-# Findings: the candidate faults, as of 29 December 2026
+# Findings: the candidate faults, as of 30 December 2026
 
 Written by Claude from the rows in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md),
 which are the record; this page is a readable view of them. Each row there
@@ -35,7 +35,7 @@ are grouped into families there. The last four came from the real PC.
 | The sweep of 838 games | CAND-22 to CAND-32 | Four on the pin only, six on both builds, one a class with no member yet. CAND-22 measured on 0.9.3b: the author's fix the fork lacks (LACKS-FIX). |
 | The sorting of the sweep, game by game | CAND-33 to CAND-192 | One row for the five PMODE/W games, four for small groups, 155 for single games. Grouped into families by what they share; see [KNOWN-ISSUES.md](KNOWN-ISSUES.md). |
 | Passes read again on 26 December | CAND-193 to CAND-208 | Sixteen games: two start later than their DOS extender's limit allows, fourteen differ from the control when the recordings are compared piece by piece. |
-| The real PC, 28 and 29 December | CAND-209 to CAND-212 | The interrupt controller's special mask mode dropped; the virtual card's rate step 0.16 percent above the card's; a dead keyboard at the prompt after one game is left. The first three are in this fork's driver, and the first in the author's 0.9.5-a4 too. The fourth, Ishar's crash, is in his 0.9.5 releases only. [HARDWARE.md](HARDWARE.md) |
+| The real PC, 28 and 29 December | CAND-209 to CAND-212 | The interrupt controller's special mask mode dropped; the virtual card's rate step 0.16 percent above the card's; a dead keyboard at the prompt after some games are left. The first three are in this fork's driver, the first in the author's 0.9.5-a4 too, and the third in 0.9.3b and mended in 0.9.4. The fourth, Ishar's crash, is in the author's line since 0.9.4-a4 at the latest. [HARDWARE.md](HARDWARE.md); the causes of the last two are E-16 and E-17 in [EXPERIMENTS.md](EXPERIMENTS.md) |
 
 The table of all of them, with the version each is open in, is
 [KNOWN-ISSUES.md](KNOWN-ISSUES.md). How a finding is produced and what it

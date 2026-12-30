@@ -1,7 +1,7 @@
 # Plans: what happens next, and the ideas after that
 
 Written by Claude. As of 11 November 2026; the author's line in part 2 as
-of 22 December 2026, and what the real PC changed as of 29 December 2026. Three lists, in the order
+of 22 December 2026, and what the real PC changed as of 30 December 2026. Three lists, in the order
 they will happen. The first is work in hand. The second is decided in
 outline and waits for the first. The third is ideas: nothing in it is a
 commitment, and each item says what would have to be measured before it
@@ -46,11 +46,18 @@ In this order, because each step changes what the next one would find.
    so the fork's versions of those are compared with his and the
    duplicate dropped. The PC says what may come in with his release: unsigned
    odd-length blocks refused (CAND-13), more time lost at 8 kHz (CAND-18) and
-   Ishar's crash (CAND-212). Each is checked in this step. Then the whole harness is run again on the result:
+   Ishar's crash (CAND-212). Each is checked in this step. What the merge should
+   mend: the dead prompt after a game (CAND-211), by the step 0.9.4 added
+   that hands held interrupts on when a program ends; the check is the six games
+   of [E-16](EXPERIMENTS.md#e-16-why-is-the-prompt-dead-after-little-big-adventure).
+   What would mend Ishar's crash, if
+   [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) is right: no
+   interrupt of the driver's holds the processor for longer than one retrace
+   pulse, about 64 microseconds. That is a limit to measure first, and it is
+   not tried. Then the whole harness is run again on the result:
    that is what it was built for.
 2. **Bisect what the fork introduced.** CD audio dropping out during disc
-   reads (CAND-6), short single-cycle blocks playing flat (CAND-19), the dead
-   prompt after Little Big Adventure (CAND-211), and
+   reads (CAND-6), short single-cycle blocks playing flat (CAND-19), and
    whichever of the sweep's fork-only faults (CAND-30, CAND-31, and the
    forty games that differ on the fork alone for other reasons) survive
    step 1.

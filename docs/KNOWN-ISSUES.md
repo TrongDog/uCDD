@@ -3,7 +3,7 @@
 A plain list of every fault the test harness has found in the driver, and
 whether each is in this fork, in the upstream project, or both. Written by
 Claude from the rows in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md), which hold the
-evidence. Status as of 29 December 2026.
+evidence. Status as of 30 December 2026.
 
 **How to read it.** Each row but those of the third and fourth tables is one fault,
 reproduced in an emulator: ten
@@ -85,20 +85,19 @@ and three times of three in the emulator.
 |---|---|---|---|
 | The interrupt controller's special mask mode is dropped, so an interrupt that should come through waits | Present | Present: 0.9.5-a4 fails the same case on the same PC. *By reading* its source, it passes the command to the controller; that alone does not mend it | CAND-209, [HARDWARE.md](HARDWARE.md#confirmed) |
 | The virtual Sound Blaster 16 plays every rate 0.16 percent above the real card's | Present | Another difference: at the one constant measured 0.9.5-a4 plays the manual's rate, 1.3 percent above the card's (in the emulator) | CAND-210, [HARDWARE.md](HARDWARE.md#the-rate-table) |
-| After Little Big Adventure is left, the DOS prompt takes no key | Present, and the fork's own: 0.9.3b, its base, does not do it | Not in 0.9.5-a4 | CAND-211, [HARDWARE.md](HARDWARE.md#the-prompt-after-a-game) |
+| After some protected-mode games are left, the DOS prompt takes no key: Little Big Adventure and Command and Conquer on the PC; Raptor, Shadow Warrior, Duke Nukem 3D and Rise of the Triad in the emulator | Present, in some runs | In 0.9.3b and 0.9.3d. Mended in 0.9.4; 0.9.5-a4 does not have it | CAND-211, [E-16](EXPERIMENTS.md#e-16-why-is-the-prompt-dead-after-little-big-adventure) |
 
 ## In upstream only, found on the real PC
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
-| Ishar crashes in its opening pictures, after a key | Not there, in the emulator | Present in 0.9.5-a1 to a4 in the emulator, and in 0.9.5-a4 on the PC; not in 0.9.3b; the nine releases between not tried | CAND-212, [HARDWARE.md](HARDWARE.md#ishars-crash) |
+| Ishar crashes in its opening pictures, after a key | Not there, in the emulator | Present in 0.9.5-a1 to a4 in the emulator, and in 0.9.5-a4 on the PC, in some runs; not in 0.9.3b; once in eight runs in 0.9.4-a3, every run in 0.9.4-a4 | CAND-212, [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) |
 
 ## In this fork only, introduced by the fork
 
 The fork's own work created these; upstream never had them. To be found and
-fixed by bisecting the fork's commits when development resumes. CAND-211, in
-the table [found on the real PC](#in-this-fork-found-on-the-real-pc), is one
-more.
+fixed by bisecting the fork's commits when development resumes. CAND-211 was
+listed here until 30 December: it is in the fork's base as well.
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|

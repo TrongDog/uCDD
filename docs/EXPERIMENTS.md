@@ -1,12 +1,13 @@
 # Experiments: the lab notebook
 
-Written by Claude. As of 11 November 2026. Every experiment the harness
+Written by Claude. As of 30 December 2026. Every experiment the harness
 has run that changed what is believed, oldest first. Each entry has the
 same four parts: the question or the hypothesis going in, the test, the
 result in numbers, and the conclusion. Long tables are folded; the long
 write-ups are their own pages.
 
-All of it was measured in an emulator ([BENCH.md](BENCH.md)). The row
+All of it was measured in an emulator ([BENCH.md](BENCH.md)); two of the
+questions came from the real PC (E-16, E-17). The row
 named at the end of an entry, in
 [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md),
 holds the recorded runs.
@@ -28,6 +29,8 @@ holds the recorded runs.
 | E-13 | [Does the author's 0.9.5-a3 fix the memory stop?](#e-13-does-the-authors-095-a3-fix-the-memory-stop) | Yes, on one take. |
 | E-14 | [Do faults seen once hold on three takes?](#e-14-do-faults-seen-once-hold-on-three-takes) | 44 of 44 held. |
 | E-15 | [Which line moved: the fork's or the author's?](#e-15-which-line-moved-the-forks-or-the-authors) | In hand. |
+| E-16 | [Why is the prompt dead after Little Big Adventure?](#e-16-why-is-the-prompt-dead-after-little-big-adventure) | A key the driver took and never passed on. In 0.9.3b too; mended in 0.9.4. |
+| E-17 | [Why does Ishar crash on 0.9.5-a4?](#e-17-why-does-ishar-crash-on-095-a4) | It misses a screen signal of 64 microseconds. The prediction for a second game failed. |
 
 ---
 
@@ -366,3 +369,146 @@ the author made after the fork's base; one conformance fault, CAND-6, is
 the fork's own. Most of what the author's build alone gets wrong came in
 on his line after 0.9.3b. Each row says its label.
 [REFERENCE.md](REFERENCE.md#labels-which-line-moved) has the labels.
+
+### E-16. Why is the prompt dead after Little Big Adventure?
+
+**Seen.** On the real PC, on 28 and 29 December, the keyboard did nothing
+at the DOS prompt after Little Big Adventure was left, on some runs and not
+on others. The first reading, on 29 December, was that the fork introduced
+it.
+
+**Hypothesis.** The driver's DPMI host accepts the keyboard's interrupt
+from the controller at once and hands it to the program later. If the
+program ends in between, nobody ever reads the keyboard's byte. The
+keyboard raises a new interrupt only when its buffer fills again (PORTS:
+"generate interrupt (IRQ1) when output buffer full"), and the controller
+takes a request only as a line going from low to high (8259A data sheet).
+So no key is ever seen again.
+
+**Test.** A program that presses a game's keys, leaves the game by its own
+menu and types at the prompt; every run proves which driver is in. The
+last key is held down through the game's end, so that the keyboard goes on
+sending. Then the search through the versions, and the state of the
+keyboard's port read at each prompt.
+
+**Result.**
+
+| Build | Little Big Adventure's prompt |
+|---|---|
+| No driver | alive, 3 of 3 |
+| 0.9.3b, the release the fork grew from | dead, 6 of 6 |
+| 9e1baaa (0.9.3d) | dead, 5 of 6 |
+| 6a911e9 (0.9.4), the next version | alive, 6 of 6 |
+| 0.9.5-a4 | alive, 6 of 6 |
+| The pin | dead, 2 of 3; on the third the game's menu never came |
+
+At every dead prompt the keyboard's port says a byte is waiting. At the
+living ones it does not, but for one that was read while the key was still
+down. 6a911e9 is the version that hands the accepted
+interrupts on when a program ends. A copy of it with only that step emptied
+is dead again, 3 of 3 (a look, not a recorded run).
+
+The first prediction, that any protected-mode game left with a key down
+dies, was wrong: Raptor did, 3 of 3, but Heretic, Hexen and Quake did not.
+A copy of the pin that notes the host's state at each end showed the
+difference. The games that die end with their interrupts switched off, and
+the keyboard's interrupt is by then accepted and still held. The others end
+with nothing held. The second prediction, with that wording:
+
+| Game | How it ends | No driver | The pin | 0.9.5-a4 |
+|---|---|---|---|---|
+| Little Big Adventure | interrupts off, the key held back | alive | **dead, 2 of 3** | alive, 3 of 3 |
+| Raptor | the same | alive | **dead, 3 of 3** | alive, 2 of 2 |
+| Command and Conquer | the same | alive | **dead, 2 of 3** | alive, 2 of 2 |
+| Shadow Warrior | the same | alive | **dead, 2 of 3** | alive, 2 of 2 |
+| Duke Nukem 3D | the same | alive | **dead, 2 of 2**; not left once | no answer: not left |
+| Rise of the Triad | the same | alive | **dead, 1 of 3** | alive, 2 of 2 |
+| Doom | interrupts on, nothing held back | alive | alive, 3 of 3 | not run |
+| Heretic, Hexen | interrupts off, nothing held back | alive | alive, 3 of 3 each | Hexen alive, 2 of 2 |
+| Quake | interrupts on, nothing held back | alive | alive, 3 of 3 | alive, 2 of 2 |
+| Five real-mode games: Wolfenstein 3D, Blake Stone, Bio Menace, Jill of the Jungle, Cosmo | not under the DPMI host | alive | alive, 3 of 3 each | not run |
+
+Without a driver each game was left once, Little Big Adventure three times.
+How each protected-mode game ends was looked at before the second
+prediction was written, so it is a check of the wording and not a blind
+one. Heretic, Hexen, Quake and four of the real-mode games were run for the
+first prediction and not again.
+
+**Conclusion.** The second wording stands: all six games that end that way died
+under the pin in some of their runs, and none of the others did. A game
+that ends that way dies when the keyboard sends during its last moments,
+so for someone tapping the key it comes and goes, as it did on the real PC.
+This is also the freeze seen there after Command and Conquer. Hexen's older
+one was not brought back. The fork did not introduce it: 0.9.3b has it. The
+author's 0.9.4 mends it, by Little Big Adventure's runs; the other games were
+tried on 0.9.5-a4 and not on 0.9.4. The earlier label is withdrawn. It came
+from runs where the key was only tapped: then a key has to arrive in the
+game's last moment by chance, and the pin showed the fault more often than
+0.9.3b did. Row:
+CAND-211.
+
+### E-17. Why does Ishar crash on 0.9.5-a4?
+
+**Seen.** On the real PC, on 29 December, Ishar stopped with a processor
+exception on 0.9.5-a4. Without a driver it had played there. The pin was not
+tried with it on that PC.
+
+**Hypothesis.** The driver's own interrupt for the sound card takes long
+enough, at the wrong moment, to make the game miss something it waits for.
+
+**Test.** The same program, pressing Space through Ishar's opening pictures,
+four runs a build through versions between 0.9.3b and 0.9.5-a4; copies
+of the version where it turns, each with one piece taken out; and the
+machine's memory read from outside after a crash.
+
+**Result.**
+
+| Build | Ishar's opening |
+|---|---|
+| No driver | reaches the language menu, 4 of 4 |
+| The pin | the same, 4 of 4 |
+| 0.9.3b | the same, 4 of 4 |
+| fedc465 (0.9.4-a3) | the same, 4 of 4 |
+| 3159fed (0.9.4-a4), the next version | crashes, 4 of 4 |
+| 0.9.5-a4 | crashes 3; the fourth never reached the menu |
+
+These are the second round. In the first one the program took a black screen
+for the menu, which is mostly black, and nine of its runs said "goes on" by
+mistake. A second reader found it. The mark was made again so that a black
+screen fails it, and every build was run again.
+
+By reading, 3159fed keeps a record for each word of sound it sends out. With
+that record taken out it reaches the menu, 4 of 4; with either of two other
+pieces taken out it crashes, 4 of 4 each. One earlier run of fedc465 did crash, and 0.9.4 failed 2 of 4 (a look), so the
+change makes an older fault frequent; it does not create it. (The copies and
+the memory reading are looks, not recorded runs.)
+
+The memory shows the game's stack full of the same few return addresses,
+about forty times over: its timer interrupt, interrupted by itself. By
+reading the game's program: on each tick it waits for the screen's vertical
+retrace, sets the timer to come back just before the next one, turns
+interrupts on, and then looks for the same retrace a second time to change
+colours. The pulse lasts about 64 microseconds (worked out from the VGA's
+timing; no document in the library gives it). If the driver's interrupt
+falls between the two looks and lasts longer than what is left of the
+pulse, the game waits for the next one, with interrupts on, and its next
+tick starts on top of the first.
+
+The prediction: of the 838 games' programs, only Ishar 2 and Crystals of
+Arborea hold the same second look; they should crash too, and four games
+that use the retrace beside their timer in other ways should not.
+
+| Game | 3159fed | 0.9.5-a4 | No driver |
+|---|---|---|---|
+| Ishar 2 (should crash) | goes on, 4 of 4 | goes on, 4 of 4 | goes on, 2 of 2 |
+| Crystals of Arborea (should crash) | goes on, 4 of 4 | goes on, 4 of 4 | goes on, 2 of 2 |
+| The Lost Vikings, Whale's Voyage II, Darklands, Railroad Tycoon Deluxe (should not) | goes on, 3 of 3 each | goes on, 3 of 3 each | goes on, 2 of 2 each |
+
+The first half of the prediction failed.
+
+**Conclusion.** For Ishar the explanation fits what the memory and the copies
+show. That the driver's interrupt falls between the two looks was not measured
+itself. It is not shown to reach any other game: Ishar 2 should have crashed
+by it and did not, in 8 runs, and why not is not known. Crystals of Arborea played no
+sound in its opening, so the driver had nothing of the game's to mix there,
+and its runs decide nothing. Row: CAND-212.
