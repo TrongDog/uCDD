@@ -257,6 +257,10 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    "finish89", "plants89", "finish90",
                    # the author's 0.9.5-a4 as he builds it, 128 frames, and the pin at 128 beside it (the owner, 30 Dec 2026, item 2 d and e)
                    "key-128", "per128-dac", "per128", "per128-at32", "rerun-a14",
+                   # the sound plants of before 30 Dec 2026 against today's sound check, and T2X-TCROUND with its mended allowance (the same decision, item 7 a and b)
+                   "soundplants", "round7b",
+                   # the pin at 128 where a4's pick moved between 32 and 128, and a2 twice more on three games (the same decision, item 2 e and 7 c)
+                   "rerun-a15",
                    # the two faults of question 90: the key runner's rows (the owner, 29 Dec 2026, questions 89 and 90, item 3)
                    "key", "key-known", "key-turn", "key-p211", "key-p212", "key-held", "key-again",
                    # the host check after a host change (the owner, 3 Nov 2026, question 52; first used 14 Dec 2026)
@@ -2661,18 +2665,18 @@ name = "T2X-TCROUND"
 decides = "SBG:1249-1257, SBG:3553-3568, SBG:1424, SBG:1590-1591, VSB:285-304"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE TCROUND'"
-groups = ["t2x"]
+groups = ["t2x", "round7b"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 repeat = 10
 secs = 120
-note = "the time constant (40h) down a ladder of seven rates, 5000, 8000, 11025, 16000, 22050, 32000, 44100 Hz (rule 7: the old text said \"from 4000 to 44100 Hz\"; DSP 4.xx's normal mode plays 8-bit mono from 5000 Hz, SBG:1424, and 4000 puts a 2 kHz tone at Nyquist), each the high byte of 65536 - 256000000/rate (SBG:1249-1257, 3553-3568): 38h, 83h, A5h, C1h, D2h, E0h, E9h; each step a tone of round(2000 x 8192 / rate) whole cycles over the 8 KB buffer, 4 KB auto-init blocks, TICK TCnn 27 ticks, DAh, the block's end, TICK DONE. Judged in T2.TXT: each step's interrupts within 2 of the blocks completed at 1000000/(256-TC) bytes a second (SBG:1590-1591); tonecheck: each step's pitch against its own card's rate, no gap of 20 ms or more. On C2 the virtual SB16 plays the DSP 4.13's rate register by its table (VSB:285-304); tonecheck's sb16_tc_plays reckons it as the floor of 23 x rate / 4096, which the 4.13's table (src/audio/trap.asm sb16_time_table at 546b389, [fw]) contradicts in 28 of its 236 entries, 83h among them (45, not 44: dev run t2dev-tr2, TC08 2003.1 Hz against 1958): no key independent of the driver decides each step's rate (A3, C2). Question 30 (the owner, 28 Oct 2026): the CT2291's measured table decides (TCTABLE.EXE in AKIT, ingested by tools/import_hardware.py; tonecheck takes runs/rec/hw/tctable-ct2291.json when it is there); meanwhile tonecheck's model is the 4.13 firmware table, the closer one, recorded as a firmware-grade observation, not a verdict. The 28 constants where the 4.13 table and the old floor of 23 x rate / 4096 disagree: 16h, 28h, 30h, 64h, 68h, 6Ch, 70h, 77h, 83h, 8Bh, 94h, 96h, 98h, B2h, B3h, B7h, B8h, CAh, CBh, CCh, D0h, D7h, D9h, DCh, E5h, E6h, E8h, EBh (of this row's seven, 83h). The observation (a), firmware grade, not a verdict: the dev capture t2dev-tr2 judged under the table model, every step on its mark, TC08 2003.1 Hz against 2003.5 (the floor had wanted 1958)"
+note = "the time constant (40h) down a ladder of seven rates, 5000, 8000, 11025, 16000, 22050, 32000, 44100 Hz (rule 7: the old text said \"from 4000 to 44100 Hz\"; DSP 4.xx's normal mode plays 8-bit mono from 5000 Hz, SBG:1424, and 4000 puts a 2 kHz tone at Nyquist), each the high byte of 65536 - 256000000/rate (SBG:1249-1257, 3553-3568): 38h, 83h, A5h, C1h, D2h, E0h, E9h; each step a tone of round(2000 x 8192 / rate) whole cycles over the 8 KB buffer, 4 KB auto-init blocks, TICK TCnn 27 ticks, DAh, the block's end, TICK DONE. Judged in T2.TXT: each step's interrupts within 1 of the blocks completed at 1000000/(256-TC) bytes a second (SBG:1590-1591), and at least one (rule 7: until 30 Dec 2026 the row said \"within 2\"; 1 and 2 are due at 5000 and 8000 Hz, so a card that gave none there passed; the owner's decision of 30 Dec 2026, item 7 b; the 33 stored runs lie within 1 at every step they should pass, so none moves; plant T2L4-TCROUND-N); tonecheck: each step's pitch against its own card's rate, no gap of 20 ms or more. On C2 the virtual SB16 plays the DSP 4.13's rate register by its table (VSB:285-304); tonecheck's sb16_tc_plays reckons it as the floor of 23 x rate / 4096, which the 4.13's table (src/audio/trap.asm sb16_time_table at 546b389, [fw]) contradicts in 28 of its 236 entries, 83h among them (45, not 44: dev run t2dev-tr2, TC08 2003.1 Hz against 1958): no key independent of the driver decides each step's rate (A3, C2). Question 30 (the owner, 28 Oct 2026): the CT2291's measured table decides (TCTABLE.EXE in AKIT, ingested by tools/import_hardware.py; tonecheck takes runs/rec/hw/tctable-ct2291.json when it is there); meanwhile tonecheck's model is the 4.13 firmware table, the closer one, recorded as a firmware-grade observation, not a verdict. The 28 constants where the 4.13 table and the old floor of 23 x rate / 4096 disagree: 16h, 28h, 30h, 64h, 68h, 6Ch, 70h, 77h, 83h, 8Bh, 94h, 96h, 98h, B2h, B3h, B7h, B8h, CAh, CBh, CCh, D0h, D7h, D9h, DCh, E5h, E6h, E8h, EBh (of this row's seven, 83h). The observation (a), firmware grade, not a verdict: the dev capture t2dev-tr2 judged under the table model, every step on its mark, TC08 2003.1 Hz against 2003.5 (the floor had wanted 1958)"
 
 [[test]]
 name = "T2C0-TCROUND"
 decides = "SBG:1249-1257, SBG:3553-3568, SBG:1424, SBG:1590-1591, VSB:285-304"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE TCROUND C0'"
-groups = ["t2xc0"]
+groups = ["t2xc0", "round7b"]
 fixed = { mode = "base", vmodel = "sb16" }
 repeat = 10
 secs = 120
@@ -3447,7 +3451,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T1:T1.EXE PLAY2'"
-groups = ["t1l4"]
+groups = ["t1l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "disc T1AP: planted: T1A with tracks 2 and 3's audio swapped; PLAY2's pitch check must FAIL (440 Hz where 1000 is due)"
@@ -3458,7 +3462,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AQ.BIN|T1\\T1AQ.BIN;fixtures/synth/out/T1AQ.CUE|T1\\T1AQ.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AQ.CUE > C:\\OUT\\M.TXT,T1:T1.EXE PLAY4'"
-groups = ["t1l4"]
+groups = ["t1l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "disc T1AQ: planted: T1A with track 4 a 1000 Hz tone at -40 dBFS; PLAY4's silence check must FAIL"
@@ -3484,7 +3488,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 3 Nov 2026"
 runner = "dbxwav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE SC8 C0 L4'"
-groups = ["t6dbx"]
+groups = ["t6dbx", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE SC8 C0 with the tone at 1 kHz (the word L4) on DOSBox-X 2026.10.01: every step's 2 kHz tone check must FAIL (T6, L4 for tonecheck on the second emulator's capture)"
@@ -3540,7 +3544,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE SC8 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE SC8 with the tone at 1 kHz (the word L4); every step's 2 kHz tone check must FAIL (A3, L4 for tonecheck's T2 intervals)"
@@ -3551,7 +3555,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE S16AI L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE S16AI with the mode byte's sign bit the other way and the stereo tone right (the word L4); every step that plays must FAIL tonecheck's third-harmonic check, and the stereo ones its left-tone and right-silence checks (A3, L4 for tonecheck's purity and channel checks)"
@@ -3571,7 +3575,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE S16SC L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE S16SC with the mode byte's sign bit the other way and the stereo tone right (the word L4); every step that plays must FAIL tonecheck's third-harmonic check, and the stereo ones its left-tone and right-silence checks (A3, L4 for S16SC's intervals)"
@@ -3582,7 +3586,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE S16ODD1 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE S16ODD1 with the sign bit the other way and the tone right (the word L4), on 86Box's own card (C2 refuses the transfer by reading, so the plant runs where it plays); every step must FAIL tonecheck's third-harmonic, left-tone and right-silence checks (A3, L4 for S16ODD1's intervals)"
@@ -3593,7 +3597,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE S16ON8 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE S16ON8 with the sign bit the other way and the stereo tone right (the word L4), on 86Box's own card (C2 cannot play it by reading); every mono step must FAIL tonecheck's third-harmonic check and every stereo one its left-tone and right-silence checks (A3, L4 for S16ON8's intervals)"
@@ -3604,7 +3608,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE PROST L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "pro" }
 secs = 120
 note = "planted: T2.EXE PROST with the tone in each pair's second byte (the word L4); both steps must FAIL tonecheck's right-tone and left-silence checks (A3, L4 for PROST's intervals; on 86Box's own card: under C2 the pinned build's own swap would cancel the plant, plan ea4a9c27 passed there)"
@@ -3615,7 +3619,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE DAC 8000 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE DAC with an eight-sample wave, 1 kHz (the word L4), on 86Box's own card; the 2 kHz tone check at D0 must FAIL (A3, L4 for DAC's interval)"
@@ -3626,7 +3630,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T2:T2.EXE TIMERSTOP 8000 MIX'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE TIMERSTOP on T1AP, the disc with tracks 2 and 3 swapped (track 2 at 440 Hz), on the pinned C2; the 1000 Hz tone check in every phase must FAIL (A3, L4 for TIMERSTOP's intervals)"
@@ -3637,7 +3641,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T2:T2.EXE CLIGAP MIX'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE CLIGAP on T1AP (track 2 at 440 Hz) on the pinned C2; the 1000 Hz band check through HOLD must FAIL (A3, L4 for CLIGAP's mixed checks on a run; capbreak's notch plants proved the band-drop check on t2dev-cg0, bench commit)"
@@ -3648,7 +3652,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T2:T2.EXE PICHOLD MIX'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE PICHOLD on T1AP (track 2 at 440 Hz) on the pinned C2; the 1000 Hz band check through HOLD must FAIL (A3, L4 for PICHOLD's checks on a run: CLIGAP's, proved by capbreak's notch plants on t2dev-cg0)"
@@ -3659,7 +3663,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE ADPCM4 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE ADPCM4 with the word L4 plays the block at the time constant 4Ah (half the rate), the tone at 1 kHz; tonecheck's AD 2000 Hz check must FAIL (A3, L4 for ADPCM4's sound; T2.EXE's own timing fails with it)"
@@ -3670,7 +3674,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE DMAMC L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE DMAMC with the word L4 leaves the master clear out, so MC plays on; tonecheck's MC quiet check must FAIL (A3, L4 for DMAMC's sound; T2.EXE's own MC count fails with it)"
@@ -3681,7 +3685,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE DMAMCR C0 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE DMAMCR with the word L4 sends 48h and 1Ch again at the set-up, so the DSP's block starts afresh and its interrupt comes a whole block (185.8 ms) after it, not the remainder (about 92 ms); T2.EXE's remainder check must FAIL (A3, L4 for DMAMCR; on 86Box's own card, where the check passes: under C2 the pinned build fails it already)"
@@ -3692,7 +3696,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE DMAMASK C0 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE DMAMASK with the word L4 leaves the mask out, so the channel plays on through MK; T2.EXE's hold checks (no interrupt, the count unchanged) and tonecheck's MK quiet must FAIL (A3, L4 for DMAMASK; on 86Box's own card, where the checks pass: under C2 the pinned build fails T2.EXE's already; dev run t2dev-mk0l4: 8 interrupts, the count moved, MK -18.7 dBFS)"
@@ -3703,7 +3707,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE DMAMASK C0 L4T'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE DMAMASK with the word L4T sends 48h and 1Ch again at the unmask, so the DSP's block starts afresh and its interrupt comes a whole block (185.8 ms) after it, not the remainder; T2.EXE's remainder check must FAIL, the hold and tonecheck still pass (A3, L4 for DMAMASK's timing; on 86Box's own card; dev run t2dev-mk0l4t: 185762 us against 92244 us)"
@@ -3714,7 +3718,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE DMAREAD C0 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE DMAREAD with the word L4 takes the count's two bytes in the wrong order; T2.EXE's checks (inside the buffer, address and count agreeing, no step back, the laps) must FAIL (A3, L4 for DMAREAD; on 86Box's own card; dev run t2dev-dr0l4e: 6086 readings outside the buffer, 803 apart, 3 steps back, 9 laps)"
@@ -3725,7 +3729,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T2:T2.EXE DMAREAD MIX'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE DMAREAD MIX on T1AP (track 2 at 440 Hz) on the pinned C2; tonecheck's 1000 Hz presence check must FAIL (A3, L4 for DMAREAD-M's capture, as T2L4-ADPCM4-M)"
@@ -3736,7 +3740,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE DMADEM C0 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE DMADEM with the word L4 sets mode 08h (demand, no auto-init), so the channel stops at its first terminal count; T2.EXE's interrupt count and tonecheck's DM tone check must FAIL (A3, L4 for DMADEM; on 86Box's own card; dev run t2dev-dm0l4: 2 interrupts, the tone absent; its gap check reads none, C0 holding DC after a stop, the gap check's known blind spot)"
@@ -3785,7 +3789,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2W:T2PMW.EXE AI8 C0 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "pmodew"
 secs = 120
@@ -3798,7 +3802,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2W:T2PMW.EXE AI8 C0 L4P'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "pmodew"
 secs = 120
@@ -3811,7 +3815,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2W:T2PMW.EXE SC8 C0 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "pmodew"
 secs = 120
@@ -3824,7 +3828,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2W:T2PMW.EXE SC8 C0 L4P'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "pmodew"
 secs = 120
@@ -3837,7 +3841,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2W:T2PMW.EXE DMA C0 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "pmodew"
 secs = 120
@@ -3850,7 +3854,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2W:T2PMW.EXE DMA C0 L4P'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "pmodew"
 secs = 120
@@ -3902,7 +3906,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T2W:T2PMW.EXE TIMERSTOP MIX'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 client = "pmodew"
 secs = 150
@@ -3927,7 +3931,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='H:!C:\\HDPMI16.EXE -r > C:\\OUT\\H.TXT,T2:T2P.EXE AI8 C0 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "dpmi16"
 secs = 120
@@ -3939,7 +3943,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='H:!C:\\HDPMI16.EXE -r > C:\\OUT\\H.TXT,T2:T2P.EXE AI8 C0 L4P'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "dpmi16"
 secs = 120
@@ -3951,7 +3955,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='H:!C:\\HDPMI16.EXE -r > C:\\OUT\\H.TXT,T2:T2P.EXE SC8 C0 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "dpmi16"
 secs = 120
@@ -3963,7 +3967,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='H:!C:\\HDPMI16.EXE -r > C:\\OUT\\H.TXT,T2:T2P.EXE SC8 C0 L4P'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "dpmi16"
 secs = 120
@@ -3975,7 +3979,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='H:!C:\\HDPMI16.EXE -r > C:\\OUT\\H.TXT,T2:T2P.EXE DMA C0 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "dpmi16"
 secs = 120
@@ -3987,7 +3991,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='H:!C:\\HDPMI16.EXE -r > C:\\OUT\\H.TXT,T2:T2P.EXE DMA C0 L4P'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "dpmi16"
 secs = 120
@@ -4023,7 +4027,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T2:T2P.EXE TIMERSTOP MIX'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 client = "dpmi16"
 secs = 150
@@ -4035,7 +4039,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='H:!C:\\HDPMI16.EXE -r > C:\\OUT\\H.TXT,T2:T2P.EXE RMCB C0 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "dpmi16"
 secs = 120
@@ -4059,7 +4063,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='H:!C:\\HDPMI16.EXE -r > C:\\OUT\\H.TXT,T2:T2P.EXE CHILD C0 L4P'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "dpmi16"
 secs = 180
@@ -4071,7 +4075,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='H:!C:\\HDPMI16.EXE -r > C:\\OUT\\H.TXT,T2:T2P.EXE DMAHI C0 L4P'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "dpmi16"
 secs = 120
@@ -4083,7 +4087,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T1:T1.EXE PLAY2'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16", physical = "pro" }
 secs = 120
 note = "planted: T1.EXE PLAY2 on T1AP (tracks 2 and 3 swapped, track 2 at 440 Hz) with 86Box's SB Pro as the physical card; T2X-13's 1000 Hz check must FAIL (A3, L4 for T2X-13's pitch on the new physical axis value). Its first take (plan 74c07910) BLOCKED, three captures stretched by the recorder (the tone 10.6 and 12.0 s, the closing beep +0.74 and +2.2 s): the 86FILL mechanism, T1.EXE's spinning waits on the SB Pro's output path (the owner, 28 Oct 2026); taken again, fail on pitch. T1.EXE halts since bench 060dc9e: dev t1h-prop and -prop2, the plant on the SB Pro, intact captures (the closing beep -0.000 s) failing on pitch alone"
@@ -4104,7 +4108,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE TCROUND C0 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE TCROUND with the word L4 sends the stereo formula's time constants (channels 2), so in mono every step plays at twice the rate and the tone an octave up; tonecheck's pitch checks must FAIL (A3, L4 for TCROUND's capture; on 86Box's own card; dev run t2dev-tr0l4c)"
@@ -4115,10 +4119,21 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE TCROUND C0 L4T'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE TCROUND with the word L4T sends each time constant 30h below the formula's while the blocks due are reckoned from the formula's; T2.EXE's interrupt check must FAIL (A3, L4 for TCROUND's T2.TXT; on 86Box's own card; dev run t2dev-tr0l4td: from 11025 Hz on, 2 against 3 up to 4 against 15)"
+
+[[test]]
+name = "T2L4-TCROUND-N"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
+runner = "probewav"
+env = "PROBE_RUN='T2:T2L4.EXE TCROUND C0'"
+groups = ["t2l4", "round7b"]
+fixed = { mode = "base", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 7 b of the owner's decision of that day): no block is started at 5000 and 8000 Hz (T2L4.EXE), as a card that gives no interrupt at the two lowest rates: 0 where 1 and 2 are due. The old allowance of 2 passed that; TCROUND's own comparison must FAIL"
 
 [[test]]
 name = "T2L4-W-IRQDET"
@@ -4138,7 +4153,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='D:!SET DOS4GPATH=C:\\DOS4GW.EXE,T2W:T2D4GW.EXE AI8 C0 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "dos4gw"
 secs = 120
@@ -4150,7 +4165,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='D:!SET DOS4GPATH=C:\\DOS4GW.EXE,T2W:T2D4GW.EXE AI8 C0 L4P'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "dos4gw"
 secs = 120
@@ -4162,7 +4177,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='D:!SET DOS4GPATH=C:\\DOS4GW.EXE,T2W:T2D4GW.EXE SC8 C0 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "dos4gw"
 secs = 120
@@ -4174,7 +4189,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='D:!SET DOS4GPATH=C:\\DOS4GW.EXE,T2W:T2D4GW.EXE SC8 C0 L4P'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "dos4gw"
 secs = 120
@@ -4186,7 +4201,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='D:!SET DOS4GPATH=C:\\DOS4GW.EXE,T2W:T2D4GW.EXE DMA C0 L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "dos4gw"
 secs = 120
@@ -4198,7 +4213,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='D:!SET DOS4GPATH=C:\\DOS4GW.EXE,T2W:T2D4GW.EXE DMA C0 L4P'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 client = "dos4gw"
 secs = 120
@@ -4234,7 +4249,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,D:!SET DOS4GPATH=C:\\DOS4GW.EXE,T2W:T2D4GW.EXE TIMERSTOP MIX'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 client = "dos4gw"
 secs = 150
@@ -4258,7 +4273,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE VOLUME L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE VOLUME with the word L4 sets V1's voice to 29, not 27 (4 dB down, not 8); tonecheck's V1 level check must FAIL (A3, L4 for VOLUME's level check)"
@@ -4269,7 +4284,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T2:T2.EXE VOLUME MIX L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE VOLUME MIX with the word L4 sets M1's master to 29, not 27 (4 dB down, not 8); tonecheck's M1 level checks for both tones must FAIL (A3, L4 for the mixed level checks)"
@@ -4280,7 +4295,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T2:T2.EXE IRQDET MIX'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE IRQDET MIX on T1AP (track 2 at 440 Hz) on the pinned C2; tonecheck's 1000 Hz check through DET must FAIL (A3, L4 for IRQDET-M's capture)"
@@ -4291,7 +4306,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T2:T2.EXE SC8 MIX'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE SC8 MIX on T1AP (track 2 at 440 Hz) on the pinned C2; tonecheck's 1000 Hz checks in every step must FAIL (A3, L4 for SC8-M's capture)"
@@ -4302,7 +4317,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T2:T2.EXE AI8 MIX'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE AI8 MIX on T1AP (track 2 at 440 Hz) on the pinned C2; tonecheck's 1000 Hz checks in every step must FAIL (A3, L4 for AI8-M's capture; T2.EXE's own A2 to A4 fail with it, CAND-10, CAND-11)"
@@ -4313,7 +4328,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T2:T2.EXE S16AI MIX'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE S16AI MIX on T1AP (track 2 at 440 Hz) on the pinned C2; tonecheck's 1000 Hz presence checks in every format must FAIL (A3, L4 for S16AI-M's capture; T2.EXE's own SS44, SU44, SS48 and SU48 fail with it, CAND-10). The band-drop checks find drops only in a tone that is there: plan b7f66041 failed every format's 1 kHz check and MIX's drop check (the 1 kHz band rising and falling with the card's steps), and MX2's found none (440 Hz throughout); presence is judged per format"
@@ -4324,7 +4339,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE S16AI SHRT C0'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE S16AI with the word SHRT on 86Box's own card: MU22 stopped after its first interrupt, a step about 0.2 s long whose DONE comes 9 ticks after its tick and the next step 18 (the owner, 27 Oct 2026: check windows end at the step's logged end; a step shorter than the window reads too short to judge; a refused step's presence check must not see the next step). Expected: T2.TXT FAIL on MU22 (1 interrupt before D9h); tonecheck NOT_JUDGED, MU22's tone, purity and gaps checks too short to judge, every other step's checks as T2C0-S16AI (A3, L4 for tonecheck's step windows; dev run t2dev-shrt0: so)"
@@ -4335,7 +4350,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE S16AIH L4'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE S16AIH with the mode byte's sign bit the other way and the stereo tone right (the word L4, as T2L4-S16AI); SS44 must FAIL tonecheck's left-tone, third-harmonic and right-silence checks (A3, L4 for S16AIH's capture on the pinned C2)"
@@ -4346,7 +4361,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T2:T2.EXE S16SC MIX'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE S16SC MIX on T1AP (track 2 at 440 Hz) on the pinned C2; tonecheck's 1000 Hz presence checks in every format must FAIL (A3, L4 for S16SC-M's capture; a drop check finds no drop in an absent tone, as b7f66041 showed)"
@@ -4381,7 +4396,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_CDROM=fixtures/synth/out/T1AP.CUE PROBE_RUN='CD:!C:\\MSCDEX.EXE /D:OAKCD001 /L:G > C:\\OUT\\CD.TXT,T2:T2.EXE S16ODD1 MIX C0'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE S16ODD1 MIX C0 on T1AP (track 2 at 440 Hz) in 86Box's own drive, on 86Box's own card: on the pinned C2 every S16ODD1 step is refused (CAND-12) and too short to judge, so the plant is on C0, where the steps play; tonecheck's 1000 Hz presence checks in every step must FAIL (A3, L4 for S16ODD-M's capture; dev run t2dev-odl4: so)"
@@ -4392,7 +4407,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T2:T2.EXE S16ODD2 MIX'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE S16ODD2 MIX on T1AP (track 2 at 440 Hz) on the pinned C2, where S16ODD2's steps play; tonecheck's 1000 Hz presence checks in every step must FAIL (A3, L4 for S16ODD2-M's capture; T2.EXE's right-side faults fail with it, CAND-13)"
@@ -4403,7 +4418,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_CDROM=fixtures/synth/out/T1AP.CUE PROBE_RUN='CD:!C:\\MSCDEX.EXE /D:OAKCD001 /L:G > C:\\OUT\\CD.TXT,T2:T2.EXE S16ON8 MIX C0'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { mode = "base", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE S16ON8 MIX C0 on T1AP (track 2 at 440 Hz) in 86Box's own drive, on 86Box's own card: on the pinned C2 every S16ON8 step is refused (CAND-14) and too short to judge, so the plant is on C0, where the steps play; tonecheck's 1000 Hz presence checks in every format must FAIL (A3, L4 for S16ON8-M's capture)"
@@ -4414,7 +4429,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T2:T2.EXE PROST MIX'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "pro" }
 secs = 120
 note = "planted: T2.EXE PROST MIX on T1AP (track 2 at 440 Hz) on the pinned C2, where PROST's steps play (the tone on the wrong side, CAND-15); tonecheck's 1000 Hz presence checks in both steps must FAIL (A3, L4 for PROST-M's capture)"
@@ -4425,7 +4440,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T2:T2.EXE DAC 8000 MIX'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE DAC 8000 MIX on T1AP (track 2 at 440 Hz) on the pinned C2; tonecheck's 1000 Hz presence check must FAIL (A3, L4 for DAC-M's capture)"
@@ -4447,7 +4462,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AP.BIN|T1\\T1AP.BIN;fixtures/synth/out/T1AP.CUE|T1\\T1AP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AP.CUE > C:\\OUT\\M.TXT,T2:T2.EXE ADPCM4 MIX'"
-groups = ["t2l4"]
+groups = ["t2l4", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2.EXE ADPCM4 MIX on T1AP (track 2 at 440 Hz) on the pinned C2; tonecheck's 1000 Hz presence check must FAIL (A3, L4 for ADPCM4-M's capture)"
@@ -60509,7 +60524,7 @@ decides = "silent: a planted fault (L4): the check it is planted for must fail"
 searched = "terms: planted fault; hits: 2 in 2 documents (SNDLIB 1, docs/sound-engines/dmx.md 1); 28 Oct 2026"
 runner = "probewav"
 env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE TCROUND L4'"
-groups = ["afterakit"]
+groups = ["afterakit", "soundplants"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 secs = 120
 note = "planted: T2L4-TCROUND's fault (the stereo formula's time constants, every step at twice the rate) on the pinned C2, where tonecheck's due pitch is the CT2291's own table (runs/rec/hw/tctable-ct2291.json, question 30): the pitch checks must FAIL before T2X-TCROUND is taken (the owner, 29 Dec 2026, question 88, item 8)"
