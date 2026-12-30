@@ -115,7 +115,7 @@ cases below. Nothing else of his has been run at 128: not the sweep, not
   (all three on counted steps alone, [METHOD](METHOD.md#what-a-pass-does-not-say)),
   Command and Conquer (no gap too many), Alien Trilogy (its first sound comes in
   time), Ultima II (goes on where it stopped with a divide error).
-- **Worse at 128:** Sword of Aragon (7 percent fast). Not settled: over four
+- **Worse at 128:** Sword of Aragon (7 percent fast). Not settled: over five
   builds its speed is 7 percent off in three takes of seven, now fast, now slow.
 - **By another measure:** Primal Rage, Lollypop and Star Wars: Dark Forces.
 - **Not known:** Mega Man X and Chasm (no take on a4 at 32 to compare with) and
