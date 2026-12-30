@@ -71,6 +71,8 @@ on these pages.
 | a2 | The author's 0.9.5-a2, his source at 32 frames | `main` at `245759c` | the same |
 | a3 | The author's 0.9.5-a3, his source at 32 frames | `main` at `6c2f3e3` | the same |
 | a4 | The author's 0.9.5-a4, his source at 32 frames | `main` at `3a72480` | the same |
+| a4 at 128 | The author's 0.9.5-a4 as he builds it | `main` at `3a72480` | `--resident-audio` |
+| The pin at 128 | This fork's full driver at the author's period, for comparison only | `count-position` at `546b389` | `--resident-audio --audio-period-frames 128 --no-refill-hint` |
 | The base | The author's 0.9.3b, the release this fork started from; 32 frames is his own default there | `main` at `90ad361` | the same |
 
 ### The output period
@@ -90,9 +92,48 @@ So a1, a2, a3 and a4 in the table above, and 0.9.4-a3 and -a4 where a page
 names them, are **his source at the harness's period**: a like-for-like
 comparison with the pin, not the driver he ships. Every result these pages
 give for one of those releases is of that kind unless the line says "at 128".
-Which of them hold for his standard build is being measured from 30 December
-2026. From that day a statement about a release of his rests on his own build
-line. 0.9.3b to 0.9.4 were 32 as he built them, so what is said of those stands.
+Since 30 December 2026 a statement about a release of his rests on his own
+build line. 0.9.3b to 0.9.4 were 32 as he built them, so what is said of those
+stands.
+
+#### What was run at 128
+
+On 30 December 2026, in the emulator, 0.9.5-a4 was run as he builds it, on the
+cases below. Nothing else of his has been run at 128: not the sweep, not
+0.9.5-a1 to a3, not 0.9.4-a3 and -a4, and nothing on a real PC.
+
+| What | Runs | a4 at 32 | a4 at 128 |
+|---|---|---|---|
+| Ishar, keys pressed through its opening | 4 at 128, 8 at 32 | 2 of 8 reach the menu | 4 of 4 reach it |
+| 18 small cases | 3 each | 10 fail, 8 pass | The same 10 and the same 8 |
+| Time lost feeding the card at 8 kHz for two seconds, no CD track | 3 | 53 ms | 127 ms |
+| The same with a CD track | 3 | 100 to 101 ms | 191 to 192 ms |
+| The same from protected mode | 3 | 54 to 56 ms | 88 to 89 ms |
+| 70 games, one of each family that fails on 0.9.5-a2 and those of the PC's two kits | 1 each | | 57 the same, 6 better, 1 worse, 3 fail by another measure, 3 not known |
+
+- **Better at 128:** Jurassic Park, X-COM: UFO Defense and Ambush at Sorinor
+  (all three on counted steps alone, [METHOD](METHOD.md#what-a-pass-does-not-say)),
+  Command and Conquer (no gap too many), Alien Trilogy (its first sound comes in
+  time), Ultima II (goes on where it stopped with a divide error).
+- **Worse at 128:** Sword of Aragon (7 percent fast). Not settled: over four
+  builds its speed is 7 percent off in three takes of seven, now fast, now slow.
+- **By another measure:** Primal Rage, Lollypop and Star Wars: Dark Forces.
+- **Not known:** Mega Man X and Chasm (no take on a4 at 32 to compare with) and
+  Baron Baldric (it waits for a key on every build).
+- **First sounds come a little sooner at 128.** In the 24 games that start a second
+  or more late at 32, the delay is 13 percent shorter in the middle.
+
+By families: 56 families of candidates fail on 0.9.5-a2. The game taken from each
+still fails at 128 in 48 of them (106 of their 129 games), passes in six (10
+games), of which two passed on 0.9.5-a4 at 32 as well, is split in one (12 games)
+and cannot be judged in one.
+
+**The pin at 128**, once on each of the ten games whose family moved: Alien Trilogy
+and Ultima II come out better there too, Lollypop fails by the same other measure,
+Sword of Aragon reads 7 percent slow, and the other six answer as at 32.
+
+One take a game says little by itself: some of these games may answer
+differently between two takes of the same build.
 
 Each build is made twice and must give the same files; the hashes of the
 files a run used are in the run's record. Builds compare byte for byte

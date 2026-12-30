@@ -97,6 +97,10 @@ One run each on the PC, three on the emulator. The cases with CD music were
 never run on the PC without a driver, so how much of the last row is the
 memory manager's and the DOS extender's own cost is not known.
 
+At the author's own 128 frames, in the emulator only, 0.9.5-a4 loses 127, 191, 27 and
+88 ms on these four, and the pinned build 132, 191, under 1 and 65 to 68 when built
+at 128 too. The PC has not been asked.
+
 **The games.** What the harness had found on the author's builds, asked of the
 PC:
 
@@ -142,6 +146,9 @@ driver works, failed its test: by it a second game, Ishar 2, should crash too, a
 it did not. 0.9.5-a4 never reached the menu,
 0 of 4 here and 0 of 4 in an unfinished round before. The lab note is
 [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4).
+
+**As its author builds it, at 128 frames, 0.9.5-a4 reached the menu 4 times of 4** in
+the emulator the same day. The PC has not met that build.
 
 ## The prompt after a game
 

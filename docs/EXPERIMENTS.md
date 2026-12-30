@@ -15,8 +15,8 @@ holds the recorded runs.
 > **Which build of the author's.** Everything these entries say of 0.9.4-a3, 0.9.4-a4 and the 0.9.5 releases was measured on his source, unchanged, built at this
 > harness's **32-frame** output period. His standard build has used 128 frames since
 > 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames").
-> So these are not yet results of the driver he ships; which of them hold at 128 is being
-> measured. [What that means](REFERENCE.md#the-output-period).
+> So these are not results of the driver he ships. Of his releases since then only 0.9.5-a4
+> has been run at 128, on 30 December 2026: [what was run and what came of it](REFERENCE.md#what-was-run-at-128).
 
 | | Experiment | Outcome in a line |
 |---|---|---|
@@ -519,3 +519,20 @@ interrupt falls between the two looks was not measured. It is not shown to
 reach any other game. Crystals of Arborea played no
 sound in its opening, so the driver had nothing of the game's to mix there,
 and its runs decide nothing. Row: CAND-212.
+
+**Added on 30 December: at the author's own period.** All of the above is at
+32 frames, and his 0.9.4-a4 and 0.9.5-a4 are 128-frame builds as he makes them.
+
+| Build | Reaches the language menu |
+|---|---|
+| 0.9.5-a4 as he builds it (128) | 4 of 4 |
+| 0.9.5-a4 at 32 frames, all runs | 2 of 8; five crashed, one never reached the opening |
+| The pin at 128 | 4 of 4 |
+| The pin, all runs | 8 of 8 |
+| No driver, all runs | 8 of 8 |
+
+So the period matters, and 0.9.5-a4 as its author builds it was not seen to
+crash. Four runs do not show that it cannot: a crash in one run of three would
+still give four clean runs one time in five. His 0.9.4-a4 was not run at 128.
+His 0.9.4 is a 32-frame build as he makes it, and is the one that failed 2 of 4
+in the look above.

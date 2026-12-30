@@ -30,8 +30,11 @@ not, is on [HARDWARE.md](HARDWARE.md).
   **Every one of these was built at this harness's 32-frame output period. The
   author's standard build uses 128 since 0.9.4-a2** (his release notes:
   "Use a 128-frame audio output period instead of 32 frames"),
-  so "In upstream" does not yet speak of the driver he ships; which rows hold at
-  128 is being measured ([the output period](REFERENCE.md#the-output-period)).
+  so "In upstream" speaks of his source, not of the driver he ships. On 30
+  December 2026 his 0.9.5-a4 was run at 128 on 18 small cases, four cases at 8 kHz,
+  Ishar and 70 games: no small case changed its verdict, and where a game's or
+  a case's answer changed the row says so
+  ([what was run at 128](REFERENCE.md#what-was-run-at-128)).
   "Fixed" means the case passes there; "Never present" means upstream
   never had it.
 - **More**: a link to the fault's entry in [FINDINGS.md](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md), which says
@@ -57,7 +60,7 @@ design rather than of the fork's changes.
 | Odd-count 16-bit stereo single-cycle blocks swap channels every other block | Present | Present; the unsigned case is refused outright | [CAND-13](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-13) |
 | SB Pro stereo: the first data byte after the silent byte goes left; two data sheets say right | Present | Present | [CAND-15](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-15) |
 | After an 8237 master clear and re-setup, the block interrupt comes at once, not after the block's remainder | Present | Present | [CAND-17](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-17) |
-| Direct DAC at 8 kHz plays 1 to 3 % slow under the port trap | Present; on the real PC time is lost only while a CD track plays, about 1 %; the pitch was not recorded | Present, further off. On the real PC 0.9.5-a4 loses 50 ms without a CD track and 105 ms with one, where the pinned build loses none and 23.5 ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)); the pitch was not recorded | [CAND-18](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-18) |
+| Direct DAC at 8 kHz plays 1 to 3 % slow under the port trap | Present; on the real PC time is lost only while a CD track plays, about 1 %; the pitch was not recorded | Present, further off. On the real PC 0.9.5-a4 loses 50 ms without a CD track and 105 ms with one, where the pinned build loses none and 23.5 ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)); the pitch was not recorded. Those are at 32 frames. At 128, in the emulator, both lines lose more and about the same: 127 and 132 ms without a CD track, 191 with one | [CAND-18](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-18) |
 | While the DMA channel is masked, the virtual transfer runs on and the interrupt arrives early | Present | Present | [CAND-20](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-20) |
 
 ## In this fork only, fixed in upstream
@@ -96,7 +99,7 @@ and three times of three in the emulator.
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
-| Ishar crashes in its opening pictures, after a key | Not there, in the emulator | At a 32-frame output period: present in 0.9.5-a1 to a4 in the emulator, and in 0.9.5-a4 on the PC, in some runs; not in 0.9.3b; once in the five runs that count in 0.9.4-a3, every run in 0.9.4-a4 | CAND-212, [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) |
+| Ishar crashes in its opening pictures, after a key | Not there, in the emulator, at 32 frames or at 128 | **Not seen in 0.9.5-a4 as its author builds it (128 frames): four clean runs of four in the emulator, not yet on the PC.** At a 32-frame output period: present in 0.9.5-a1 to a4 in the emulator, and in 0.9.5-a4 on the PC, in some runs; not in 0.9.3b; once in the five runs that count in 0.9.4-a3, every run in 0.9.4-a4 | CAND-212, [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) |
 
 ## In both, found by listening
 
@@ -107,7 +110,7 @@ it, and the real card has not been measured.
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
-| Sound a game plays at a low rate (11 kHz, say) is brighter than on the card | *By reading*, present: the virtual Sound Blaster 16 has no output filter that follows the sample rate. In 5 of the 30 pairs of recordings the driver's side was brighter above 8 kHz, in 6 once their loudness was evened | *By reading* 0.9.5-a4, the same. His release notes for 0.9.1c say: "CD-Audio and SB16 PCM playback retain their existing output quality." | CAND-213 |
+| Sound a game plays at a low rate (11 kHz, say) is brighter than on the card | Present, in the emulator. Each sample is held until the next, and no filter follows. A 2 kHz tone played at 8,000 Hz leaves a second tone at 6 kHz only 10 dB under it, where the emulated card leaves one 51 dB under. The real card has not been measured | Present in 0.9.5-a4, and weaker: the second tone is 21 dB under the first. His release notes for 0.9.3d say: "Improve conversion of low-rate Sound Blaster PCM with linear interpolation." For 0.9.1c they say: "CD-Audio and SB16 PCM playback retain their existing output quality." | CAND-213 |
 
 ## In this fork only, introduced by the fork
 
@@ -157,13 +160,13 @@ The sorting gave every game one verdict per build and filed a row for each candi
 | FAM-3 | 12 | HOST state, EXITED; last message: C:\> | a2 only | CAND-33, CAND-35, CAND-37, CAND-40, CAND-41, CAND-164 |
 | FAM-38 | 12 | SFX wave, steps back and jumps | a2 only | CAND-34, CAND-36, CAND-161, CAND-162, CAND-171, CAND-180, CAND-195, CAND-197, CAND-198, CAND-201, CAND-202, CAND-205 |
 | FAM-7 | 10 | HOSTLOAD time, late | pin only | CAND-23, CAND-78, CAND-171, CAND-180, CAND-193 |
-| FAM-17 | 7 | HOSTLOAD time, late | a2 only; on 0.9.5-a4 six still start late; Wake of the Ravager is undecided (within its limit by 0.15 s in three takes, one take on a2) | CAND-24, CAND-79, CAND-90, CAND-101, CAND-160, CAND-194 |
+| FAM-17 | 7 | HOSTLOAD time, late | a2 only; on 0.9.5-a4 six still start late; Wake of the Ravager is within its limit by 0.15 s in three takes there and in two of three on a2, so the two answer alike | CAND-24, CAND-79, CAND-90, CAND-101, CAND-160, CAND-194 |
 | FAM-36 | 7 | SFX wave, steps back and jumps | pin only | CAND-104, CAND-160, CAND-199, CAND-200, CAND-203, CAND-206, CAND-207 |
 | FAM-4 | 6 | LEVEL level, under the control, class 3 of 3 (-3.71 to -0.57 dB) | a2 only | CAND-45, CAND-83, CAND-84, CAND-120, CAND-125, CAND-155 |
 | FAM-5 | 6 | AUDIO wave, gaps | both | CAND-38, CAND-39, CAND-66, CAND-72 |
 | FAM-6 | 6 | HOST state, HANG; last message: none read | pin only | CAND-31, CAND-33, CAND-35, CAND-124, CAND-131 |
 | FAM-8 | 5 | AUDIO wave, gaps | a2 only | CAND-68, CAND-70, CAND-152, CAND-165 |
-| FAM-9 | 5 | AUDIO wave, gaps | pin only; on 0.9.5-a4 Command and Conquer is undecided (3 gaps in three takes where 2 are allowed, one take on a2 with 2) | CAND-140, CAND-147 |
+| FAM-9 | 5 | AUDIO wave, gaps | pin only; Command and Conquer fails on the author's source at 32 frames as well: 3 gaps where 2 are allowed, in two takes of three on a2 and three of three on 0.9.5-a4; as he builds 0.9.5-a4 (128) one take has no gap too many | CAND-140, CAND-147 |
 | FAM-10 | 5 | SFX sound, silent where the control sounds | pin only | CAND-62, CAND-110, CAND-116, CAND-142, CAND-143 |
 | FAM-12 | 5 | HOST state, HANG; last message: none read | both | CAND-76, CAND-77, CAND-133, CAND-153, CAND-163 |
 | FAM-11 | 4 | LEVEL level, over the control, class 2 of 3 (4.70 to 9.16 dB) | a2 only | CAND-49, CAND-56, CAND-144, CAND-151 |

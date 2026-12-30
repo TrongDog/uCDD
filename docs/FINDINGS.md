@@ -5,7 +5,7 @@ which are the record; this page is a readable view of them. Each row there
 names its plan in the ledger, the document that decides its expected
 result, and its hardware status. Every finding on this page but the last
 five (CAND-209 to CAND-213) was measured in an emulator first. CAND-213 came from
-listening and is not measured yet. A real PC was
+listening and was then measured in the emulator; the real card has not been. A real PC was
 asked twice, on 28 and 29 December 2026: of the
 findings below it confirmed, with the pin, CAND-9, CAND-14, CAND-17 and CAND-18 (this one at
 less than half the size), and did not show CAND-6, CAND-13 and CAND-22. With the author's 0.9.5-a4, built at 32 frames, it confirmed CAND-17, CAND-18 and one half of CAND-13 (unsigned blocks are refused; whether the signed ones swap sides was not listened for), and CAND-9 and CAND-14 pass there. [HARDWARE.md](HARDWARE.md) has those answers and
@@ -19,8 +19,8 @@ are the author's 0.9.5-a1 and 0.9.5-a2, his source unchanged, built with
 > **Which build of the author's.** Everything this page says of a1, a2, a3 and a4 was measured on his source, unchanged, built at this
 > harness's **32-frame** output period. His standard build has used 128 frames since
 > 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames").
-> So these are not yet results of the driver he ships; which of them hold at 128 is being
-> measured. [What that means](REFERENCE.md#the-output-period).
+> So these are not results of the driver he ships. Of his releases since then only 0.9.5-a4
+> has been run at 128, on 30 December 2026: [what was run and what came of it](REFERENCE.md#what-was-run-at-128).
 
 **On hypotheses.** A finding is what was measured. Where a row carries an
 idea about the cause, it is given here under the word *Hypothesis*, and it
@@ -43,8 +43,8 @@ and the last from the owner's listening.
 | The sweep of 838 games | CAND-22 to CAND-32 | Four on the pin only, six on both builds, one a class with no member yet. CAND-22 measured on 0.9.3b: the author's fix the fork lacks (LACKS-FIX). |
 | The sorting of the sweep, game by game | CAND-33 to CAND-192 | One row for the five PMODE/W games, four for small groups, 155 for single games. Grouped into families by what they share; see [KNOWN-ISSUES.md](KNOWN-ISSUES.md). |
 | Passes read again on 26 December | CAND-193 to CAND-208 | Sixteen games: two start later than their DOS extender's limit allows, fourteen differ from the control when the recordings are compared piece by piece. |
-| The real PC, 28 and 29 December | CAND-209 to CAND-212 | The interrupt controller's special mask mode dropped; the virtual card's rate step 0.16 percent above the card's; a dead keyboard at the prompt after some games are left. The first three are in this fork's driver, the first in the author's 0.9.5-a4 too, and the third in 0.9.3b and mended in 0.9.4. The fourth, Ishar's crash, is in the author's line since 0.9.4-a4 at the latest. [HARDWARE.md](HARDWARE.md); the causes of the last two are E-16 and E-17 in [EXPERIMENTS.md](EXPERIMENTS.md) |
-| Listening, 30 December | CAND-213 | Sound a game plays at a low rate is brighter than the card would make it. *By reading*, in both builds: the virtual Sound Blaster 16 has no output filter that follows the sample rate. The card's guide says its mixer "features dynamic filtering", which is read here as such a filter. No run decides it yet and the real card has not been measured. |
+| The real PC, 28 and 29 December | CAND-209 to CAND-212 | The interrupt controller's special mask mode dropped; the virtual card's rate step 0.16 percent above the card's; a dead keyboard at the prompt after some games are left. The first three are in this fork's driver, the first in the author's 0.9.5-a4 too, and the third in 0.9.3b and mended in 0.9.4. The fourth, Ishar's crash, is met on the author's source at 32 frames, often from 0.9.4-a4 on, and was not seen on 0.9.5-a4 as he builds it (four runs in the emulator). [HARDWARE.md](HARDWARE.md); the causes of the last two are E-16 and E-17 in [EXPERIMENTS.md](EXPERIMENTS.md) |
+| Listening, 30 December | CAND-213 | Sound a game plays at a low rate is brighter than the emulated card makes it. A 2 kHz tone played at 8,000 Hz leaves a second tone at 6 kHz: 51 dB under the first without the driver, 10 dB on the fork's build and 21 dB on 0.9.5-a4, from recordings the bench already had. The fork's build holds each sample until the next. The author's has joined them with straight lines since 0.9.3d. Neither follows with a filter. The project's own [specification](https://github.com/TrongDog/uCDD/blob/notes/docs/spec-first.md) had listed both halves of this since October and no fault was filed for it until now. The card's guide says its mixer "features dynamic filtering", which is read here as a filter that follows the rate. The real card has not been measured. |
 
 The table of all of them, with the version each is open in, is
 [KNOWN-ISSUES.md](KNOWN-ISSUES.md). How a finding is produced and what it

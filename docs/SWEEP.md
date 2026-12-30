@@ -26,8 +26,8 @@ this way on three builds:
 > **Which build of the author's.** Everything this page says of a2, a3 and a4 was measured on his source, unchanged, built at this
 > harness's **32-frame** output period. His standard build has used 128 frames since
 > 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames").
-> So these are not yet results of the driver he ships; which of them hold at 128 is being
-> measured. [What that means](REFERENCE.md#the-output-period).
+> So these are not results of the driver he ships. Of his releases since then only 0.9.5-a4
+> has been run at 128, on 30 December 2026: [what was run and what came of it](REFERENCE.md#what-was-run-at-128).
 
 A fourth, the fork's **CD-only** build (no audio, no DPMI host), is run
 on a game that does not pass, to separate the CD-ROM data path from the

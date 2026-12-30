@@ -23,8 +23,8 @@ report per fault, is in hand. To use the driver, start with
 > **Which build of the author's.** Every result on this page for one of his 0.9.5 releases was measured on his source, unchanged, built at this
 > harness's **32-frame** output period. His standard build has used 128 frames since
 > 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames").
-> So these are not yet results of the driver he ships; which of them hold at 128 is being
-> measured. [What that means](REFERENCE.md#the-output-period).
+> So these are not results of the driver he ships. Of his releases since then only 0.9.5-a4
+> has been run at 128, on 30 December 2026: [what was run and what came of it](REFERENCE.md#what-was-run-at-128).
 
 ## The stages
 
@@ -251,18 +251,24 @@ reaches. [PLANS.md](PLANS.md) has the list.
   no pass says anything about what lies above (CAND-213,
   [SWEEP.md](SWEEP.md#what-the-sweep-cannot-say)).
 - **None of the author's 0.9.5 releases has been run in full as he builds it.** Every
-  result here for them is at a 32-frame output period and his standard build is 128
-  ([the output period](REFERENCE.md#the-output-period)). That run is in hand.
+  result here for them is at a 32-frame output period, unless the line says "at 128", and his standard build is 128
+  ([the output period](REFERENCE.md#the-output-period)). 0.9.5-a4 as he builds it has
+  been run on 22 small cases, Ishar and 70 games
+  ([what came of it](REFERENCE.md#what-was-run-at-128)); the sweep, his other
+  releases and the real PC have not met such a build.
 - The author's 0.9.5-a3 has been run on 120 games only, one take each, at 32 frames.
 - His 0.9.5-a4 (11 December 2026), at 32 frames, has been run on seven conformance cases
   ten times each, on twelve more three times each, and on 97 games picked
   where it could differ from his a2, one take each and three where it did. Of
   the 82 with a fault on a2 (five of them not in every take), one is mended: I
   Have No Mouth and I Must Scream, its memory message, as on his a3. Of the 15
-  that pass on a2, 12 still pass and Tyrian gave no answer. Three are undecided,
-  because three takes on a4 stand against one on a2: Wake of the Ravager (starts
-  within its limit, by 0.15 s), Command and Conquer (one gap in its sound too
-  many) and Master of Orion (passes two takes of three). The sweep has not been run
+  that pass on a2, 12 still pass and Tyrian gave no answer. Three games had
+  three takes on a4 against one on a2; with three on each (30 December) none of
+  them tells the two apart: Wake of the Ravager starts within its limit in three
+  takes and in two, Command and Conquer has one gap too many in three takes and
+  in two, and Master of Orion's counted steps are inside in two takes of three on
+  both. Master of Orion also plays about 2 dB louder than without a driver, on both; its level
+  had not been read before. The sweep has not been run
   on it, and the pinned build has not moved. Its rotating end-of-interrupt
   fix passes where every earlier build failed (CAND-8).
 - A second emulator has run a dozen controls that fail on the first and one

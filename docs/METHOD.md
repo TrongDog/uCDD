@@ -141,6 +141,28 @@ advance as members of a family have turned out not to be, once measured.
 the old wording stays beside the new with the date, so a reader can see
 what was once believed and why it changed.
 
+## What a pass does not say
+
+A case passes when everything it compares comes out as it should. What it does
+not compare, it says nothing about. These limits were found on 30 December 2026,
+when each check was made to fail once on purpose:
+
+| The case or check | What its pass does not say |
+|---|---|
+| Timer stop (TIMERSTOP, all three programs) | The program's own count of interrupts compares a number with itself and cannot fail. Only the sound check decides the case |
+| Direct output (DAC) | "All bytes sent" cannot fail either. The count of bytes the card refused can, and the sound check judges the pitch |
+| Sound Blaster Pro stereo | The sound check writes down which side a tone comes from and never fails on it. A pass says nothing about left and right |
+| The cases that want a command refused | Any refusal passes, whatever its reason |
+| The sound check, for gaps | A silence that began before the window opens is not counted |
+| Four disc sheet cases (pre-emphasis, copy, four channels, serial copy) | The sheet is accepted. That the flag reaches the player is not checked |
+| The list of ten discs | Three of the ten paths are compared |
+| The ladder of rates (TCROUND) | Mended the same day. It allowed two interrupts either way, and only one and two are due at 5,000 and 8,000 Hz, so a card that gave none there would have passed. It now allows one either way, and never none |
+
+Some checks have never been seen to fail, because each would need a broken set-up
+of its own: DOS short of memory, a missing data disc, a refused CD command in two
+protected-mode programs, a refused transfer set-up, and three of the sound check's
+complaints (a recording too short, no such rate, a later beep).
+
 ## Two builds, three lists
 
 The harness pins one commit of the fork's line and runs every case against
