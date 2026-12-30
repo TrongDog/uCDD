@@ -1398,6 +1398,7 @@ Evidence: emulator (dynarec off), one take per configuration. Hardware: UNCONFIR
   1e06ce1 at 2026-11-04T12:52:49Z (the push's own record, the clone's
   origin/notes reflog), three days before a3. So a3's note is not shown
   independent of this row; it may still be the author's own finding.
+- 0.9.5-a4 (30 Dec 2026; item 4 of the owner's decision of 29 Dec 2026; emulator, dynarec off): the game runs with sound to the end of the window, 3 takes of 3 (b592f64e-042, 6096673c-001 and -002), and its sound matches the control's (match 1.00, no limit passed). 0.9.5-a4 carries a3's change to the free-memory answer. Metaltech Battledrome, the other game picked for that change, still ends at DOS on it (b592f64e-043).
 
 ### CAND-27 CD audio: the disc's music comes out 6.0 dB under the card's own CD path on both builds, with every mixer level at 0 dB (found 3 Nov 2026 as "MI1 30 dB quieter", corrected 4 Nov; a row 4 Nov 2026; open; upstream: the author's build the same)
 
@@ -4002,6 +4003,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-RAVAGER (plan c7cfcb37).
 Where it comes from: a pass since the sweep; the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build. One take, so grade 1: no further take is made for it by that decision.
 Hypothesis: none. Evidence: emulator (plan c7cfcb37), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 (30 Dec 2026; item 4 of the owner's decision of 29 Dec 2026; emulator, dynarec off): 3.61, 3.61 and 3.62 s late in three takes (b592f64e-052, 6096673c-003 and -004), within a2's limit of 3.77 s by 0.15 s, where a2's one take is 4.77 s late. The pin is 4.60 s late (c7cfcb37-011) and passes on its own limit, 5.67 s. The likely cause, by reading: a4 refills its CD buffer as the releases before 0.9.4 did. a2 was not taken again, so a chance difference in its one take is not ruled out.
 
 ### CAND-195 A7 triage, DOOM (DOOM (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; 0.9.5-a2 only so far)
 
@@ -4254,6 +4256,8 @@ Trace: by reading. virtual_pic_write (src/audio/irq.asm, 453-466) decodes OCW3 a
 Hypothesis (labelled, not tested): his pass-through is the fix, taken under the merging rule, not rewritten. Whether his passes on the PC is not known: part D was not run.
 Evidence: hardware (the PC, 28 Dec 2026; one run each of A03, B03 and B14).
 Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): confirmed on his build too: K03, and K14 with a CD track playing, print the pin's own line, 0 interrupts during it where 1 is wanted. His build does send 68h on to the physical controller (his src/audio/irq.asm, 424-427), and that is not enough. **The Hypothesis above is refuted**, and with it the title's "the fork line lacks the upstream fix, by reading" (rule 7: kept as written, withdrawn here): upstream candidate, fails on 0.9.5-a4 too. Hypothesis (labelled, not tested): F2h's interrupt is the virtual card's, which uCDD delivers by itself, and it may wait there for the interrupt in service without asking the mode. One run each.
+**Corrected 30 Dec 2026: no CD track played in B14 or in K14.** T2.EXE's list of the cases whose MIX plays a track (t2.asm, pic_mixed) lacked PICSMM2, so "PICSMM2 MIX" took the word, said nothing and ran the plain case; neither PC log holds a TICK MIX line. "with T1A's track 2 playing" and "with a CD track playing" above are withdrawn (rule 7: kept as written). What stands: the plain case, twice with the pin and twice with 0.9.5-a4, all four FAIL. The other mixed cases of both kits show their marks. The program is mended the same day.
+Control on a second emulator (30 Dec 2026; plan 2327f295; emulator): DOSBox-X has the mode, and without uCDD the plain case passes there 10 of 10 (T2C0-PICSMM2-DBX: 1 interrupt during it, 1 wanted), as on the PC's bare card. With the program mended it passes there with CD music too, 10 of 10, the music heard through the case (T2C0-PICSMM2-M-DBX, plan 18d1996a); a disc with its tracks swapped fails it (T2L4-PICSMM2-M-DBX).
 
 ### CAND-210 AKIT on the PC, TCTABLE: the virtual SB16's rate step is 0.16 percent above the CT2291's, for every rate (found 29 Dec 2026, open; a measured difference from the card; hardware)
 
@@ -4422,6 +4426,7 @@ Their rows: CAND-140, CAND-147.
 Split test (the charter's 10.5): cd_audio True: members 5 of 5, the other evaluable games of their cells 33 of 75.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): not seen: COMCON, no gaps heard, sound from 5 s.
+0.9.5-a4 (30 Dec 2026; item 4 of the owner's decision of 29 Dec 2026; emulator, dynarec off): COMCON, a pass on a2 (2 gaps in its one take, the limit itself), has 3 gaps in each of three takes (b592f64e-055, 6096673c-005 and -006); the pin has 4 in each of three. The control has none. No candidate is filed: a4 has no sweep of its own.
 
 ### FAM-10 A7 family: pin only, CANDIDATE_UCDD_SFX by sound: silent where the control sounds (5 games; by rule, 11 Nov 2026; open)
 
@@ -4504,6 +4509,7 @@ Changed again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z rep
 Changed 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): 5 games to 7. BUBBBRI joined from its a2's level reading, which its further takes did not repeat (1 of 3): 12.49, 11.88 and 12.52 s, over 10.00 s on all three (CAND-90). RAVAGER joined from a2's passes: 4.77 s over the 3.77 s of real mode on its one take (CAND-194). CAPTLSM was in it on 3 of 4 takes and is now over on all 4.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 (30 Dec 2026; item 4 of the owner's decision of 29 Dec 2026; emulator, dynarec off): one take of each member, three of RAVAGER. Six of the seven are still over their limits: BUBBBRI 12.8 s, CAPTLSM 11.4, PIZZATYC 16.6, RARKANI3 12.0, COMCONRA 23.6, SHADOWWA 12.9. RAVAGER is within its limit (CAND-194).
 
 ### FAM-18 A7 family: a2 only, CANDIDATE_UCDD_LEVEL by level: over the control, class 3 of 3 (11.85 to 13.87 dB) (3 games; by rule, 11 Nov 2026; open)
 
@@ -4924,7 +4930,8 @@ Closed (the owner, 27 Oct 2026): a missed refill cannot move the closing beep; o
   the address left at F800h; development run t2dev-sc8c2, not recorded).
   Nothing in uCDD changes. Evidence: emulator (the development runs) and
   both emulators' sources. Hardware: not run.
-- the owner's ruling (26 Oct 2026, question 13): this 86Box build (6.0, build
+- (WITHDRAWN 29 Dec 2026, by the owner; this row's last item.)
+  the owner's ruling (26 Oct 2026, question 13): this 86Box build (6.0, build
   9001) differs from its own master source, which wraps: a build-specific
   regression of 86Box's, recorded as such. (Mine, not the ruling: a later
   86Box build could be checked with T2C0-SC8PAGE2 before its C0 counts for
@@ -4976,6 +4983,13 @@ Closed (the owner, 27 Oct 2026): a missed refill cannot move the closing beep; o
 - The ruling of 26 Oct 2026 (question 13), a build-specific regression of 86Box's, rested on runs with JemmEx in the boot.
   These runs do not bear it out. It is the owner's to withdraw. CAND-9 stands: uCDD refuses the block, with a boot that is
   otherwise the same. The PC has not run the case without JemmEx.
+- Ten runs each, no uCDD, no JemmEx (30 Dec 2026; plan 2327f295; emulator): T2C0-SC8PAGE2-NOJ on 86Box 10 of 10 pass,
+  T2C0-SC8PAGE2-NOJ-DBX on DOSBox-X 10 of 10 pass: an interrupt a block, 0800h after every one, the 2 kHz tone with no gap.
+- Withdrawn, 30 Dec 2026, by the owner's words of 29 Dec 2026 (on questions 89 and 90, item 7): "89.3: the ruling of 26
+  Oct 2026 on question 13 is withdrawn." The ruling withdrawn, as this row held it: "this 86Box build (6.0, build 9001)
+  differs from its own master source, which wraps: a build-specific regression of 86Box's, recorded as such." This build
+  wraps as its source reads and as the data sheet asks. The split of SC8PAGE into two cases stands, and so does the PC as
+  the wrap's judge: it has not run the case without JemmEx.
 
 ### 86ODDSC: 86Box's own SB16 gives no interrupt for a 16-bit stereo single-cycle block of an odd count of samples; DOSBox-X carries the odd sample (an emulator disagreement; found 26 Oct 2026; uCDD's own behaviour is CAND-13)
 
