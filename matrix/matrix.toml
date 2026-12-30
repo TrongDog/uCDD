@@ -256,7 +256,7 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    # proven (the owner, 29 Dec 2026, questions 89 and 90, item 6 a and c)
                    "finish89", "plants89", "finish90",
                    # the author's 0.9.5-a4 as he builds it, 128 frames, and the pin at 128 beside it (the owner, 30 Dec 2026, item 2 d and e)
-                   "key-128", "per128-dac", "per128", "per128-at32",
+                   "key-128", "per128-dac", "per128", "per128-at32", "rerun-a14",
                    # the two faults of question 90: the key runner's rows (the owner, 29 Dec 2026, questions 89 and 90, item 3)
                    "key", "key-known", "key-turn", "key-p211", "key-p212", "key-held", "key-again",
                    # the host check after a host change (the owner, 3 Nov 2026, question 52; first used 14 Dec 2026)
@@ -63504,3 +63504,913 @@ env = "PROBE_WAV=1 PROBE_RUN='T2:T2.EXE TCROUND'"
 repeat = 3
 secs = 120
 note = "T2X-TCROUND on 0.9.5-a4's source at 32 frames, the twin its 128 is read beside: no recorded run of it on the bench before (the owner, 30 Dec 2026, item 2 d)"
+
+[[test]]
+name = "RRN-A14-P133-A4L-TRANSPOR"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "TRANSPOR"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-187"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/TRANSPOR: a game of the kits, family FAM-3; a2 at 32 reads CANDIDATE_UCDD_HOST; RRN-A10-P133-A4-TRANSPOR's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-DEATHRAL"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "DEATHRAL"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005 C0_REF=acca1005-061"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/DEATHRAL: a game of the kits, family FAM-3; a2 at 32 reads CANDIDATE_UCDD_HOST; RRN-A10-P133-A4-DEATHRAL's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-STARCOMM"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "STARCOMM"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79 C0_REF=012e9f79-127"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/STARCOMM: a game of the kits, family FAM-5; a2 at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A10-P133-A4-STARCOMM's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-XMENCHI"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "XMENCHI"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79 C0_REF=012e9f79-103"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/XMENCHI: a game of the kits, family FAM-8; a2 at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A9-P133-A4-XMENCHI's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-JURASSIC"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "JURASSIC"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-040"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/JURASSIC: a game of the kits, family FAM-16; a2 at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A10-P133-A4-JURASSIC's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-WINGCOMM"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "WINGCOMM"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005 C0_REF=acca1005-004"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/WINGCOMM: a game of the kits, family FAM-37; a2 at 32 reads CANDIDATE_UCDD_HOST; RRN-A10-P133-A4-WINGCOMM's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-XCOMUF"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "XCOMUF"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c8b067d9 C0_REF=c8b067d9-004"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/XCOMUF: a game of the kits, family FAM-38; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A9-P133-A4-XCOMUF's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-XCAREXPE"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "XCAREXPE"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79 C0_REF=012e9f79-010"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/XCAREXPE: a game of the kits, family FAM-15; a2 at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A9-P133-A4-XCAREXPE's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-ISHAR1"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "ISHAR1"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=ebdee792 C0_REF=ebdee792-130"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/ISHAR1: a game of the kits, family FAM-22; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A9-P133-A4-ISHAR1's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-PACIN-T"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "PACIN-T"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=ebdee792 C0_REF=ebdee792-016"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/PACIN-T: a game of the kits, family FAM-44; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A10-P133-A4-PACIN-T's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-PIZZATYC"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "PIZZATYC"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-067"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/PIZZATYC: a game of the kits, family FAM-17; a2 at 32 reads CANDIDATE_UCDD_HOSTLOAD; RRN-A13-P133-A4-PIZZATYC's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-CONTZACK"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "CONTZACK"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-133"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/CONTZACK: a game of the kits, family FAM-4; a2 at 32 reads CANDIDATE_UCDD_LEVEL; RRN-A10-P133-A4-CONTZACK's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-AMBSORI"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "AMBSORI"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-130"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/AMBSORI: a game of the kits, family FAM-38; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A10-P133-A4-AMBSORI's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-LEMM2"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "LEMM2"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=310ed652 C0_REF=310ed652-034"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/LEMM2: a game of the kits, family FAM-38; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-LEMM2's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-DESERT"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "DESERT"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15 C0_REF=0978ab15-097"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/DESERT: a game of the kits; a2 at 32 reads PASS; SWP-P133-A2-DESERT's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-BALAOPOW"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "BALAOPOW"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15 C0_REF=0978ab15-127"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/BALAOPOW: a game of the kits; a2 at 32 reads PASS; SWP-P133-A2-BALAOPOW's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-COMCON"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "COMCON"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-019"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/COMCON: a game of the kits; a2 at 32 reads PASS; RRN-A13-P133-A4-COMCON's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-QUARANT"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "QUARANT"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-007"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/QUARANT: a game of the kits, family FAM-12; a2 at 32 reads CANDIDATE_UCDD_HOST; RRN-A7N-P133-A2-QUARANT's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-QG3E"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "QG3E"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=5f654686 C0_REF=5f654686-064"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/QG3E: a game of the kits; a2 at 32 reads PASS; SWP-P133-A2-QG3E's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-TINCM2"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "TINCM2"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-046"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/TINCM2: a game of the kits, family FAM-27; a2 at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A7H-P133-A3-TINCM2's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-CREATURE"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "CREATURE"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-034"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/CREATURE: a game of the kits; a2 at 32 reads PASS; RRN-RR-P133-A2-CREATURE's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-LBA"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "LBA"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79 C0_REF=012e9f79-082"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/LBA: a game of the kits, family FAM-8; a2 at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A9-P133-A4-LBA's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-QUAKEM1"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "QUAKEM1"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37 C0_REF=c7cfcb37-028"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/QUAKEM1: a game of the kits; a2 at 32 reads PASS; RRN-A12-P133-A4-QUAKEM1's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-HIST1914"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "HIST1914"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae C0_REF=fce952ae-010"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/HIST1914: a game of the kits; a2 at 32 reads PASS; SWP-P133-A2-HIST1914's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-MEGAMANX"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "MEGAMANX"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-037"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/MEGAMANX: a game of the kits, family FAM-4; a2 at 32 reads CANDIDATE_UCDD_LEVEL; RRN-A7H-P133-A3-MEGAMANX's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-CHASMTHE"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "CHASMTHE"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37 C0_REF=c7cfcb37-076"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/CHASMTHE: a game of the kits; a2 at 32 reads PASS; RRN-A7H-P133-A3-CHASMTHE's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-LETHALWE"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "LETHALWE"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=6d5d7c39 C0_REF=6d5d7c39-145"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/LETHALWE: a game of the kits; a2 at 32 reads PASS; SWP-P133-A2-LETHALWE's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-DUNE2"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "DUNE2"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005 C0_REF=acca1005-106"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/DUNE2: family FAM-11; a2 at 32 reads CANDIDATE_UCDD_LEVEL; RRN-A12-P133-A4-DUNE2's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-DEDERBY"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "DEDERBY"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0605fc71 C0_REF=0605fc71-013"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/DEDERBY: family FAM-13; a2 at 32 reads CANDIDATE_UCDD_LEVEL; RRN-A12-P133-A4-DEDERBY's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-KYRA1"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "KYRA1"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005 C0_REF=acca1005-124"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/KYRA1: family FAM-18; a2 at 32 reads CANDIDATE_UCDD_LEVEL; RRN-A12-P133-A4-KYRA1's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-STELLAR7"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "STELLAR7"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0605fc71 C0_REF=0605fc71-001"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/STELLAR7: family FAM-21; a2 at 32 reads CANDIDATE_UCDD_LEVEL; RRN-A12-P133-A4-STELLAR7's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-WIZBALL"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "WIZBALL"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=a86ada3a C0_REF=a86ada3a-145"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/WIZBALL: family FAM-39; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-WIZBALL's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-FANTGEN"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "FANTGEN"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79 C0_REF=012e9f79-112"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/FANTGEN: family FAM-23; a2 at 32 reads FLAKY_CANDIDATE_UCDD_AUDIO; RRN-A12-P133-A4-FANTGEN's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-ALIENTRI"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "ALIENTRI"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-025"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/ALIENTRI: family FAM-24; a2 at 32 reads FLAKY_CANDIDATE_UCDD_HOSTLOAD; RRN-A12-P133-A4-ALIENTRI's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-SCREAMR2"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "SCREAMR2"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae C0_REF=fce952ae-136"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/SCREAMR2: family FAM-28; a2 at 32 reads CANDIDATE_UCDD_HOSTLOAD; RRN-A12-P133-A4-SCREAMR2's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-PRIMALRA"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "PRIMALRA"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-046"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/PRIMALRA: family FAM-29; a2 at 32 reads CANDIDATE_UCDD_LEVEL; RRN-A12-P133-A4-PRIMALRA's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-TINCM1"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "TINCM1"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15 C0_REF=0978ab15-058"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/TINCM1: family FAM-41; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-TINCM1's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-STARCON2"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "STARCON2"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15 C0_REF=0978ab15-040"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/STARCON2: family FAM-43; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-STARCON2's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-STARCRUS"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "STARCRUS"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-115"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/STARCRUS: family FAM-19; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-STARCRUS's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-STONKEEP"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "STONKEEP"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-022"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/STONKEEP: family FAM-25; a2 at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A12-P133-A4-STONKEEP's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-MASSDEST"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "MASSDEST"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79 C0_REF=012e9f79-085"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/MASSDEST: family FAM-47; a2 at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A12-P133-A4-MASSDEST's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-SSF2T"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "SSF2T"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-004"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/SSF2T: family FAM-48; a2 at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A12-P133-A4-SSF2T's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-QUAKE"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "QUAKE"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37 C0_REF=c7cfcb37-025"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/QUAKE: family FAM-49; a2 at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A12-P133-A4-QUAKE's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-WARCRAFT"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "WARCRAFT"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-031"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/WARCRAFT: family FAM-50; a2 at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A12-P133-A4-WARCRAFT's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-GK2"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "GK2"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=acca1005 C0_REF=acca1005-055"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/GK2: family FAM-51; a2 at 32 reads CANDIDATE_UCDD_CDROM; RRN-A12-P133-A4-GK2's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-SEALTEAM"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "SEALTEAM"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2 C0_REF=cd5dead2-001"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/SEALTEAM: family FAM-52; a2 at 32 reads CANDIDATE_UCDD_CDROM; RRN-A12-P133-A4-SEALTEAM's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-JAZZJACK"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "JAZZJACK"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15 C0_REF=0978ab15-103"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/JAZZJACK: family FAM-53; a2 at 32 reads CANDIDATE_UCDD_LEVEL; RRN-A12-P133-A4-JAZZJACK's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-LEATHERG"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "LEATHERG"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=e6399b69 C0_REF=e6399b69-142"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/LEATHERG: family FAM-55; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-LEATHERG's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-GREATESC"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "GREATESC"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=e6399b69 C0_REF=e6399b69-106"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/GREATESC: family FAM-56; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-GREATESC's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-MACH3"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "MACH3"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-028"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/MACH3: family FAM-57; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-MACH3's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-DUMAST1"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "DUMAST1"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-046"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/DUMAST1: family FAM-58; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-DUMAST1's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-HERETICS"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "HERETICS"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2 C0_REF=cd5dead2-025"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/HERETICS: family FAM-59; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-HERETICS's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-SYSTEMSH"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "SYSTEMSH"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-052"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/SYSTEMSH: family FAM-61; a2 at 32 reads FLAKY_CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-SYSTEMSH's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-SWORDOFA"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "SWORDOFA"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15 C0_REF=0978ab15-052"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/SWORDOFA: family FAM-62; a2 at 32 reads FLAKY_CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-SWORDOFA's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-SQ1"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "SQ1"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=5f654686 C0_REF=5f654686-103"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/SQ1: family FAM-63; a2 at 32 reads FLAKY_CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-SQ1's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-INCA2"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "INCA2"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37 C0_REF=c7cfcb37-127"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/INCA2: family FAM-64; a2 at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A12-P133-A4-INCA2's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-BUSTMOV2"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "BUSTMOV2"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=012e9f79 C0_REF=012e9f79-106"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/BUSTMOV2: family FAM-65; a2 at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A12-P133-A4-BUSTMOV2's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-LOLLYPOP"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "LOLLYPOP"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae C0_REF=fce952ae-001"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/LOLLYPOP: family FAM-66; a2 at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A12-P133-A4-LOLLYPOP's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-SUPERFRO"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "SUPERFRO"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=6d5d7c39 C0_REF=6d5d7c39-055"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/SUPERFRO: family FAM-67; a2 at 32 reads CANDIDATE_UCDD_HOST; RRN-A12-P133-A4-SUPERFRO's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-FADETOBL"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "FADETOBL"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-034"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/FADETOBL: family FAM-68; a2 at 32 reads CANDIDATE_UCDD_LEVEL; RRN-A12-P133-A4-FADETOBL's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-PLANEDGE"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "PLANEDGE"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15 C0_REF=0978ab15-007"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/PLANEDGE: family FAM-69; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-PLANEDGE's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-ULTIMA2"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "ULTIMA2"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-139"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/ULTIMA2: family FAM-70; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-ULTIMA2's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-LOSTEDEN"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "LOSTEDEN"
+library = "DOS_THNK"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=cd5dead2 C0_REF=cd5dead2-040"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_THNK/LOSTEDEN: family FAM-71; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-LOSTEDEN's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-GALACTIX"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "GALACTIX"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=6d5d7c39 C0_REF=6d5d7c39-127"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/GALACTIX: family FAM-72; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-GALACTIX's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-BARONBAL"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "BARONBAL"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=6d5d7c39 C0_REF=6d5d7c39-082"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/BARONBAL: family FAM-73; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-BARONBAL's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-EPIC"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "EPIC"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-073"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/EPIC: family FAM-74; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A12-P133-A4-EPIC's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-DUKE3D"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "DUKE3D"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-061"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/DUKE3D: family FAM-42; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A9-P133-A4-DUKE3D's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-SCRMRAL"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "SCRMRAL"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae C0_REF=fce952ae-139"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/SCRMRAL: family FAM-26; a2 at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A9-P133-A4-SCRMRAL's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-INNERWOR"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "INNERWOR"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=6d5d7c39 C0_REF=6d5d7c39-136"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/INNERWOR: family FAM-54; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A9-P133-A4-INNERWOR's settings"
+
+[[test]]
+name = "RRN-A14-P133-A4L-SWDFORC"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 d (one take each on the author's release as he builds it read against the controls that exist); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "SWDFORC"
+library = "DOS_ACT"
+groups = ["rerun-a14"]
+repeat = 1
+fixed = { build = "a4at128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-019"
+note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/SWDFORC: family FAM-60; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A9-P133-A4-SWDFORC's settings"
