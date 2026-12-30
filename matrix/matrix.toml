@@ -243,6 +243,9 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    "afterakit", "rerun-a11",
                    # 0.9.5-a4 where it can differ from a2 (the owner, 29 Dec 2026, questions 89 and 90, item 4)
                    "rerun-a12",
+                   # the leftovers of 2c on either emulator, and the plants for the checks no failure had
+                   # proven (the owner, 29 Dec 2026, questions 89 and 90, item 6 a and c)
+                   "finish89", "plants89",
                    # the two faults of question 90: the key runner's rows (the owner, 29 Dec 2026, questions 89 and 90, item 3)
                    "key", "key-known", "key-turn", "key-p211", "key-p212", "key-held", "key-again",
                    # the host check after a host change (the owner, 3 Nov 2026, question 52; first used 14 Dec 2026)
@@ -60516,22 +60519,22 @@ name = "T2C0-SC8PAGE2-NOJ"
 decides = "8237:405-410, SBG:1285-1294"
 runner = "probewav"
 env = "PROBE_CONFIG='DOS=HIGH,UMB,NOAUTO|FILES=40|BUFFERS=20|LASTDRIVE=J' PROBE_WAV=1 PROBE_RUN='T2:T2.EXE SC8PAGE2 C0'"
-groups = ["afterakit"]
+groups = ["afterakit", "finish89"]
 fixed = { mode = "base", vmodel = "sb16" }
-repeat = 3
+repeat = 10
 secs = 120
-note = "the 4096-byte block programmed at F800h on 86Box's own card (T2C0-SC8PAGE2, its note there), in a boot without JemmEx, which traps the DMA ports and may put a buffer of its own in place of a block that crosses a page (86DMAPAGE; question 88, item 7). Predicted: the address after it 0800h and the tone through both halves, if JemmEx is the cause; unchanged if 86Box is"
+note = "the 4096-byte block programmed at F800h on 86Box's own card (T2C0-SC8PAGE2, its note there), in a boot without JemmEx, which traps the DMA ports and may put a buffer of its own in place of a block that crosses a page (86DMAPAGE; question 88, item 7). Predicted: the address after it 0800h and the tone through both halves, if JemmEx is the cause; unchanged if 86Box is. From three runs to ten, 30 Dec 2026 (item 6 a of the decision of 29 Dec 2026)"
 
 [[test]]
 name = "T2C0-SC8PAGE2-NOJ-DBX"
 decides = "8237:405-410, SBG:1285-1294"
 runner = "dbxwav"
 env = "PROBE_CONFIG='DOS=HIGH,UMB,NOAUTO|FILES=40|BUFFERS=20|LASTDRIVE=J' PROBE_WAV=1 PROBE_RUN='T2:T2.EXE SC8PAGE2 C0'"
-groups = ["afterakit"]
+groups = ["afterakit", "finish89"]
 fixed = { mode = "base", vmodel = "sb16" }
-repeat = 3
+repeat = 10
 secs = 120
-note = "T2C0-SC8PAGE2-NOJ on DOSBox-X, whose runs with JemmEx played the wrap and read back 1000h (plan 74def8fa). Predicted: 0800h, if JemmEx answers the port there too"
+note = "T2C0-SC8PAGE2-NOJ on DOSBox-X, whose runs with JemmEx played the wrap and read back 1000h (plan 74def8fa). Predicted: 0800h, if JemmEx answers the port there too. From three runs to ten, 30 Dec 2026 (item 6 a of the decision of 29 Dec 2026)"
 
 [[test]]
 name = "RRN-A11-MMX233-C0-DESERT"
@@ -62259,3 +62262,600 @@ repeat = 1
 fixed = { build = "a4", vmodel = "sb16" }
 env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=eecd58bf C0_REF=eecd58bf-046"
 note = "a4 once, DOS_THNK/KQ5: direction flag, could break; a2 reads PASS; SWP-P133-A2-KQ5's settings"
+
+[[test]]
+name = "T0L4-MDM-NEST"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T0:T0MDML4.COM NEST'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 60
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): an .MDM in a list is taken as an image where a refusal is due: the mounted-or-refused comparison must FAIL (proves T0MDM's eight cases with the other two)"
+
+[[test]]
+name = "T0L4-MDM-TEN"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T0:T0MDML4.COM TEN'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 60
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the list stops at nine of ten: the count comparison must FAIL (proves T0MDM's eight cases with the other two)"
+
+[[test]]
+name = "T0L4-MDM-ABS"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T0:T0MDML4.COM ABS'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 60
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the kept path spoiled: the path comparison must FAIL (proves T0MDM's eight cases with the other two)"
+
+[[test]]
+name = "T0L4-CUE-GAPA"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T0:T0CUEG4.COM GAPA'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 60
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the reader takes a PREGAP after INDEX 01, so the case goes on to its values, which must FAIL"
+
+[[test]]
+name = "T0L4-CUE-PATH"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T0:T0CUEP4.COM M1A'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 60
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the reader forgets the sheet's last backslash: the path comparison (ISO and M1A) must FAIL"
+
+[[test]]
+name = "T1L4-INST"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:H > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T1:T1.EXE INST'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the redirector on H:, G: is due: INST must FAIL"
+
+[[test]]
+name = "T1L4-NODRIVE"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T1:T1.EXE INST'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): no redirector loaded: the drive check every Tier 1 case starts with must FAIL"
+
+[[test]]
+name = "T1L4-READEND"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_CDROM=fixtures/synth/out/T1B.CUE PROBE_RUN='CD:!C:\\MSCDEX.EXE /D:OAKCD001 /L:G > C:\\OUT\\CD.TXT,T1:T1.EXE READEND'"
+groups = ["plants89"]
+fixed = { mode = "base", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): on the emulated PC's own drive, where a read past the end answered without an error (HANDOFF, 25 Oct 2026, unrecorded): READEND must FAIL"
+
+[[test]]
+name = "T1L4-VOLSIZE"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1ANG.CUE|T1\\T1ANG.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1ANG.CUE > C:\\OUT\\M.TXT,T1:T1.EXE VOLSIZE'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): T1A's sheet without its PREGAP: VOLSIZE's own comparison must FAIL"
+
+[[test]]
+name = "T1L4-DISKINFO"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1ANG.CUE|T1\\T1ANG.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1ANG.CUE > C:\\OUT\\M.TXT,T1:T1.EXE DISKINFO'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): T1A's sheet without its PREGAP: DISKINFO's own comparison must FAIL"
+
+[[test]]
+name = "T1L4-TRKINFO"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1ANG.CUE|T1\\T1ANG.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1ANG.CUE > C:\\OUT\\M.TXT,T1:T1.EXE TRKINFO'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): T1A's sheet without its PREGAP: TRKINFO's own comparison must FAIL"
+
+[[test]]
+name = "T1L4-PLAY6"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1ANG.CUE|T1\\T1ANG.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1ANG.CUE > C:\\OUT\\M.TXT,T1:T1.EXE PLAY6'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): T1A's sheet without its PREGAP: PLAY6's own comparison must FAIL"
+
+[[test]]
+name = "T1L4-DEEMPH"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1ANP.CUE|T1\\T1ANP.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1ANP.CUE > C:\\OUT\\M.TXT,T1:T1.EXE PLAY5'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): T1A's sheet without FLAGS PRE: the de-emphasis check (PLAY5) must FAIL"
+
+[[test]]
+name = "T1L4-ONSET"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probewav"
+env = "PROBE_WAV=1 PROBE_EXTRA='fixtures/synth/out/T1AS.BIN|T1\\T1AS.BIN;fixtures/synth/out/T1AS.CUE|T1\\T1AS.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AS.CUE > C:\\OUT\\M.TXT,T1:T1.EXE PLAY2'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): track 2's first second silent: the first sound comes later than 0.5 s, so the onset check must FAIL"
+
+[[test]]
+name = "T1L4-SECSIZE"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T1:T1L4.EXE SECSIZE'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the raw size asked for twice (T1L4.EXE): SECSIZE's own comparison must FAIL"
+
+[[test]]
+name = "T1L4-STATUS"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T1:T1L4.EXE STATUS'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): a 10 s play, busy at 5 s (T1L4.EXE): STATUS's own comparison must FAIL"
+
+[[test]]
+name = "T1L4-RESUME"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T1:T1L4.EXE RESUME'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the play started 20 s into the track (T1L4.EXE): RESUME's own comparison must FAIL"
+
+[[test]]
+name = "T1L4-SEEK"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T1:T1L4.EXE SEEK'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): a request no driver knows in SEEK's place (T1L4.EXE): SEEK's own comparison must FAIL"
+
+[[test]]
+name = "T1L4-PREFETCH"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T1:T1L4.EXE PREFETCH'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): a request no driver knows in PREFETCH's place (T1L4.EXE): PREFETCH's own comparison must FAIL"
+
+[[test]]
+name = "T1L4-MEDIA"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T1:T1.EXE MEDIA 1,T12:T1.EXE MEDIA 2'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): no second mount between the two steps: MEDIA must FAIL"
+
+[[test]]
+name = "T1L4-MDMMISS"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE;fixtures/synth/out/T1D.ISO|T1\\T1D.ISO' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,M2:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1D.ISO -drive G > C:\\OUT\\M2.TXT,T1:T1.EXE MDMMISS'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): another disc mounted where the list is refused: MDMMISS must FAIL"
+
+[[test]]
+name = "T1L4-MDM"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_TIMEOUT=240 PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE;fixtures/synth/out/T1D.ISO|T1\\T1D.ISO;fixtures/synth/out/T1G.MDM|T1\\T1G.MDM' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1G.MDM > C:\\OUT\\M.TXT,T1:T1.EXE MDM'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 180
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): a list that mounts and no key pressed, so the disc never changes: MDM's own comparison must FAIL after its 90 s"
+
+[[test]]
+name = "T1L4-RAW"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1BH.BIN|T1\\T1BH.BIN;fixtures/synth/out/T1BH.CUE|T1\\T1BH.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1BH.CUE > C:\\OUT\\M.TXT,T1:T1.EXE RAW'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): one byte of sector 16's raw header changed: RAW's own comparison must FAIL"
+
+[[test]]
+name = "T1L4-CRC"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1AC.BIN|T1\\T1AC.BIN;fixtures/synth/out/T1AC.CUE|T1\\T1AC.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1AC.CUE > C:\\OUT\\M.TXT,T1:T1.EXE READL 64'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): one byte of CHECK.TXT changed: the CRC comparison (READL, ABS, SEEK, PREFETCH, ISO, LOAD, RAW) must FAIL"
+
+[[test]]
+name = "T1L4-ISO"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T1:T1.EXE ISO'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): disc T1A mounted in place of the case's: ISO's own comparison must FAIL"
+
+[[test]]
+name = "T1L4-NMULT"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T1:T1.EXE NMULT'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): disc T1A mounted in place of the case's: NMULT's own comparison must FAIL"
+
+[[test]]
+name = "T1L4-AONLY"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_EXTRA='fixtures/synth/out/T1A.BIN|T1\\T1A.BIN;fixtures/synth/out/T1A.CUE|T1\\T1A.CUE' PROBE_RUN='CD:!C:\\SHSUCDX.COM /D:UCDD0001 /L:G > C:\\OUT\\CD.TXT,M:!C:\\UCDD\\UCDD.EXE -mount C:\\T1\\T1A.CUE > C:\\OUT\\M.TXT,T1:T1.EXE AONLY'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): disc T1A mounted in place of the case's: AONLY's own comparison must FAIL"
+
+[[test]]
+name = "T2L4-RESET-P"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='B:!SET BLASTER=A240 I5 D1 H5 P330 T6,T2:T2.EXE RESET'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the card looked for at 240h, where nothing answers: RESET's own comparison must FAIL"
+
+[[test]]
+name = "T2L4-BUSY-P"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='B:!SET BLASTER=A240 I5 D1 H5 P330 T6,T2:T2.EXE BUSY'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the card looked for at 240h, where nothing answers: BUSY's own comparison must FAIL"
+
+[[test]]
+name = "T2L4-UNKNOWN-P"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='B:!SET BLASTER=A240 I5 D1 H5 P330 T6,T2:T2.EXE UNKNOWN'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the card looked for at 240h, where nothing answers: UNKNOWN's own comparison must FAIL"
+
+[[test]]
+name = "T2L4-VOLUME-P"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='B:!SET BLASTER=A240 I5 D1 H5 P330 T6,T2:T2.EXE VOLUME'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the card looked for at 240h, where nothing answers: VOLUME's own comparison must FAIL"
+
+[[test]]
+name = "T2L4-RSTREAD"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='B:!SET BLASTER=A21A I5 D1 H5 P330 T6,T2:T2.EXE RSTREAD'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the reset port's read lands on 220h, the FM chip's status: RSTREAD must FAIL"
+
+[[test]]
+name = "T2L4-VERSION"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T2:T2.EXE VERSION'"
+groups = ["plants89"]
+fixed = { mode = "base", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the driver's expected values asked of the emulator's own card, without uCDD: VERSION must FAIL"
+
+[[test]]
+name = "T2L4-MIXER"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T2:T2.EXE MIXER'"
+groups = ["plants89"]
+fixed = { mode = "base", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the driver's expected values asked of the emulator's own card, without uCDD: MIXER must FAIL"
+
+[[test]]
+name = "T2L4-VCPI"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T2:T2.EXE VCPI'"
+groups = ["plants89"]
+fixed = { mode = "base", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the driver's expected values asked of the emulator's own card, without uCDD: VCPI must FAIL"
+
+[[test]]
+name = "T2L4-VCPI-C0"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T2:T2.EXE VCPI C0'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the control's expected answer asked of uCDD: VCPI must FAIL"
+
+[[test]]
+name = "T2L4-IRQDET-P"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='B:!SET BLASTER=A220 I7 D1 H5 P330 T6,T2:T2.EXE IRQDET'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the program listens on IRQ 7, the card is on 5, so its interrupts are never counted: IRQDET's own comparison must FAIL"
+
+[[test]]
+name = "T2L4-SILENCE-P"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='B:!SET BLASTER=A220 I7 D1 H5 P330 T6,T2:T2.EXE SILENCE'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the program listens on IRQ 7, the card is on 5, so its interrupts are never counted: SILENCE's own comparison must FAIL"
+
+[[test]]
+name = "T2L4-PICHOLD-P"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='B:!SET BLASTER=A220 I7 D1 H5 P330 T6,T2:T2.EXE PICHOLD'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the program listens on IRQ 7, the card is on 5, so its interrupts are never counted: PICHOLD's own comparison must FAIL"
+
+[[test]]
+name = "T2L4-CLIGAP-P"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='B:!SET BLASTER=A220 I7 D1 H5 P330 T6,T2:T2.EXE CLIGAP'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the program listens on IRQ 7, the card is on 5, so its interrupts are never counted: CLIGAP's own comparison must FAIL"
+
+[[test]]
+name = "T2L4-PROST-P"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='B:!SET BLASTER=A220 I7 D1 T4,T2:T2.EXE PROST'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "pro" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the program listens on IRQ 7, the card is on 5, so its interrupts are never counted: PROST's own comparison must FAIL"
+
+[[test]]
+name = "T2L4-PROST2-P"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='B:!SET BLASTER=A220 I7 D1 T4,T2:T2.EXE PROST2'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "pro" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the program listens on IRQ 7, the card is on 5, so its interrupts are never counted: PROST2's own comparison must FAIL"
+
+[[test]]
+name = "T2L4-SLAVE"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='B:!SET BLASTER=A220 I10 D1 H5 P330 T6,T2:T2.EXE PICWORD'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the card said to be on IRQ 10: the guard that sends the PIC cases' slave lines back must FAIL"
+
+[[test]]
+name = "T2L4-NOCD"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T2:T2.EXE TIMERSTOP 8000 MIX'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): no CD drive: the guard of every case with music must FAIL"
+
+[[test]]
+name = "T2L4-PICSEOI-P"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T2:T2L4.EXE PICSEOI'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): another line's end sent in place of the card's own (T2L4.EXE): PICSEOI's own comparison must FAIL"
+
+[[test]]
+name = "T2L4-PICSMM1-P"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T2:T2L4.EXE PICSMM1'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): IRQ 0 ended before the card's request (T2L4.EXE): PICSMM1's own comparison must FAIL"
+
+[[test]]
+name = "T2L4-DAC-P"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T2:T2L4.EXE DAC 8000'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): one byte given up at the thousandth (T2L4.EXE): DAC's own comparison must FAIL"
+
+[[test]]
+name = "T2L4-W-HLT2"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='D:!SET DOS4GPATH=C:\\DOS4GW.EXE,T2W:T2D4L4.EXE HLT'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+client = "dos4gw"
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): a second HLT, so two faults: HLT under DOS/4GW must FAIL"
+
+[[test]]
+name = "T2L4-WP-HLT2"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T2W:T2PML4.EXE HLT'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+client = "pmodew"
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the same under PMODE/W"
+
+[[test]]
+name = "T2L4-P-PLAY0300"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T2:T2P.EXE PLAY0300 MIX'"
+groups = ["plants89"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+client = "dpmi16"
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): no CD drive: PLAY0300's own comparison must FAIL"
+
+[[test]]
+name = "T2C0-PICSMM2-DBX"
+decides = "8259:669-681, 8259:589-599"
+runner = "dbxwav"
+env = "PROBE_RUN='T2:T2.EXE PICSMM2 C0'"
+groups = ["finish89"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 10
+secs = 90
+note = "item 6 a of the decision of 29 Dec 2026: special mask mode with IRQ 0 in service and masked: the card's lower request comes at once; on DOSBox-X, whose 8259 has the mode (86Box's has none: 86SMM), no uCDD: the control the row lacked"
+
+[[test]]
+name = "T2C0-PICSMM2-M-DBX"
+decides = "8259:669-681, 8259:589-599"
+runner = "dbxwav"
+env = "PROBE_WAV=1 PROBE_CDROM=fixtures/synth/out/T1B.CUE PROBE_RUN='CD:!C:\\MSCDEX.EXE /D:OAKCD001 /L:G > C:\\OUT\\CD.TXT,T2:T2.EXE PICSMM2 MIX C0'"
+groups = ["finish89"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 10
+secs = 120
+note = "item 6 a of the decision of 29 Dec 2026: the same with CD music from DOSBox-X's own drive (PICSMM1-M's checks of the sound)"
+
+[[test]]
+name = "T2L4-PICSMM2-M-DBX"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "dbxwav"
+env = "PROBE_WAV=1 PROBE_CDROM=fixtures/synth/out/T1AP.CUE PROBE_RUN='CD:!C:\\MSCDEX.EXE /D:OAKCD001 /L:G > C:\\OUT\\CD.TXT,T2:T2.EXE PICSMM2 MIX C0'"
+groups = ["finish89"]
+fixed = { mode = "base", vmodel = "sb16" }
+secs = 120
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): the disc with tracks 2 and 3 swapped: the music check on DOSBox-X must FAIL"
+
+[[test]]
+name = "T2L4-PICSMM2"
+decides = "silent: a planted fault (L4): the check it is planted for must fail"
+searched = "terms: planted fault; hits: 3 in 1 documents (docs/bench-reference.md 3); 30 Dec 2026"
+runner = "probe"
+env = "PROBE_RUN='T2:T2.EXE PICSMM2 C0'"
+groups = ["finish89"]
+fixed = { mode = "base", vmodel = "sb16" }
+secs = 90
+note = "planted (30 Dec 2026, item 6 c of the decision of 29 Dec 2026): 86Box's 8259 has no special mask mode (86SMM): PICSMM2's own comparison must FAIL there"
