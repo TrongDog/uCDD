@@ -242,7 +242,7 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    # what the PC's answers of 28 Dec left to the bench (the owner, 29 Dec 2026, question 88, items 7 and 8)
                    "afterakit", "rerun-a11",
                    # the two faults of question 90: the key runner's rows (the owner, 29 Dec 2026, questions 89 and 90, item 3)
-                   "key", "key-known", "key-turn",
+                   "key", "key-known", "key-turn", "key-p211", "key-p212",
                    # the host check after a host change (the owner, 3 Nov 2026, question 52; first used 14 Dec 2026)
                    "hostchk"]
 
@@ -60718,3 +60718,593 @@ repeat = 4
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
 secs = 300
 note = "Ishar's opening pictures passed with the Space bar. Predicted: the first build after it: a crash"
+
+[[test]]
+name = "KEY-DOOM-pinC2"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "DOOM"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-211's mechanism, written before the run: a protected-mode program, so the driver's host is there when it ends. Left by its menu, the last key held 2.5 s. Predicted: the prompt DEAD"
+
+[[test]]
+name = "KEY-DOOM-C0"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "DOOM"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 1
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-HERETICS-pinC2"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "HERETICS"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-211's mechanism, written before the run: a protected-mode program, so the driver's host is there when it ends. Left by its menu, the last key held 2.5 s. Predicted: the prompt DEAD"
+
+[[test]]
+name = "KEY-HERETICS-C0"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "HERETICS"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 1
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-HEXENBEY-pinC2"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "HEXENBEY"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-211's mechanism, written before the run: a protected-mode program, so the driver's host is there when it ends. Left by its menu, the last key held 2.5 s. Predicted: the prompt DEAD"
+
+[[test]]
+name = "KEY-HEXENBEY-C0"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "HEXENBEY"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 1
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-DUKE3D-pinC2"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "DUKE3D"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-211's mechanism, written before the run: a protected-mode program, so the driver's host is there when it ends. Left by its menu, the last key held 2.5 s. Predicted: the prompt DEAD"
+
+[[test]]
+name = "KEY-DUKE3D-C0"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "DUKE3D"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 1
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-ROTTDW-pinC2"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "ROTTDW"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-211's mechanism, written before the run: a protected-mode program, so the driver's host is there when it ends. Left by its menu, the last key held 2.5 s. Predicted: the prompt DEAD"
+
+[[test]]
+name = "KEY-ROTTDW-C0"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "ROTTDW"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 1
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-QUAKE-pinC2"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "QUAKE"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-211's mechanism, written before the run: a protected-mode program, so the driver's host is there when it ends. Left by its menu, the last key held 2.5 s. Predicted: the prompt DEAD"
+
+[[test]]
+name = "KEY-QUAKE-C0"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "QUAKE"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 1
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-RAPTORCA-pinC2"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "RAPTORCA"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-211's mechanism, written before the run: a protected-mode program, so the driver's host is there when it ends. Left by its menu, the last key held 2.5 s. Predicted: the prompt DEAD"
+
+[[test]]
+name = "KEY-RAPTORCA-C0"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "RAPTORCA"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 1
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-WOLF3D-pinC2"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "WOLF3D"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-211's mechanism, written before the run: a real-mode program, so no host of the driver's ends with it. Left by its menu, the last key held 2.5 s. Predicted: the prompt ALIVE"
+
+[[test]]
+name = "KEY-WOLF3D-C0"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "WOLF3D"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 1
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-BLAKESTP-pinC2"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "BLAKESTP"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-211's mechanism, written before the run: a real-mode program, so no host of the driver's ends with it. Left by its menu, the last key held 2.5 s. Predicted: the prompt ALIVE"
+
+[[test]]
+name = "KEY-BLAKESTP-C0"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "BLAKESTP"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 1
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-BIOMENAC-pinC2"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "BIOMENAC"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-211's mechanism, written before the run: a real-mode program, so no host of the driver's ends with it. Left by its menu, the last key held 2.5 s. Predicted: the prompt ALIVE"
+
+[[test]]
+name = "KEY-BIOMENAC-C0"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "BIOMENAC"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 1
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-JILLJUNG-pinC2"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "JILLJUNG"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-211's mechanism, written before the run: a real-mode program, so no host of the driver's ends with it. Left by its menu, the last key held 2.5 s. Predicted: the prompt ALIVE"
+
+[[test]]
+name = "KEY-JILLJUNG-C0"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "JILLJUNG"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 1
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-COSMOSCO-pinC2"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "COSMOSCO"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-211's mechanism, written before the run: a real-mode program, so no host of the driver's ends with it. Left by its menu, the last key held 2.5 s. Predicted: the prompt ALIVE"
+
+[[test]]
+name = "KEY-COSMOSCO-C0"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "COSMOSCO"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 1
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-HEXENBEY-a4"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "HEXENBEY"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 2
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with 0.9.5-a4, which hands accepted interrupts on at a program's end. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-QUAKE-a4"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "QUAKE"
+library = "DOS_ACT"
+groups = ["key", "key-p211"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 2
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with 0.9.5-a4, which hands accepted interrupts on at a program's end. Predicted: ALIVE"
+
+[[test]]
+name = "KEY-ISHAR2-s3159fed"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "ISHAR2"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { build = "s3159fed", vmodel = "sb16" }
+repeat = 4
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-212's mechanism, written before the run: its timer handler turns interrupts on and then waits for the same retrace a second time, as Ishar's does. Predicted: a crash or a picture that stops, in some runs at least"
+
+[[test]]
+name = "KEY-ISHAR2-a4"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "ISHAR2"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 4
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-212's mechanism, written before the run: its timer handler turns interrupts on and then waits for the same retrace a second time, as Ishar's does. Predicted: a crash or a picture that stops, in some runs at least"
+
+[[test]]
+name = "KEY-ISHAR2-C0"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "ISHAR2"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 2
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: goes on"
+
+[[test]]
+name = "KEY-CRYARBOR-s3159fed"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "CRYARBOR"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { build = "s3159fed", vmodel = "sb16" }
+repeat = 4
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-212's mechanism, written before the run: its timer handler turns interrupts on and then waits for the same retrace a second time, as Ishar's does. Predicted: a crash or a picture that stops, in some runs at least"
+
+[[test]]
+name = "KEY-CRYARBOR-a4"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "CRYARBOR"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 4
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-212's mechanism, written before the run: its timer handler turns interrupts on and then waits for the same retrace a second time, as Ishar's does. Predicted: a crash or a picture that stops, in some runs at least"
+
+[[test]]
+name = "KEY-CRYARBOR-C0"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "CRYARBOR"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 2
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: goes on"
+
+[[test]]
+name = "KEY-THELOSTV-s3159fed"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "THELOSTV"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { build = "s3159fed", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-212's mechanism, written before the run: its timer handler waits for the retrace too, but counts its own re-entry and has a stack of its own. Predicted: goes on, every run"
+
+[[test]]
+name = "KEY-THELOSTV-a4"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "THELOSTV"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-212's mechanism, written before the run: its timer handler waits for the retrace too, but counts its own re-entry and has a stack of its own. Predicted: goes on, every run"
+
+[[test]]
+name = "KEY-THELOSTV-C0"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "THELOSTV"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 2
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: goes on"
+
+[[test]]
+name = "KEY-WHALVOY2-s3159fed"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "WHALVOY2"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { build = "s3159fed", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-212's mechanism, written before the run: its timer handler waits for the retrace too, but turns interrupts on only at its end. Predicted: goes on, every run"
+
+[[test]]
+name = "KEY-WHALVOY2-a4"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "WHALVOY2"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-212's mechanism, written before the run: its timer handler waits for the retrace too, but turns interrupts on only at its end. Predicted: goes on, every run"
+
+[[test]]
+name = "KEY-WHALVOY2-C0"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "WHALVOY2"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 2
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: goes on"
+
+[[test]]
+name = "KEY-DARKLAND-s3159fed"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "DARKLAND"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { build = "s3159fed", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-212's mechanism, written before the run: it waits for the retrace beside the timer only to measure a frame at the start. Predicted: goes on, every run"
+
+[[test]]
+name = "KEY-DARKLAND-a4"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "DARKLAND"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-212's mechanism, written before the run: it waits for the retrace beside the timer only to measure a frame at the start. Predicted: goes on, every run"
+
+[[test]]
+name = "KEY-DARKLAND-C0"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "DARKLAND"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 2
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: goes on"
+
+[[test]]
+name = "KEY-SMRAILTD-s3159fed"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "SMRAILTD"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { build = "s3159fed", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-212's mechanism, written before the run: it waits for the retrace beside the timer only to measure a frame at the start. Predicted: goes on, every run"
+
+[[test]]
+name = "KEY-SMRAILTD-a4"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "SMRAILTD"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "CAND-212's mechanism, written before the run: it waits for the retrace beside the timer only to measure a frame at the start. Predicted: goes on, every run"
+
+[[test]]
+name = "KEY-SMRAILTD-C0"
+decides = "silent: the bare card's own run (the control row); the game waits for the vertical retrace beside its timer and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "SMRAILTD"
+library = "DOS_THNK"
+groups = ["key", "key-p212"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 2
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "the same with no driver. Predicted: goes on"
