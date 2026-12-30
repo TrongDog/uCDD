@@ -267,8 +267,8 @@ reaches. [PLANS.md](PLANS.md) has the list.
   them tells the two apart: Wake of the Ravager starts within its limit in three
   takes and in two, Command and Conquer has one gap too many in three takes and
   in two, and Master of Orion's counted steps are inside in two takes of three on
-  both. Master of Orion also plays about 2 dB louder than without a driver, on both; its level
-  had not been read before. The sweep has not been run
+  both. Master of Orion also plays about 2 dB louder than without a driver, on both; for a4's
+  first take that was known, for a2 it is new. The sweep has not been run
   on it, and the pinned build has not moved. Its rotating end-of-interrupt
   fix passes where every earlier build failed (CAND-8).
 - A second emulator has run a dozen controls that fail on the first and one

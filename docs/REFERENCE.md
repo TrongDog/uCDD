@@ -104,7 +104,7 @@ cases below. Nothing else of his has been run at 128: not the sweep, not
 
 | What | Runs | a4 at 32 | a4 at 128 |
 |---|---|---|---|
-| Ishar, keys pressed through its opening | 4 at 128, 8 at 32 | None of 8 reaches the menu | 4 of 4 reach it |
+| Ishar, keys pressed through its opening | 4 at 128, 8 at 32 | None of the 7 whose end is known reaches the menu | 4 of 4 reach it |
 | 18 small cases | 3 each | 10 fail, 8 pass | The same 10 and the same 8 |
 | Time lost feeding the card at 8 kHz for two seconds, no CD track | 3 | 53 ms | 127 ms |
 | The same with a CD track | 3 | 100 to 101 ms | 191 to 192 ms |
