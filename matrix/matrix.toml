@@ -64429,3 +64429,172 @@ repeat = 1
 fixed = { build = "a4at128", vmodel = "sb16" }
 env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-019"
 note = "0.9.5-a4 as its author builds it, 128 frames, once; DOS_ACT/SWDFORC: family FAM-60; a2 at 32 reads CANDIDATE_UCDD_SFX; RRN-A9-P133-A4-SWDFORC's settings"
+
+[[test]]
+name = "RRN-A15-P133-C2L-JURASSIC"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 e (one take of the pin at 128 for each family whose pick moved); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "JURASSIC"
+library = "DOS_ACT"
+groups = ["rerun-a15"]
+repeat = 1
+fixed = { build = "pinat128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-040"
+note = "the pin at 128 frames once; DOS_ACT/JURASSIC moved on 0.9.5-a4 between 32 and 128; the pin at 32 reads PASS; SWP-P133-C2-JURASSIC's settings"
+
+[[test]]
+name = "RRN-A15-P133-C2L-XCOMUF"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 e (one take of the pin at 128 for each family whose pick moved); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "XCOMUF"
+library = "DOS_THNK"
+groups = ["rerun-a15"]
+repeat = 1
+fixed = { build = "pinat128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c8b067d9 C0_REF=c8b067d9-004"
+note = "the pin at 128 frames once; DOS_THNK/XCOMUF moved on 0.9.5-a4 between 32 and 128; the pin at 32 reads CANDIDATE_UCDD_LEVEL; RRN-RR-P133-C2-XCOMUF's settings"
+
+[[test]]
+name = "RRN-A15-P133-C2L-COMCON"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 e (one take of the pin at 128 for each family whose pick moved); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "COMCON"
+library = "DOS_THNK"
+groups = ["rerun-a15"]
+repeat = 1
+fixed = { build = "pinat128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-019"
+note = "the pin at 128 frames once; DOS_THNK/COMCON moved on 0.9.5-a4 between 32 and 128; the pin at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A7F-P133-C2-COMCON's settings"
+
+[[test]]
+name = "RRN-A15-P133-C2L-ALIENTRI"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 e (one take of the pin at 128 for each family whose pick moved); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "ALIENTRI"
+library = "DOS_ACT"
+groups = ["rerun-a15"]
+repeat = 1
+fixed = { build = "pinat128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-025"
+note = "the pin at 128 frames once; DOS_ACT/ALIENTRI moved on 0.9.5-a4 between 32 and 128; the pin at 32 reads CANDIDATE_UCDD_HOSTLOAD; RRN-CAND-P133-C2-ALIENTRI's settings"
+
+[[test]]
+name = "RRN-A15-P133-C2L-SCREAMR2"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 e (one take of the pin at 128 for each family whose pick moved); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "SCREAMR2"
+library = "DOS_ACT"
+groups = ["rerun-a15"]
+repeat = 1
+fixed = { build = "pinat128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae C0_REF=fce952ae-136"
+note = "the pin at 128 frames once; DOS_ACT/SCREAMR2 moved on 0.9.5-a4 between 32 and 128; the pin at 32 reads CANDIDATE_UCDD_HOSTLOAD; RRN-A7F-P133-C2-SCREAMR2's settings"
+
+[[test]]
+name = "RRN-A15-P133-C2L-ULTIMA2"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 e (one take of the pin at 128 for each family whose pick moved); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "ULTIMA2"
+library = "DOS_THNK"
+groups = ["rerun-a15"]
+repeat = 1
+fixed = { build = "pinat128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=b3894b8a C0_REF=b3894b8a-139"
+note = "the pin at 128 frames once; DOS_THNK/ULTIMA2 moved on 0.9.5-a4 between 32 and 128; the pin at 32 reads CANDIDATE_UCDD_SFX; RRN-RR-P133-C2-ULTIMA2's settings"
+
+[[test]]
+name = "RRN-A15-P133-C2L-SWORDOFA"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 e (one take of the pin at 128 for each family whose pick moved); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "SWORDOFA"
+library = "DOS_THNK"
+groups = ["rerun-a15"]
+repeat = 1
+fixed = { build = "pinat128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=0978ab15 C0_REF=0978ab15-052"
+note = "the pin at 128 frames once; DOS_THNK/SWORDOFA moved on 0.9.5-a4 between 32 and 128; the pin at 32 reads PASS; SWP-P133-C2-SWORDOFA's settings"
+
+[[test]]
+name = "RRN-A15-P133-C2L-PRIMALRA"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 e (one take of the pin at 128 for each family whose pick moved); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "PRIMALRA"
+library = "DOS_ACT"
+groups = ["rerun-a15"]
+repeat = 1
+fixed = { build = "pinat128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-046"
+note = "the pin at 128 frames once; DOS_ACT/PRIMALRA moved on 0.9.5-a4 between 32 and 128; the pin at 32 reads CANDIDATE_UCDD_LEVEL; RRN-A7H-P133-C2-PRIMALRA's settings"
+
+[[test]]
+name = "RRN-A15-P133-C2L-LOLLYPOP"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 e (one take of the pin at 128 for each family whose pick moved); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "LOLLYPOP"
+library = "DOS_ACT"
+groups = ["rerun-a15"]
+repeat = 1
+fixed = { build = "pinat128", vmodel = "sb16" }
+env = "RIG_ENV=v1 GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=fce952ae C0_REF=fce952ae-001"
+note = "the pin at 128 frames once; DOS_ACT/LOLLYPOP moved on 0.9.5-a4 between 32 and 128; the pin at 32 reads CANDIDATE_UCDD_AUDIO; RRN-A7I-P133-C2-LOLLYPOP's settings"
+
+[[test]]
+name = "RRN-A15-P133-C2L-SWDFORC"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 2 e (one take of the pin at 128 for each family whose pick moved); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "SWDFORC"
+library = "DOS_ACT"
+groups = ["rerun-a15"]
+repeat = 1
+fixed = { build = "pinat128", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c87998b0 C0_REF=c87998b0-019"
+note = "the pin at 128 frames once; DOS_ACT/SWDFORC moved on 0.9.5-a4 between 32 and 128; the pin at 32 reads CANDIDATE_UCDD_LEVEL; RRN-RR-P133-C2-SWDFORC's settings"
+
+[[test]]
+name = "RRN-A15-P133-A2-RAVAGER"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 7 c (two further takes of a2 where one of its against three of a4 did not decide); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "RAVAGER"
+library = "DOS_THNK"
+groups = ["rerun-a15"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=c7cfcb37 C0_REF=c7cfcb37-010"
+note = "0.9.5-a2 at 32 frames twice more; DOS_THNK/RAVAGER; its first take reads CANDIDATE_UCDD_HOSTLOAD; SWP-P133-A2-RAVAGER's settings"
+
+[[test]]
+name = "RRN-A15-P133-A2-COMCON"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 7 c (two further takes of a2 where one of its against three of a4 did not decide); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "COMCON"
+library = "DOS_THNK"
+groups = ["rerun-a15"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=db8eed0f C0_REF=db8eed0f-019"
+note = "0.9.5-a2 at 32 frames twice more; DOS_THNK/COMCON; its first take reads PASS; SWP-P133-A2-COMCON's settings"
+
+[[test]]
+name = "RRN-A15-P133-A2-MASTORI"
+decides = "silent: the owner's decision of 30 Dec 2026 on the 09:42Z report item 7 c (two further takes of a2 where one of its against three of a4 did not decide); judged against its control by project_a.md's bins as A12's takes; no document says what the period does for this game"
+searched = "terms: output period, frames per interrupt, playback period; hits: 2 in 2 documents (496 1, docs/history.md 1); 30 Dec 2026"
+runner = "sweep"
+game = "MASTORI"
+library = "DOS_THNK"
+groups = ["rerun-a15"]
+repeat = 2
+fixed = { build = "a2", vmodel = "sb16" }
+env = "GL_PCBOOT=1 GL_VOODOO=1 RERUN_OF=e6399b69 C0_REF=e6399b69-145"
+note = "0.9.5-a2 at 32 frames twice more; DOS_THNK/MASTORI; its first take reads PASS; SWP-P133-A2-MASTORI's settings"
