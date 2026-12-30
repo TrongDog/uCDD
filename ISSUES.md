@@ -1220,6 +1220,7 @@ Plain variant under question 31 (the owner, 28 Oct 2026: a late closing beep jud
 0.9.5-a2 (the owner, 2 Nov 2026: a2 replaces a1 as the second build; every candidate row's a1 line joined by an a2 line from a 10-run plan): the author's 0.9.5-a2 built as the bench's second build (fork main 245759c, fixtures/a2/MANIFEST.txt; step-aside off, UCDD.CFG version 5), plan 0f027f1c, recompiler off: T2X-DAC-A2 `fail: 10` (0f027f1c-191 to 200); T2X-DAC-M-A2 `fail: 10` (0f027f1c-171 to 180), harness retakes not counted. DAC closing beep +0.050 s as on a1; DAC-M +0.100 s (a1 +0.110 s): the same failure
 Hardware (AKIT, 28 Dec 2026; read from the PC's files 29 Dec 2026, late: the first reading of the answers left these stamps unread): confirmed for the time lost with a CD track, at less than half the bench's size; the pitch itself was not recorded. tonecheck's own ticks_lost on the PC's T2.TXT files, one run each: DAC 8000 plain, no driver (A05) -0.8 ms over 77 ticks and with the pin (B05) -0.9 (the bench: C0 -1.4, C2 16.7 to 17.4), so the plain variant's loss is not seen on the PC; DAC 8000 MIX with the pin (B15) 23.5 ms over 117 ticks, 23.0 of them between the sound's start and the CD's stop, about 1.1 percent of its 2.0 s (the bench: 58.2 to 59.4); TIMERSTOP 8000 MIX, the same timer and CD without the DAC's writes (B16) 0.1 over 184. From protected mode, W-TIMERSTOP MIX under DOS/4GW (B18) 73.3 ms over 182 ticks, 62.7 of them in the 2.0 s at 8 kHz (the bench: 63.5 to 64.2). Not run on the PC: a CD variant without uCDD, which is what EXPECTED_PERF was to rest on. The bin stays pending: the owner's.
 Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): confirmed on his build for the time lost, with and without a CD track, and larger than on the pin; the pitch itself was not recorded (the bench's a4 plays it at 1945.6 to 1945.8 Hz of 2001 without a CD, plan 090fb4f5), and no CD variant has been run on the PC without a driver. Time lost by the same sum as above, one run each: DAC 8000 plain (K05) 49.8 ms over 77 ticks (the bench's a4 53.0 to 53.4, plan 090fb4f5; the PC without a driver -0.8, with the pin -0.9); DAC 8000 MIX (K15) 105.2 over 117, 106.2 of them between the sound's start and the CD's stop (the bench's a4 100.0 to 101.3; the PC's pin 23.5); TIMERSTOP 8000 MIX (K16) 6.4 over 184 (the bench's a4 2.9 to 3.1, plan c462fe9c; the PC's pin 0.1); W-TIMERSTOP MIX under DOS/4GW (K18) 174.0 over 182, 171.6 of them in the 2.0 s at 8 kHz (the bench's a4 55.2 to 56.1; the PC's pin 73.3). In real mode the PC comes near the bench's a4 with the DAC (within 7 percent) and loses twice as much without it, though little (TIMERSTOP); from protected mode it loses three times the bench's. Why is not known. The bench's figures are three runs each, for TIMERSTOP and W-TIMERSTOP the last three of ten. The bin stays pending: the owner's.
+The output period (30 Dec 2026; items 2 d and e of the owner's decision of that day; plan e58d99c5, three runs each, emulator, dynarec off), milliseconds lost over the case: direct output, 0.9.5-a4 53.0 to 53.4 at 32 frames and 126.7 to 127.1 at 128 (his own period), the pin 16.4 to 17.3 and 132.1 to 132.4; with a CD track, a4 100.0 to 101.3 and 191.1 to 191.9, the pin 58.2 to 59.4 and 190.9 to 191.3; from protected mode (T2W TIMERSTOP), a4 54.4 to 56.4 and 87.5 to 88.6, the pin 63.5 to 64.2 and 65.1 to 68.1. No verdict changes. At 128 the two lines lose the same in direct output; the pin's lead is a lead at 32 only.
 
 ### CAND-19 Tier 2, T2X-SC8-M: 8-bit single-cycle blocks of 256 bytes at 22050 Hz play 1.9 % low, with sidebands near +-40 Hz, while uCDD plays a CD track (found 27 Oct 2026; UNKNOWN, measured on the base 10 Nov 2026 (item 6; rule 7: was "FORK-REGRESSION, B's backlog, 28 Oct", a reading); B's backlog, 28 Oct (rule 7: was "the fork line lacks the upstream fix, B's backlog, 27 Oct"; no note of the author's names it, so a1 is read as never having had it; bisected over the fork's own commits when B unfreezes))
 
@@ -1311,6 +1312,7 @@ Hypothesis (labelled, not tested; mine): two parts, not separated. The launcher 
 Evidence: emulator (plan a06419fc, dynarec off), one take per game and configuration. Hardware: UNCONFIRMED (A7: the same titles' first sound on the PC from the UCDD boot against a real CD in the JEMM boot).
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): REDRAM (2cb24606-004): RUNNING, sound from 13.89 s; level -0.04 dB (differs); first sound +4.44 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS gaps 14 over 4; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_LEVEL by level.
 Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): CHASMTHE on the pin: 61.83, 69.97, 70.40 and 60.44 s, the limit 10.55 s, 4 of 4: late as before, its family FAM-7 (FAM-28 before).
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): CHASMTHE (98afa4fe-026) cannot be set beside a take at 32, HOSTLOAD; a4 not taken at 32; a2 passes. At 128: first sound 15.4 s late, limit 9.9, and 1.2 dB louder.
 
 ### CAND-24 A6 sweep, first sound: a CD-audio game's first sound comes 1.27 s later on 0.9.5-a2 than without uCDD (median of 14; ADARK1 the largest, 4.74 s) (found 4 Nov 2026 in the baseline's runs; a finding for the PC at A7, open; the author's build)
 
@@ -1462,6 +1464,7 @@ Controls: C0 acca1005-055 (86Box's drive, OAKCDROM, MSCDEX): RUNNING with sound 
 Observed: the pin acca1005-056 and a2 acca1005-057, both "Abort, Retry, Fail?" at 1.4 s (CRASH); a2's device name garbled ("aep"), a lead not followed.
 Re-runs: two more takes of each build (the 2-of-3 rule), in the re-run set.
 Evidence: emulator, one take each.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): GK2 (98afa4fe-045) gives the same answer as at 32 frames, CDROM; both: stopped with an error silent; control: runs with sound.
 
 ### CAND-30 A6 sweep, b07: Ultimate Domain plays no sound on the pinned build where a2 and the bare card do (a fork-regression candidate; found 4 Nov 2026 in b07; a row 5 Nov 2026; open; the pin only)
 
@@ -1630,6 +1633,7 @@ Label (item 6): SQ6: UNKNOWN: dcf071c4-038 the base differs first by level (stat
 Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 5): SQ6 on 0.9.5-a2 passed on state, sound, level and time; its sound differed on one take and was counted; with two further takes it is CANDIDATE_UCDD_SFX by wave (FAM-38): reproduced, 3 of 3 (the sweep's pair first, then d39077e5-039, d39077e5-040): READ_DIFFERS back 74 over 22; jumps 120 over 34 | READ_DIFFERS back 84 over 22; jumps 115 over 34 | READ_DIFFERS back 66 over 22; jumps 120 over 34. 0.9.5-a3: CANDIDATE_UCDD_SFX, carried from 0.9.5-a2. The CD-only build (C1: the pin's source without the virtual sound card and without the DPMI host; d39077e5-063 and d39077e5-064): steps back 18, jumps 33, gaps 0 and steps back 15, jumps 27, gaps 0. By the same limits both takes read as the bare card: the steps are not there without the virtual sound card and the host. That build is the pin's source: it does not say where 0.9.5-a2's own come from. The steps on 0.9.5-a2: steps back and jumps together 194, 199 and 186; of them where the control repeats itself 90, 93 and 87, where chance alone would give 45, 48 and 40; the net shift at the window's end -2.082, -9.485 and -2.152 s; the control against its own second take: 16, of them 9, its net shift 0.005 s.
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-LSL6CD (plan eecd58bf), SWP-P133-C2-QG4CD (plan eecd58bf), SWP-P133-C2-SQ6 (plan 9068b37f).
 Hypothesis: none. Evidence: emulator (plans 9068b37f, eecd58bf, d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): SQ6 on 0.9.5-a2 rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-35 A7 triage, digpak x Phar Lap: stops under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -1665,6 +1669,8 @@ Read again 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-SSF2T (plan db8eed0f), SWP-P133-C2-FRONTIER (plan cd5dead2).
 Hypothesis: none. Evidence: emulator (plans cd5dead2, db8eed0f), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. FRONTIER on 0.9.5-a2, takes cd5dead2-045, ef6e74bc-043, ef6e74bc-044: steps back and jumps together 337, 346, 354; of them where the control repeats itself 93, 108, 106, where chance alone would give 43, 46, 53; of one 40 ms piece 4, 2, 5, the rest larger; the net shift at the window's end -0.82, -0.82, -0.30 s. The control against its own second take: 264 steps, 103 of them in its repeats. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): FRONTIER on 0.9.5-a2 rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): SSF2T (98afa4fe-042) gives the same answer as at 32 frames, AUDIO; gaps 22 over 16; at 128: gaps 20 over 16.
 
 ### CAND-37 A7 triage, own-code x Phar Lap: stops under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -1770,6 +1776,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-SPIREXC (plan a06419fc), SWP-P133-A2-SPIREXC (plan a06419fc); two more takes each in plan 531c872d (the charter's 11.3): SPIREXC.
 Hypothesis: none. Evidence: emulator (plans a06419fc), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. SPIREXC on the pin, takes 531c872d-123, 531c872d-124, a06419fc-041: steps back and jumps together 233, 238, 313; of them where the control repeats itself 159, 164, 204, where chance alone would give 45, 43, 59; of one 40 ms piece 7, 6, 11, the rest larger; the net shift at the window's end +0.00, +0.00, +0.00 s. No second control is stored. SPIREXC on 0.9.5-a2, takes 531c872d-121, 531c872d-122, a06419fc-042: steps back and jumps together 394, 396, 372; of them where the control repeats itself 228, 232, 194, where chance alone would give 79, 83, 78; of one 40 ms piece 20, 15, 21, the rest larger; the net shift at the window's end +0.00, +0.00, -0.00 s. No second control is stored. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): SPIREXC on the pin and SPIREXC on 0.9.5-a2 rest on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-44 A7 triage, ST25 (Star Trek - 25th Anniversary (1992)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -1842,6 +1849,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-INNERWOR (plan 6d5d7c39); two more takes each in plan 531c872d (the charter's 11.3): INNERWOR.
 Hypothesis: none. Evidence: emulator (plans 6d5d7c39), dynarec off; one emulator. Hardware: UNCONFIRMED.
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): INNERWOR (2cb24606-017): EXITED, silent; on 0.9.5-a2 CANDIDATE_UCDD_SFX by state, on a3 CANDIDATE_UCDD_SFX by state.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): INNERWOR (98afa4fe-069) gives the same answer as at 32 frames, SFX; both: ended silent; control: runs with sound.
 
 ### CAND-49 A7 triage, DUNE2 (Dune 2 - The Building of a Dynasty (1992)): its sound is -3.71 to +9.16 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -2030,6 +2038,7 @@ Observed: PLANEDGE (plan 0978ab15): C0 0978ab15-007 RUNNING, sound from 0.94 s; 
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-PLANEDGE (plan 0978ab15), SWP-P133-A2-PLANEDGE (plan 0978ab15); two more takes each in plan 531c872d (the charter's 11.3): PLANEDGE.
 Hypothesis: none. Evidence: emulator (plans 0978ab15), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): PLANEDGE (98afa4fe-061) gives the same answer as at 32 frames, SFX; both: runs silent; control: runs with sound.
 
 ### CAND-62 A7 triage, ULTIDOMA (Ultimate Domain (1994)): silent under uCDD where the bare card sounds (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -2058,6 +2067,7 @@ Observed: LOLLYPOP (plan fce952ae): C0 fce952ae-001 RUNNING, sound from 12.98 s;
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-LOLLYPOP (plan fce952ae), SWP-P133-A2-LOLLYPOP (plan fce952ae).
 Hypothesis: none. Evidence: emulator (plans fce952ae), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): LOLLYPOP (98afa4fe-058) fails by another measure than at 32, pass; match 0.86, level as due; at 128 the sound matches and is 1.5 dB under what is due. The pin at 128 (886a1d56-009): another measure, as for 0.9.5-a4: at 32 match 0.93 in three takes, at 128 the sound matches and is 1.5 dB under what is due.
 
 ### CAND-64 A7 triage, BLUBROJA (Blues Brothers, The - Jukebox Adventure (1993)): its sound is -4.88 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -2117,6 +2127,7 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-EXTREME
 Hypothesis: none. Evidence: emulator (plans fce952ae), dynarec off; one emulator. Hardware: UNCONFIRMED.
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): EXTREMEA (2cb24606-008): RUNNING, sound from 15.77 s; level -0.47 dB (differs); first sound +4.72 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS back 73 over 31; jumps 99 over 44; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_LEVEL by level.
 Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. EXTREMEA on 0.9.5-a2, takes d8ea93b5-011, d8ea93b5-012, fce952ae-126: steps back and jumps together 458, 189, 426; of them where the control repeats itself 91, 96, 86, where chance alone would give 36, 25, 31; of one 40 ms piece 6, 7, 5, the rest larger; the net shift at the window's end +0.06, +0.06, +0.06 s. No second control is stored. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): EXTREMEA on 0.9.5-a2 rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-68 A7 triage, LBA (Little Big Adventure (1994)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -2146,6 +2157,7 @@ Observed: MASSDEST (plan 012e9f79): C0 012e9f79-085 RUNNING, sound from 6.16 s; 
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-MASSDEST (plan 012e9f79).
 Hypothesis: none. Evidence: emulator (plans 012e9f79), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): MASSDEST (98afa4fe-041) gives the same answer as at 32 frames, AUDIO; cover 0.80; gaps 7 over 2; at 128: speed 1.13; gaps 7 over 2; back 20 over 15.
 
 ### CAND-70 A7 triage, XMENCHI (X-Men - Children of the Atom (1997)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -2175,6 +2187,7 @@ Observed: BUSTMOV2 (plan 012e9f79): C0 012e9f79-106 RUNNING, sound from 14.07 s;
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-BUSTMOV2 (plan 012e9f79), SWP-P133-A2-BUSTMOV2 (plan 012e9f79).
 Hypothesis: none. Evidence: emulator (plans 012e9f79), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): BUSTMOV2 (98afa4fe-057) gives the same answer as at 32 frames, AUDIO; cover 0.73; gaps 10 over 2; at 128: cover 0.79; gaps 7 over 2.
 
 ### CAND-72 A7 triage, STARCOMM (Star Command - Revolution (1997)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -2217,6 +2230,7 @@ Observed: WARCRAFT (plan db8eed0f): C0 db8eed0f-031 RUNNING, sound from 3.58 s; 
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-WARCRAFT (plan db8eed0f).
 Hypothesis: none. Evidence: emulator (plans db8eed0f), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): WARCRAFT (98afa4fe-044) gives the same answer as at 32 frames, AUDIO; match 0.14; back 19 over 15; at 128: match 0.13; speed 0.80; back 24 over 15.
 
 ### CAND-75 A7 triage, AMOK (Amok (1996)): sits still under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -2331,6 +2345,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-FADETOBL (plan c87998b0), SWP-P133-A2-FADETOBL (plan c87998b0).
 Hypothesis: none. Evidence: emulator (plans c87998b0), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): on the pin it starts late as well: 22.66, 31.1 and 22.8 s after the control, the limit 10.79 s (DOS/4GW), 3 of 3; on 0.9.5-a2 it was late already. Its bin is by level as before.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): FADETOBL (98afa4fe-060) gives the same answer as at 32 frames, LEVEL; -11.65 dB; at 128: -14.59 dB.
 
 ### CAND-83 A7 triage, GTA (Grand Theft Auto (1997)): its sound is -2.96 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -2404,6 +2419,7 @@ Observed: SYSTEMSH (plan c87998b0): C0 c87998b0-052 RUNNING, sound from 14.07 s;
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-SYSTEMSH (plan c87998b0); two more takes each in plan 531c872d (the charter's 11.3): SYSTEMSH.
 Hypothesis: none. Evidence: emulator (plans c87998b0), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): SYSTEMSH (98afa4fe-053) gives the same answer as at 32 frames, pass.
 
 ### CAND-88 A7 triage, XMENCHI (X-Men - Children of the Atom (1997)): its sound is -5.30 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -2660,6 +2676,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-DESCENT (plan c8b067d9), SWP-P133-A2-DESCENT (plan c8b067d9); two more takes each in plan 531c872d (the charter's 11.3): DESCENT.
 Hypothesis: none. Evidence: emulator (plans c8b067d9), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. DESCENT on the pin, takes 531c872d-093, 531c872d-094, c8b067d9-008: steps back and jumps together 134, 117, 114; of them where the control repeats itself 9, 16, 14, where chance alone would give 2, 2, 1; of one 40 ms piece 2, 1, 1, the rest larger; the net shift at the window's end -0.38, -0.30, -0.28 s. No second control is stored. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): DESCENT on the pin rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-105 A7 triage, STELLAR7 (Stellar 7 (1990)): its sound is +0.87 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -2690,6 +2707,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-TINCM2 (plan db8eed0f), SWP-P133-A2-TINCM2 (plan db8eed0f).
 Hypothesis: none. Evidence: emulator (plans db8eed0f), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. TINCM2 on the pin, takes e28c5588-127, e28c5588-128: steps back and jumps together 173, 174; of them where the control repeats itself 4, 4, where chance alone would give 2, 2; of one 40 ms piece 6, 6, the rest larger; the net shift at the window's end -0.00, -0.00 s. No second control is stored. TINCM2 on 0.9.5-a2, takes d8ea93b5-079, d8ea93b5-080, db8eed0f-048: steps back and jumps together 152, 138, 127; of them where the control repeats itself 5, 3, 2, where chance alone would give 2, 2, 2; of one 40 ms piece 2, 5, 5, the rest larger; the net shift at the window's end -0.17, -0.18, -0.18 s. No second control is stored. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): TINCM2 on the pin and TINCM2 on 0.9.5-a2 rest on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-107 A7 triage, FREDDY (Freddy Pharkas Frontier Pharmacist (1993)): its sound is -3.92 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -2779,6 +2797,7 @@ Read again 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, i
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-INCA2 (plan c7cfcb37), SWP-P133-A2-INCA2 (plan c7cfcb37); two more takes each in plan 531c872d (the charter's 11.3): INCA2.
 Hypothesis: none. Evidence: emulator (plans c7cfcb37), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): INCA2 (98afa4fe-056) gives the same answer as at 32 frames, AUDIO; both: runs silent; control: runs with sound.
 
 ### CAND-113 A7 triage, BLAKESTA (Blake Stone - Aliens of Gold (1993)): its sound is -3.26 to +0.85 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -2808,6 +2827,7 @@ Observed: JAZZJACK (plan 0978ab15): C0 0978ab15-103 RUNNING, sound from 1.42 s; 
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-JAZZJACK (plan 0978ab15), SWP-P133-A2-JAZZJACK (plan 0978ab15).
 Hypothesis: none. Evidence: emulator (plans 0978ab15), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): JAZZJACK (98afa4fe-047) gives the same answer as at 32 frames, LEVEL; -4.90 dB; at 128: -4.88 dB.
 
 ### CAND-115 A7 triage, POPULS2 (Populous II - Trials of the Olympian Gods (1991)): its sound is -3.06 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -2871,6 +2891,7 @@ Expected: as on C0 (rule 1).
 Label (item 4 of the decision on the 22:11Z report): SEALTEAM: UPSTREAM-REGRESSION: 1d1a7ae0-004 the base differs by nothing read (state agrees, sound agrees, level not read)
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-SEALTEAM (plan cd5dead2).
 Hypothesis: none. Evidence: emulator (plans cd5dead2), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): SEALTEAM (98afa4fe-046) gives the same answer as at 32 frames, CDROM; both: ended silent; control: stands silent.
 
 ### CAND-119 A7 triage, TERMRAMP (Terminator, The - Rampage (1993)): its sound is +0.52 to +2.99 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -3075,6 +3096,7 @@ Observed: SUPERFRO (plan 6d5d7c39): C0 6d5d7c39-055 HANG, silent; pin 6d5d7c39-0
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-SUPERFRO (plan 6d5d7c39), SWP-P133-A2-SUPERFRO (plan 6d5d7c39).
 Hypothesis: none. Evidence: emulator (plans 6d5d7c39), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): SUPERFRO (98afa4fe-059) gives the same answer as at 32 frames, HOST; both: stopped with an error silent; control: stands silent.
 
 ### CAND-133 A7 triage, THEHORDE (Horde, The (1994)): sits still under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -3145,6 +3167,7 @@ Observed: LOSTEDEN (plan cd5dead2): C0 cd5dead2-040 RUNNING, sound from 5.56 s; 
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-LOSTEDEN (plan cd5dead2), SWP-P133-A2-LOSTEDEN (plan cd5dead2); two more takes each in plan 531c872d (the charter's 11.3): LOSTEDEN.
 Hypothesis: none. Evidence: emulator (plans cd5dead2), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): LOSTEDEN (98afa4fe-063) gives the same answer as at 32 frames, SFX; both: stands silent; control: runs with sound.
 
 ### CAND-138 A7 triage, QUAKE (Quake (1996)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -3158,6 +3181,7 @@ Observed: QUAKE (plan c7cfcb37): C0 c7cfcb37-025 RUNNING, sound from 10.36 s; pi
 Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-QUAKE (plan c7cfcb37), SWP-P133-A2-QUAKE (plan c7cfcb37).
 Hypothesis: none. Evidence: emulator (plans c7cfcb37), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): QUAKE (98afa4fe-043) gives the same answer as at 32 frames, AUDIO; match 0.87; speed 1.58; at 128: match 0.81; speed 1.14.
 
 ### CAND-139 A7 triage, QUAKEM1 (Quake Mission Pack No 1 Scourge of Armagon (1997)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; the pin only)
 
@@ -3443,6 +3467,7 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-HEXENBE
 Hypothesis: none. Evidence: emulator (plans fce952ae), dynarec off; one emulator. Hardware: UNCONFIRMED.
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): HEXENBEY (2cb24606-009): RUNNING, sound from 16.85 s; level -5.99 dB (agrees); first sound +8.99 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS back 101 over 57; jumps 100 over 98; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_AUDIO by wave.
 Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. HEXENBEY on the pin, takes e28c5588-131, e28c5588-132: steps back and jumps together 227, 211; of them where the control repeats itself 1, 2, where chance alone would give 1, 0; of one 40 ms piece 1, 2, the rest larger; the net shift at the window's end -3.07, -2.52 s. No second control is stored. HEXENBEY on 0.9.5-a2, takes d8ea93b5-015, d8ea93b5-016, fce952ae-096: steps back and jumps together 198, 192, 200; of them where the control repeats itself 4, 2, 3, where chance alone would give 1, 0, 0; of one 40 ms piece 3, 0, 2, the rest larger; the net shift at the window's end -4.29, -4.34, -4.42 s. No second control is stored. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): HEXENBEY on 0.9.5-a2 rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-158 A7 triage, THEPATRI (Patrician, The (1993)): its sound is -6.03 to -6.03 dB from the bare card's (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -3490,6 +3515,7 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-PIZZATY
 Hypothesis: none. Evidence: emulator (plans b3894b8a), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Read again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 3: cover counted from each take's own first loud sound where the two open with the same material, the late start read by itself): on 0.9.5-a2 its cover reads 1.00 (0.79 before) and it starts 17.60 s late where its limit is 10.00: CANDIDATE_UCDD_HOSTLOAD by time, one take, where it was a PASS whose wave had never been set beside its time; its steps back and jumps are over the control's there too (38 over 20, 77 over 31). On the pin nothing moves (FAM-36); on 0.9.5-a2 its family is FAM-17.
 Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. PIZZATYC on the pin, takes e28c5588-135, e28c5588-136: steps back and jumps together 72, 79; of them where the control repeats itself 50, 47, where chance alone would give 15, 17; of one 40 ms piece 3, 8, the rest larger; the net shift at the window's end -0.00, +0.00 s. No second control is stored. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): PIZZATYC on the pin rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-161 A7 triage, XCOMUF (X-COM - UFO Defense (1994)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -3508,6 +3534,7 @@ Read again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): XCOMUF (2cb24606-018): RUNNING, sound from 11.25 s; level -0.04 dB (agrees); first sound +8.00 s against C0, allowed 10.00 (agrees); wave READ_DIFFERS jumps 53 over 43; on 0.9.5-a2 CANDIDATE_UCDD_SFX by wave, on a3 CANDIDATE_UCDD_SFX by wave.
 Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. XCOMUF on 0.9.5-a2, takes 531c872d-125, 531c872d-126, c8b067d9-006: steps back and jumps together 96, 86, 88; of them where the control repeats itself 45, 36, 39, where chance alone would give 30, 25, 26; of one 40 ms piece 4, 2, 5, the rest larger; the net shift at the window's end -0.00, -0.34, -0.00 s. No second control is stored. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): not seen: nothing repeated heard in XCOMUF in under two minutes, its loading included; the kit asked for Sound Blaster FM for the music.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): XCOMUF on 0.9.5-a2 rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-162 A7 triage, PQ4 (Police Quest 4 - Open Season (1993)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -3524,6 +3551,7 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-PQ4 (pl
 Hypothesis: none. Evidence: emulator (plans eecd58bf), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Read again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 2; a speed of exactly 1.02 or 0.98 is within the limit of 0.02): its three takes fail on steps back alone (36, 37 and 31 over 23), 3 of 3; its family FAM-38, with XCOMUF. The verdict does not move.
 Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. PQ4 on 0.9.5-a2, takes 531c872d-119, 531c872d-120, eecd58bf-027: steps back and jumps together 70, 59, 70; of them where the control repeats itself 37, 36, 44, where chance alone would give 7, 5, 6; of one 40 ms piece 0, 0, 0, the rest larger; the net shift at the window's end -0.80, -0.60, +0.05 s. The control against its own second take: 16 steps, 16 of them in its repeats. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): PQ4 on 0.9.5-a2 rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-163 A7 triage, QUARANT (Quarantine (1994)): sits still under uCDD where the bare card runs (from the sweep's takes; a row 10 Nov 2026; open; both builds)
 
@@ -3610,6 +3638,7 @@ Label (item 6): SWDFORC: LACKS-FIX: dcf071c4-019 the base differs first by level
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-SWDFORC (plan c87998b0); two more takes each in plan 531c872d (the charter's 11.3): SWDFORC.
 Hypothesis: none. Evidence: emulator (plans c87998b0), dynarec off; one emulator. Hardware: UNCONFIRMED.
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): SWDFORC (2cb24606-019): RUNNING, sound from 9.29 s; level -0.16 dB (agrees); first sound +4.75 s against C0, allowed 10.00 (agrees); wave READ_DIFFERS speed 1.03; on 0.9.5-a2 CANDIDATE_UCDD_SFX by wave, on a3 PASS.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): SWDFORC (98afa4fe-070) fails by another measure than at 32, LEVEL; speed 1.03 at both; at 128 also 0.61 dB softer, limit 0.5. The pin at 128 (d420f2ac-005): the same as at 32: 2.08 dB softer (2.74 at 32), speed 1.04 at both, and 3 gaps over 2.
 
 ### CAND-169 A7 triage, SWDFORC (Star Wars - Dark Forces (1995)): its sound under uCDD is not the bare card's, matched piece by piece (from the sweep's takes; a row 10 Nov 2026; open; 0.9.5-a2 only)
 
@@ -3642,6 +3671,7 @@ How it came to be a row (the owner's decision of that day on the 03:07Z report, 
 Expected: as on C0 (rule 1): "WRONG DISK" too. The game does not start on this bench without uCDD either, so nothing a player would hear or see is lost by this row; it is a difference the driver makes, no more.
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-ULTIMA2, SWP-P133-A2-ULTIMA2 (plan b3894b8a).
 Hypothesis: none. The CD-only build does not crash it; that build has neither the resident audio nor the DPMI host, so the difference comes with one of the two (corrected 22 Dec 2026; before, "comes with the resident audio driver"). Evidence: emulator (plans b3894b8a, 824f772f and 8439670a), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): ULTIMA2 (98afa4fe-062) comes out better than at 32, as the control, no sound; stops with a divide overflow at 32; at 128 it goes on as the control does. The pin at 128 (d420f2ac-003): better than at 32: it goes on as the control does, where at 32 it stops with the error.
 
 ### CAND-171 A7 triage, ADVTIN (Adventures of Tintin, The - Prisoners of the Sun (1997)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; both builds)
 
@@ -3659,6 +3689,7 @@ Where it comes from: a pass on state, sound, level and time since the sweep; its
 Hypothesis: none. Evidence: emulator (plan cd5dead2 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): on the pin it is a late start first: 15.46, 15.51 and 15.46 s after the control, the limit 10.79 s (a data disc, DOS/4GW, read from its own program), 3 of 3; its family there is FAM-7. Its sound differs on all three takes as before. On 0.9.5-a2 9.47 s, within 10.00 s: still a sound fault, FAM-38.
 Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. ADVTIN on the pin, takes cd5dead2-053, ef6e74bc-003, ef6e74bc-004: steps back and jumps together 139, 102, 136; of them where the control repeats itself 128, 86, 102, where chance alone would give 70, 52, 63; of one 40 ms piece 6, 2, 2, the rest larger; the net shift at the window's end -0.00, +0.01, +0.00 s. The control against its own second take: 67 steps, 62 of them in its repeats. ADVTIN on 0.9.5-a2, takes cd5dead2-054, ef6e74bc-001, ef6e74bc-002: steps back and jumps together 138, 136, 143; of them where the control repeats itself 97, 83, 87, where chance alone would give 59, 63, 60; of one 40 ms piece 2, 0, 0, the rest larger; the net shift at the window's end +0.02, +0.04, +0.07 s. The control against its own second take: 67 steps, 62 of them in its repeats. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): ADVTIN on 0.9.5-a2 rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-172 A7 triage, BARONBAL (Baron Baldric - A Grave Adventure (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; both builds)
 
@@ -3673,6 +3704,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-BARONBAL, SWP-P133-A2-BARONBAL (plan 6d5d7c39); two more takes of each build in block A7K.
 Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plan 6d5d7c39 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): BARONBAL (98afa4fe-065) cannot be set beside a take at 32, no control; its control waits at "press any key", so nothing can be judged; both takes wait there too, match 0.93 and 0.94.
 
 ### CAND-173 A7 triage, DUKE3D (Duke Nukem 3D (1996)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
 
@@ -3717,6 +3749,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-GALACTIX, SWP-P133-A2-GALACTIX (plan 6d5d7c39); two more takes of each build in block A7K.
 Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plan 6d5d7c39 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): GALACTIX (98afa4fe-064) gives the same answer as at 32 frames, SFX; both: cover 0.35.
 
 ### CAND-176 A7 triage, GREATESC (Great Escape, The (1987)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; both builds)
 
@@ -3732,6 +3765,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-GREATESC, SWP-P133-A2-GREATESC (plan e6399b69); two more takes of each build in block A7K.
 Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plan e6399b69 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): GREATESC (98afa4fe-049) gives the same answer as at 32 frames, SFX; match 0.12; speed 0.00; at 128: match 0.79.
 
 ### CAND-177 A7 triage, HERETICS (Heretic - Shadow of the Serpent Riders (1996)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
 
@@ -3746,6 +3780,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-HERETICS (plan cd5dead2); two more takes of each build in block A7K.
 Where it comes from: a pass on state, sound, level and time since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plan cd5dead2 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): HERETICS (98afa4fe-052) gives the same answer as at 32 frames, SFX; match 0.76; at 128: match 0.75.
 
 ### CAND-178 A7 triage, MACH3 (Mach 3 (1987)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
 
@@ -3760,6 +3795,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-MACH3 (plan b3894b8a); two more takes of each build in block A7K.
 Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plan b3894b8a and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): MACH3 (98afa4fe-050) gives the same answer as at 32 frames, SFX; match 0.71; speed 0.96; gaps 11 over 4; back 25 over 15; at 128: match 0.80; gaps 6 over 4.
 
 ### CAND-179 A7 triage, PACIN-T (Pac-in-Time (1994)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
 
@@ -3794,6 +3830,7 @@ Where it comes from: a pass on state, sound, level and time since the sweep; its
 Hypothesis: none. Evidence: emulator (plan cd5dead2, block A7K's and plan d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Read again 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): on the pin it is a late start first: 11.22, 11.20 and 11.23 s after the control, the limit 10.79 s (a data disc, DOS/4GW, read from its own program), 3 of 3; its family FAM-7 (FAM-36 before). Its sound differs on all three takes as before. On 0.9.5-a2 4.26 s, within 10.00 s.
 Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. THESMURF on the pin, takes cd5dead2-083, ef6e74bc-029, ef6e74bc-030: steps back and jumps together 92, 85, 84; of them where the control repeats itself 23, 19, 17, where chance alone would give 5, 3, 4; of one 40 ms piece 4, 2, 4, the rest larger; the net shift at the window's end -0.01, -0.25, -0.03 s. The control against its own second take: 17 steps, 12 of them in its repeats. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): THESMURF on 0.9.5-a2 rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-181 A7 triage, TNFSSE (Need for Speed, The - Special Edition (1996)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
 
@@ -3853,6 +3890,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-DUMAST1, SWP-P133-A2-DUMAST1 (plan b3894b8a); two more takes of each build in block A7K.
 Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plan b3894b8a and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): DUMAST1 (98afa4fe-051) gives the same answer as at 32 frames, SFX; match 0.83; speed 1.03; at 128: match 0.20; speed 1.03.
 
 ### CAND-185 A7 triage, KQ2 (King's Quest II - Romancing the Throne (1987)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; the pin only)
 
@@ -3926,6 +3964,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-SQ1 (plan 5f654686); two more takes of each build in block A7K.
 Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plan 5f654686 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): SQ1 (98afa4fe-055) gives the same answer as at 32 frames, SFX; both: speed 0.97.
 
 ### CAND-190 A7 triage, STARCON2 (Star Control II (1992)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; both builds)
 
@@ -3955,6 +3994,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-SWORDOFA (plan 0978ab15); two more takes of each build in block A7K.
 Where it comes from: a pass on state and sound since the sweep; its pair was first compared on 23 Dec 2026 (question 85) and read against the game's own second control, with two further takes, on 24 and 25 Dec (question 86.1 (c)). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plan 0978ab15 and block A7K's), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): SWORDOFA (98afa4fe-054) comes out worse than at 32, SFX; speed 1.07 at 128, as the control at 32. Not settled: over four builds its speed is 7 percent off in 3 takes of 7, now fast, now slow. The pin at 128 (d420f2ac-004): speed 0.93, as the control at 32; not settled, as for 0.9.5-a4.
 
 ### CAND-192 A7 triage, TINCM1 (Incredible Machine, The (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 25 Dec 2026; open; 0.9.5-a2 only)
 
@@ -4004,6 +4044,7 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-RAVAGER
 Where it comes from: a pass since the sweep; the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build. One take, so grade 1: no further take is made for it by that decision.
 Hypothesis: none. Evidence: emulator (plan c7cfcb37), dynarec off; one emulator. Hardware: UNCONFIRMED.
 0.9.5-a4 (30 Dec 2026; item 4 of the owner's decision of 29 Dec 2026; emulator, dynarec off): 3.61, 3.61 and 3.62 s late in three takes (b592f64e-052, 6096673c-003 and -004), within a2's limit of 3.77 s by 0.15 s, where a2's one take is 4.77 s late. The pin is 4.60 s late (c7cfcb37-011) and passes on its own limit, 5.67 s. Why is not known. By reading, two of a4's four changes cannot do it, the memory answer and the CD refill; the other two (the rotating EOI, the direction flag) act only if the game writes that command or traps with the flag set, which was not looked at. This game runs in real mode with no DPMI client, and there a4's change to the CD refill (94c0cee: none asked above the cancel level) alters nothing, since the sound interrupt refills by itself only when the queue is urgent, in both builds (a4's src/audio/sb16.asm, .refill_ready to .host_checked). a2 was not taken again, so a chance difference in its one take is not ruled out. (Rule 7, the first wording, corrected the same day: "The likely cause, by reading: a4 refills its CD buffer as the releases before 0.9.4 did.")
+0.9.5-a2 twice more (30 Dec 2026; item 7 c of the owner's decision of that day; plans 886a1d56 and d420f2ac, emulator, dynarec off): RAVAGER's first sound comes 3.62 s late in both (886a1d56-011, d420f2ac-006), within the 3.77 s; the first take's 4.77 s was not repeated, so a2 is over in 1 take of 3 and a4 (at 32 frames) in none of 3, each at 3.61 or 3.62 s. Neither better nor worse on a4: the difference was one take. By the 2-of-3 rule this is no reproduced fault on a2; the sorting's table is not made again for it and still counts it.
 
 ### CAND-195 A7 triage, DOOM (DOOM (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; 0.9.5-a2 only so far)
 
@@ -4021,6 +4062,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-DOOM (plan 310ed652); two more takes of 0.9.5-a2 and two of the CD-only build in block A7L (plan d39077e5).
 Where it comes from: a pass on state, sound, level and time since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plans 310ed652 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): DOOM on 0.9.5-a2 rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-196 A7 triage, EPIC (Epic (1992)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; both builds)
 
@@ -4037,6 +4079,8 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-EPIC, SWP-P133-A2-EPIC (plan b3894b8a); two more takes of each build and two of the CD-only build in block A7L (plan d39077e5).
 Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plans b3894b8a and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): EPIC on the pin and EPIC on 0.9.5-a2 rest on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): EPIC (98afa4fe-066) gives the same answer as at 32 frames, SFX; back 203 over 39; on 230 over 49; at 128: back 259 over 39; on 281 over 49.
 
 ### CAND-197 A7 triage, GHOSTBU2 (Ghostbusters II (1989)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; 0.9.5-a2 only so far)
 
@@ -4054,6 +4098,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-GHOSTBU2 (plan 310ed652); two more takes of 0.9.5-a2 and two of the CD-only build in block A7L (plan d39077e5).
 Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plans 310ed652 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): GHOSTBU2 on 0.9.5-a2 rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-198 A7 triage, IRONASSA (Iron Assault (1995)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; 0.9.5-a2 only so far)
 
@@ -4071,6 +4116,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-IRONASSA (plan acca1005); two more takes of 0.9.5-a2 and two of the CD-only build in block A7L (plan d39077e5).
 Where it comes from: a pass on state, sound, level and time since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plans acca1005 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): IRONASSA on 0.9.5-a2 rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-199 A7 triage, LETHALWE (Lethal Weapon (1992)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; the pin only so far)
 
@@ -4089,6 +4135,8 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-LETHALW
 Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plans 6d5d7c39 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): not seen: LETHALWE sounds the same with and without the pin (runs 8 and 26). Its keyboard is dead in both.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): LETHALWE on the pin rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): LETHALWE (98afa4fe-027) gives the same answer as at 32 frames, SFX; a4 not taken at 32. a2 passes in the tables, but its take has the same steps (back 37, on 76; at 128 back 30, on 71).
 
 ### CAND-200 A7 triage, PPERSIA2 (Prince of Persia 2 - The Shadow and The Flame (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; the pin only so far)
 
@@ -4106,6 +4154,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-PPERSIA2 (plan 310ed652); two more takes of the pin and two of the CD-only build in block A7L (plan d39077e5).
 Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plans 310ed652 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): PPERSIA2 on the pin rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-201 A7 triage, VINYLGOD (Vinyl Goddess from Mars (1995)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; 0.9.5-a2 only so far)
 
@@ -4123,6 +4172,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-VINYLGOD (plan a86ada3a); two more takes of 0.9.5-a2 and two of the CD-only build in block A7L (plan d39077e5).
 Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plans a86ada3a and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): VINYLGOD on 0.9.5-a2 rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-202 A7 triage, AMBSORI (Ambush at Sorinor (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; 0.9.5-a2 only so far)
 
@@ -4141,6 +4191,7 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-AMBSORI
 Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plans b3894b8a and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): not seen: no jumps heard in AMBSORI. Its intro runs too fast here with and without a driver.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): AMBSORI on 0.9.5-a2 rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-203 A7 triage, DRAGONLO (Dragon Lord (1990)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; the pin only so far)
 
@@ -4158,6 +4209,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-DRAGONLO (plan 76a89c63); two more takes of the pin and two of the CD-only build in block A7L (plan d39077e5).
 Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plans 76a89c63 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): DRAGONLO on the pin rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-204 A7 triage, LEATHERG (Leather Goddesses of Phobos 2 (1992)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; 0.9.5-a2 only so far)
 
@@ -4174,6 +4226,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-LEATHERG (plan e6399b69); two more takes of 0.9.5-a2 and two of the CD-only build in block A7L (plan d39077e5).
 Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plans e6399b69 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): LEATHERG (98afa4fe-048) gives the same answer as at 32 frames, SFX; gaps 8 over 2; back 28 over 15; on 47 over 25; at 128: gaps 5 over 2; back 61 over 15; on 78 over 25.
 
 ### CAND-205 A7 triage, LEMM2 (Lemmings 2 - The Tribes (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; 0.9.5-a2 only so far)
 
@@ -4191,6 +4244,7 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-LEMM2 (plan 310ed652); two more takes of 0.9.5-a2 and two of the CD-only build in block A7L (plan d39077e5).
 Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plans 310ed652 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): LEMM2 on 0.9.5-a2 rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-206 A7 triage, MASTORI (Master of Orion (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; the pin only so far)
 
@@ -4208,6 +4262,8 @@ Expected: as on C0 (rule 1).
 Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-MASTORI (plan e6399b69); two more takes of the pin and two of the CD-only build in block A7L (plan d39077e5).
 Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plans e6399b69 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): MASTORI on the pin rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
+0.9.5-a2 twice more (30 Dec 2026; item 7 c of the owner's decision of that day; plans 886a1d56 and d420f2ac, emulator, dynarec off): MASTORI by steps is inside the limits in the first two of its three takes and over them in the third (back 50 over 48; 886a1d56-016), as a4 at 32 frames is in two of three. Its level, which was never read on a2's first take, is 2.37 and 2.19 dB over the control in the two new ones (tolerance 0.5), and 2.35, 2.45 and 2.02 in a4's three. So the author's two releases answer alike, and both play this game about 2 dB louder than the bare card. That is new: until now the level was read on no build. The sorting's table is not made again for it.
 
 ### CAND-207 A7 triage, PQ3 (Police Quest 3 - The Kindred (1991)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; the pin only so far)
 
@@ -4226,6 +4282,7 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-C2-PQ3 (pl
 Where it comes from: a pass on state and sound since the sweep; its pair differed on one take on 23 to 25 Dec 2026 and was counted, not moved; two further takes on 26 Dec (the owner's decision of 26 Dec 2026, item 5). What a listener would hear of it is not known.
 Hypothesis: none. Evidence: emulator (plans 5f654686 and d39077e5), dynarec off; one emulator. Hardware: UNCONFIRMED.
 Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): not seen: PQ3 sounds the same with and without the pin (runs 9 and 27).
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): PQ3 on the pin rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### CAND-208 A7 triage, TREASSAV (Treasures of the Savage Frontier (1992)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; the pin only so far)
 
@@ -4321,22 +4378,28 @@ That the driver's interrupt falls between the two looks was not itself measured.
 The prediction (plan 61f91ea9 and, for Railroad Tycoon Deluxe, 6eecf2ad), on 3159fed and 0.9.5-a4: of the 838 games' programs only ISHAR2 and CRYARBOR (Crystals of Arborea) hold the second look, and both should fail. **Neither did: 8 of 8 went on, each.** CRYARBOR plays no sound in its opening (the control's recording), so the driver had nothing of the game's to mix and the runs decide nothing. ISHAR2 plays 16 s of samples there: a fair test, and it failed the prediction. Why is not known. The four that should not fail did not: THELOSTV, WHALVOY2, DARKLAND, SMRAILTD, 6 of 6 each. By the decision's own test (the owner, 29 Dec 2026, item 3 e: "If not, say so: it is wrong, or not the whole of it") the mechanism is therefore wrong or not the whole of it. The two memory readings and the copies, all looks, fit it for this game; it is not shown to reach another. Withdrawn (rule 7 form), 30 Dec 2026, old text: "So the mechanism stands on the two memory readings and the copies, for this game alone; it is not shown to reach another."
 What would mend it: the driver's longest hold of the processor in one interrupt kept below one retrace pulse, about 64 microseconds. Not tried; a plan, not a fix.
 Evidence, 30 Dec 2026: emulator, plans 7e4a7aaf, 61f91ea9 and 6eecf2ad; the scratch copies and the memory readings are looks and no evidence.
+The output period (30 Dec 2026; items 2 a to d of the owner's decision of that day on the 09:42Z report): everything above on the author's 0.9.4-a3 and later was measured on his source at 32 frames, not on his own builds, which are 128 since 0.9.4-a2 (63d0fd7; his notes: "Use a 128-frame audio output period instead of 32 frames."). 0.9.5-a4 as he builds it (UCDD.EXE ec16699a) reaches the language menu 4 of 4, the pin built at 128 4 of 4 (plan 0c06a82a, the same probe and mark). a4 at 32 over all recorded runs: 2 of 8, five crashes, one never at the opening. If it crashed at 128 as often as at 32, four clean runs would come about once in fifty; a crash in one run of three would still give them one time in five. So the label reads: on his source at 32 frames, frequent from 3159fed (0.9.4-a4) on; not seen on 0.9.5-a4 as he builds it. Withdrawn (rule 7 form), old text of this row's title, kept there as written: "upstream's own, every run since 0.9.4-a4, now and then before". The PC has not met his 128-frame build.
 
-### CAND-213 The owner's listening, 30 Dec 2026: with uCDD in, sound played at a low rate keeps treble the card's own filter takes away, because the virtual SB16 has no output filter that follows the sample rate (open; no bin; by reading, and a look at the bench's recordings; the real card not measured)
+### CAND-213 The owner's listening, 30 Dec 2026: with uCDD in, sound played at a low rate keeps treble the card's own filter takes away, because the virtual SB16 has no output filter that follows the sample rate (open; no bin; measured on the bench with a tone, by reading for the cause; the real card not measured)
 
-- decides = "SBG:2571 (the CT1745 mixer \"features dynamic filtering\", so it has no filter switch, where the CT1345 had one, SBG:2385-2388)"
+- decides = "SPECFIRST:63 and :64 (the output: \"Game stream held (zero-order), not band-limited\"; \"No emulation of the card's reconstruction filter\"), SPECFIRST:279-295 (the design: a band-limited interpolator whose cutoff is the emulated card's filter; on the SB16 it follows the rate, \"No document in the library says so: to be measured, or marked firmware-derived\"); SBG:2571 (the CT1745 mixer \"features dynamic filtering\", so it has no filter switch, where the CT1345 had one, SBG:2385-2388)"
 - searched = "terms: dynamic filter, output filter, low-pass filter, reconstruction; hits: 75 in 17 documents (SBDK 18, SBG 18, ES1869 7, ES1869B 7, ES1868 4, CS4231A 3); 30 Dec 2026"
 Pinned: count-position 546b389 (UCDD.EXE 03d92066).
-Affected: by reading, digital sound a program plays at a rate well under the output's 44100 Hz (11025 Hz: anything above 5.5 kHz is not the sound but its image), on the virtual SB16, in the pin and in 0.9.5-a4 alike. Not music from the FM chip, not the CD.
+Affected: by reading, digital sound a program plays at a rate well under the output's 44100 Hz (11025 Hz: anything above 5.5 kHz is not the sound but its image), on the virtual SB16, in the pin and in 0.9.5-a4, not alike (below; the row had "alike"). Not music from the FM chip, not the CD.
 Controls: the same games' recordings without uCDD, where the emulated card filters by the rate.
 Observed: the 30 pairs of ten seconds the owner compared by ear (item 5 of the decision of 29 Dec 2026). Above 8 kHz the driver's side holds more than the control's by 4.5 dB or more in six: DOOM on a2 (41.9 dB), HEXENBEY on a2 (13.5), TINCM2 on the pin (13.1), PPERSIA2 on the pin (6.8), XCOMUF on a2 (5.1), TINCM2 on a2 (4.5). In the other 24 it lies between 0.6 dB less and 0.9 more. Five of the six are among the seven pairs the owner did not call the same; one was called the same (TINCM2 on a2). The brighter side was called the worse twice (HEXENBEY, XCOMUF) and the better three times (DOOM, TINCM2 and PPERSIA2 on the pin).
 Corrected the same day: the two sides of each pair had been evened in loudness before the listening and before this measure. In three pairs the driver's side had been raised about 6 dB (HEXENBEY on a2, TINCM2 on both builds). As recorded, they stand at about 7.5, 7.2 (the pin) and -1.4 dB (a2), so five of the thirty are brighter as recorded, and all five are among the seven. In those three pairs the two sides also fit each other worst (bands 0.47, 0.69 and 0.56 of 1), so part of the difference may be different material.
 Against it: the measure is a scratch script's, made after the answers were in, and its limit of 4.5 dB was set with the figures in view. A look, no evidence. Two pairs not called the same show no such difference (IRONASSA, EXTREMEA).
 Expected: a filter that follows the sample rate. The guide says of this mixer only that it "features dynamic filtering" (SBG:2571); that this means a filter following the rate is our reading of it (corrected 30 Dec 2026; the row had "as the guide says of this mixer"). Its corner and slope are given nowhere in the library.
-Trace: by reading, src/audio/trap.asm at 546b389: the only output filter is the SB Pro's 3.2 kHz one (sb_filter_legacy), and its comment says "The SB16's filter follows the sample rate"; for the SB16 it is cleared and nothing takes its place. The author's 0.9.5-a4 has the same one filter; his note at 0.9.4 is that "SB16 PCM playback retain their existing output quality", so it is his choice as it stands.
+Trace: by reading, src/audio/trap.asm at 546b389: the only output filter is the SB Pro's 3.2 kHz one (sb_filter_legacy), and its comment says "The SB16's filter follows the sample rate"; for the SB16 it is cleared and nothing takes its place. The author's 0.9.5-a4 has the same one filter; his release notes for 0.9.1c say "CD-Audio and SB16 PCM playback retain their existing output quality" (corrected 30 Dec 2026, rule 7: the row had "his note at 0.9.4 is that ..., so it is his choice as it stands"; the note is 0.9.1c's, 974b12d, and nothing is added about him).
 What the comparison missed: runs/rec/audiocmp.py compares 150 Hz to 5 kHz, so no bin of the sweep has read this, in either build.
 What would settle it: the real CT2291 playing a sound at 8 or 11 kHz with and without uCDD, by ear or by a recorder on its line output. The owner's to order.
 Evidence: by reading for the cause; a look at recordings for the sight. No ledger entry.
+Joined 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 5) to what the project already held and this row's search did not read (L30): docs/spec-first.md has it since 15 Oct 2026 as two faults of the output layer (lines 63 and 64) with the design that answers both (lines 279 to 295); and the agent's own reading of 25 Dec 2026 (the 09:11Z report) found 95 games 6 dB or more apart between 8.4 and 10.5 kHz, DOOM on a2 by 33 dB, and set it aside as a known edge. By rule 1 it was a row from that day.
+Measured 30 Dec 2026 from recordings the bench already had (T2.EXE TCROUND, a tone near 2 kHz at rising rates; no new take): how far the first image (the rate less the tone) lies under the tone. Asked 8000 Hz, the image at 6 kHz: no driver -51.0 dB (d14471f4-010), the pin at 128 frames -9.7 (c7c365bb-060), 0.9.5-a4 at 32 frames -21.2 (3bdf3c26-021) and at 128 -21.1 (c7c365bb-057). Asked 11025 Hz, near 9 kHz: -95.3, -13.7, -33.5, -33.5. Asked 5000 Hz, near 3 kHz: -11.5, -3.5, -5.4, -5.4. A held sample gives -9.5, -13.1 and -3.5 by arithmetic: the pin is that, within 0.6 dB. No recording of the pin at 32 frames is kept; the period does not enter the arithmetic.
+The two lines differ: the author's has drawn straight lines between a game's samples since 0.9.3d ("Improve conversion of low-rate Sound Blaster PCM with linear interpolation", 9e1baaa; sb_pcm_interpolate in src/audio/mix.asm, there still at 3a72480). The pin has no such routine and holds each sample. So his image is 11 to 20 dB weaker than the pin's at 8000 and 11025 Hz, and still about 30 dB or more above the control's.
+Counted by build from the stored recordings (8.4 to 10.5 kHz against the control, less the change of the low band, the middle of each game's takes; the 25 Dec 2026 reading done again with every pair since; no new take). The control against itself: 289 games, 6 dB or more up in 2 (CKRYNN, where one of the two takes is silent, and CAPTLSM), down in none. The pin: 337 games, 46 up by 6 dB or more, 6 down. a2: 372 games, 52 up, 13 down. On the 321 games both have: the pin 42 up and 4 down, a2 33 up and 11 down, and the two lines 6 dB or more apart in 40. 0.9.5-a4 at 32 and at 128 frames on the 46 games both have: 14 up and 1 down each, no game more than 1.9 dB apart, so the period plays no part. 93 games in all move by 6 dB or more on some build. The count is of games whose treble moved, not of games with this fault: other faults move it too.
+The case for the PC: the same tone, 2 kHz at 8000 Hz, shows its second tone at 6 kHz with either driver and 51 dB down without one, on the bench. The control is an emulator's filter; what the real CT2291 does is what the case would say.
 
 ### FAM-1 A7 family: pin only, CANDIDATE_UCDD_LEVEL by level: under the control, class 2 of 3 (-8.31 to -3.92 dB) (81 games; by rule, 11 Nov 2026; open)
 
@@ -4367,6 +4430,7 @@ Changed 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item
 Changed 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): 11 games to 12. GTRACING joined from FAM-20: the catalogue now has a signature for its extender, Blue Sphere's own ("Dos Protected Mode Extender Ver 2.0 (C)BLUE SPHERE 1994,1996"), so its a2 bin is CANDIDATE_UCDD_HOST where it was CANDIDATE_UCDD_AUDIO; its row, CAND-40, stays as filed. The number stays.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): TRANSPOR (98afa4fe-001) gives the same answer as at 32 frames, HOST; both: ended silent; control: runs with sound. DEATHRAL (98afa4fe-002) gives the same answer as at 32 frames, HOST; both: ended silent; control: runs with sound.
 
 ### FAM-4 A7 family: a2 only, CANDIDATE_UCDD_LEVEL by level: under the control, class 3 of 3 (-3.71 to -0.57 dB) (6 games; by rule, 11 Nov 2026; open)
 
@@ -4377,6 +4441,7 @@ Their rows: CAND-45, CAND-83, CAND-84, CAND-120, CAND-125, CAND-155.
 Changed 3 Dec 2026 (the owner's decision of that day on the 10:37Z report, item 2): 7 games to 6. BUBBBRI left: its a2 level did not hold on its retakes (plan e964bd8c, judged 3 Dec 2026), so its a2 bin is FLAKY_CANDIDATE_UCDD_LEVEL, a family of one (reports/families.md); its row, CAND-90, stays as filed. The number stays.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): CONTZACK (98afa4fe-012) gives the same answer as at 32 frames, LEVEL; -1.38 dB; at 128: -1.34 dB. MEGAMANX (98afa4fe-025) cannot be set beside a take at 32, SFX; a4 not taken at 32. a2: 1.31 dB softer. At 128: gaps 10 over 2, back 40 over 22, on 39 over 34.
 
 ### FAM-5 A7 family: both, CANDIDATE_UCDD_AUDIO by wave: gaps (6 games; by rule, 11 Nov 2026; open)
 
@@ -4386,6 +4451,7 @@ Members: ADARK2, ADARK394, DARKLIGH, GOB2, MARBMAST, STARCOMM.
 Their rows: CAND-38, CAND-39, CAND-66, CAND-72.
 Split test (the charter's 10.5): cd_audio True: members 6 of 6, the other evaluable games of their cells 39 of 138; image_type CUE: members 6 of 6, the other evaluable games of their cells 37 of 138; multi_disc_n 1: members 6 of 6, the other evaluable games of their cells 76 of 138.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): STARCOMM (98afa4fe-003) gives the same answer as at 32 frames, AUDIO; both: gaps 8 over 2.
 
 ### FAM-6 A7 family: pin only, CANDIDATE_UCDD_HOST by state: HANG; last message: none read (6 games; by rule, 11 Nov 2026; open)
 
@@ -4417,6 +4483,7 @@ Their rows: CAND-68, CAND-70, CAND-152, CAND-165.
 Split test (the charter's 10.5): cd_audio True: members 5 of 5, the other evaluable games of their cells 30 of 63; image_type CUE: members 5 of 5, the other evaluable games of their cells 29 of 63.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): HEROMM2D (2cb24606-001): RUNNING, sound from 6.19 s; level -0.90 dB (differs); first sound +2.58 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS gaps 4 over 2; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_LEVEL by level.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): XMENCHI (98afa4fe-004) gives the same answer as at 32 frames, AUDIO; both: gaps 4 over 2. LBA (98afa4fe-022) gives the same answer as at 32 frames, AUDIO; both: gaps 18 over 2.
 
 ### FAM-9 A7 family: pin only, CANDIDATE_UCDD_AUDIO by wave: gaps (5 games; by rule, 11 Nov 2026; open)
 
@@ -4428,6 +4495,8 @@ Split test (the charter's 10.5): cd_audio True: members 5 of 5, the other evalua
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): not seen: COMCON, no gaps heard, sound from 5 s.
 0.9.5-a4 (30 Dec 2026; item 4 of the owner's decision of 29 Dec 2026; emulator, dynarec off): COMCON, a pass on a2 (2 gaps in its one take, the limit itself), has 3 gaps in each of three takes (b592f64e-055, 6096673c-005 and -006); the pin has 4 in each of three. The control has none. No candidate is filed: a4 has no sweep of its own.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): COMCON (98afa4fe-017) comes out better than at 32, pass; 3 gaps over 2 in each of three takes; at 128 inside the limit. The pin at 128 (886a1d56-003): the same as at 32: 4 gaps over 2.
+0.9.5-a2 twice more (30 Dec 2026; item 7 c of the owner's decision of that day; plans 886a1d56 and d420f2ac, emulator, dynarec off): COMCON has 3 gaps over the 2 allowed in both (886a1d56-013, d420f2ac-009), where its first take had 2. So a2 fails in 2 takes of 3 and a4 at 32 frames in 3 of 3: the same fault on both, not worse on a4. The sorting's table is not made again for it and still has a2 as a pass.
 
 ### FAM-10 A7 family: pin only, CANDIDATE_UCDD_SFX by sound: silent where the control sounds (5 games; by rule, 11 Nov 2026; open)
 
@@ -4447,6 +4516,7 @@ Members: DUMAST2, DUNE2, METLTECE, ULTIDOMA.
 Their rows: CAND-49, CAND-56, CAND-144, CAND-151.
 Split test (the charter's 10.5): image_type ISO: members 4 of 4, the other evaluable games of their cells 26 of 93; data_mode ISO/2048: members 4 of 4, the other evaluable games of their cells 26 of 93; multi_disc_n 1: members 4 of 4, the other evaluable games of their cells 42 of 93.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): DUNE2 (98afa4fe-028) gives the same answer as at 32 frames, LEVEL; 9.17 dB; at 128: 9.15 dB.
 
 ### FAM-12 A7 family: both, CANDIDATE_UCDD_HOST by state: HANG; last message: none read (5 games; by rule, 11 Nov 2026; open)
 
@@ -4458,6 +4528,7 @@ Changed 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): confirmed: QUARANT stays on the first picture of its intro film with the pin. No run without uCDD: its launcher has no disc there.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): QUARANT (98afa4fe-018) gives the same answer as at 32 frames, HOST; at 128: stands silent; control: runs with sound.
 
 ### FAM-13 A7 family: both, CANDIDATE_UCDD_LEVEL by level: under the control, class 2 of 3 (-8.31 to -3.92 dB) (4 games; by rule, 11 Nov 2026; open)
 
@@ -4467,6 +4538,7 @@ Members: DEDERBY, FWARS, MKTRIL, THEPATRI.
 Their rows: CAND-51, CAND-80, CAND-85, CAND-158.
 Split test (the charter's 10.5): cd_audio True: members 4 of 4, the other evaluable games of their cells 52 of 164; image_type CUE: members 4 of 4, the other evaluable games of their cells 49 of 164; data_mode MODE1/2352: members 4 of 4, the other evaluable games of their cells 41 of 164; multi_disc_n 1: members 4 of 4, the other evaluable games of their cells 102 of 164.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): DEDERBY (98afa4fe-029) gives the same answer as at 32 frames, LEVEL; both: -6.05 dB.
 
 ### FAM-14 A7 family: pin only, CANDIDATE_UCDD_SFX by state: HANG; last message: none read (3 games; by rule, 11 Nov 2026; open)
 
@@ -4488,6 +4560,7 @@ Their rows: CAND-100, CAND-129.
 Changed 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 2: three faults of the reader corrected): 3 games to 2. SCRMRAL left for FAM-26: a speed of exactly 0.98 is within the limit of 0.02, so its pin fails on cover alone, as its a2 does, and it shows on both builds.
 Split test (the charter's 10.5): extender_version 1.97: members 2 of 2, the other evaluable games of their cells 27 of 49; cd_audio True: members 2 of 2, the other evaluable games of their cells 20 of 49; image_type CUE: members 2 of 2, the other evaluable games of their cells 18 of 49; data_mode MODE1/2352: members 2 of 2, the other evaluable games of their cells 17 of 49; multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 34 of 49.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): XCAREXPE (98afa4fe-008) gives the same answer as at 32 frames, AUDIO; cover 0.60; at 128: cover 0.69.
 
 ### FAM-16 A7 family: a2 only, CANDIDATE_UCDD_AUDIO by wave: steps back and jumps (3 games; by rule, 11 Nov 2026; open)
 
@@ -4499,6 +4572,8 @@ Split test (the charter's 10.5): cd_audio True: members 3 of 3, the other evalua
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. JURASSIC on 0.9.5-a2, takes d8ea93b5-017, d8ea93b5-018, db8eed0f-042: steps back and jumps together 274, 297, 249; of them where the control repeats itself 237, 248, 208, where chance alone would give 152, 183, 147; of one 40 ms piece 0, 0, 0, the rest larger; the net shift at the window's end -0.22, -0.42, -0.42 s. The control against its own second take: 174 steps, 140 of them in its repeats. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): not seen for JURASSIC: it runs well; a figure of the intro's percussion repeats and was taken for the music's own. No run without uCDD with its disc.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): JURASSIC on 0.9.5-a2 rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): JURASSIC (98afa4fe-005) comes out better than at 32, pass; steps alone: back 113 over 92, on 132 over 122; at 128 inside the limit. The pin at 128 (886a1d56-001): passes, as at 32.
 
 ### FAM-17 A7 family: a2 only, CANDIDATE_UCDD_HOSTLOAD by time: late (7 games; by rule, 11 Nov 2026; open)
 
@@ -4511,6 +4586,7 @@ Changed 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start i
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 0.9.5-a4 (30 Dec 2026; item 4 of the owner's decision of 29 Dec 2026; emulator, dynarec off): one take of each member, three of RAVAGER. Six of the seven are still over their limits: BUBBBRI 12.8 s, CAPTLSM 11.4, PIZZATYC 16.6, RARKANI3 12.0, COMCONRA 23.6, SHADOWWA 12.9. RAVAGER is within its limit (CAND-194).
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): PIZZATYC (98afa4fe-011) gives the same answer as at 32 frames, SFX; back 37 over 20; on 76 over 31; at 128: back 48 over 20; on 86 over 31.
 
 ### FAM-18 A7 family: a2 only, CANDIDATE_UCDD_LEVEL by level: over the control, class 3 of 3 (11.85 to 13.87 dB) (3 games; by rule, 11 Nov 2026; open)
 
@@ -4520,6 +4596,7 @@ Members: KYRA1, KYRA2, LLTOC.
 Their rows: CAND-53, CAND-54, CAND-55.
 Split test (the charter's 10.5): sound_engine own: SB + AdLib: members 3 of 3, the other evaluable games of their cells 57 of 78; driver_file none: members 3 of 3, the other evaluable games of their cells 75 of 78; image_type ISO: members 3 of 3, the other evaluable games of their cells 17 of 78; data_mode ISO/2048: members 3 of 3, the other evaluable games of their cells 17 of 78; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 30 of 78.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): KYRA1 (98afa4fe-030) gives the same answer as at 32 frames, LEVEL; 14.50 dB; at 128: 14.03 dB.
 
 ### FAM-19 A7 family: both, CANDIDATE_UCDD_SFX by state: EXITED; last message: C:\> (1 game; by rule, 11 Nov 2026; open)
 
@@ -4531,6 +4608,7 @@ Changed 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item
 Changed 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, item 5): 2 games to 1. METLTECB left for FAM-37: the catalogue now has a signature for its extender, X-32 by its author's line, so its bin is CANDIDATE_UCDD_HOST where it was CANDIDATE_UCDD_SFX. The filed families are of two games or more; the row stays for its number, and STARCRUS's row, CAND-127, carries the report.
 Split test (the charter's 10.5): one game.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): STARCRUS (98afa4fe-039) gives the same answer as at 32 frames, SFX; both: ended silent; control: runs with sound.
 
 ### FAM-20 A7 family: a2 only, CANDIDATE_UCDD_AUDIO by state: EXITED; last message: C:\> (0 games; by rule, 11 Nov 2026; open)
 
@@ -4552,6 +4630,7 @@ Their rows: CAND-105, CAND-113, CAND-119.
 Split test (the charter's 10.5): driver_file none: members 3 of 3, the other evaluable games of their cells 26 of 39; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 15 of 39.
 Changed 3 Dec 2026 (the owner's decision of that day on the 10:37Z report, item 2): 2 games to 3. TERMRAMP joined: its a2 level held on its retakes (plan e964bd8c, judged 3 Dec 2026) and reads over the control, class 1 of 3; its row, CAND-119, stays as filed. The split test is the bench's for the three (it read 2 of 2 and 5 of 23 before). The number stays.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): STELLAR7 (98afa4fe-031) gives the same answer as at 32 frames, LEVEL; 0.93 dB; at 128: 1.02 dB.
 
 ### FAM-22 A7 family: a2 only, CANDIDATE_UCDD_SFX by sound: silent where the control sounds (2 games; by rule, 11 Nov 2026; open)
 
@@ -4561,6 +4640,7 @@ Members: ALIENBRT, ISHAR1.
 Their rows: CAND-59, CAND-126.
 Split test (the charter's 10.5): driver_file none: members 2 of 2, the other evaluable games of their cells 84 of 87.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): ISHAR1 (98afa4fe-009) gives the same answer as at 32 frames, SFX; both: runs silent; control: runs with sound.
 
 ### FAM-23 A7 family: a2 only, FLAKY_CANDIDATE_UCDD_AUDIO by wave: gaps (2 games; by rule, 11 Nov 2026; open)
 
@@ -4570,6 +4650,7 @@ Members: ETERNAM, FANTGEN.
 Their rows: CAND-42.
 Split test (the charter's 10.5): cd_audio True: members 2 of 2, the other evaluable games of their cells 43 of 138; image_type CUE: members 2 of 2, the other evaluable games of their cells 41 of 138; data_mode MODE1/2352: members 2 of 2, the other evaluable games of their cells 32 of 138; multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 80 of 138.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): FANTGEN (98afa4fe-033) gives the same answer as at 32 frames, pass.
 
 ### FAM-24 A7 family: a2 only, FLAKY_CANDIDATE_UCDD_HOSTLOAD by time: late (2 games; by rule, 11 Nov 2026; open)
 
@@ -4579,6 +4660,7 @@ Members: ALIENTRI, WC4POF.
 Their rows: CAND-24, CAND-122.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): ALIENTRI (98afa4fe-034) comes out better than at 32, pass; first sound 10.3 s late, limit 9.9; at 128 5.8 s. The pin at 128 (d420f2ac-002): better than at 32: first sound 9.2 s late, limit 10.6 (14.5 to 16.3 s in four takes at 32).
 
 ### FAM-25 A7 family: both, CANDIDATE_UCDD_AUDIO by state: HANG; last message: none read (1 game; by rule, 11 Nov 2026; open)
 
@@ -4589,6 +4671,7 @@ Their rows: CAND-148.
 Changed 22 Dec 2026 (the owner's decision of that day on the 03:07Z report, item 8): 2 games to 1. TIMECOMM left for FAM-12 (its line there). The filed families are of two games or more; the row stays for its number, and STONKEEP's row, CAND-148, carries the report.
 Split test (the charter's 10.5): one game.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): STONKEEP (98afa4fe-040) gives the same answer as at 32 frames, AUDIO; both: stands silent; control: runs with sound.
 
 ### FAM-26 A7 family: both, CANDIDATE_UCDD_AUDIO by wave: cover (1 game; by rule, 11 Nov 2026; open)
 
@@ -4600,6 +4683,7 @@ Changed 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, i
 Changed again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 3: cover counted from each take's own first loud sound where the two open with the same material, the late start read by itself): 4 games to 1. BCRACERS passes on every build; RARKANI3 passes on the pin and its a2 is late (FAM-17); SCREAMR2 is late on both builds (FAM-28). SCRMRAL stays: its pin is held on the old count (its row says why) and its a2 still fails. The filed families are of two games or more; the row stays for its number, and CAND-98 carries the report.
 Split test (the charter's 10.5): one game.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): SCRMRAL (98afa4fe-068) gives the same answer as at 32 frames, AUDIO; cover 0.62; at 128: cover 0.73.
 
 ### FAM-27 A7 family: both, CANDIDATE_UCDD_AUDIO by wave: steps back and jumps (2 games; by rule, 11 Nov 2026; open)
 
@@ -4610,6 +4694,7 @@ Their rows: CAND-43, CAND-106.
 Split test (the charter's 10.5): cd_audio True: members 2 of 2, the other evaluable games of their cells 14 of 103; image_type CUE: members 2 of 2, the other evaluable games of their cells 13 of 103; data_mode MODE1/2352: members 2 of 2, the other evaluable games of their cells 12 of 103; multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 40 of 103.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): not seen: TINCM2, no stutter heard, sound from 20 s.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): TINCM2 (98afa4fe-020) gives the same answer as at 32 frames, AUDIO; at 128: back 59 over 43; on 69 over 54.
 
 ### FAM-28 A7 family: both, CANDIDATE_UCDD_HOSTLOAD by time: late (2 games; by rule, 11 Nov 2026; open)
 
@@ -4621,6 +4706,7 @@ Changed again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z rep
 Changed 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): 3 games to 2. CHASMTHE left for FAM-7: CHASM.EXE only starts PS10.EXE, a protected-mode program (Borland's extender; read by hand), and against that mode's limit of 9.91 s its four takes on 0.9.5-a2 (9.17, 4.3, 4.4 and 7.6 s) are not late.
 Split test (the charter's 10.5): driver_file HMIDET.386 HMIDRV.386 HMIMDRV.386: members 2 of 2, the other evaluable games of their cells 18 of 37; cd_audio True: members 2 of 2, the other evaluable games of their cells 18 of 37; image_type CUE: members 2 of 2, the other evaluable games of their cells 17 of 37; data_mode MODE1/2352: members 2 of 2, the other evaluable games of their cells 15 of 37; multi_disc_n 1: members 2 of 2, the other evaluable games of their cells 30 of 37.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): SCREAMR2 (98afa4fe-035) gives the same answer as at 32 frames, HOSTLOAD; late: first loud sound 16.0 s after the control's; at 128: 11.7 s; limit 9.9. Speed 0.94 at 32, as the control at 128. The pin at 128 (886a1d56-005): the same as at 32: 18.8 s late, limit 10.6 (19.3 to 20.4 s in three takes at 32).
 
 ### FAM-29 A7 family: both, CANDIDATE_UCDD_LEVEL by level: under the control, class 3 of 3 (-3.71 to -0.57 dB) (2 games; by rule, 11 Nov 2026; open)
 
@@ -4630,6 +4716,7 @@ Members: DARKLAND, PRIMALRA.
 Their rows: CAND-86, CAND-136.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): PRIMALRA (98afa4fe-036) fails by another measure than at 32, SFX; 0.87 dB louder, match 0.89; at 128 the level agrees, match 0.90 and gaps 11 over 9. The pin at 128 (886a1d56-008): the same as at 32: 3.71 dB softer (3.43 at 32) and 15.1 s late, limit 10.8.
 
 ### FAM-30 A7 family: pin only, CANDIDATE_UCDD_AUDIO by sound: silent where the control sounds (2 games; by rule, 11 Nov 2026; open)
 
@@ -4683,6 +4770,7 @@ Split test (the charter's 10.5): driver_file none: members 2 of 2, the other eva
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 Note 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 3: arithmetic on the stored takes; nothing moves by it, and whether the counts change is decided after the PC): this fault rests on counts of steps back and jumps alone. HIST1914 on the pin, takes d8ea93b5-065, d8ea93b5-066, fce952ae-011: steps back and jumps together 105, 102, 182; of them where the control repeats itself 76, 75, 118, where chance alone would give 37, 34, 64; of one 40 ms piece 3, 9, 11, the rest larger; the net shift at the window's end +0.07, +0.00, -0.11 s. The control against its own second take: 2 steps, 1 of them in its repeats. MM6 on the pin, takes c7cfcb37-116, d8ea93b5-071, d8ea93b5-072: steps back and jumps together 82, 70, 57; of them where the control repeats itself 52, 51, 36, where chance alone would give 8, 12, 10; of one 40 ms piece 0, 1, 0, the rest larger; the net shift at the window's end -0.14, -0.17, -0.33 s. The control against its own second take: 23 steps, 16 of them in its repeats. "Where the control repeats itself": the control's own sound at the place the build should have reached is alike, 0.90 or more, to the sound it did play.
 Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): not seen: HIST1914, no repeats named; some sounds of the intro are cut short. No run without uCDD.
+Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): HIST1914 on the pin and MM6 on the pin rest on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 
 ### FAM-35 A7 family: pin only, CANDIDATE_UCDD_LEVEL by level: over the control, class 1 of 3 (0.08 to 2.99 dB) (2 games; by rule, 11 Nov 2026; open)
 
@@ -4717,6 +4805,7 @@ Changed 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, i
 Split test (the charter's 10.5): image_type ISO: members 3 of 3, the other evaluable games of their cells 23 of 62; data_mode ISO/2048: members 3 of 3, the other evaluable games of their cells 23 of 62; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 50 of 62.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 Hardware, 0.9.5-a4 (A4KIT, the PC with the CT2291, 29 Dec 2026): confirmed for WINGCOMM: it gives up by itself after some seconds, as on the bench. Without a driver it plays on this PC (AKIT, run 34).
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): WINGCOMM (98afa4fe-006) gives the same answer as at 32 frames, HOST; both: ended silent; control: runs with sound.
 
 ### FAM-38 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: steps back and jumps (12 games; by rule, 24 Dec 2026; open)
 
@@ -4730,6 +4819,7 @@ Changed 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start i
 Changed 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 5): 4 games to 12. Each a pass whose sound differed on one take; with two further takes it is over the limit on two or three of three: AMBSORI (CAND-202, 3 of 3), DOOM (CAND-195, 2 of 3), GHOSTBU2 (CAND-197, 3 of 3), IRONASSA (CAND-198, 3 of 3), LEMM2 (CAND-205, 3 of 3), SQ6 (CAND-34, 3 of 3), THESMURF (CAND-180, 3 of 3), VINYLGOD (CAND-201, 3 of 3). Two takes each of the CD-only build (the pin's source without the virtual sound card and the DPMI host): over the limits there too, GHOSTBU2, IRONASSA, LEMM2 and VINYLGOD; as the bare card, AMBSORI, SQ6 and THESMURF; DOOM within them, but not settled. 0.9.5-a2 has no such build, so this does not say where its steps come from.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): XCOMUF (98afa4fe-007) comes out better than at 32, pass; steps alone: on 53 over 43; at 128 inside the limit. The pin at 128 (d420f2ac-001): the same as at 32: 5.40 dB softer (4.97 at 32); steps back 46 over 36, on 62 over 43. AMBSORI (98afa4fe-013) comes out better than at 32, pass; steps alone: back 64 over 15, on 96 over 27; at 128 inside the limit. LEMM2 (98afa4fe-014) gives the same answer as at 32 frames, SFX; back 39 over 15; on 66 over 25; at 128: back 36 over 15; on 67 over 25.
 
 ### FAM-39 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: match (3 games; by rule, 25 Dec 2026; open)
 
@@ -4740,6 +4830,7 @@ Their rows: CAND-183, CAND-186, CAND-188.
 Filed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): each member was a pass until its sound was compared with its control's; read against the game's own second control, with two further takes.
 Split test (the charter's 10.5): driver_file none: members 3 of 3, the other evaluable games of their cells 123 of 147.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): WIZBALL (98afa4fe-032) gives the same answer as at 32 frames, SFX; match 0.91; at 128: speed 0.95.
 
 ### FAM-40 A7 family: pin only, CANDIDATE_UCDD_SFX by wave: match (3 games; by rule, 25 Dec 2026; open)
 
@@ -4760,6 +4851,7 @@ Their rows: CAND-94, CAND-192.
 Filed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): each member was a pass until its sound was compared with its control's; read against the game's own second control, with two further takes.
 Split test (the charter's 10.5): driver_file none: members 2 of 2, the other evaluable games of their cells 79 of 138.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): TINCM1 (98afa4fe-037) gives the same answer as at 32 frames, SFX; cover 0.81; gaps 7 over 2; at 128: cover 0.82; gaps 6 over 2.
 
 ### FAM-42 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: gaps (2 games; by rule, 25 Dec 2026; open)
 
@@ -4770,6 +4862,7 @@ Their rows: CAND-173, CAND-181.
 Filed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): each member was a pass until its sound was compared with its control's; read against the game's own second control, with two further takes.
 Split test (the charter's 10.5): driver_file none: members 2 of 2, the other evaluable games of their cells 18 of 20.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): DUKE3D (98afa4fe-067) gives the same answer as at 32 frames, SFX; gaps 7 over 5; at 128: gaps 6 over 5.
 
 ### FAM-43 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: gaps, match (2 games; by rule, 25 Dec 2026; open)
 
@@ -4780,6 +4873,7 @@ Their rows: CAND-182, CAND-190.
 Filed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): each member was a pass until its sound was compared with its control's; read against the game's own second control, with two further takes.
 Split test (the charter's 10.5): sound_engine own: SB + AdLib: members 2 of 2, the other evaluable games of their cells 58 of 76; driver_file none: members 2 of 2, the other evaluable games of their cells 73 of 76.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): STARCON2 (98afa4fe-038) gives the same answer as at 32 frames, SFX; match 0.84; speed 0.97; gaps 5 over 2; at 128: match 0.86; gaps 9 over 2.
 
 ### FAM-44 A7 family: a2 only, CANDIDATE_UCDD_SFX by wave: speed slow, steps back and jumps (2 games; by rule, 25 Dec 2026; open)
 
@@ -4790,6 +4884,7 @@ Their rows: CAND-104, CAND-179.
 Filed 25 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 4): PACIN-T was a pass until its sound was compared with its control's; read against the game's own second control, with two further takes. DESCENT was a family of one before.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
+0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): PACIN-T (98afa4fe-010) gives the same answer as at 32 frames, SFX; speed 1.15; back 28 over 20; on 49 over 30; at 128: speed 1.14; back 33 over 20; on 51 over 30.
 
 ### FAM-45 A7 family: pin only, CANDIDATE_UCDD_SFX by wave: speed fast (2 games; by rule, 25 Dec 2026; open)
 
