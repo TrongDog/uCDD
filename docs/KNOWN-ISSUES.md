@@ -91,7 +91,7 @@ and three times of three in the emulator.
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
-| Ishar crashes in its opening pictures, after a key | Not there, in the emulator | Present in 0.9.5-a1 to a4 in the emulator, and in 0.9.5-a4 on the PC, in some runs; not in 0.9.3b; once in eight runs in 0.9.4-a3, every run in 0.9.4-a4 | CAND-212, [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) |
+| Ishar crashes in its opening pictures, after a key | Not there, in the emulator | Present in 0.9.5-a1 to a4 in the emulator, and in 0.9.5-a4 on the PC, in some runs; not in 0.9.3b; once in the five runs that count in 0.9.4-a3, every run in 0.9.4-a4 | CAND-212, [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) |
 
 ## In both, found by listening
 

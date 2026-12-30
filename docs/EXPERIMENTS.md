@@ -395,12 +395,12 @@ keyboard's port read at each prompt.
 
 | Build | Little Big Adventure's prompt |
 |---|---|
-| No driver | alive, 3 of 3 |
+| No driver | alive, 6 of 6 |
 | 0.9.3b, the release the fork grew from | dead, 6 of 6 |
 | 9e1baaa (0.9.3d) | dead, 5 of 6 |
 | 6a911e9 (0.9.4), the next version | alive, 6 of 6 |
 | 0.9.5-a4 | alive, 6 of 6 |
-| The pin | dead, 2 of 3; on the third the game's menu never came |
+| The pin | dead, 4 of 5; in a sixth run the game's menu never came |
 
 At every dead prompt the keyboard's port says a byte is waiting. At the
 living ones it does not, but for one that was read while the key was still
@@ -506,9 +506,10 @@ that use the retrace beside their timer in other ways should not.
 
 The first half of the prediction failed.
 
-**Conclusion.** For Ishar the explanation fits what the memory and the copies
-show. That the driver's interrupt falls between the two looks was not measured
-itself. It is not shown to reach any other game: Ishar 2 should have crashed
-by it and did not, in 8 runs, and why not is not known. Crystals of Arborea played no
+**Conclusion.** The explanation is wrong or not the whole of it: Ishar 2 should
+have crashed by it and did not, in 8 runs, and why not is not known. For Ishar
+itself it fits what the memory and the copies show, but that the driver's
+interrupt falls between the two looks was not measured. It is not shown to
+reach any other game. Crystals of Arborea played no
 sound in its opening, so the driver had nothing of the game's to mix there,
 and its runs decide nothing. Row: CAND-212.
