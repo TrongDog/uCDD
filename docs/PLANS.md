@@ -27,7 +27,7 @@ why every fault on the other pages has a hypothesis and none has a fix.
 5. The kit for the real PC, and then the real PC: the conformance cases
    only a real card can judge, and a short list of games chosen to cover
    every group with the least listening. Run on 28 and 29 December, on this
-   fork's driver and then on the author's 0.9.5-a4 ([HARDWARE.md](HARDWARE.md)).
+   fork's driver and then on the author's 0.9.5-a4 at 32 frames ([HARDWARE.md](HARDWARE.md)).
 
 [STATUS.md](STATUS.md) tracks this list.
 
@@ -50,11 +50,13 @@ In this order, because each step changes what the next one would find.
    mend: the dead prompt after a game (CAND-211), by the step 0.9.4 added
    that hands held interrupts on when a program ends; the check is the six games
    of [E-16](EXPERIMENTS.md#e-16-why-is-the-prompt-dead-after-little-big-adventure).
-   What would mend Ishar's crash, if
-   [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) is right: no
-   interrupt of the driver's holds the processor for longer than one retrace
-   pulse, about 64 microseconds. That is a limit to measure first, and it is
-   not tried. Then the whole harness is run again on the result:
+   Whether something in the fork makes that fault more frequent is looked at
+   there too. His standard build uses a 128-frame output period and this fork's
+   32 ([the output period](REFERENCE.md#the-output-period)),
+   so the fork's own fixes are checked at both.
+   What would mend Ishar's crash is not known:
+   the cause proposed in
+   [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) failed its test. Then the whole harness is run again on the result:
    that is what it was built for.
 2. **Bisect what the fork introduced.** CD audio dropping out during disc
    reads (CAND-6), short single-cycle blocks playing flat (CAND-19), and

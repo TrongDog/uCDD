@@ -41,7 +41,8 @@ Where the reason for a decision is not in a public row, the entry says
 ### D-03. The author's release is tested beside the fork's
 
 - **When.** 0.9.5-a1 from 27 October, 0.9.5-a2 from 2 November.
-- **Decision.** The author's source, built unchanged with his own script,
+- **Decision.** The author's source, unchanged, built at the harness's
+  32-frame output period (D-19),
   runs every case and every game the fork's build runs.
 - **Why.** It tells a fault of the driver from a fault of the fork, and
   it is what makes a finding of use to anyone else.
@@ -215,6 +216,15 @@ Where the reason for a decision is not in a public row, the entry says
   design; and builds at 32 frames had already run on the real PC, with the
   ESS card on 15 October and the Sound Blaster 16 on 16 October. Other
   periods stay open as a measured comparison, possibly by CPU class.
+- **Corrected, 30 December 2026.** "The upstream author's own design" was out of
+  date when it was written. His standard build had moved to 128 frames three days
+  before, on 19 October (`63d0fd7`, 0.9.4-a2; his release notes:
+  "Use a 128-frame audio output period instead of 32 frames").
+- **Amended, 30 December 2026.** A statement about a release of the author's rests
+  on his own build line, `python scripts/build.py --resident-audio`, which is 128
+  frames. His source at 32 frames stays as the like-for-like comparison with the
+  pin, and is called that wherever it is used
+  ([the output period](REFERENCE.md#the-output-period)).
 
 ### D-20. The pages: sorted by kind, in one flat folder
 

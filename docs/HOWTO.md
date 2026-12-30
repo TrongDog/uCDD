@@ -57,7 +57,7 @@ the disc already mounted stays. Lists need XMS.
 
 > [!WARNING]
 > One five-disc game in the library, Gabriel Knight 2, stops at a disc
-> read error under both this fork's build and the author's 0.9.5-a2
+> read error under both this fork's build and the author's 0.9.5-a2 (at 32 frames)
 > (measured; [CAND-29](FINDINGS.md#cand-29)). The cause is not known.
 
 ## Run a program that will not start with the driver loaded
@@ -78,7 +78,8 @@ turns that off.
 > card and bypasses the driver: the game's sound and the disc's music may
 > stop or conflict. It is a way to run the program, not to fix its sound.
 
-Measured on the author's 0.9.5-a2: with `-vcpi`, ten of the twelve Phar
+Measured on the author's 0.9.5-a2 (his source at a 32-frame output period; [his
+standard build uses 128](REFERENCE.md#the-output-period)): with `-vcpi`, ten of the twelve Phar
 Lap and PMODE/W games in the library run where they did not without it.
 On the `count-position` build two of the five PMODE/W games stop, and
 both run with `-vcpi`

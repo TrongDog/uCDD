@@ -9,7 +9,8 @@ behind them, in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/not
 
 The fork's driver development stopped on 24 October 2026 and has not
 resumed. Since then the fork has built a test harness around one pinned
-build of its own driver and the author's releases built unchanged, and has
+build of its own driver and the author's releases (his source unchanged, at the
+harness's 32-frame output period), and has
 run it stage by stage, each stage closed only when its acceptance lines
 were met with recorded runs. The harness does not change the driver: a
 fault it finds becomes a row with evidence, never a patch. Seven stages
@@ -18,6 +19,12 @@ report per fault, is in hand. To use the driver, start with
 [QUICKSTART.md](QUICKSTART.md), [HOWTO.md](HOWTO.md) and
 [REFERENCE.md](REFERENCE.md); every page is listed by kind in
 [the index](README.md).
+
+> **Which build of the author's.** Every result on this page for one of his 0.9.5 releases was measured on his source, unchanged, built at this
+> harness's **32-frame** output period. His standard build has used 128 frames since
+> 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames").
+> So these are not yet results of the driver he ships; which of them hold at 128 is being
+> measured. [What that means](REFERENCE.md#the-output-period).
 
 ## The stages
 
@@ -243,16 +250,19 @@ reaches. [PLANS.md](PLANS.md) has the list.
 - Treble is not judged. The comparison of recordings reads 150 Hz to 5 kHz, and
   no pass says anything about what lies above (CAND-213,
   [SWEEP.md](SWEEP.md#what-the-sweep-cannot-say)).
-- The author's 0.9.5-a3 has been run on 120 games only, one take each.
-- His 0.9.5-a4 (11 December 2026) has been run on seven conformance cases
+- **None of the author's 0.9.5 releases has been run in full as he builds it.** Every
+  result here for them is at a 32-frame output period and his standard build is 128
+  ([the output period](REFERENCE.md#the-output-period)). That run is in hand.
+- The author's 0.9.5-a3 has been run on 120 games only, one take each, at 32 frames.
+- His 0.9.5-a4 (11 December 2026), at 32 frames, has been run on seven conformance cases
   ten times each, on twelve more three times each, and on 97 games picked
   where it could differ from his a2, one take each and three where it did. Of
   the 82 with a fault on a2 (five of them not in every take), one is mended: I
-  Have No Mouth and I Must Scream, its memory message, as on his a3. Wake of
-  the Ravager starts within its limit in three takes of three, by 0.15 s; why
-  is not known. Of the 15 that pass on a2, 12 still pass, Master of
-  Orion passes two takes of three, Command and Conquer has one gap in its sound
-  too many, and Tyrian gave no answer. The sweep has not been run
+  Have No Mouth and I Must Scream, its memory message, as on his a3. Of the 15
+  that pass on a2, 12 still pass and Tyrian gave no answer. Three are undecided,
+  because three takes on a4 stand against one on a2: Wake of the Ravager (starts
+  within its limit, by 0.15 s), Command and Conquer (one gap in its sound too
+  many) and Master of Orion (passes two takes of three). The sweep has not been run
   on it, and the pinned build has not moved. Its rotating end-of-interrupt
   fix passes where every earlier build failed (CAND-8).
 - A second emulator has run a dozen controls that fail on the first and one

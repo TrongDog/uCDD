@@ -65,7 +65,8 @@ helpers, and each record carries every boot line and the hashes of the
 boot programs.
 
 Each driver build is pinned: the fork's at one commit, the author's
-release built unchanged with his own script, each with the hash of the
+release from his source unchanged, at the same 32-frame output period (his
+standard build uses 128: [the output period](REFERENCE.md#the-output-period)), each with the hash of the
 binaries the runs used. A run's record names the build, the bench's own
 commit, the emulator, the CPU, the disk image and the boot.
 
@@ -121,7 +122,7 @@ CT1345's stereo toggle behaves across transfers. (Two such questions were
 answered by the real PC on 28 December: which time constant gives which
 [rate](HARDWARE.md#the-rate-table), and whether a real Pentium 233 loses time
 under 16,000 trapped port writes a second: with the pinned build only while a
-CD track plays, and less than the emulator does; with 0.9.5-a4 also without
+CD track plays, and less than the emulator does; with 0.9.5-a4 at 32 frames also without
 one, and about as much as the emulator. [HARDWARE.md](HARDWARE.md#confirmed). A timer
 case from protected mode, without such writes, lost more than in
 the emulator.) Those rows are held for the kit and

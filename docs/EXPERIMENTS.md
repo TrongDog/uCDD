@@ -12,6 +12,12 @@ named at the end of an entry, in
 [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md),
 holds the recorded runs.
 
+> **Which build of the author's.** Everything these entries say of 0.9.4-a3, 0.9.4-a4 and the 0.9.5 releases was measured on his source, unchanged, built at this
+> harness's **32-frame** output period. His standard build has used 128 frames since
+> 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames").
+> So these are not yet results of the driver he ships; which of them hold at 128 is being
+> measured. [What that means](REFERENCE.md#the-output-period).
+
 | | Experiment | Outcome in a line |
 |---|---|---|
 | E-01 | [Can the harness tell a working game from a broken one?](#e-01-can-the-harness-tell-a-working-game-from-a-broken-one) | Yes, once it was booted like the real PC. |
@@ -30,7 +36,7 @@ holds the recorded runs.
 | E-14 | [Do faults seen once hold on three takes?](#e-14-do-faults-seen-once-hold-on-three-takes) | 44 of 44 held. |
 | E-15 | [Which line moved: the fork's or the author's?](#e-15-which-line-moved-the-forks-or-the-authors) | In hand. |
 | E-16 | [Why is the prompt dead after Little Big Adventure?](#e-16-why-is-the-prompt-dead-after-little-big-adventure) | A key the driver took and never passed on. In 0.9.3b too; mended in 0.9.4. |
-| E-17 | [Why does Ishar crash on 0.9.5-a4?](#e-17-why-does-ishar-crash-on-095-a4) | It misses a screen signal of 64 microseconds. The prediction for a second game failed. |
+| E-17 | [Why does Ishar crash on 0.9.5-a4?](#e-17-why-does-ishar-crash-on-095-a4) | Not known. It is frequent from 0.9.4-a4 on, at a 32-frame output period; the cause proposed failed its test. |
 
 ---
 
@@ -208,7 +214,7 @@ before that on the older layout are marked. Row:
 driver as it does without it?
 
 **Test.** Each game launched and left alone for 90 seconds on the
-control, the pin and the author's 0.9.5-a2, in seventeen batches from 2
+control, the pin and the author's 0.9.5-a2 (at 32 frames), in seventeen batches from 2
 to 7 November. The CD-only build on 52 candidates; a second emulator on
 twelve control failures.
 
@@ -316,7 +322,7 @@ after 0.9.3b or the fork's did is E-15. Row: CAND-33.
 and says the DPMI host now reports less free memory. So a3 runs the game
 that a2 stops.
 
-**Test.** a3, built unchanged, on 40 games: the protected-mode games not
+**Test.** a3, his source unchanged at 32 frames, on 40 games: the protected-mode games not
 running under a2, the memory finding's games, and a passing game from
 each protected-mode group.
 
@@ -344,7 +350,7 @@ elsewhere did not repeat and are kept as intermittent.
 fix something, or did the author?
 
 **Test.** The author's 0.9.3b, the release the fork started from, built
-unchanged and run on the same games. If it behaves as the fork's build,
+unchanged (32 frames is his own default there) and run on the same games. If it behaves as the fork's build,
 the author's line moved; if it behaves as the author's current build,
 the fork's did.
 
@@ -399,7 +405,7 @@ keyboard's port read at each prompt.
 | 0.9.3b, the release the fork grew from | dead, 6 of 6 |
 | 9e1baaa (0.9.3d) | dead, 5 of 6 |
 | 6a911e9 (0.9.4), the next version | alive, 6 of 6 |
-| 0.9.5-a4 | alive, 6 of 6 |
+| 0.9.5-a4 at 32 frames | alive, 6 of 6 |
 | The pin | dead, 4 of 5; in a sixth run the game's menu never came |
 
 At every dead prompt the keyboard's port says a byte is waiting. At the
@@ -415,7 +421,7 @@ difference. The games that die end with their interrupts switched off, and
 the keyboard's interrupt is by then accepted and still held. The others end
 with nothing held. The second prediction, with that wording:
 
-| Game | How it ends | No driver | The pin | 0.9.5-a4 |
+| Game | How it ends | No driver | The pin | 0.9.5-a4 at 32 frames |
 |---|---|---|---|---|
 | Little Big Adventure | interrupts off, the key held back | alive | **dead, 2 of 3** | alive, 3 of 3 |
 | Raptor | the same | alive | **dead, 3 of 3** | alive, 2 of 2 |
@@ -450,7 +456,7 @@ CAND-211.
 ### E-17. Why does Ishar crash on 0.9.5-a4?
 
 **Seen.** On the real PC, on 29 December, Ishar stopped with a processor
-exception on 0.9.5-a4. Without a driver it had played there. The pin was not
+exception on 0.9.5-a4, built at 32 frames. Without a driver it had played there. The pin was not
 tried with it on that PC.
 
 **Hypothesis.** The driver's own interrupt for the sound card takes long
@@ -468,9 +474,9 @@ machine's memory read from outside after a crash.
 | No driver | reaches the language menu, 4 of 4 |
 | The pin | the same, 4 of 4 |
 | 0.9.3b | the same, 4 of 4 |
-| fedc465 (0.9.4-a3) | the same, 4 of 4 |
-| 3159fed (0.9.4-a4), the next version | crashes, 4 of 4 |
-| 0.9.5-a4 | crashes 3; the fourth never reached the menu |
+| fedc465 (0.9.4-a3) at 32 frames | the same, 4 of 4 |
+| 3159fed (0.9.4-a4) at 32 frames, the next version | crashes, 4 of 4 |
+| 0.9.5-a4 at 32 frames | crashes 3; the fourth never reached the menu |
 
 These are the second round. In the first one the program took a black screen
 for the menu, which is mostly black, and nine of its runs said "goes on" by
@@ -498,7 +504,7 @@ The prediction: of the 838 games' programs, only Ishar 2 and Crystals of
 Arborea hold the same second look; they should crash too, and four games
 that use the retrace beside their timer in other ways should not.
 
-| Game | 3159fed | 0.9.5-a4 | No driver |
+| Game | 3159fed at 32 frames | 0.9.5-a4 at 32 frames | No driver |
 |---|---|---|---|
 | Ishar 2 (should crash) | goes on, 4 of 4 | goes on, 4 of 4 | goes on, 2 of 2 |
 | Crystals of Arborea (should crash) | goes on, 4 of 4 | goes on, 4 of 4 | goes on, 2 of 2 |

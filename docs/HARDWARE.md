@@ -19,7 +19,9 @@ A third round, meant for the author's 0.9.5-a2, ran without any driver and
 without a disc, so 0.9.5-a2 has no hardware answer.
 
 The second kit, on the evening of 29 December, ran the author's **0.9.5-a4**,
-built unchanged from his source: 18 of the small cases, 12 games, and Little
+his source unchanged but **built at this harness's 32-frame output period**. His
+standard build uses 128 since 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames"), and that build has not run on
+this PC ([the output period](REFERENCE.md#the-output-period)). It ran 18 of the small cases, 12 games, and Little
 Big Adventure three times. Then the pinned build again, for that game and one
 more. It checked before each round that the driver was loaded. Its answers are
 under [The author's 0.9.5-a4](#the-authors-095-a4).
@@ -55,6 +57,9 @@ does on the first, where it stands still.
 
 ## The author's 0.9.5-a4
 
+This was a 32-frame build of it, not his standard one of 128 (above). What the PC
+says of his standard build is not known.
+
 **All 18 small cases answered the same on the PC as on the emulator** with
 this build, by the programs' own checks. For four of them (the block across a
 page, special mask mode run twice, the seven sample rates) the
@@ -64,7 +69,7 @@ fail in the ledger, by the sound the emulator records and the PC does not:
 direct output at 8 kHz plays low, and the 4-bit ADPCM tone plays at the
 manual's rate instead of the card's. Beside the pinned build:
 
-| Case | 0.9.5-a4 on the PC | Pinned build on the PC |
+| Case | 0.9.5-a4 at 32 frames, on the PC | Pinned build on the PC |
 |---|---|---|
 | Odd 16-bit stereo blocks, with and without CD music (CAND-13) | **fail**: unsigned blocks are refused | pass |
 | A block across a 64 KB page (CAND-9) | pass | **fail** |
@@ -81,7 +86,7 @@ it on, and the case fails all the same. What would mend it is not known.
 processor's clock against the PC's timer shows what they lose. Milliseconds
 over the whole case, of which about 2 seconds are sound:
 
-| Case | No driver, the PC | Pinned build, the PC | 0.9.5-a4, the PC | 0.9.5-a4, the emulator |
+| Case | No driver, the PC | Pinned build, the PC | 0.9.5-a4 at 32 frames, the PC | the same, the emulator |
 |---|---|---|---|---|
 | Direct output | none | none | 49.8 | 53.0 to 53.4 |
 | The same with CD music | not run | 23.5 | 105.2 | 100.0 to 101.3 |
@@ -113,7 +118,7 @@ PC:
 
 In its opening pictures, after a key, the memory manager stopped the PC with an
 exception. This is now CAND-212. The harness then drove the game with
-the same keys, on the emulator:
+the same keys, on the emulator (the 0.9.5 releases built at 32 frames):
 
 | Build | What happened |
 |---|---|
@@ -130,11 +135,11 @@ line after 0.9.3b, by 0.9.5-a1 at the latest; the nine releases between were not
 tried. The sweep could not see it: it presses no key, so whether other games
 crash the same way is not known. These are comparisons, not ledger results.
 
-**The cause, 30 December.** Recorded runs, and the search through the releases
-between, name the version where it turns, 0.9.4-a4. The likely cause, by reading
-the game's program and its memory after a crash: it misses a screen signal of
-about 64 microseconds while the driver works. By that cause a second game,
-Ishar 2, should crash too, and it did not. 0.9.5-a4 never reached the menu,
+**What was found on 30 December.** Recorded runs, and the search through the releases
+between, name the version where it turns, 0.9.4-a4, at 32 frames. The cause is not
+known. The one proposed, a screen signal of about 64 microseconds missed while the
+driver works, failed its test: by it a second game, Ishar 2, should crash too, and
+it did not. 0.9.5-a4 never reached the menu,
 0 of 4 here and 0 of 4 in an unfinished round before. The lab note is
 [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4).
 
@@ -152,7 +157,7 @@ The harness then left both games by their own menus and typed at the prompt:
 |---|---|---|
 | Little Big Adventure | the pinned build | dead, 3 of 3 |
 | | the pinned build, CD part only | alive, 3 of 3 |
-| | the author's 0.9.5-a4 | alive, 3 of 3 |
+| | the author's 0.9.5-a4 at 32 frames | alive, 3 of 3 |
 | | the author's 0.9.3b, the fork's base | alive, 3 of 3 |
 | | no driver | alive, 3 of 3 |
 | Command and Conquer | the pinned build | alive, 3 of 3 |

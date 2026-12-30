@@ -8,13 +8,19 @@ five (CAND-209 to CAND-213) was measured in an emulator first. CAND-213 came fro
 listening and is not measured yet. A real PC was
 asked twice, on 28 and 29 December 2026: of the
 findings below it confirmed, with the pin, CAND-9, CAND-14, CAND-17 and CAND-18 (this one at
-less than half the size), and did not show CAND-6, CAND-13 and CAND-22. With the author's 0.9.5-a4 it confirmed CAND-17, CAND-18 and one half of CAND-13 (unsigned blocks are refused; whether the signed ones swap sides was not listened for), and CAND-9 and CAND-14 pass there. [HARDWARE.md](HARDWARE.md) has those answers and
+less than half the size), and did not show CAND-6, CAND-13 and CAND-22. With the author's 0.9.5-a4, built at 32 frames, it confirmed CAND-17, CAND-18 and one half of CAND-13 (unsigned blocks are refused; whether the signed ones swap sides was not listened for), and CAND-9 and CAND-14 pass there. [HARDWARE.md](HARDWARE.md) has those answers and
 what each is worth; a finding not named there is UNCONFIRMED on hardware.
 
 Three words used throughout. The **pin** is the fork's driver at the
 pinned commit, an older base than the author's releases. **a1** and **a2**
-are the author's 0.9.5-a1 and 0.9.5-a2, built unchanged with his own build
-script. The **control** is the same emulated machine with no μCDD.
+are the author's 0.9.5-a1 and 0.9.5-a2, his source unchanged, built with
+`python scripts/build.py --resident-audio --audio-period-frames 32`. The **control** is the same emulated machine with no μCDD.
+
+> **Which build of the author's.** Everything this page says of a1, a2, a3 and a4 was measured on his source, unchanged, built at this
+> harness's **32-frame** output period. His standard build has used 128 frames since
+> 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames").
+> So these are not yet results of the driver he ships; which of them hold at 128 is being
+> measured. [What that means](REFERENCE.md#the-output-period).
 
 **On hypotheses.** A finding is what was measured. Where a row carries an
 idea about the cause, it is given here under the word *Hypothesis*, and it
@@ -285,7 +291,7 @@ initialize temp image memory pool." **Both builds.** The author's
 says the DPMI host now reports less free memory so that a program which
 takes the largest block can still allocate more. a3 was taken once on 10
 November: the game runs with sound to the end of the window, as on the
-control. One take. On 0.9.5-a4 it runs in three takes of three (30 December
+control. One take. On 0.9.5-a4 (both at 32 frames) it runs in three takes of three (30 December
 2026), and its sound matches the control's.
 *Hypothesis (ours, before a3):* the game sizes its caches from the DPMI
 host's answer and then cannot allocate the rest. The author's fix is

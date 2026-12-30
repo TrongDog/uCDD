@@ -27,6 +27,11 @@ not, is on [HARDWARE.md](HARDWARE.md).
   on a real PC ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)); the sweep has
   not. Where a row below differs
   on a4 the row says so.
+  **Every one of these was built at this harness's 32-frame output period. The
+  author's standard build uses 128 since 0.9.4-a2** (his release notes:
+  "Use a 128-frame audio output period instead of 32 frames"),
+  so "In upstream" does not yet speak of the driver he ships; which rows hold at
+  128 is being measured ([the output period](REFERENCE.md#the-output-period)).
   "Fixed" means the case passes there; "Never present" means upstream
   never had it.
 - **More**: a link to the fault's entry in [FINDINGS.md](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md), which says
@@ -91,7 +96,7 @@ and three times of three in the emulator.
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
-| Ishar crashes in its opening pictures, after a key | Not there, in the emulator | Present in 0.9.5-a1 to a4 in the emulator, and in 0.9.5-a4 on the PC, in some runs; not in 0.9.3b; once in the five runs that count in 0.9.4-a3, every run in 0.9.4-a4 | CAND-212, [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) |
+| Ishar crashes in its opening pictures, after a key | Not there, in the emulator | At a 32-frame output period: present in 0.9.5-a1 to a4 in the emulator, and in 0.9.5-a4 on the PC, in some runs; not in 0.9.3b; once in the five runs that count in 0.9.4-a3, every run in 0.9.4-a4 | CAND-212, [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) |
 
 ## In both, found by listening
 
@@ -102,7 +107,7 @@ it, and the real card has not been measured.
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
-| Sound a game plays at a low rate (11 kHz, say) is brighter than on the card | *By reading*, present: the virtual Sound Blaster 16 has no output filter that follows the sample rate. In 5 of the 30 pairs of recordings the driver's side was brighter above 8 kHz, in 6 once their loudness was evened | *By reading* 0.9.5-a4, the same. His 0.9.4 note says Sound Blaster 16 sound keeps "existing output quality", so it is his choice as it stands | CAND-213 |
+| Sound a game plays at a low rate (11 kHz, say) is brighter than on the card | *By reading*, present: the virtual Sound Blaster 16 has no output filter that follows the sample rate. In 5 of the 30 pairs of recordings the driver's side was brighter above 8 kHz, in 6 once their loudness was evened | *By reading* 0.9.5-a4, the same. His release notes for 0.9.1c say: "CD-Audio and SB16 PCM playback retain their existing output quality." | CAND-213 |
 
 ## In this fork only, introduced by the fork
 
@@ -152,13 +157,13 @@ The sorting gave every game one verdict per build and filed a row for each candi
 | FAM-3 | 12 | HOST state, EXITED; last message: C:\> | a2 only | CAND-33, CAND-35, CAND-37, CAND-40, CAND-41, CAND-164 |
 | FAM-38 | 12 | SFX wave, steps back and jumps | a2 only | CAND-34, CAND-36, CAND-161, CAND-162, CAND-171, CAND-180, CAND-195, CAND-197, CAND-198, CAND-201, CAND-202, CAND-205 |
 | FAM-7 | 10 | HOSTLOAD time, late | pin only | CAND-23, CAND-78, CAND-171, CAND-180, CAND-193 |
-| FAM-17 | 7 | HOSTLOAD time, late | a2 only; on 0.9.5-a4 six still start late, Wake of the Ravager is within its limit by 0.15 s | CAND-24, CAND-79, CAND-90, CAND-101, CAND-160, CAND-194 |
+| FAM-17 | 7 | HOSTLOAD time, late | a2 only; on 0.9.5-a4 six still start late; Wake of the Ravager is undecided (within its limit by 0.15 s in three takes, one take on a2) | CAND-24, CAND-79, CAND-90, CAND-101, CAND-160, CAND-194 |
 | FAM-36 | 7 | SFX wave, steps back and jumps | pin only | CAND-104, CAND-160, CAND-199, CAND-200, CAND-203, CAND-206, CAND-207 |
 | FAM-4 | 6 | LEVEL level, under the control, class 3 of 3 (-3.71 to -0.57 dB) | a2 only | CAND-45, CAND-83, CAND-84, CAND-120, CAND-125, CAND-155 |
 | FAM-5 | 6 | AUDIO wave, gaps | both | CAND-38, CAND-39, CAND-66, CAND-72 |
 | FAM-6 | 6 | HOST state, HANG; last message: none read | pin only | CAND-31, CAND-33, CAND-35, CAND-124, CAND-131 |
 | FAM-8 | 5 | AUDIO wave, gaps | a2 only | CAND-68, CAND-70, CAND-152, CAND-165 |
-| FAM-9 | 5 | AUDIO wave, gaps | pin only; on 0.9.5-a4 Command and Conquer has 3 gaps where 2 are allowed | CAND-140, CAND-147 |
+| FAM-9 | 5 | AUDIO wave, gaps | pin only; on 0.9.5-a4 Command and Conquer is undecided (3 gaps in three takes where 2 are allowed, one take on a2 with 2) | CAND-140, CAND-147 |
 | FAM-10 | 5 | SFX sound, silent where the control sounds | pin only | CAND-62, CAND-110, CAND-116, CAND-142, CAND-143 |
 | FAM-12 | 5 | HOST state, HANG; last message: none read | both | CAND-76, CAND-77, CAND-133, CAND-153, CAND-163 |
 | FAM-11 | 4 | LEVEL level, over the control, class 2 of 3 (4.70 to 9.16 dB) | a2 only | CAND-49, CAND-56, CAND-144, CAND-151 |

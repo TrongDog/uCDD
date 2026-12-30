@@ -67,11 +67,32 @@ on these pages.
 | The control (C0) | No μCDD: the emulated Sound Blaster 16 and CD-ROM drive, OAKCDROM and MSCDEX | none | none |
 | The pin (C2) | This fork's full driver | `count-position` at `546b389` | `--resident-audio --audio-period-frames 32 --no-refill-hint` |
 | The CD-only build (C1) | This fork's driver with no audio and no DPMI host | the same commit | no options |
-| a1 | The author's 0.9.5-a1, unchanged | `main` at `c5531c8` | `--resident-audio --audio-period-frames 32` |
-| a2 | The author's 0.9.5-a2, unchanged | `main` at `245759c` | the same |
-| a3 | The author's 0.9.5-a3, unchanged | `main` at `6c2f3e3` | the same |
-| a4 | The author's 0.9.5-a4, unchanged | `main` at `3a72480` | the same |
-| The base | The author's 0.9.3b, the release this fork started from | `main` at `90ad361` | the same |
+| a1 | The author's 0.9.5-a1, his source at 32 frames | `main` at `c5531c8` | `--resident-audio --audio-period-frames 32` |
+| a2 | The author's 0.9.5-a2, his source at 32 frames | `main` at `245759c` | the same |
+| a3 | The author's 0.9.5-a3, his source at 32 frames | `main` at `6c2f3e3` | the same |
+| a4 | The author's 0.9.5-a4, his source at 32 frames | `main` at `3a72480` | the same |
+| The base | The author's 0.9.3b, the release this fork started from; 32 frames is his own default there | `main` at `90ad361` | the same |
+
+### The output period
+
+The driver sends its finished sound to the card in blocks of a fixed length,
+the output period. This harness builds every driver at **32 frames**
+([D-19](DECISIONS.md)). The author's own standard build does not:
+
+- His build line is `python scripts/build.py --resident-audio`
+  ([../BUILDING.md](../BUILDING.md)). The script's default was 32 frames up to
+  0.9.4 and is **128** from 0.9.4-a2 on (his commit `63d0fd7`, 19 October 2026).
+- His release notes for 0.9.4-a2: "Use a 128-frame audio output period instead of 32 frames". "Sound no longer crackles or stops while a mouse driver holds the mouse
+  interrupt for several milliseconds. The resident driver uses about 1.5 KB
+  more conventional memory."
+
+So a1, a2, a3 and a4 in the table above, and 0.9.4-a3 and -a4 where a page
+names them, are **his source at the harness's period**: a like-for-like
+comparison with the pin, not the driver he ships. Every result these pages
+give for one of those releases is of that kind unless the line says "at 128".
+Which of them hold for his standard build is being measured from 30 December
+2026. From that day a statement about a release of his rests on his own build
+line. 0.9.3b to 0.9.4 were 32 as he built them, so what is said of those stands.
 
 Each build is made twice and must give the same files; the hashes of the
 files a run used are in the run's record. Builds compare byte for byte

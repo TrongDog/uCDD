@@ -90,7 +90,9 @@ the bench (no PATH, no mouse driver, the library on the wrong drive) and
 was run again on the real PC's boot.
 
 **The sweep (2 to 7 November, closed 9 November).** Every game in the
-library on the control, the pin and the author's 0.9.5-a2. Along the way
+library on the control, the pin and the author's 0.9.5-a2 (his source at the
+harness's 32-frame output period; [his standard build uses
+128](REFERENCE.md#the-output-period)). Along the way
 the bench's disks were rebuilt to the real PC's layout, a "30 dB quieter"
 finding turned out to be the emulated card's held DC level and every
 sound measure was moved to the filtered signal, and the recorder learned

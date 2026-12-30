@@ -20,8 +20,14 @@ this way on three builds:
   no μCDD;
 - **the pin**: the fork's driver at the pinned commit, the full build
   with audio and the DPMI host;
-- **a2**: the author's 0.9.5-a2, built unchanged with his own build
-  script.
+- **a2**: the author's 0.9.5-a2, his source unchanged, built with
+  `python scripts/build.py --resident-audio --audio-period-frames 32`.
+
+> **Which build of the author's.** Everything this page says of a2, a3 and a4 was measured on his source, unchanged, built at this
+> harness's **32-frame** output period. His standard build has used 128 frames since
+> 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames").
+> So these are not yet results of the driver he ships; which of them hold at 128 is being
+> measured. [What that means](REFERENCE.md#the-output-period).
 
 A fourth, the fork's **CD-only** build (no audio, no DPMI host), is run
 on a game that does not pass, to separate the CD-ROM data path from the
@@ -135,7 +141,7 @@ As of 26 December 2026. A game passes when no measure that was read
 differs. Not every measure could be read for every pass, so a pass says
 only as much as this:
 
-| Of the games that pass | The pinned build | 0.9.5-a2 |
+| Of the games that pass | The pinned build | 0.9.5-a2 at 32 frames |
 |---|---|---|
 | All | 205 | 291 |
 | **State and sound**, with level and time both read | 39 | 114 |
@@ -163,7 +169,7 @@ again on 26 December, and none kept it
 ([below](#seventeen-passes-taken-again-and-the-cd-only-build)). Of the
 passes, by sound engine:
 
-| Sound engine | The pinned build | 0.9.5-a2 |
+| Sound engine | The pinned build | 0.9.5-a2 at 32 frames |
 |---|---|---|
 | The game's own code | 27 of 61 | 35 of 76 |
 | None named | 15 of 47 | 20 of 49 |
@@ -258,7 +264,7 @@ from the launch: a late start had read as missing sound. On 25 December the
 passes above were read against second control takes, and each one that still
 differed, of the 48 first found, was taken twice more.
 
-| Moved | The pinned build | 0.9.5-a2 | 0.9.5-a3 |
+| Moved | The pinned build | 0.9.5-a2 at 32 frames | 0.9.5-a3 at 32 frames |
 |---|---|---|---|
 | From a sound fault to a pass | `BCRACERS`, `RARKANI3` | `BCRACERS` | `BCRACERS`, `WC4POF` |
 | From "runs with sound" to a pass | `XCAREXPE` | - | - |
@@ -280,14 +286,14 @@ their disc's kind, instead of the extender of the program that runs the game.
 Now one set of allowances serves every build, in seconds after the control's
 first sound:
 
-| Allowance | The pinned build | 0.9.5-a2 and 0.9.5-a3 |
+| Allowance | The pinned build | 0.9.5-a2 and 0.9.5-a3 at 32 frames |
 |---|---|---|
 | Disc with CD audio, protected mode | 10.55 | 9.91 |
 | Disc with CD audio, real mode | 5.67 | 3.77 |
 | Any other game, protected mode | 10.79 | 10.00 |
 | Any other game, real mode | 3.40 | 3.20 |
 
-| Moved | The pinned build | 0.9.5-a2 | 0.9.5-a3 |
+| Moved | The pinned build | 0.9.5-a2 at 32 frames | 0.9.5-a3 at 32 frames |
 |---|---|---|---|
 | From a sound fault to a late start (the sound fault stands beside it) | `ADVTIN`, `THESMURF` | - | - |
 | From a pass to a late start | `SPIROU` | `RAVAGER` | `WC4POF`, `RAVAGER` |
@@ -383,7 +389,7 @@ that run with `-vcpi` and say so on their rows, and Ultima VIII and
 Blaster!, which still stop with it. For PMODE/W the author's README says
 the extender takes the driver's DPMI host when VCPI is hidden, and
 Rayman is on his compatibility list as working; all five stopping under
-a2 is one candidate for the group on his current build. On 22 December
+a2 is one candidate for the group on that build. On 22 December
 2026 Stargunner was found to be a sixth PMODE/W game: it too is back at
 the prompt under a2, and it runs with `-vcpi`.
 

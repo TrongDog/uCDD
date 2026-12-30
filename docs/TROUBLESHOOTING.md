@@ -46,7 +46,8 @@ cannot run that way, and for some the host itself fails.
 > With `-vcpi` the program's sound bypasses the driver. The program runs;
 > its sound and the disc's music may stop or conflict.
 
-**Known by.** Measured on the author's 0.9.5-a2: ten of the library's
+**Known by.** Measured on the author's 0.9.5-a2 (his source at a 32-frame output
+period; [his standard build uses 128](REFERENCE.md#the-output-period)): ten of the library's
 twelve Phar Lap and PMODE/W games run with `-vcpi` and not without it. Two
 still stop with it (Ultima VIII, Blaster!). Rows: CAND-33 and the rows it
 names.
@@ -55,7 +56,7 @@ names.
 
 **Cause.** The same hidden VCPI, seen by a game that checks for it.
 Wing Commander Armada prints this and stops under both this fork's build
-and the author's 0.9.5-a2; it runs with no driver.
+and the author's 0.9.5-a2 (at 32 frames); it runs with no driver.
 **Do.** Try `-vcpi`. Untested for this game.
 **Known by.** Measured (the stop); the remedy is untested.
 Row: [CAND-25](FINDINGS.md#cand-25).
@@ -67,10 +68,11 @@ by the driver's DPMI host, and sees about twice what it sees without the
 driver. A game that sizes its caches from that answer can then fail to
 allocate the rest. I Have No Mouth and I Must Scream stops this way on
 this fork's build ("Can't allocate enough memory for scene cache.") and
-on the author's 0.9.5-a2.
+on the author's 0.9.5-a2 (at 32 frames).
 **Do.** Use the author's 0.9.5-a3 or later: its release note names the
 game, and the game runs on it.
-**Known by.** Measured (one take on a3).
+**Known by.** Measured at a 32-frame output period (one take on a3, three on a4);
+his standard build uses 128 and has not been tried.
 Row: [CAND-26](FINDINGS.md#cand-26).
 
 ### 5. The disc's music is quiet

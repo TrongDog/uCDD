@@ -31,8 +31,12 @@ meaning:
   a game fails here, nothing is said about the driver from that game.
 - **C2, the pin**: the fork's full driver, audio and DPMI host, at one
   pinned commit. The thing under test.
-- **The author's release**: his own source, built unchanged with his own
-  build script; 0.9.5-a1 for the conformance tests, then 0.9.5-a2
+- **The author's release**: his own source, unchanged, built with
+  `python scripts/build.py --resident-audio --audio-period-frames 32`. The 32 is
+  this harness's: his standard build uses 128 since 0.9.4-a2 (his release notes:
+  "Use a 128-frame audio output period instead of 32 frames"), and from
+  30 December 2026 a statement about a release of his rests on his own build line
+  ([the output period](REFERENCE.md#the-output-period)). 0.9.5-a1 for the conformance tests, then 0.9.5-a2
   (released 29 October) for those again and for the sweep. It says
   whether a fault on the pin is the driver's or only the fork's.
 - **C1, the CD-only build**: the fork's driver with no audio and no DPMI
@@ -143,8 +147,9 @@ The harness pins one commit of the fork's line and runs every case against
 it; that is the pin, and it never moves inside a gate. Because the fork's
 line sits on an older base than the author's releases, a failure on the
 pin can be a fault the author has since fixed. So every candidate's case is
-also run, ten times, on the author's current release built unchanged with
-his own build script. A candidate that fails there too is open upstream. A
+also run, ten times, on the author's current release, at the pin's own output
+period so that the two compare like for like, and since 30 December 2026 as he
+builds it. A candidate that fails there too is open upstream. A
 candidate that passes there is one of two things: the fork's line lacking
 an upstream fix (the author's release note is cited), or a fault the fork's
 own work introduced (no note names it; the fork bisects its own commits).

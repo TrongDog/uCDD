@@ -15,11 +15,15 @@ under the same licence.
 |---|---|
 | 0.9.3b, 29 September 2026 | The upstream release this fork started from. |
 | 5 to 23 October 2026 | The fork's changes: 238 commits on its `count-position` line ([FEATURES.md](FEATURES.md), [HISTORY.md](HISTORY.md)). |
+| 0.9.4-a2, 19 October | His standard build moves from a 32-frame to a 128-frame output period (`63d0fd7`; "Use a 128-frame audio output period instead of 32 frames"). |
 | 0.9.4-a6, 23 October | The upstream release the fork's feature branches are cut against. |
 | 0.9.5-a1, 26 October | Tested by the harness's conformance tiers beside the fork's build. |
 | 0.9.5-a2, 29 October | Tested by the conformance tiers again and by the sweep. |
 | 0.9.5-a3, 7 November | Run on selected games. 47 commits past 0.9.3b. |
 | 0.9.5-a4, 11 December | Run on 19 conformance cases and 97 games in the emulator, and on the real PC: 18 small cases and 13 games. 53 commits past 0.9.3b. |
+
+The four 0.9.5 releases were tested at the harness's 32-frame output period, not at his
+128 ([the output period](REFERENCE.md#the-output-period)).
 
 How the fork diverges:
 
