@@ -25,7 +25,7 @@ midi = ["off", "gm"]
 # Which kind of program the test runs. A property of the test, not set by
 # the bench; the planner reports which clients a plan covers.
 client = ["real", "dos4gw", "dpmi16", "pmodew"]   # pmodew: T2W bound with PMODE/W (the owner, 28 Oct 2026)
-build = ["p32", "p128", "p256", "verify32", "verify128", "ess32", "ess128", "pinC1", "pinC2", "l4boot", "a1", "a2", "a3", "a4", "base093"]
+build = ["p32", "p128", "p256", "verify32", "verify128", "ess32", "ess128", "pinC1", "pinC2", "l4boot", "a1", "a2", "a3", "a4", "base093", "s9e1baaa", "s6a911e9", "sfedc465", "s3159fed"]
 
 # Kept here, left out of every plan until taken off this list: the ESS work
 # is parked (20 Oct).
@@ -38,7 +38,7 @@ build = ["ess32", "ess128"]
 [opt_in]
 mode = ["base", "free"]
 # pinC1, pinC2: Project A's pinned build (A0); l4boot: its planted fault.
-build = ["verify32", "verify128", "pinC1", "pinC2", "l4boot", "a1", "a2", "a4", "base093"]
+build = ["verify32", "verify128", "pinC1", "pinC2", "l4boot", "a1", "a2", "a4", "base093", "s9e1baaa", "s6a911e9", "sfedc465", "s3159fed"]
 
 # A run takes these unless its test or a varied axis sets them. The PC's
 # card: an SB16 (CT2291) at 220h, IRQ 5, DMA 1 and 5.
@@ -161,6 +161,12 @@ a4 = "--resident-audio --audio-period-frames 32"
 # fixtures/base/MANIFEST.txt), the label of the PIN_ONLY rows by measurement only (the owner's decision of 10 Nov
 # 2026 on the 11:15Z report, item 6: "built as it is, twice, with a2's options"; its own UCDD.CFG layout, version 2).
 base093 = "--resident-audio --audio-period-frames 32"
+# s and a commit: four builds of the author's line, the last before and the first after each fault's change (the bench's
+# fixtures/search/MANIFEST.txt; the owner's decision of 29 Dec 2026 on questions 89 and 90, item 3 d).
+s9e1baaa = "--resident-audio --audio-period-frames 32"
+s6a911e9 = "--resident-audio --audio-period-frames 32"
+sfedc465 = "--resident-audio --audio-period-frames 32"
+s3159fed = "--resident-audio --audio-period-frames 32"
 
 [build_dirs]
 p32 = "$UCDD_TREE/build_32$UCDD_SUFFIX"
@@ -178,6 +184,10 @@ a2 = "$UCDD_TREE/../a2/C2_32$UCDD_SUFFIX"
 a3 = "$UCDD_TREE/../a3/C2_32$UCDD_SUFFIX"
 a4 = "$UCDD_TREE/../a4/C2_32$UCDD_SUFFIX"
 base093 = "$UCDD_TREE/../base/C2_32$UCDD_SUFFIX"
+s9e1baaa = "$UCDD_TREE/../search/9e1baaa/C2_32$UCDD_SUFFIX"
+s6a911e9 = "$UCDD_TREE/../search/6a911e9/C2_32$UCDD_SUFFIX"
+sfedc465 = "$UCDD_TREE/../search/fedc465/C2_32$UCDD_SUFFIX"
+s3159fed = "$UCDD_TREE/../search/3159fed/C2_32$UCDD_SUFFIX"
 
 [run]
 # Probes may share the machine; a recording never does (lesson L6).
@@ -231,6 +241,8 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    "a4kit", "rerun-a10",
                    # what the PC's answers of 28 Dec left to the bench (the owner, 29 Dec 2026, question 88, items 7 and 8)
                    "afterakit", "rerun-a11",
+                   # the two faults of question 90: the key runner's rows (the owner, 29 Dec 2026, questions 89 and 90, item 3)
+                   "key", "key-known", "key-turn",
                    # the host check after a host change (the owner, 3 Nov 2026, question 52; first used 14 Dec 2026)
                    "hostchk"]
 
@@ -298,6 +310,12 @@ base_command = "{env} python3 runs/sndreg/sndreg.py check - {id} --base -m {vmod
 # with PROBES_AT_ONCE=1 (L6).
 kind = "probe"
 command = "{env} python3 runs/boot_run.py {id} {build_dir} $GAMES/{library} {game}"
+[runner.key]
+# The one tool the owner's decision of 29 Dec 2026 allows (questions 89 and 90, item 3 a): a game's keys pressed, the game left
+# by its own menu, the prompt typed at. Judges itself (runs/ID/key.json); plan_run.py records it. Nothing is recorded as sound,
+# so PROBES_AT_ONCE may be up to 6 here.
+kind = "probe"
+command = "{env} python3 runs/keyprobe.py {id} {build_dir} $GAMES/{library} {game}"
 [runner.sweep]
 # Project A, A5 and A6: the zero-interaction run (project_a.md 8.4) of a
 # library game, recorded with a shot every 2 s; the record is runs/ID/sweep.json
@@ -60538,3 +60556,165 @@ repeat = 1
 fixed = { mode = "base", vmodel = "sb16" }
 env = "GL_PCBOOT=1 GL_VOODOO=1 RIG_CPU=pentium_p55c:233333333:3.5 RERUN_OF=310ed652"
 note = "A11 (question 88, item 7), DOS_THNK/LEMM2: C0 at MMX 233 (pentium_p55c:233333333:3.5), the PC's CPU: on the PC it halted at its memory manager's text without uCDD; at the Tier 3 CPU the bench goes on"
+
+[[test]]
+name = "KEY-LBA-C0"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "LBA"
+library = "DOS_ACT"
+groups = ["key", "key-known"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "Little Big Adventure left by its menu, Return held 2.5 s through its ending, the prompt typed at. Predicted: the control, no driver: the prompt answers"
+
+[[test]]
+name = "KEY-LBA-pinC2"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "LBA"
+library = "DOS_ACT"
+groups = ["key", "key-known"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "Little Big Adventure left by its menu, Return held 2.5 s through its ending, the prompt typed at. Predicted: the pin: the prompt is dead (CAND-211)"
+
+[[test]]
+name = "KEY-LBA-base093"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "LBA"
+library = "DOS_ACT"
+groups = ["key", "key-turn"]
+fixed = { build = "base093", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "Little Big Adventure left by its menu, Return held 2.5 s through its ending, the prompt typed at. Predicted: 0.9.3b, the pin's own base: dead too, if the fault is not the fork's"
+
+[[test]]
+name = "KEY-LBA-s9e1baaa"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "LBA"
+library = "DOS_ACT"
+groups = ["key", "key-turn"]
+fixed = { build = "s9e1baaa", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "Little Big Adventure left by its menu, Return held 2.5 s through its ending, the prompt typed at. Predicted: the last build of the author's line without the hand-off of accepted interrupts at a program's end: dead"
+
+[[test]]
+name = "KEY-LBA-s6a911e9"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "LBA"
+library = "DOS_ACT"
+groups = ["key", "key-turn"]
+fixed = { build = "s6a911e9", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "Little Big Adventure left by its menu, Return held 2.5 s through its ending, the prompt typed at. Predicted: the first with it: alive"
+
+[[test]]
+name = "KEY-LBA-a4"
+decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
+runner = "key"
+game = "LBA"
+library = "DOS_ACT"
+groups = ["key", "key-turn"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 3
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "Little Big Adventure left by its menu, Return held 2.5 s through its ending, the prompt typed at. Predicted: 0.9.5-a4: alive"
+
+[[test]]
+name = "KEY-ISHAR1-C0"
+decides = "silent: the bare card's own run (the control row); the game waits twice for one vertical retrace and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "ISHAR1"
+library = "DOS_THNK"
+groups = ["key", "key-known"]
+fixed = { mode = "base", vmodel = "sb16" }
+repeat = 4
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "Ishar's opening pictures passed with the Space bar. Predicted: the control, no driver: the language menu"
+
+[[test]]
+name = "KEY-ISHAR1-a4"
+decides = "silent: the bare card's own run (the control row); the game waits twice for one vertical retrace and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "ISHAR1"
+library = "DOS_THNK"
+groups = ["key", "key-known"]
+fixed = { build = "a4", vmodel = "sb16" }
+repeat = 4
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "Ishar's opening pictures passed with the Space bar. Predicted: 0.9.5-a4: no menu (a crash, or a picture that stops; CAND-212)"
+
+[[test]]
+name = "KEY-ISHAR1-pinC2"
+decides = "silent: the bare card's own run (the control row); the game waits twice for one vertical retrace and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "ISHAR1"
+library = "DOS_THNK"
+groups = ["key", "key-turn"]
+fixed = { build = "pinC2", vmodel = "sb16" }
+repeat = 4
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "Ishar's opening pictures passed with the Space bar. Predicted: the pin: the menu"
+
+[[test]]
+name = "KEY-ISHAR1-base093"
+decides = "silent: the bare card's own run (the control row); the game waits twice for one vertical retrace and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "ISHAR1"
+library = "DOS_THNK"
+groups = ["key", "key-turn"]
+fixed = { build = "base093", vmodel = "sb16" }
+repeat = 4
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "Ishar's opening pictures passed with the Space bar. Predicted: 0.9.3b: the menu"
+
+[[test]]
+name = "KEY-ISHAR1-sfedc465"
+decides = "silent: the bare card's own run (the control row); the game waits twice for one vertical retrace and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "ISHAR1"
+library = "DOS_THNK"
+groups = ["key", "key-turn"]
+fixed = { build = "sfedc465", vmodel = "sb16" }
+repeat = 4
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "Ishar's opening pictures passed with the Space bar. Predicted: the last build before the turning point: the menu"
+
+[[test]]
+name = "KEY-ISHAR1-s3159fed"
+decides = "silent: the bare card's own run (the control row); the game waits twice for one vertical retrace and no document says how long the pulse is"
+searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace duration, vertical retrace in progress; hits: 3 in 1 documents (PORTS_B 3); 30 Dec 2026"
+runner = "key"
+game = "ISHAR1"
+library = "DOS_THNK"
+groups = ["key", "key-turn"]
+fixed = { build = "s3159fed", vmodel = "sb16" }
+repeat = 4
+env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
+secs = 300
+note = "Ishar's opening pictures passed with the Space bar. Predicted: the first build after it: a crash"
