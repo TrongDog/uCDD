@@ -93,6 +93,17 @@ and three times of three in the emulator.
 |---|---|---|---|
 | Ishar crashes in its opening pictures, after a key | Not there, in the emulator | Present in 0.9.5-a1 to a4 in the emulator, and in 0.9.5-a4 on the PC, in some runs; not in 0.9.3b; once in eight runs in 0.9.4-a3, every run in 0.9.4-a4 | CAND-212, [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) |
 
+## In both, found by listening
+
+On 30 December 2026 the owner compared 30 pairs of ten-second recordings, each
+with and without a driver, and did not know which was which. The cause below
+rests on reading and on a look at those recordings, not on a run made to test
+it, and the real card has not been measured.
+
+| Fault | In this fork | In upstream | More |
+|---|---|---|---|
+| Sound a game plays at a low rate (11 kHz, say) is brighter than on the card | *By reading*, present: the virtual Sound Blaster 16 has no output filter that follows the sample rate. In 6 of the 30 pairs the driver's side was brighter above 8 kHz | *By reading* 0.9.5-a4, the same. His 0.9.4 note says Sound Blaster 16 sound keeps "existing output quality", so it is his choice as it stands | CAND-213 |
+
 ## In this fork only, introduced by the fork
 
 The fork's own work created these; upstream never had them. To be found and

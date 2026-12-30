@@ -50,7 +50,7 @@ All credit for the driver is the upstream author's.
 
 - The harness has run its unit, driver and sound-card tests, calibrated
   itself on 84 games known to work, and swept the 838-game library.
-- It has 212 numbered candidate faults on record, in this fork's driver, in
+- It has 213 numbered candidate faults on record, in this fork's driver, in
   the author's releases, or in both, and groups them into families by what
   they share ([docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md)).
 - **A real PC has now been asked, twice:** with this fork's driver, and with

@@ -405,6 +405,9 @@ the prompt under a2, and it runs with `-vcpi`.
   place, or another sound that fills the window as fully would not show
   ([what "the same" says](#what-the-same-says-and-what-it-does-not)); in one
   whose sound was not, no dropout, wrong pitch or wrong music would.
+- Anything about treble. The comparison reads 150 Hz to 5 kHz. A game whose
+  sound is too bright above that passes here: CAND-213, found by ear on
+  30 December 2026, is one such fault.
 - Why. The sweep finds that a build differs and by how much; the cause is
   a hypothesis in the fault's row until the driver is read or changed,
   and the driver is not being changed while the harness runs.

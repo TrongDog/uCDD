@@ -240,6 +240,9 @@ reaches. [PLANS.md](PLANS.md) has the list.
   ([SWEEP.md](SWEEP.md#what-the-sweep-cannot-say)). Fifteen games were left
   by their own menus, and seven were taken through their opening pages, for
   those two faults ([E-16 and E-17](EXPERIMENTS.md#e-16-why-is-the-prompt-dead-after-little-big-adventure)).
+- Treble is not judged. The comparison of recordings reads 150 Hz to 5 kHz, and
+  no pass says anything about what lies above (CAND-213,
+  [SWEEP.md](SWEEP.md#what-the-sweep-cannot-say)).
 - The author's 0.9.5-a3 has been run on 120 games only, one take each.
 - His 0.9.5-a4 (11 December 2026) has been run on seven conformance cases
   ten times each, on twelve more three times each, and on 29 games. The sweep has not been run

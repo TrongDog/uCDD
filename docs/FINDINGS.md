@@ -4,7 +4,8 @@ Written by Claude from the rows in [ISSUES.md on `notes`](https://github.com/Tro
 which are the record; this page is a readable view of them. Each row there
 names its plan in the ledger, the document that decides its expected
 result, and its hardware status. Every finding on this page but the last
-four (CAND-209 to CAND-212) was measured in an emulator first. A real PC was
+five (CAND-209 to CAND-213) was measured in an emulator first. CAND-213 came from
+listening and is not measured yet. A real PC was
 asked twice, on 28 and 29 December 2026: of the
 findings below it confirmed, with the pin, CAND-9, CAND-14, CAND-17 and CAND-18 (this one at
 less than half the size), and did not show CAND-6, CAND-13 and CAND-22. With the author's 0.9.5-a4 it confirmed CAND-17, CAND-18 and one half of CAND-13 (unsigned blocks are refused; whether the signed ones swap sides was not listened for), and CAND-9 and CAND-14 pass there. [HARDWARE.md](HARDWARE.md) has those answers and
@@ -24,10 +25,11 @@ the date it was withdrawn.
 
 ## The count
 
-212 candidates have a number (29 December 2026). The first 32 are described
+213 candidates have a number (30 December 2026). The first 32 are described
 on this page; the 176 filed by the sorting, 137 on 10 November, one on 22
 December, 22 on 25 December and 16 on 26 December, are in the register and
-are grouped into families there. The last four came from the real PC.
+are grouped into families there. CAND-209 to CAND-212 came from the real PC,
+and the last from the owner's listening.
 
 | Where found | Numbers | How they sort |
 |---|---|---|
@@ -36,6 +38,7 @@ are grouped into families there. The last four came from the real PC.
 | The sorting of the sweep, game by game | CAND-33 to CAND-192 | One row for the five PMODE/W games, four for small groups, 155 for single games. Grouped into families by what they share; see [KNOWN-ISSUES.md](KNOWN-ISSUES.md). |
 | Passes read again on 26 December | CAND-193 to CAND-208 | Sixteen games: two start later than their DOS extender's limit allows, fourteen differ from the control when the recordings are compared piece by piece. |
 | The real PC, 28 and 29 December | CAND-209 to CAND-212 | The interrupt controller's special mask mode dropped; the virtual card's rate step 0.16 percent above the card's; a dead keyboard at the prompt after some games are left. The first three are in this fork's driver, the first in the author's 0.9.5-a4 too, and the third in 0.9.3b and mended in 0.9.4. The fourth, Ishar's crash, is in the author's line since 0.9.4-a4 at the latest. [HARDWARE.md](HARDWARE.md); the causes of the last two are E-16 and E-17 in [EXPERIMENTS.md](EXPERIMENTS.md) |
+| Listening, 30 December | CAND-213 | Sound a game plays at a low rate is brighter than the card would make it. *By reading*, in both builds: the virtual Sound Blaster 16 has no output filter that follows the sample rate, which the card's guide says the card has. No run decides it yet and the real card has not been measured. |
 
 The table of all of them, with the version each is open in, is
 [KNOWN-ISSUES.md](KNOWN-ISSUES.md). How a finding is produced and what it
