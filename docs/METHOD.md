@@ -157,6 +157,7 @@ when each check was made to fail once on purpose:
 | Four disc sheet cases (pre-emphasis, copy, four channels, serial copy) | The sheet is accepted. That the flag reaches the player is not checked |
 | The list of ten discs | Three of the ten paths are compared |
 | The ladder of rates (TCROUND) | Mended the same day. It allowed two interrupts either way, and only one and two are due at 5,000 and 8,000 Hz, so a card that gave none there would have passed. It now allows one either way, and never none |
+| The comparison's count of steps (a piece of the sound found a little earlier or later than it is due) | Tried on planted faults, 10 or 30 of them: steps of 60 ms and more are counted at about their number. Shorter than 40 ms is not seen, half the repeats of 60 ms are missed, and counting stops when the steps add up to about two seconds. **Ten true steps are inside the allowance and pass.** And a failure on steps alone need not be steps: where the notes are in their places but the wave has another shape, over music that repeats itself, it counts many that no one could hear. Thirty results of the sweep rest on it alone, and the register says so beside each |
 
 Some checks have never been seen to fail, because each would need a broken set-up
 of its own: DOS short of memory, a missing data disc, a refused CD command in two
