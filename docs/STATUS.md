@@ -253,7 +253,7 @@ reaches. [PLANS.md](PLANS.md) has the list.
 - **None of the author's 0.9.5 releases has been run in full as he builds it.** Every
   result here for them is at a 32-frame output period, unless the line says "at 128", and his standard build is 128
   ([the output period](REFERENCE.md#the-output-period)). 0.9.5-a4 as he builds it has
-  been run on 22 small cases, Ishar and 70 games
+  been run on 18 small cases, Ishar and 70 games
   ([what came of it](REFERENCE.md#what-was-run-at-128)); the sweep, his other
   releases and the real PC have not met such a build.
 - The author's 0.9.5-a3 has been run on 120 games only, one take each, at 32 frames.

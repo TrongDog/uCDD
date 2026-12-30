@@ -31,7 +31,7 @@ not, is on [HARDWARE.md](HARDWARE.md).
   author's standard build uses 128 since 0.9.4-a2** (his release notes:
   "Use a 128-frame audio output period instead of 32 frames"),
   so "In upstream" speaks of his source, not of the driver he ships. On 30
-  December 2026 his 0.9.5-a4 was run at 128 on 18 small cases, four cases at 8 kHz,
+  December 2026 his 0.9.5-a4 was run at 128 on 18 small cases (four of them at 8 kHz),
   Ishar and 70 games: no small case changed its verdict, and where a game's or
   a case's answer changed the row says so
   ([what was run at 128](REFERENCE.md#what-was-run-at-128)).

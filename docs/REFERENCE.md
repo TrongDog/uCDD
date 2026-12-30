@@ -104,33 +104,37 @@ cases below. Nothing else of his has been run at 128: not the sweep, not
 
 | What | Runs | a4 at 32 | a4 at 128 |
 |---|---|---|---|
-| Ishar, keys pressed through its opening | 4 at 128, 8 at 32 | 2 of 8 reach the menu | 4 of 4 reach it |
+| Ishar, keys pressed through its opening | 4 at 128, 8 at 32 | None of 8 reaches the menu | 4 of 4 reach it |
 | 18 small cases | 3 each | 10 fail, 8 pass | The same 10 and the same 8 |
 | Time lost feeding the card at 8 kHz for two seconds, no CD track | 3 | 53 ms | 127 ms |
 | The same with a CD track | 3 | 100 to 101 ms | 191 to 192 ms |
 | The same from protected mode | 3 | 54 to 56 ms | 88 to 89 ms |
-| 70 games, one of each family that fails on 0.9.5-a2 and those of the PC's two kits | 1 each | | 57 the same, 6 better, 1 worse, 3 fail by another measure, 3 not known |
+| 70 games, one of each family that fails on 0.9.5-a2 and those of the PC's two kits | 1 each | | 56 the same, 6 better, 1 worse, 3 fail by another measure, 4 not known |
 
 - **Better at 128:** Jurassic Park, X-COM: UFO Defense and Ambush at Sorinor
   (all three on counted steps alone, [METHOD](METHOD.md#what-a-pass-does-not-say)),
   Command and Conquer (no gap too many), Alien Trilogy (its first sound comes in
-  time), Ultima II (goes on where it stopped with a divide error).
-- **Worse at 128:** Sword of Aragon (7 percent fast). Not settled: over five
-  builds its speed is 7 percent off in three takes of seven, now fast, now slow.
+  time), Ultima II (no divide error; like the control it goes on to its own
+  "WRONG DISK" and stands there, silent).
+- **Worse at 128:** Sword of Aragon (7 percent slow). Not settled: over five
+  builds its speed is 7 percent off in three takes of seven, twice fast and once slow.
 - **By another measure:** Primal Rage, Lollypop and Star Wars: Dark Forces.
-- **Not known:** Mega Man X and Chasm (no take on a4 at 32 to compare with) and
+- **Not known:** Mega Man X, Chasm and Quest for Glory III (no take on a4 at 32
+  to compare with) and
   Baron Baldric (it waits for a key on every build).
 - **First sounds come a little sooner at 128.** In the 24 games that start a second
   or more late at 32, the delay is 13 percent shorter in the middle.
 
-By families: 56 families of candidates fail on 0.9.5-a2. The game taken from each
-still fails at 128 in 48 of them (106 of their 129 games), passes in six (10
-games), of which two passed on 0.9.5-a4 at 32 as well, is split in one (12 games)
-and cannot be judged in one.
+By families: 56 families of candidates fail on 0.9.5-a2. Every game taken still
+fails at 128 in 48 of them (106 of their 129 games). One more, Lollypop, fails by
+its level only. One is split (12 games: Lemmings 2 fails, two others pass). Five
+pass (9 games), of which two passed on 0.9.5-a4 at 32 as well, and one cannot be
+judged.
 
-**The pin at 128**, once on each of the ten games whose family moved: Alien Trilogy
+**The pin at 128**, once on nine of the ten games that moved and on Screamer 2: Alien Trilogy
 and Ultima II come out better there too, Lollypop fails by the same other measure,
-Sword of Aragon reads 7 percent slow, and the other six answer as at 32.
+Sword of Aragon reads 7 percent fast, and the other six answer as at 32. Ambush at
+Sorinor was not taken.
 
 One take a game says little by itself: some of these games may answer
 differently between two takes of the same build.

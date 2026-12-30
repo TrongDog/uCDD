@@ -526,10 +526,14 @@ and its runs decide nothing. Row: CAND-212.
 | Build | Reaches the language menu |
 |---|---|
 | 0.9.5-a4 as he builds it (128) | 4 of 4 |
-| 0.9.5-a4 at 32 frames, all runs | 2 of 8; five crashed, one never reached the opening |
+| 0.9.5-a4 at 32 frames, all runs | None of 8; five crashed, one ended at the prompt under an error, two went black in the opening |
 | The pin at 128 | 4 of 4 |
 | The pin, all runs | 8 of 8 |
 | No driver, all runs | 8 of 8 |
+
+(Two of the eight stand in the record as passes. They are the withdrawn runs of
+the first round, whose mark took a black screen for the menu.) 0.9.5-a4 at 128
+took 15 or 16 presses to reach the menu, where the bare card and the pin took 8.
 
 So the period matters, and 0.9.5-a4 as its author builds it was not seen to
 crash. Four runs do not show that it cannot: a crash in one run of three would
