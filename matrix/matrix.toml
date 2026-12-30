@@ -242,7 +242,7 @@ optional_groups = ["pc", "t0", "t1", "t2x", "t2xc0", "sweep", "pinned", "t0l4", 
                    # what the PC's answers of 28 Dec left to the bench (the owner, 29 Dec 2026, question 88, items 7 and 8)
                    "afterakit", "rerun-a11",
                    # the two faults of question 90: the key runner's rows (the owner, 29 Dec 2026, questions 89 and 90, item 3)
-                   "key", "key-known", "key-turn", "key-p211", "key-p212", "key-held",
+                   "key", "key-known", "key-turn", "key-p211", "key-p212", "key-held", "key-again",
                    # the host check after a host change (the owner, 3 Nov 2026, question 52; first used 14 Dec 2026)
                    "hostchk"]
 
@@ -60589,7 +60589,7 @@ decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
 runner = "key"
 game = "LBA"
 library = "DOS_ACT"
-groups = ["key", "key-turn"]
+groups = ["key", "key-turn", "key-again"]
 fixed = { build = "base093", vmodel = "sb16" }
 repeat = 3
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -60602,7 +60602,7 @@ decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
 runner = "key"
 game = "LBA"
 library = "DOS_ACT"
-groups = ["key", "key-turn"]
+groups = ["key", "key-turn", "key-again"]
 fixed = { build = "s9e1baaa", vmodel = "sb16" }
 repeat = 3
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -60615,7 +60615,7 @@ decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
 runner = "key"
 game = "LBA"
 library = "DOS_ACT"
-groups = ["key", "key-turn"]
+groups = ["key", "key-turn", "key-again"]
 fixed = { build = "s6a911e9", vmodel = "sb16" }
 repeat = 3
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -60628,7 +60628,7 @@ decides = "8259:71-72, PORTS:7564, PORTS:7589, DPMI10:1409-1418"
 runner = "key"
 game = "LBA"
 library = "DOS_ACT"
-groups = ["key", "key-turn"]
+groups = ["key", "key-turn", "key-again"]
 fixed = { build = "a4", vmodel = "sb16" }
 repeat = 3
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -60642,7 +60642,7 @@ searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace du
 runner = "key"
 game = "ISHAR1"
 library = "DOS_THNK"
-groups = ["key", "key-known"]
+groups = ["key", "key-known", "key-again"]
 fixed = { mode = "base", vmodel = "sb16" }
 repeat = 4
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -60656,7 +60656,7 @@ searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace du
 runner = "key"
 game = "ISHAR1"
 library = "DOS_THNK"
-groups = ["key", "key-known"]
+groups = ["key", "key-known", "key-again"]
 fixed = { build = "a4", vmodel = "sb16" }
 repeat = 4
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -60670,7 +60670,7 @@ searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace du
 runner = "key"
 game = "ISHAR1"
 library = "DOS_THNK"
-groups = ["key", "key-turn"]
+groups = ["key", "key-turn", "key-again"]
 fixed = { build = "pinC2", vmodel = "sb16" }
 repeat = 4
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -60684,7 +60684,7 @@ searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace du
 runner = "key"
 game = "ISHAR1"
 library = "DOS_THNK"
-groups = ["key", "key-turn"]
+groups = ["key", "key-turn", "key-again"]
 fixed = { build = "base093", vmodel = "sb16" }
 repeat = 4
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -60698,7 +60698,7 @@ searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace du
 runner = "key"
 game = "ISHAR1"
 library = "DOS_THNK"
-groups = ["key", "key-turn"]
+groups = ["key", "key-turn", "key-again"]
 fixed = { build = "sfedc465", vmodel = "sb16" }
 repeat = 4
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
@@ -60712,7 +60712,7 @@ searched = "terms: vertical retrace pulse, vertical sync pulse width, retrace du
 runner = "key"
 game = "ISHAR1"
 library = "DOS_THNK"
-groups = ["key", "key-turn"]
+groups = ["key", "key-turn", "key-again"]
 fixed = { build = "s3159fed", vmodel = "sb16" }
 repeat = 4
 env = "GL_PCBOOT=1 GL_VOODOO=1 AFTER=1"
