@@ -4318,6 +4318,21 @@ The prediction (plan 61f91ea9 and, for Railroad Tycoon Deluxe, 6eecf2ad), on 315
 What would mend it: the driver's longest hold of the processor in one interrupt kept below one retrace pulse, about 64 microseconds. Not tried; a plan, not a fix.
 Evidence, 30 Dec 2026: emulator, plans 7e4a7aaf, 61f91ea9 and 6eecf2ad; the scratch copies and the memory readings are looks and no evidence.
 
+### CAND-213 The owner's listening, 30 Dec 2026: with uCDD in, sound played at a low rate keeps treble the card's own filter takes away, because the virtual SB16 has no output filter that follows the sample rate (open; no bin; by reading, and a look at the bench's recordings; the real card not measured)
+
+- decides = "SBG:2571 (the CT1745 mixer \"features dynamic filtering\", so it has no filter switch, where the CT1345 had one, SBG:2385-2388)"
+- searched = "terms: dynamic filter, output filter, low-pass filter, reconstruction; hits: 75 in 17 documents (SBDK 18, SBG 18, ES1869 7, ES1869B 7, ES1868 4, CS4231A 3); 30 Dec 2026"
+Pinned: count-position 546b389 (UCDD.EXE 03d92066).
+Affected: by reading, digital sound a program plays at a rate well under the output's 44100 Hz (11025 Hz: anything above 5.5 kHz is not the sound but its image), on the virtual SB16, in the pin and in 0.9.5-a4 alike. Not music from the FM chip, not the CD.
+Controls: the same games' recordings without uCDD, where the emulated card filters by the rate.
+Observed: the 30 pairs of ten seconds the owner compared by ear (item 5 of the decision of 29 Dec 2026). Above 8 kHz the driver's side holds more than the control's by 4.5 dB or more in six: DOOM on a2 (41.9 dB), HEXENBEY on a2 (13.5), TINCM2 on the pin (13.1), PPERSIA2 on the pin (6.8), XCOMUF on a2 (5.1), TINCM2 on a2 (4.5). In the other 24 it lies between 0.6 dB less and 0.9 more. Five of the six are among the seven pairs the owner did not call the same; one was called the same (TINCM2 on a2). The brighter side was called the worse twice (HEXENBEY, XCOMUF) and the better three times (DOOM, TINCM2 and PPERSIA2 on the pin).
+Against it: the measure is a scratch script's, made after the answers were in, and its limit of 4.5 dB was set with the figures in view. A look, no evidence. Two pairs not called the same show no such difference (IRONASSA, EXTREMEA).
+Expected: a filter that follows the sample rate, as the guide says of this mixer. Its corner and slope are given nowhere in the library.
+Trace: by reading, src/audio/trap.asm at 546b389: the only output filter is the SB Pro's 3.2 kHz one (sb_filter_legacy), and its comment says "The SB16's filter follows the sample rate"; for the SB16 it is cleared and nothing takes its place. The author's 0.9.5-a4 has the same one filter; his note at 0.9.4 is that "SB16 PCM playback retain their existing output quality", so it is his choice as it stands.
+What the comparison missed: runs/rec/audiocmp.py compares 150 Hz to 5 kHz, so no bin of the sweep has read this, in either build.
+What would settle it: the real CT2291 playing a sound at 8 or 11 kHz with and without uCDD, by ear or by a recorder on its line output. The owner's to order.
+Evidence: by reading for the cause; a look at recordings for the sight. No ledger entry.
+
 ### FAM-1 A7 family: pin only, CANDIDATE_UCDD_LEVEL by level: under the control, class 2 of 3 (-8.31 to -3.92 dB) (81 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
