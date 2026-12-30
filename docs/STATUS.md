@@ -249,8 +249,8 @@ reaches. [PLANS.md](PLANS.md) has the list.
   where it could differ from his a2, one take each and three where it did. Of
   the 82 with a fault on a2 (five of them not in every take), one is mended: I
   Have No Mouth and I Must Scream, its memory message, as on his a3. Wake of
-  the Ravager starts within its limit in three takes of three, by 0.15 s; no
-  change in a4 explains it. Of the 15 that pass on a2, 12 still pass, Master of
+  the Ravager starts within its limit in three takes of three, by 0.15 s; why
+  is not known. Of the 15 that pass on a2, 12 still pass, Master of
   Orion passes two takes of three, Command and Conquer has one gap in its sound
   too many, and Tyrian gave no answer. The sweep has not been run
   on it, and the pinned build has not moved. Its rotating end-of-interrupt
