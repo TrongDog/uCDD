@@ -57,7 +57,7 @@ does on the first, where it stands still.
 
 **All 18 small cases answered the same on the PC as on the emulator** with
 this build, by the programs' own checks. For four of them (the block across a
-page, special mask mode with and without CD music, the seven sample rates) the
+page, special mask mode run twice, the seven sample rates) the
 emulator's side is one trial run of the kit with its recompiler on: a
 comparison, not a ledger result. Four others pass their own check and still
 fail in the ledger, by the sound the emulator records and the PC does not:
@@ -69,7 +69,7 @@ manual's rate instead of the card's. Beside the pinned build:
 | Odd 16-bit stereo blocks, with and without CD music (CAND-13) | **fail**: unsigned blocks are refused | pass |
 | A block across a 64 KB page (CAND-9) | pass | **fail** |
 | 16-bit sound on the 8-bit channel (CAND-14) | pass | **fail** |
-| Special mask mode, with and without CD music (CAND-209) | **fail** | **fail** |
+| Special mask mode, run twice (CAND-209) | **fail** | **fail** |
 | DMA master clear in mid-block (CAND-17) | **fail**: 0.71 ms, where 92.2 ms was due | **fail** |
 | The other eleven | pass | pass |
 
@@ -232,7 +232,7 @@ The three that differ all ran without the driver:
 | Case | The PC | The emulator |
 |---|---|---|
 | 16-bit stereo blocks of an odd length | An interrupt for each block. No document says what such a block must do | None |
-| Special mask mode of the interrupt controller | Works as the data sheet says | Not there |
+| Special mask mode of the interrupt controller | Works as the data sheet says | Not there; the second emulator has it and passes |
 | The rate of each time constant | A table of its own ([below](#the-rate-table)) | The manual's formula, for all 256 |
 
 All 30, each cell the PC first and then the emulator:
@@ -243,7 +243,7 @@ All 30, each cell the PC first and then the emulator:
 | The same with CD music | not run | pass, pass |
 | A block across a 64 KB page | fail, fail (JemmEx, below) | fail, fail |
 | Special mask mode | pass, **fail** | fail, fail |
-| The same with CD music | not run | fail, fail |
+| The same again; its CD music never played (below) | not run | fail, fail |
 | DMA master clear in mid-block | pass, pass | fail, fail |
 | Direct output at 8 kHz | pass, pass | pass, pass |
 | The same with CD music | not run | pass, pass |
@@ -271,8 +271,17 @@ page. On the PC and on the emulator the case read back an address that no
 block of its size can reach. On the emulators the cause is JemmEx, the
 memory manager: with it in the boot the case fails (3 runs of 3), and in the
 same boot without it both emulators wrap as the data sheet says and play the
-block whole (3 of 3 on each). These pages used to say that the emulator gets
-the wrap wrong; it does not. The PC has not been run without JemmEx.
+block whole (10 of 10 on each, 30 December 2026). These pages used to say that
+the emulator gets the wrap wrong, and that was the person's ruling of 26
+October; it is withdrawn. The PC has not been run without JemmEx.
+
+**Special mask mode.** The first emulator does not have it, so it cannot check
+the test program. The second has it, and without the driver the case passes
+there 10 of 10, as on the PC, and 10 of 10 with CD music. *Corrected 30
+December:* these pages said the PC had failed the case with CD music too. The
+test program ignored the word that asks for the music, so both kits ran the
+plain case twice. The fault stands on the plain case; the PC has not run it
+with music.
 
 ## The rate table
 

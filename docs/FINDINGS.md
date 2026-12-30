@@ -285,7 +285,8 @@ initialize temp image memory pool." **Both builds.** The author's
 says the DPMI host now reports less free memory so that a program which
 takes the largest block can still allocate more. a3 was taken once on 10
 November: the game runs with sound to the end of the window, as on the
-control. One take; the pin and a2 are being taken twice more each.
+control. One take. On 0.9.5-a4 it runs in three takes of three (30 December
+2026), and its sound matches the control's.
 *Hypothesis (ours, before a3):* the game sizes its caches from the DPMI
 host's answer and then cannot allocate the rest. The author's fix is
 consistent with that.
@@ -475,8 +476,9 @@ would otherwise be mistaken for a driver fault. Several were, for a time.
 - **JemmEx decides what a block across a 64 KB page reads back (86DMAPAGE).**
   This page used to say that the first emulator's 8-bit DMA crosses the page.
   It wraps, as the data sheet says, when JemmEx is not in the boot; so does
-  the second (29 December 2026). With JemmEx both read back 1000h, an address no
-  such block can end at.
+  the second (10 runs of 10 on each, 30 December 2026). With JemmEx both read
+  back 1000h, an address no such block can end at. The person's ruling of 26
+  October, that this was a regression of the emulator's, is withdrawn.
 - **The second emulator has no EMS page frame under this memory
   manager.** One of the twelve failed controls could not be judged on it
   for that reason, three more because the run there did not stand, and one

@@ -22,7 +22,7 @@ not, is on [HARDWARE.md](HARDWARE.md).
   number); it has been run on 120 selected games, and where a row below
   differs on a3 the row says so. The author released 0.9.5-a4 on 11
   December 2026 (three changes, two of them taken from this fork). Nineteen
-  conformance cases (seven ten times each, twelve three times each) and 29
+  conformance cases (seven ten times each, twelve three times each) and 97
   games have been run on it in the emulator, and 18 small cases and 13 games
   on a real PC ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)); the sweep has
   not. Where a row below differs
@@ -133,7 +133,7 @@ listed so that nobody is surprised by them.
 | A launcher helper (SETMUL) stops with a protection fault under the DPMI host; 81 launchers call it | Present | Not present | [CAND-22](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-22) |
 | A CD-audio game's first sound comes later than without the driver | Present, a median 1.3 s | Present, a median 0.9 s | [CAND-23, CAND-24](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-23) |
 | A program sees about twice the memory under the driver; a few games fail on one side only | Present | Present | [CAND-25](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-25) |
-| I Have No Mouth and I Must Scream stops with a memory message | Present | Present in a2; fixed in a3 (the game runs there, one take) | [CAND-26](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-26) |
+| I Have No Mouth and I Must Scream stops with a memory message | Present | Present in a2; fixed in a3 (the game runs there, one take) and in 0.9.5-a4 (three takes of three, the sound as without a driver) | [CAND-26](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-26) |
 | The disc's music is 6.0 dB quieter than through the card's own CD input (headroom, by design) | Present | Present | [CAND-27](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-27) |
 | "Packed file is corrupt" under the driver only | A class with no member yet | A class with no member yet | [CAND-28](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-28) |
 | Gabriel Knight 2 (a five-disc set) stops at a disc read error | Present | Present | [CAND-29](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-29) |

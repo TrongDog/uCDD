@@ -245,7 +245,12 @@ reaches. [PLANS.md](PLANS.md) has the list.
   [SWEEP.md](SWEEP.md#what-the-sweep-cannot-say)).
 - The author's 0.9.5-a3 has been run on 120 games only, one take each.
 - His 0.9.5-a4 (11 December 2026) has been run on seven conformance cases
-  ten times each, on twelve more three times each, and on 29 games. The sweep has not been run
+  ten times each, on twelve more three times each, and on 97 games picked
+  where it could differ from his a2, one take each and three where it did. Of
+  the 82 that fail on a2, two are mended: I Have No Mouth and I Must Scream
+  (its memory message) and, just, Wake of the Ravager (its late start). Of the
+  15 that pass, 13 still pass, Command and Conquer has one gap in its sound
+  too many, and Tyrian gave no answer. The sweep has not been run
   on it, and the pinned build has not moved. Its rotating end-of-interrupt
   fix passes where every earlier build failed (CAND-8).
 - A second emulator has run a dozen controls that fail on the first and one
