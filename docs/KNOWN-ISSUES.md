@@ -110,7 +110,7 @@ it, and the real card has not been measured.
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
-| Sound a game plays at a low rate (11 kHz, say) is brighter than on the card | Present, in the emulator. Each sample is held until the next, and no filter follows. A 2 kHz tone played at 8,000 Hz leaves a second tone at 6 kHz only 10 dB under it, where the emulated card leaves one 51 dB under. The real card has not been measured | Present in 0.9.5-a4, and weaker: the second tone is 21 dB under the first. His release notes for 0.9.3d say: "Improve conversion of low-rate Sound Blaster PCM with linear interpolation." For 0.9.1c they say: "CD-Audio and SB16 PCM playback retain their existing output quality." | CAND-213 |
+| Sound a game plays at a low rate (11 kHz, say) is brighter than on the card | Present, in the emulator. Each sample is held until the next, and no filter follows. A 2 kHz tone played at 8,000 Hz leaves a second tone at 6 kHz only 10 dB under it, where the emulated card leaves one 51 dB under. The real card has not been measured | Present in 0.9.5-a4, and weaker: the second tone is 21 dB under the first. A sound started by an older command (below A0h) goes through the Sound Blaster Pro's 3.2 kHz filter there, on a virtual Sound Blaster 16 too, so it also loses treble of its own. His release notes for 0.9.1c say: "Honor SB Pro PCM volume and output-filter settings for cleaner legacy sound effects." Sounds started by the Sound Blaster 16's own commands get straight lines between the samples; this has not been measured with a tone | CAND-213 |
 
 ## In this fork only, introduced by the fork
 
