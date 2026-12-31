@@ -1,6 +1,6 @@
 # Status: where the work stands
 
-Written by Claude. As of 30 December 2026. One page, updated at every
+Written by Claude. As of 31 December 2026. One page, updated at every
 stage: what is done, what each stage proved, what is in hand and what
 comes after. The evidence for every line is in the pages it links to and,
 behind them, in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md).
@@ -255,7 +255,11 @@ reaches. [PLANS.md](PLANS.md) has the list.
   ([the output period](REFERENCE.md#the-output-period)). 0.9.5-a4 as he builds it has
   been run on 18 small cases, Ishar and 70 games
   ([what came of it](REFERENCE.md#what-was-run-at-128)); the sweep, his other
-  releases and the real PC have not met such a build.
+  releases and the real PC have not met such a build. Four small cases and Ishar have been run
+  at 64 frames as well ([at 64](REFERENCE.md#and-at-64)).
+- **Every game was run with the driver held on**, which is not how a fresh set-up of this
+  fork's line behaves with a data disc or none
+  ([what that means for the candidates](SWEEP.md#what-it-is)).
 - The author's 0.9.5-a3 has been run on 120 games only, one take each, at 32 frames.
 - His 0.9.5-a4 (11 December 2026), at 32 frames, has been run on seven conformance cases
   ten times each, on twelve more three times each, and on 97 games picked

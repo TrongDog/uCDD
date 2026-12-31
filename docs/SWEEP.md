@@ -29,6 +29,16 @@ this way on three builds:
 > So these are not results of the driver he ships. Of his releases since then only 0.9.5-a4
 > has been run at 128, on 30 December 2026: [what was run and what came of it](REFERENCE.md#what-was-run-at-128).
 
+> **Every game was run with the driver held on.** Both lines can step aside: with the setting "always on" off,
+> a physical card that can be the virtual one, and no mounted disc with CD audio, the driver stops its
+> output, lets go of the card's ports and leaves the game to the card. The sweep held "always on" on, so that
+> the driver was under test in every game. By reading, not by a run, 153 of the 217 candidates on the pin and 76
+> of the 129 on a2 sit in games where it would have stepped aside. That mends none of them: they are there
+> for anyone who turns the setting on or plays with a music disc mounted. A set-up made fresh, by reading
+> the source: the pin steps aside, the author's releases stay in ("always on" is on until it is changed), and
+> fast DMA is off in both. Four games have been run with it off, two on each line
+> ([the driver steps aside](FEATURES.md#the-machine)).
+
 A fourth, the fork's **CD-only** build (no audio, no DPMI host), is run
 on a game that does not pass, to separate the CD-ROM data path from the
 rest.

@@ -1,6 +1,6 @@
 # Experiments: the lab notebook
 
-Written by Claude. As of 30 December 2026. Every experiment the harness
+Written by Claude. As of 31 December 2026. Every experiment the harness
 has run that changed what is believed, oldest first. Each entry has the
 same four parts: the question or the hypothesis going in, the test, the
 result in numbers, and the conclusion. Long tables are folded; the long
@@ -535,7 +535,11 @@ and its runs decide nothing. Row: CAND-212.
 first round, whose mark took a black screen for the menu. One is the run at the
 prompt. The other was stopped at a black picture that a clean run shows too, just
 before the menu, so its end is not known.) 0.9.5-a4 at 128
-took 15 or 16 presses to reach the menu, where the bare card and the pin took 8.
+took 15 or 16 presses to reach the menu, where the bare card and the pin took 8. Why is not known.
+
+**Added on 31 December: at 64 frames.** 0.9.5-a4 built at 64 reached the menu in 8
+runs of 8, with 17 to 21 presses, and the pin at 64 in 4 of 4, with 8. None of 7
+against 8 of 8 would come about by chance once in about 6,400.
 
 So the period matters, and 0.9.5-a4 as its author builds it was not seen to
 crash. Four runs do not show that it cannot: a crash in one run of three would

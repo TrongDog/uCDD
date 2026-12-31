@@ -3,7 +3,7 @@
 A plain list of every fault the test harness has found in the driver, and
 whether each is in this fork, in the upstream project, or both. Written by
 Claude from the rows in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md), which hold the
-evidence. Status as of 30 December 2026.
+evidence. Status as of 31 December 2026.
 
 **How to read it.** Each row but those of the third and fourth tables is one fault,
 reproduced in an emulator: ten
@@ -34,7 +34,9 @@ not, is on [HARDWARE.md](HARDWARE.md).
   December 2026 his 0.9.5-a4 was run at 128 on 18 small cases (four of them at 8 kHz),
   Ishar and 70 games: no small case changed its verdict, and where a game's or
   a case's answer changed the row says so
-  ([what was run at 128](REFERENCE.md#what-was-run-at-128)).
+  ([what was run at 128](REFERENCE.md#what-was-run-at-128)). The next day the ten games
+  whose answer had moved had three takes at each period, and four small cases and Ishar were run at 64
+  ([at 64](REFERENCE.md#and-at-64)).
   "Fixed" means the case passes there; "Never present" means upstream
   never had it.
 - **More**: a link to the fault's entry in [FINDINGS.md](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md), which says
@@ -60,7 +62,7 @@ design rather than of the fork's changes.
 | Odd-count 16-bit stereo single-cycle blocks swap channels every other block | Present | Present; the unsigned case is refused outright | [CAND-13](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-13) |
 | SB Pro stereo: the first data byte after the silent byte goes left; two data sheets say right | Present | Present | [CAND-15](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-15) |
 | After an 8237 master clear and re-setup, the block interrupt comes at once, not after the block's remainder | Present | Present | [CAND-17](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-17) |
-| Direct DAC at 8 kHz plays 1 to 3 % slow under the port trap | Present; on the real PC time is lost only while a CD track plays, about 1 %; the pitch was not recorded | Present, further off. On the real PC 0.9.5-a4 loses 50 ms without a CD track and 105 ms with one, where the pinned build loses none and 23.5 ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)); the pitch was not recorded. Those are at 32 frames. At 128, in the emulator, both lines lose more and about the same: 127 and 132 ms without a CD track, 191 with one | [CAND-18](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-18) |
+| Direct DAC at 8 kHz plays 1 to 3 % slow under the port trap | Present; on the real PC time is lost only while a CD track plays, about 1 %; the pitch was not recorded | Present, further off. On the real PC 0.9.5-a4 loses 50 ms without a CD track and 105 ms with one, where the pinned build loses none and 23.5 ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)); the pitch was not recorded. Those are at 32 frames. At 128, in the emulator, both lines lose more and about the same: 127 and 132 ms without a CD track, 191 with one. At 64 they lose 102 and 92, and 191 and 152 | [CAND-18](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-18) |
 | While the DMA channel is masked, the virtual transfer runs on and the interrupt arrives early | Present | Present | [CAND-20](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-20) |
 
 ## In this fork only, fixed in upstream
@@ -99,7 +101,7 @@ and three times of three in the emulator.
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
-| Ishar crashes in its opening pictures, after a key | Not there, in the emulator, at 32 frames or at 128 | **Not seen in 0.9.5-a4 as its author builds it (128 frames): four clean runs of four in the emulator, not yet on the PC.** At a 32-frame output period: present in 0.9.5-a1 to a4 in the emulator, and in 0.9.5-a4 on the PC, in some runs; not in 0.9.3b; once in the five runs that count in 0.9.4-a3, every run in 0.9.4-a4 | CAND-212, [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) |
+| Ishar crashes in its opening pictures, after a key | Not there, in the emulator, at 32 frames or at 128 | **Not seen in 0.9.5-a4 as its author builds it (128 frames): four clean runs of four in the emulator, not yet on the PC.** At 64 frames eight clean runs of eight. At a 32-frame output period: present in 0.9.5-a1 to a4 in the emulator, and in 0.9.5-a4 on the PC, in some runs; not in 0.9.3b; once in the five runs that count in 0.9.4-a3, every run in 0.9.4-a4 | CAND-212, [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) |
 
 ## In both, found by listening
 
@@ -166,7 +168,7 @@ The sorting gave every game one verdict per build and filed a row for each candi
 | FAM-5 | 6 | AUDIO wave, gaps | both | CAND-38, CAND-39, CAND-66, CAND-72 |
 | FAM-6 | 6 | HOST state, HANG; last message: none read | pin only | CAND-31, CAND-33, CAND-35, CAND-124, CAND-131 |
 | FAM-8 | 5 | AUDIO wave, gaps | a2 only | CAND-68, CAND-70, CAND-152, CAND-165 |
-| FAM-9 | 5 | AUDIO wave, gaps | pin only; Command and Conquer fails on the author's source at 32 frames as well: 3 gaps where 2 are allowed, in two takes of three on a2 and three of three on 0.9.5-a4; as he builds 0.9.5-a4 (128) one take has no gap too many | CAND-140, CAND-147 |
+| FAM-9 | 5 | AUDIO wave, gaps | pin only; Command and Conquer fails on the author's source at 32 frames as well: 3 gaps where 2 are allowed, in two takes of three on a2 and three of three on 0.9.5-a4; as he builds 0.9.5-a4 (128) none of three takes has a gap too many | CAND-140, CAND-147 |
 | FAM-10 | 5 | SFX sound, silent where the control sounds | pin only | CAND-62, CAND-110, CAND-116, CAND-142, CAND-143 |
 | FAM-12 | 5 | HOST state, HANG; last message: none read | both | CAND-76, CAND-77, CAND-133, CAND-153, CAND-163 |
 | FAM-11 | 4 | LEVEL level, over the control, class 2 of 3 (4.70 to 9.16 dB) | a2 only | CAND-49, CAND-56, CAND-144, CAND-151 |

@@ -157,7 +157,14 @@ Moved here from the front page on 10 November 2026, unchanged.
   in a Disk row and takes one by hand. Emulator.
 - The driver steps aside while no mounted disc has CD audio and the
   physical card can be the virtual one: no output stream, no port traps,
-  no DPMI host. Emulator.
+  no DPMI host. Emulator. Run with four games on 31 December 2026, two runs each beside one
+  without the driver, with "always on" off: Raptor and Heretic on this fork's
+  line at 32 frames, Doom and Blake Stone: Planet Strike on the author's 0.9.5-a4 as he
+  builds it. All played, and all gave a working prompt back; the driver's count
+  of output periods stood still while each ran. A music disc mounted afterwards
+  brought the driver back in. Raptor's prompt had been dead in six runs of six with the
+  driver held on. That it steps aside again when the music disc is taken out
+  was seen on 0.9.5-a4 only: this fork's status line has no word for it.
 - Fast DMA: the chipset's Type F timing on the output channel (Intel PIIX
   family, 82378 and EISA, ALi, OPTi, VIA and AMD-756, SiS), behind a
   UCDDSET switch, set at every output start and restored at every stop.

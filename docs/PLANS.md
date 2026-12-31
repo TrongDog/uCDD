@@ -1,7 +1,8 @@
 # Plans: what happens next, and the ideas after that
 
 Written by Claude. As of 11 November 2026; the author's line in part 2 as
-of 22 December 2026, and what the real PC changed as of 30 December 2026. Three lists, in the order
+of 22 December 2026, what the real PC changed as of 30 December, and the output
+periods as of 31 December 2026. Three lists, in the order
 they will happen. The first is work in hand. The second is decided in
 outline and waits for the first. The third is ideas: nothing in it is a
 commitment, and each item says what would have to be measured before it
@@ -54,6 +55,20 @@ In this order, because each step changes what the next one would find.
    there too. His standard build uses a 128-frame output period and this fork's
    32 ([the output period](REFERENCE.md#the-output-period)),
    so the fork's own fixes are checked at both.
+   When the fork's line sits on his release, the whole library is run on that release
+   built as he builds it. Until then nothing says how the library plays on the driver he ships.
+   The choice of a period for the merged driver is made in this step too. What is measured so far
+   ([at 128](REFERENCE.md#what-was-run-at-128), [at 64](REFERENCE.md#and-at-64)), all in the emulator and none of it a recommendation:
+
+   | | 32 frames | 64 | 128 |
+   |---|---|---|---|
+   | Interrupts a second at 44.1 kHz | 1378 | 689 | 345 |
+   | Lost in two seconds of direct output at 8 kHz: the fork's line, 0.9.5-a4 | 16 ms, 53 ms | 92, 102 | 132, 127 |
+   | The same with a CD track | 58, 100 | 152, 191 | 191, 191 |
+   | Ishar on 0.9.5-a4 | crashes, or at least never reaches its menu | 8 runs of 8 reach it | 4 of 4 |
+   | Alien Trilogy, Command and Conquer, Ultima II on 0.9.5-a4 | fail, three takes of three | not run | right, three of three |
+   | Real PC | both lines run | not run | not run |
+
    What would mend Ishar's crash is not known:
    the cause proposed in
    [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) failed its test. Then the whole harness is run again on the result:

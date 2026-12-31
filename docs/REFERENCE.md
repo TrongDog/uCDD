@@ -109,23 +109,42 @@ cases below. Nothing else of his has been run at 128: not the sweep, not
 | Time lost feeding the card at 8 kHz for two seconds, no CD track | 3 | 53 ms | 127 ms |
 | The same with a CD track | 3 | 100 to 101 ms | 191 to 192 ms |
 | The same from protected mode | 3 | 54 to 56 ms | 88 to 89 ms |
-| 70 games, one of each family that fails on 0.9.5-a2 and those of the PC's two kits | 1 each | | 56 the same, 6 better, 1 worse, 3 fail by another measure, 4 not known |
+| 70 games, one of each family that fails on 0.9.5-a2 and those of the PC's two kits | 1 each, and on 31 December two more at each period for the ten that moved | | 56 the same; the other 14 are below |
 
-- **Better at 128:** Jurassic Park, X-COM: UFO Defense and Ambush at Sorinor
-  (all three on counted steps alone, [METHOD](METHOD.md#what-a-pass-does-not-say)),
-  Command and Conquer (no gap too many), Alien Trilogy (its first sound comes in
-  time), Ultima II (no divide error; like the control it goes on to its own
-  "WRONG DISK" and stands there, silent).
-- **Worse at 128:** Sword of Aragon (7 percent slow). Not settled: over five
-  builds its speed is 7 percent off in three takes of seven, twice fast and once slow.
-- **By another measure:** Primal Rage, Lollypop and Star Wars: Dark Forces.
-- **Not known:** Mega Man X, Chasm and Quest for Glory III (no take on a4 at 32
-  to compare with) and
-  Baron Baldric (it waits for a key on every build).
+What became of the ten that moved, on three takes at each period:
+
+| Game | At 32 | At 128 |
+|---|---|---|
+| Alien Trilogy | First sound 10.3 s after the control's, limit 9.9: too late in 3 of 3 | 5.8 to 5.9 s: in time in 3 of 3 |
+| Command and Conquer | 3 gaps where 2 are allowed, 3 of 3 | 2 gaps, 3 of 3 |
+| Ultima II | Stops with a divide error, 3 of 3 | Goes on as the control does to its own "WRONG DISK" and stands there, silent, 3 of 3 |
+| Jurassic Park | Fails 3 of 3, on counted steps alone | Passes 2 of 3; the third fails on steps alone |
+| Ambush at Sorinor | Fails 3 of 3, on steps alone | Passes 2 of 3; the third fails on steps alone |
+| X-COM: UFO Defense | Fails 2 of 3, on steps alone | Passes 2 of 3; the third fails on steps alone |
+| Lollypop | The sound is not the control's: match 0.86 to 0.87 in 3 of 3 | Match 0.95 to 0.96, inside; one take of the three fails on speed, 3 percent slow, and the one whose level was read is 1.5 dB low |
+| Primal Rage | Match 0.86 to 0.89: fails 3 of 3 | 0.85 to 0.94: fails 3 of 3 |
+| Star Wars: Dark Forces | 3 percent slow: fails 3 of 3 | 3 to 4 percent slow: fails 3 of 3 |
+| Sword of Aragon | Speed right in two, 4 percent fast in one | Right in one, 7 percent slow in one, 7 percent fast in one |
+
+So the period settles the first three, mends Lollypop's match, and makes no
+difference to Primal Rage and Dark Forces. Sword of Aragon's speed varies from
+take to take at both. For the three on counted steps see
+[METHOD](METHOD.md#what-a-pass-does-not-say).
+
+Three games had no take on a4 at 32 and have had one since. Mega Man X answers the
+same at both (10 gaps where 2 are allowed). Quest for Glory III fails at 32 on
+steps alone and passes at 128. Chasm passes at 32, its first sound 6.0 s after the
+control's, and is too late at 128: 15.4 s, limit 9.9. That time is where the
+recording first sounds unbroken for 0.35 s. Its opening is a run of short bursts,
+and the same rule read on the 22 kHz copy that another check uses finds such a
+stretch 7 s sooner: 8.2 s late, which is inside. The verdict rests on the first of
+the two, because its limit was measured that way, and it hangs on one short quiet. Baron Baldric waits
+for a key on every build and says nothing.
+
 - **First sounds come a little sooner at 128.** In the 24 games that start a second
   or more late at 32, the delay is 13 percent shorter in the middle.
 
-By families: 56 families of candidates fail on 0.9.5-a2. Every game taken still
+By families, on the first take of each: 56 families of candidates fail on 0.9.5-a2. Every game taken still
 fails at 128 in 48 of them (106 of their 129 games). One more, Lollypop, fails by
 its level only. One is split (12 games: Lemmings 2 fails, two others pass). Five
 pass (9 games), of which two passed on 0.9.5-a4 at 32 as well, and one cannot be
@@ -136,8 +155,32 @@ and Ultima II come out better there too, Lollypop fails by the same other measur
 Sword of Aragon reads 7 percent fast, and the other six answer as at 32. Ambush at
 Sorinor was not taken.
 
-One take a game says little by itself: some of these games may answer
-differently between two takes of the same build.
+One take a game says little by itself: of the ten games with three takes at
+each period, four both passed and failed at one of the periods or at both.
+
+#### And at 64
+
+On 31 December 2026, in the emulator, four of the small cases and Ishar were run
+with both lines built at a 64-frame period. Milliseconds of sound lost over each
+case's two seconds:
+
+| Case | The pin at 32 | at 64 | at 128 | 0.9.5-a4 at 32 | at 64 | at 128 |
+|---|---|---|---|---|---|---|
+| Direct output at 8 kHz | 16 to 17 | 92 to 93 | 132 | 53 | 102 | 127 |
+| The same with a CD track | 58 to 59 | 152 to 153 | 191 | 100 to 101 | 191 to 192 | 191 to 192 |
+| The timer stopped, protected mode | 64 | 65 to 67 | 65 to 68 | 54 to 56 | 75 to 77 | 88 to 89 |
+| The timer stopped, real mode | fails at all three: a silence of 0.3 s, 1.7 s after the stop | | | 2 to 4 | 6 to 7 | 27 to 28 |
+
+No verdict differs between 64 and 128. At 32 the pin passed the first case in 20
+runs of 40.
+
+| Ishar, keys pressed through its opening | At 32 | At 64 | At 128 |
+|---|---|---|---|
+| 0.9.5-a4 reaches the language menu | None of the 7 whose end is known | 8 of 8 | 4 of 4 |
+| The pin reaches it | 8 of 8 | 4 of 4 | 4 of 4 |
+
+No other game has been run at 64, and nothing on a real PC. Which period is best
+is not decided.
 
 Each build is made twice and must give the same files; the hashes of the
 files a run used are in the run's record. Builds compare byte for byte
