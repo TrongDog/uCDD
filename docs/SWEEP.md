@@ -27,7 +27,7 @@ this way on three builds:
 > harness's **32-frame** output period. His standard build has used 128 frames since
 > 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames").
 > So these are not results of the driver he ships. Of his releases since then only 0.9.5-a4
-> has been run at 128, on 30 December 2026: [what was run and what came of it](REFERENCE.md#what-was-run-at-128).
+> has been run at 128, on 30 and 31 December 2026: [what was run and what came of it](REFERENCE.md#what-was-run-at-128).
 
 > **Every game was run with the driver held on.** Both lines can step aside: with the setting "always on" off,
 > a physical card that can be the virtual one, and no mounted disc with CD audio, the driver stops its
@@ -36,7 +36,7 @@ this way on three builds:
 > of the 129 on a2 sit in games where it would have stepped aside. That mends none of them: they are there
 > for anyone who turns the setting on or plays with a music disc mounted. A set-up made fresh, by reading
 > the source: the pin steps aside, the author's releases stay in ("always on" is on until it is changed), and
-> fast DMA is off in both. Four games have been run with it off, two on each line
+> fast DMA is off in both. Four games have been run with "always on" off, two on each line (0.9.5-a4 at 128 frames)
 > ([the driver steps aside](FEATURES.md#the-machine)).
 
 A fourth, the fork's **CD-only** build (no audio, no DPMI host), is run
@@ -369,6 +369,46 @@ that build's steps come from. `GHOSTBU2` and `LEMM2` pass on the full pinned
 build, on one take each, and step on its CD-only form: taking the virtual
 sound card out can bring steps too. What a listener would hear of any of it
 is not known.
+
+**Read again 31 December 2026.** By the count that also asks longer pieces, every CD-only take of
+these 16 games is inside the allowance. So what is called steps above may be a wave of another shape and no
+piece out of place. It is not shown: that count misses steps where the wave differs
+([the thirty read again](#the-thirty-read-again)).
+
+### The thirty read again
+
+31 December 2026. Thirty results, 12 on the pinned build and 18 on 0.9.5-a2, count as
+faults by steps alone. Their stored recordings were read again with
+[the second count](METHOD.md#what-a-pass-does-not-say), which also asks pieces of 400 ms and allows
+1 step back and 2 on more than the control's own takes show. **No result was moved by it, and it does not
+settle them.**
+
+| | The pinned build | 0.9.5-a2 at 32 frames |
+|---|---|---|
+| Inside the allowance in every take | 9 of 12 | 15 of 18 |
+| of these, ten cuts or ten repeats put into one of its takes make the verdict fail | 6 | 6 |
+| of these, ten of at least one kind still pass | 3 | 9 |
+| Over it in at least one take | 3: `SPIREXC` (1 of 6), `TINCM2` (2 of 5), `PPERSIA2` (2 of 3) | 3: `TINCM2` (3 of 3), `HEXENBEY` (2 of 3), `SPIREXC` (1 of 3) |
+
+In twelve of the thirty this speaks against ten true steps in the take that was tried; fewer could hide, since
+the count finds only two or three of ten in the middle case. For twelve it says little. What is certain for all of them is what was known: the sound's wave
+is not the control's.
+
+In the takes over the allowance the counted steps mostly go to a fixed place and come home again. Seen in
+every such take of `TINCM2` (0.26 to 0.30 s off on the pinned build, 0.4 to 0.7 on 0.9.5-a2) and
+`HEXENBEY` (0.5 to 0.6 s). Both discs hold music tracks, so the music and the game's own sounds may
+start at another time from each other than without the driver; that is a reading, not proven. In `SPIREXC` most
+are the music's own repeat. In `HEXENBEY` the sound also falls 4.4 s behind in the first half minute and
+stays there; that is in its row, and only one second of it, in one take, is a counted step.
+
+The passes that differ by steps on one take ([above](#what-was-read-of-the-passes)) were read the same way: 68
+on the pinned build and 92 on 0.9.5-a2, five of the 68 by their gaps as well (the other 4 and 11 of the table differ by
+gaps alone). Over the allowance: `WULTIMA2` on the pinned build, `PPERSIA2` and `QG3E` on 0.9.5-a2. The other 157
+are inside it, 125 with no counted step; nothing was planted in them, so that too shows little.
+
+Of 1,908 stored pairs of recordings 1,636 were read; the other 272 show no short step. Four more passes on 0.9.5-a2,
+one take each, are over the new allowance where the first count let them through: `TERMVEL`,
+`LSL7DOS`, `MK` and `ODDWORLD`. None has a second control take, and none is moved.
 
 ## Two groups that fail whole under a2
 

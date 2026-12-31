@@ -24,7 +24,7 @@ report per fault, is in hand. To use the driver, start with
 > harness's **32-frame** output period. His standard build has used 128 frames since
 > 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames").
 > So these are not results of the driver he ships. Of his releases since then only 0.9.5-a4
-> has been run at 128, on 30 December 2026: [what was run and what came of it](REFERENCE.md#what-was-run-at-128).
+> has been run at 128, on 30 and 31 December 2026: [what was run and what came of it](REFERENCE.md#what-was-run-at-128).
 
 ## The stages
 
@@ -164,6 +164,8 @@ commit dates only, no code.
    twice more, and every one is a sound fault now. In 9 of the 16 games the
    pinned build's CD-only form, without the virtual sound card, is over the
    limit by its steps too ([SWEEP.md](SWEEP.md#seventeen-passes-taken-again-and-the-cd-only-build)).
+   Whether those are pieces out of place or a wave of another shape is not settled
+   ([the thirty read again](SWEEP.md#the-thirty-read-again)).
 
    As of 26 December, on the pinned build 205 games pass and none runs with
    sound unread; on 0.9.5-a2, 291 and 2; on 0.9.5-a3, 294 and 6. 313, 310
@@ -253,16 +255,16 @@ reaches. [PLANS.md](PLANS.md) has the list.
 - **None of the author's 0.9.5 releases has been run in full as he builds it.** Every
   result here for them is at a 32-frame output period, unless the line says "at 128", and his standard build is 128
   ([the output period](REFERENCE.md#the-output-period)). 0.9.5-a4 as he builds it has
-  been run on 18 small cases, Ishar and 70 games
+  been run on 18 small cases, Ishar and 70 games, and on two games with the driver stepping aside
   ([what came of it](REFERENCE.md#what-was-run-at-128)); the sweep, his other
   releases and the real PC have not met such a build. Four small cases and Ishar have been run
   at 64 frames as well ([at 64](REFERENCE.md#and-at-64)).
-- **Every game was run with the driver held on**, which is not how a fresh set-up of this
+- **Every game of the sweep was run with the driver held on** (four were run on 31 December with it stepping aside), which is not how a fresh set-up of this
   fork's line behaves with a data disc or none
   ([what that means for the candidates](SWEEP.md#what-it-is)).
 - The author's 0.9.5-a3 has been run on 120 games only, one take each, at 32 frames.
 - His 0.9.5-a4 (11 December 2026), at 32 frames, has been run on seven conformance cases
-  ten times each, on twelve more three times each, and on 97 games picked
+  ten times each, on twelve more three times each, and on 100 games, 97 of them picked
   where it could differ from his a2, one take each and three where it did. Of
   the 82 with a fault on a2 (five of them not in every take), one is mended: I
   Have No Mouth and I Must Scream, its memory message, as on his a3. Of the 15

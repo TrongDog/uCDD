@@ -65,9 +65,11 @@ In this order, because each step changes what the next one would find.
    | Interrupts a second at 44.1 kHz | 1378 | 689 | 345 |
    | Lost in two seconds of direct output at 8 kHz: the fork's line, 0.9.5-a4 | 16 ms, 53 ms | 92, 102 | 132, 127 |
    | The same with a CD track | 58, 100 | 152, 191 | 191, 191 |
+   | Lost with the timer stopped under a CD track, protected mode | 64, 54 to 56 | 65 to 67, 75 to 77 | 65 to 68, 88 to 89 |
+   | The same, real mode | the fork's line fails, 2 to 4 | fails, 6 to 7 | fails, 27 to 28 |
    | Ishar on 0.9.5-a4 | crashes, or at least never reaches its menu | 8 runs of 8 reach it | 4 of 4 |
-   | Alien Trilogy, Command and Conquer, Ultima II on 0.9.5-a4 | fail, three takes of three | not run | right, three of three |
-   | Real PC | both lines run | not run | not run |
+   | Alien Trilogy, Command and Conquer, Ultima II on 0.9.5-a4 | fail, three takes of three | not run | right, three of three (Ultima II: no crash, no sound compared) |
+   | Real PC | both lines run | not run | not run; the kit of 31 December asks it |
 
    What would mend Ishar's crash is not known:
    the cause proposed in

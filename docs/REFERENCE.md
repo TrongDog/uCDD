@@ -99,7 +99,8 @@ stands.
 #### What was run at 128
 
 On 30 December 2026, in the emulator, 0.9.5-a4 was run as he builds it, on the
-cases below. Nothing else of his has been run at 128: not the sweep, not
+cases below, and on 31 December on two games with the driver stepping aside
+([Doom and Blake Stone: Planet Strike](FEATURES.md#the-machine), two runs each). Nothing else of his has been run at 128: not the sweep, not
 0.9.5-a1 to a3, not 0.9.4-a3 and -a4, and nothing on a real PC.
 
 | What | Runs | a4 at 32 | a4 at 128 |
@@ -108,7 +109,7 @@ cases below. Nothing else of his has been run at 128: not the sweep, not
 | 18 small cases | 3 each | 10 fail, 8 pass | The same 10 and the same 8 |
 | Time lost feeding the card at 8 kHz for two seconds, no CD track | 3 | 53 ms | 127 ms |
 | The same with a CD track | 3 | 100 to 101 ms | 191 to 192 ms |
-| The same from protected mode | 3 | 54 to 56 ms | 88 to 89 ms |
+| Time lost with the timer stopped, protected mode | 3 | 54 to 56 ms | 88 to 89 ms |
 | 70 games, one of each family that fails on 0.9.5-a2 and those of the PC's two kits | 1 each, and on 31 December two more at each period for the ten that moved | | 56 the same; the other 14 are below |
 
 What became of the ten that moved, on three takes at each period:
@@ -128,8 +129,10 @@ What became of the ten that moved, on three takes at each period:
 
 So the period settles the first three, mends Lollypop's match, and makes no
 difference to Primal Rage and Dark Forces. Sword of Aragon's speed varies from
-take to take at both. For the three on counted steps see
-[METHOD](METHOD.md#what-a-pass-does-not-say).
+take to take at both. For the three on counted steps nothing is settled: the count is raised by a
+wave of another shape too, and [the second count](METHOD.md#what-a-pass-does-not-say) tried on
+them finds Jurassic Park and Ambush at Sorinor inside its allowance in every take at both periods, and X-COM over
+it in one take of three at 32 and in two of three at 128.
 
 Three games had no take on a4 at 32 and have had one since. Mega Man X answers the
 same at both (10 gaps where 2 are allowed). Quest for Glory III fails at 32 on
@@ -156,23 +159,24 @@ Sword of Aragon reads 7 percent fast, and the other six answer as at 32. Ambush 
 Sorinor was not taken.
 
 One take a game says little by itself: of the ten games with three takes at
-each period, four both passed and failed at one of the periods or at both.
+each period, five both passed and failed at one of the periods or at both
+(Lollypop's first take, which differs by its level only, counted as a pass of the sound).
 
 #### And at 64
 
 On 31 December 2026, in the emulator, four of the small cases and Ishar were run
-with both lines built at a 64-frame period. Milliseconds of sound lost over each
-case's two seconds:
+with both lines built at a 64-frame period. Milliseconds lost in each case: how far
+the PC's own clock fell behind the processor's count.
 
 | Case | The pin at 32 | at 64 | at 128 | 0.9.5-a4 at 32 | at 64 | at 128 |
 |---|---|---|---|---|---|---|
 | Direct output at 8 kHz | 16 to 17 | 92 to 93 | 132 | 53 | 102 | 127 |
 | The same with a CD track | 58 to 59 | 152 to 153 | 191 | 100 to 101 | 191 to 192 | 191 to 192 |
 | The timer stopped, protected mode | 64 | 65 to 67 | 65 to 68 | 54 to 56 | 75 to 77 | 88 to 89 |
-| The timer stopped, real mode | fails at all three: a silence of 0.3 s, 1.7 s after the stop | | | 2 to 4 | 6 to 7 | 27 to 28 |
+| The timer stopped, real mode | fails at all three: a silence of 0.3 s about 1.7 s after the stop | | | 2 to 4 | 6 to 7 | 27 to 28 |
 
-No verdict differs between 64 and 128. At 32 the pin passed the first case in 20
-runs of 40.
+No verdict differs between the three periods. The pin's first case at 32 also has 20 older
+passes on record, by a looser check than today's; the 20 runs since all fail.
 
 | Ishar, keys pressed through its opening | At 32 | At 64 | At 128 |
 |---|---|---|---|

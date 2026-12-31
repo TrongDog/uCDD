@@ -22,7 +22,7 @@ not, is on [HARDWARE.md](HARDWARE.md).
   number); it has been run on 120 selected games, and where a row below
   differs on a3 the row says so. The author released 0.9.5-a4 on 11
   December 2026 (three changes, two of them taken from this fork). Nineteen
-  conformance cases (seven ten times each, twelve three times each) and 97
+  conformance cases (seven ten times each, twelve three times each) and 100
   games have been run on it in the emulator, and 18 small cases and 13 games
   on a real PC ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)); the sweep has
   not. Where a row below differs
@@ -62,7 +62,7 @@ design rather than of the fork's changes.
 | Odd-count 16-bit stereo single-cycle blocks swap channels every other block | Present | Present; the unsigned case is refused outright | [CAND-13](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-13) |
 | SB Pro stereo: the first data byte after the silent byte goes left; two data sheets say right | Present | Present | [CAND-15](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-15) |
 | After an 8237 master clear and re-setup, the block interrupt comes at once, not after the block's remainder | Present | Present | [CAND-17](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-17) |
-| Direct DAC at 8 kHz plays 1 to 3 % slow under the port trap | Present; on the real PC time is lost only while a CD track plays, about 1 %; the pitch was not recorded | Present, further off. On the real PC 0.9.5-a4 loses 50 ms without a CD track and 105 ms with one, where the pinned build loses none and 23.5 ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)); the pitch was not recorded. Those are at 32 frames. At 128, in the emulator, both lines lose more and about the same: 127 and 132 ms without a CD track, 191 with one. At 64 they lose 102 and 92, and 191 and 152 | [CAND-18](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-18) |
+| Direct DAC at 8 kHz plays 1 to 3 % slow under the port trap | Present; on the real PC time is lost only while a CD track plays, about 1 %; the pitch was not recorded | Present, further off. On the real PC 0.9.5-a4 loses 50 ms without a CD track and 105 ms with one, where the pinned build loses none and 23.5 ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)); the pitch was not recorded. Those are at 32 frames. At 128, in the emulator, both lose more: 0.9.5-a4 127 ms without a CD track and 191 with one, this fork 132 and 191. At 64: 0.9.5-a4 102 and 191, this fork 92 and 152 | [CAND-18](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-18) |
 | While the DMA channel is masked, the virtual transfer runs on and the interrupt arrives early | Present | Present | [CAND-20](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-20) |
 
 ## In this fork only, fixed in upstream
@@ -154,6 +154,10 @@ listed so that nobody is surprised by them.
 ## Filed by the sorting, 10 November 2026, and grouped into families
 
 The sorting gave every game one verdict per build and filed a row for each candidate that had none: **CAND-33 to CAND-170**, 138 rows, CAND-171 to CAND-192 on 25 December and CAND-193 to CAND-208 on 26 December, in the register ([ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md)), each with its builds, its takes and its control. On 11 November every candidate was given a family by rule: the builds it shows on, its verdict and the measure that differs first, and its symptom (a level's sign and size class; which limits of the matched sound failed; a stop's state and last message). One line per family of two games or more; a candidate in no such family stands as its own row. The rule, the size classes and the split test are on the bench's families page; each family is a row of the register (FAM-n), and each member's row points to it.
+
+**"Steps back and jumps" need not be skips.** The count is raised by a wave of another shape too, over music
+that repeats itself. A second count tried on 31 December 2026 did not settle which it is for the thirty results that
+rest on steps alone ([the thirty read again](SWEEP.md#the-thirty-read-again)).
 
 | Family | Games | Fault | Builds | Rows |
 |---|---|---|---|---|

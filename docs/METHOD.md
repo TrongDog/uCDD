@@ -1,7 +1,8 @@
 # How the harness tests μCDD
 
 Written by Claude, directed and tested by one person; every claim below is
-checkable in the ledger and the rows it refers to. As of 11 November 2026.
+checkable in the ledger and the rows it refers to. As of 11 November 2026; the limits of
+the checks as of 31 December.
 This page says how a result is produced and what it is allowed to mean, so
 that a reader can judge a finding without taking anyone's word for it.
 
@@ -157,7 +158,27 @@ when each check was made to fail once on purpose:
 | Four disc sheet cases (pre-emphasis, copy, four channels, serial copy) | The sheet is accepted. That the flag reaches the player is not checked |
 | The list of ten discs | Three of the ten paths are compared |
 | The ladder of rates (TCROUND) | Mended the same day. It allowed two interrupts either way, and only one and two are due at 5,000 and 8,000 Hz, so a card that gave none there would have passed. It now allows one either way, and never none |
-| The comparison's count of steps (a piece of the sound found a little earlier or later than it is due) | Tried on planted faults, 10 or 30 of them: steps of more than 60 ms are counted at about their number. A piece lost counts from 40 ms, a piece played again only from 60, and counting stops when the steps add up to about two seconds. **Ten true steps are inside the allowance and pass, and so do thirty repeats of 60 ms.** And a failure on steps alone need not be steps: where the notes are in their places but the wave has another shape, over music that repeats itself, it counts steps where no piece is displaced. Thirty results of the sweep rest on it alone, and the register says so beside each |
+| The comparison's count of steps (a piece of the sound found a little earlier or later than it is due) | Tried on planted faults, 10 or 30 of them: steps of more than 60 ms are counted at about their number. A piece lost counts from 40 ms, a piece played again only from 60, and counting stops when the steps add up to about two seconds. **Ten true steps are inside the allowance and pass, and so do thirty repeats of 60 ms.** And a failure on steps alone need not be steps: where the notes are in their places but the wave has another shape, over music that repeats itself, it counts steps where no piece is displaced. Thirty results of the sweep rest on it alone, and the register says so beside each. A second count was tried beside it, below |
+
+**A second count of steps, 31 December 2026: tried, and not in use.** It also asks pieces of
+400 ms. A step counts only when the long pieces on its two sides lie as far apart as the short
+ones say, and two places explain them clearly better than one. The control's own pairs give it an
+allowance of 1 back and 2 on, where the first count's is 15 and 25.
+
+- *Where the wave is the control's own* it does what it should. In a second take of the
+  control, of three games, ten cuts of 60 or 120 ms and ten repeats of 120 ms are all counted, and
+  fail. A shift, a slow drift, a sway and another tone count none.
+- *A take with 331 short steps and nothing out of place* counts none, which the first count could not do. Two
+  more, with 440 and 111, count none either; whether anything is out of place in those is not known.
+- *Where the wave differs it misses most true steps.* The same ten cuts and repeats were put
+  into one take of each of the thirty results. Of ten cuts of 60 ms it finds two in the middle case, and in
+  10 of the 24 results that are inside its allowance, ten such cuts still pass.
+
+So a count inside its allowance does not show that there is no step. Every result, stored or new,
+is still judged by the first count. Known besides: a piece overwritten by the one before it, with
+nothing shifted afterwards, is missed below about a quarter of a second; cuts of 40 ms and less are not
+counted; and where a long piece fits nowhere the count cannot judge, and says at how many places.
+What it reads in the thirty is in [the sweep](SWEEP.md#the-thirty-read-again).
 
 Some checks have never been seen to fail, because each would need a broken set-up
 of its own: DOS short of memory, a missing data disc, a refused CD command in two
