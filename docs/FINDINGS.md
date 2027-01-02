@@ -1,11 +1,11 @@
-# Findings: the candidate faults, as of 30 December 2026
+# Findings: the candidate faults, as of 2 January 2027
 
 Written by Claude from the rows in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md),
 which are the record; this page is a readable view of them. Each row there
 names its plan in the ledger, the document that decides its expected
 result, and its hardware status. Every finding on this page but the last
 five (CAND-209 to CAND-213) was measured in an emulator first. CAND-213 came from
-listening and was then measured in the emulator; the real card was asked by ear only. A real PC was
+listening and was then measured in the emulator; the real card was asked by ear, and the answer settles nothing. A real PC was
 asked three times, on 28 and 29 December 2026 and 2 January 2027: of the
 findings below it confirmed, with the pin, CAND-9, CAND-14, CAND-17 and CAND-18 (this one at
 less than half the size), and did not show CAND-6, CAND-13 and CAND-22. With the author's 0.9.5-a4, built at 32 frames, it confirmed CAND-17, CAND-18 and one half of CAND-13 (unsigned blocks are refused; whether the signed ones swap sides was not listened for), and CAND-9 and CAND-14 pass there. As its author builds it, at 128, it confirmed CAND-18 again, with and without CD music. [HARDWARE.md](HARDWARE.md) has those answers and
@@ -20,7 +20,8 @@ are the author's 0.9.5-a1 and 0.9.5-a2, his source unchanged, built with
 > harness's **32-frame** output period. His standard build has used 128 frames since
 > 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames").
 > So these are not results of the driver he ships. Of his releases since then only 0.9.5-a4
-> has been run at 128, on 30 December 2026: [what was run and what came of it](REFERENCE.md#what-was-run-at-128).
+> has been run at 128: in the emulator on 30 and 31 December 2026 ([what was run and what came of it](REFERENCE.md#what-was-run-at-128)),
+> and on the real PC on 2 January 2027 ([HARDWARE.md](HARDWARE.md#the-third-kit-2-january-2027)). A line that rests on those runs says so.
 
 **On hypotheses.** A finding is what was measured. Where a row carries an
 idea about the cause, it is given here under the word *Hypothesis*, and it
@@ -44,7 +45,7 @@ and the last from the owner's listening.
 | The sorting of the sweep, game by game | CAND-33 to CAND-192 | One row for the five PMODE/W games, four for small groups, 155 for single games. Grouped into families by what they share; see [KNOWN-ISSUES.md](KNOWN-ISSUES.md). |
 | Passes read again on 26 December | CAND-193 to CAND-208 | Sixteen games: two start later than their DOS extender's limit allows, fourteen differ from the control when the recordings are compared piece by piece. |
 | The real PC, 28 and 29 December | CAND-209 to CAND-212 | The interrupt controller's special mask mode dropped; the virtual card's rate step 0.16 percent above the card's; a dead keyboard at the prompt after some games are left. The first three are in this fork's driver, the first in the author's 0.9.5-a4 too, and the third in 0.9.3b and mended in 0.9.4. The fourth, Ishar's crash, is met on the author's source at 32 frames, often from 0.9.4-a4 on, and on 0.9.5-a4 as he builds it: on the real PC in its one run there, on 2 January 2027, and not in four runs in the emulator. [HARDWARE.md](HARDWARE.md); the causes of the last two are E-16 and E-17 in [EXPERIMENTS.md](EXPERIMENTS.md) |
-| Listening, 30 December | CAND-213 | Sound a game plays at a low rate is brighter than the emulated card makes it, and than the real one does by one listener's ear (2 January 2027). A 2 kHz tone played at 8,000 Hz leaves a second tone at 6 kHz: 51 dB under the first without the driver, 10 dB on the fork's build and 21 dB on 0.9.5-a4, from recordings the bench already had. The fork's build holds each sample until the next and no filter follows. The tone was started by one of the older commands. For those 0.9.5-a4 also holds each sample, then puts the sound through the Sound Blaster Pro's fixed 3.2 kHz filter, on a virtual Sound Blaster 16 too; that gives its figure. (Until 31 December this row named the straight lines the author draws between samples since 0.9.3d. They serve sounds started by the Sound Blaster 16's own commands.) The fixed filter also takes away treble that belongs to the sound: a 6 kHz tone played at 22,222 Hz lay 11 to 12 dB lower under a 2 kHz one than without the driver, in one recording. The project's own [specification](https://github.com/TrongDog/uCDD/blob/notes/docs/spec-first.md) had listed both halves of this since October and no fault was filed for it until now. The card's guide says its mixer "features dynamic filtering", which is read here as a filter that follows the rate. The real card has not been measured. |
+| Listening, 30 December | CAND-213 | Sound a game plays at a low rate is brighter than the emulated card makes it. A 2 kHz tone played at 8,000 Hz leaves a second tone at 6 kHz: 51 dB under the first without the driver, 10 dB on the fork's build and 21 dB on 0.9.5-a4, from recordings the bench already had. The fork's build holds each sample until the next and no filter follows. The tone was started by one of the older commands. For those 0.9.5-a4 also holds each sample, then puts the sound through the Sound Blaster Pro's fixed 3.2 kHz filter, on a virtual Sound Blaster 16 too; that gives its figure. (Until 31 December this row named the straight lines the author draws between samples since 0.9.3d. They serve sounds started by the Sound Blaster 16's own commands.) The fixed filter also takes away treble that belongs to the sound: a 6 kHz tone played at 22,222 Hz lay 11 to 12 dB lower under a 2 kHz one than without the driver, in one recording. The project's own [specification](https://github.com/TrongDog/uCDD/blob/notes/docs/spec-first.md) had listed both halves of this since October and no fault was filed for it until now. The card's guide says its mixer "features dynamic filtering", which is read here as a filter that follows the rate. The real card has not been measured; a test by ear on 2 January 2027 could not tell hearing from guessing ([why](HARDWARE.md#the-third-kit-2-january-2027)). |
 
 The table of all of them, with the version each is open in, is
 [KNOWN-ISSUES.md](KNOWN-ISSUES.md). How a finding is produced and what it
@@ -159,7 +160,10 @@ against the interrupt period. A real Pentium MMX 233 loses none without a CD
 track, with the pin or with no driver, and 23 ms with the pin and a track playing, about 1.1 % if
 all of it fell in the 2.0 s of sound (28 December 2026, one run each; the
 pitch was not recorded). With the author's 0.9.5-a4 the same PC loses 50 ms
-without a track and 105 ms with one (29 December, one run each). A track without the driver was not run
+without a track and 105 ms with one (29 December, one run each, built at 32 frames). Built
+as its author builds it, at 128, it loses 90 ms without a track (4.5 %) and 119 to 121 with
+one, where the pin loses none and 26 to 27; with the chipset's fast DMA on, 90 and 105 to 106
+against none and 5 to 7 (2 January 2027, three runs each). A track without the driver was not run
 there, so whether this is the driver's or the platform's is still open. Decides: Creative's guide, direct
 mode; the expected result is the bare card's own timing.
 
@@ -430,8 +434,7 @@ full; the interrupts of odd 16-bit stereo blocks (S16ODD2); the time lost by
 the DAC and timer-stop cases at 8 kHz; the mixer 81h write.
 
 Still open: which side an odd stereo block sounds on, which nobody listened
-for; the 8237 page wrap on an 8-bit block (SC8PAGE2), which needs a run on the
-PC without JemmEx; the 48 kHz 16-bit stereo case; the 2.6-bit
+for; the 48 kHz 16-bit stereo case; the 2.6-bit
 ADPCM decoder (CAND-3); and CAND-15's next-transfer question, which needs an SB Pro 2, which the person does not
 have.
 

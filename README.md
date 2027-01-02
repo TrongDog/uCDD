@@ -1,7 +1,7 @@
 # μCDD fork: a CD drive in software for DOS, and a harness that checks it game by game
 
 **Nearly all of this fork's changes were written by an AI (Claude); one
-person directed and tested them.** As of 29 December 2026.
+person directed and tested them.** As of 2 January 2027.
 
 ## What this is, in half a minute
 

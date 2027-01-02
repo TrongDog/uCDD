@@ -216,14 +216,15 @@ about 2 seconds are sound; three runs each:
 - **The author's own build loses 4.5 percent of direct output without any CD
   music.** The sound comes out longer by that much; by arithmetic that is about
   three quarters of a semitone flat. The pitch itself was not recorded.
-- **It loses one sample at each of the driver's output interrupts,** by
-  arithmetic: 719 to 723 samples in the six runs, where 720 interrupts fall in the
-  sound. The longest gap between two samples was 283 to 297 microseconds. Two samples'
-  time is 250, so one is lost. On the pinned build the gap is 176 to 184, and
-  none is. Both the longer period and the build have a part in it: 0.9.5-a4 at 32
+- **It loses one sample's time at each of the driver's output interrupts,** by
+  arithmetic: 719 to 723 timer ticks in the six runs, where 720 interrupts fall in the
+  sound. Every sample is sent, later. The longest gap between two samples in a run was 283 to
+  297 microseconds, more than two samples' time (250); on the pinned build it is 176 to 184.
+  The gaps were not recorded one by one. Both the longer period and the build have a part in it: 0.9.5-a4 at 32
   frames lost 50 ms on this PC in the second kit.
 - **Fast DMA helps where CD music plays** and changes nothing in direct output
-  without it. Most of the pinned build's loss goes with it.
+  without it. It takes away most of the pinned build's loss in direct output with music, and a
+  fifth of its loss in the protected-mode case.
 - The cases with CD music have still no run on the PC without a driver.
 
 **The rest:**
@@ -231,27 +232,27 @@ about 2 seconds are sound; three runs each:
 | Row | Asked | The PC | |
 |---|---|---|---|
 | CAND-212 | Ishar on 0.9.5-a4 as its author builds it | A JemmEx error before the language menu. The emulator reached the menu with this same build, 4 of 4 | **confirmed**: the crash is not bound to 32 frames |
-| CAND-213 | A 2 kHz tone at 8,000 Hz: one tone, or a second, higher one with it? By ear, one round on each | No driver: one tone. Pinned build: two. 0.9.5-a4: two | **confirmed** on both builds (the limit is below) |
+| CAND-213 | A 2 kHz tone at 8,000 Hz: one tone, or a second, higher one with it? By ear, one round on each | No driver: one tone. Pinned build: two. 0.9.5-a4: two | not judged (why is below) |
 | CAND-211 | Little Big Adventure left with Enter held down, and with a short press | The prompt lived, 2 of 2 on each build. In all, the pinned build is dead 2 of 6 on this PC, 0.9.5-a4 none of 5 | not seen |
 | CAND-209 | Special mask mode with CD music that plays | **fail** on both builds, as without music | **confirmed** |
-| CAND-9 | A block across a 64 KB page, no driver, no JemmEx | Plays, an interrupt for each block, and the address wraps to the start of the page, 3 of 3 | The card does what the data sheet says |
+| CAND-9 | A block across a 64 KB page, no driver, no JemmEx | Plays, an interrupt for each block, and the address wraps to the start of the page, 3 of 3 | The PC's DMA controller does what its data sheet says |
 | STEPASIDE | The pinned build with "always on" off and no disc | It steps aside: no output interrupt at all, and direct output loses nothing | as the emulator showed it |
 
 **Ishar's two crashes on the PC are the same one.** The memory manager prints where it
 stopped. On 29 December (0.9.5-a4 at 32 frames) and on 2 January (at 128) the address is
 the same, 9B2D:AEA7, and so are the stack and most registers. By arithmetic that address is in the screen's own memory:
-the processor was running the picture as if it were a program. The stack in use had 13 bytes left.
-It lies below the memory the game can have, so it belongs to DOS or to a resident program, the
-driver among them; whose it is was not looked for. In the emulator, at 32 frames, the crashes stop
-at other addresses, eight of them in eleven runs.
+the processor was running the picture as if it were a program. The stack pointer stood 13 bytes above the start of its segment, in low memory that is free until the
+driver is loaded, so most likely in the driver's own part; that is from the sizes the PC
+printed, not from a map. An odd pointer does not come from a stack that merely ran down, so it may have been
+damaged. Eleven crashes in the emulator, at 32 frames, stopped at eight other addresses.
 
 **What the tone test is worth.** Each round hid two examples among the sounds,
-one clean and one with a weak second tone. Without a driver both were told right,
-so the real card does take the second tone away as far as that ear could hear
-one 22 dB under the first. In both rounds with a driver the weak example was
-missed: the ear erred towards one tone, not towards two. The pinned build's second
-tone is well above that, 10 dB under the first in the emulator. 0.9.5-a4's, 22 dB
-under, is hardly stronger than the example that was missed.
+one clean and one with a weak second tone. In all three rounds the answers were the same by place: the first sound one tone,
+the second two, the third one. The test was second in both rounds with a driver and first in
+the round without. So an ear that heard nothing could have given the same table, and the
+screens had named the build. It settles nothing: the question needs several rounds, with the
+test in every place and the build not named. (For some hours on 2 January this page
+said "confirmed".)
 
 ## Not seen
 
@@ -427,7 +428,7 @@ run they fell.
 
 ## What is next
 
-No fourth kit is planned yet. It would be needed for Ishar with the pinned build
+No fourth kit is planned yet. It would be needed for the tone test again, for Ishar with the pinned build
 and with 0.9.5-a4 more than once, each build at the other's output period, a CD
 track in direct output without the driver (which needs a real drive that DOS can
 see), Creature Shock and Little Big Adventure without the driver, Hexen's

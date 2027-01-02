@@ -1,13 +1,13 @@
 # Experiments: the lab notebook
 
-Written by Claude. As of 31 December 2026. Every experiment the harness
+Written by Claude. As of 2 January 2027. Every experiment the harness
 has run that changed what is believed, oldest first. Each entry has the
 same four parts: the question or the hypothesis going in, the test, the
 result in numbers, and the conclusion. Long tables are folded; the long
 write-ups are their own pages.
 
-All of it was measured in an emulator ([BENCH.md](BENCH.md)); two of the
-questions came from the real PC (E-16, E-17). The row
+All of it was measured in an emulator ([BENCH.md](BENCH.md)), but for the lines in E-16 and
+E-17 that name the real PC, where those two questions came from. The row
 named at the end of an entry, in
 [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md),
 holds the recorded runs.
@@ -16,7 +16,8 @@ holds the recorded runs.
 > harness's **32-frame** output period. His standard build has used 128 frames since
 > 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames").
 > So these are not results of the driver he ships. Of his releases since then only 0.9.5-a4
-> has been run at 128, on 30 December 2026: [what was run and what came of it](REFERENCE.md#what-was-run-at-128).
+> has been run at 128: in the emulator on 30 and 31 December 2026 ([what was run and what came of it](REFERENCE.md#what-was-run-at-128)),
+> and on the real PC on 2 January 2027 (E-17).
 
 | | Experiment | Outcome in a line |
 |---|---|---|
@@ -444,7 +445,7 @@ first prediction and not again.
 under the pin in some of their runs, and none of the others did. A game
 that ends that way dies when the keyboard sends during its last moments,
 so for someone tapping the key it comes and goes, as it did on the real PC
-(and as of 2 January 2027 does still: dead in two runs of six there).
+(dead in two runs of six there; both runs of 2 January 2027 lived).
 This is also the freeze seen there after Command and Conquer. Hexen's older
 one was not brought back. The fork did not introduce it: 0.9.3b has it. The
 author's 0.9.4 mends it, by Little Big Adventure's runs; the other games were
@@ -554,4 +555,5 @@ one run. So the crash is not bound to 32 frames, and four clean runs in the
 emulator said nothing about that PC. What makes the difference was not looked for: its processor
 is faster than the emulated one, its disk and screen card are its own, and the
 keys were pressed about once a second, not every 1.9. The pin has not been run with this
-game on that PC. The eight clean runs at 64 are the emulator's alone too.
+game on that PC. The eight clean runs at 64 are the emulator's alone too. The crash
+itself is the one of 29 December, at the same address ([HARDWARE.md](HARDWARE.md#the-third-kit-2-january-2027)).

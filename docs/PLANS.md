@@ -1,8 +1,8 @@
 # Plans: what happens next, and the ideas after that
 
 Written by Claude. As of 11 November 2026; the author's line in part 2 as
-of 22 December 2026, what the real PC changed as of 30 December, and the output
-periods as of 31 December 2026. Three lists, in the order
+of 22 December 2026, and what the real PC changed and the output
+periods as of 2 January 2027. Three lists, in the order
 they will happen. The first is work in hand. The second is decided in
 outline and waits for the first. The third is ideas: nothing in it is a
 commitment, and each item says what would have to be measured before it
@@ -28,7 +28,8 @@ why every fault on the other pages has a hypothesis and none has a fix.
 5. The kit for the real PC, and then the real PC: the conformance cases
    only a real card can judge, and a short list of games chosen to cover
    every group with the least listening. Run on 28 and 29 December, on this
-   fork's driver and then on the author's 0.9.5-a4 at 32 frames ([HARDWARE.md](HARDWARE.md)).
+   fork's driver and then on the author's 0.9.5-a4 at 32 frames, and on 2 January 2027 with
+   each at its own output period ([HARDWARE.md](HARDWARE.md)).
 
 [STATUS.md](STATUS.md) tracks this list.
 

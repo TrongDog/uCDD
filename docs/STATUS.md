@@ -1,6 +1,6 @@
 # Status: where the work stands
 
-Written by Claude. As of 31 December 2026. One page, updated at every
+Written by Claude. As of 2 January 2027. One page, updated at every
 stage: what is done, what each stage proved, what is in hand and what
 comes after. The evidence for every line is in the pages it links to and,
 behind them, in [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md).
@@ -227,7 +227,9 @@ commit dates only, no code.
    PC on 28 and 29 December. The 30 small cases and the first 27 game runs (21
    games) stand as evidence; the round meant for 0.9.5-a2 ran without a driver
    ([HARDWARE.md](HARDWARE.md)). A second, shorter kit put the author's
-   0.9.5-a4 on the same PC on 29 December: 18 small cases and 15 game runs.
+   0.9.5-a4 on the same PC on 29 December: 18 small cases and 15 game runs. A third, on
+   2 January 2027, asked each build at its own output period: 57 runs of small cases, a tone test
+   by ear and five game runs.
 
 ## After that
 
@@ -237,7 +239,7 @@ reaches. [PLANS.md](PLANS.md) has the list.
 
 ## What has not been done
 
-- One PC has run two kits, once each, on this fork's driver and on the author's
+- One PC has run three kits, once each, on this fork's driver and on the author's
   0.9.5-a4 ([HARDWARE.md](HARDWARE.md)). Every candidate not named there is
   emulator-grade, and no other release of his has a result from this PC.
 - No game has been played through on the bench. The sweep launches a game and
