@@ -1,7 +1,7 @@
 # Hardware: what the real PC showed
 
-Written by Claude. As of 30 December 2026. Two kits, each run once on one real
-PC on two days, beside what the emulator had said. The rows behind it are in
+Written by Claude. As of 2 January 2027. Three kits, each run once on one real
+PC on three days, beside what the emulator had said. The rows behind it are in
 [ISSUES.md on `notes`](https://github.com/TrongDog/uCDD/blob/notes/ISSUES.md).
 
 ## What was run, and what it is worth
@@ -20,11 +20,13 @@ without a disc, so 0.9.5-a2 has no hardware answer.
 
 The second kit, on the evening of 29 December, ran the author's **0.9.5-a4**,
 his source unchanged but **built at this harness's 32-frame output period**. His
-standard build uses 128 since 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames"), and that build has not run on
-this PC ([the output period](REFERENCE.md#the-output-period)). It ran 18 of the small cases, 12 games, and Little
+standard build uses 128 since 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames"), and that build ran on
+this PC with [the third kit](#the-third-kit-2-january-2027) ([the output period](REFERENCE.md#the-output-period)). It ran 18 of the small cases, 12 games, and Little
 Big Adventure three times. Then the pinned build again, for that game and one
 more. It checked before each round that the driver was loaded. Its answers are
 under [The author's 0.9.5-a4](#the-authors-095-a4).
+
+The third kit, on 2 January 2027, has [its own section](#the-third-kit-2-january-2027).
 
 One PC, one run each, but where a number is given. The small cases judge themselves by interrupts,
 addresses and times; nothing recorded the sound. The games were judged by
@@ -45,7 +47,7 @@ Three words are used for the answers, here and in the register:
 | [CAND-9](FINDINGS.md) | An 8-bit block that crosses a 64 KB page is refused: no interrupt, nothing played | An interrupt for every block |
 | [CAND-14](FINDINGS.md) | 16-bit sound on an 8-bit DMA channel is refused: the mixer keeps its old channel, no interrupt in four formats | All four formats give their 15 interrupts |
 | [CAND-17](FINDINGS.md#cand-17) | After a DMA master clear in mid-block the interrupt comes at once: 0.28 ms, where 91.2 ms was due | 92.3 ms, where 92.4 ms was due |
-| [CAND-18](FINDINGS.md#cand-18) | Direct output at 8 kHz during a CD track: 23 ms lost between the start of its 2.0 s of sound and the CD's stop, about 1.1 percent if all of it fell in the sound. The emulator lost 58 ms and played 2.4 to 3.0 percent slow | Not run with a CD. Without one no time is lost, with the pinned build or with no driver; the emulator lost 17 ms there with the driver |
+| [CAND-18](FINDINGS.md#cand-18) | Direct output at 8 kHz during a CD track: 23 ms lost between the start of its 2.0 s of sound and the CD's stop, about 1.1 percent if all of it fell in the sound. The emulator lost 58 ms and played 2.4 to 3.0 percent slow | Not run with a CD. Without one no time is lost, with the pinned build or with no driver; the emulator lost 17 ms there with the driver. [The third kit](#the-third-kit-2-january-2027) ran it three times with the chipset's fast DMA off and on |
 | CAND-209, new | The special mask mode of the PC's interrupt controller is taken and dropped: an interrupt that should come through waits | It comes through |
 | FAM-6, Transport Tycoon | Its title line, then DOS again; once with a memory message | Not run: its disc needs the driver |
 | FAM-7, Mega Man X | The intro film is silent; the menu has sound | Not run |
@@ -58,7 +60,7 @@ does on the first, where it stands still.
 ## The author's 0.9.5-a4
 
 This was a 32-frame build of it, not his standard one of 128 (above). What the PC
-says of his standard build is not known.
+says of his standard build is under [The third kit](#the-third-kit-2-january-2027).
 
 **All 18 small cases answered the same on the PC as on the emulator** with
 this build, by the programs' own checks. For four of them (the block across a
@@ -99,7 +101,7 @@ memory manager's and the DOS extender's own cost is not known.
 
 At the author's own 128 frames, in the emulator only, 0.9.5-a4 loses 127, 191, 27 and
 88 ms on these four, and the pinned build 132, 191, under 1 and 65 to 68 when built
-at 128 too. The PC has not been asked.
+at 128 too. The PC's own figures at 128 are [below](#the-third-kit-2-january-2027).
 
 **The games.** What the harness had found on the author's builds, asked of the
 PC:
@@ -148,7 +150,9 @@ it did not. 0.9.5-a4 never reached the menu,
 [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4).
 
 **As its author builds it, at 128 frames, 0.9.5-a4 reached the menu 4 times of 4** in
-the emulator the same day. The PC has not met that build.
+the emulator the same day. **On the PC the same build stopped with an error before
+the menu** ([the third kit](#the-third-kit-2-january-2027), one run). So the crash is not bound to
+32 frames, and the emulator is no judge of it.
 
 ## The prompt after a game
 
@@ -188,7 +192,66 @@ The second kit asked the PC again. With 0.9.5-a4 the prompt lived, 3 of 3.
 With the pinned build it was dead the first time and alive the next two, so
 2 of 4 with the first kit's: on the PC the fault comes and goes. That is what
 the cause predicts: it needs a key to arrive in the game's last moments. The game has not been run on this PC without a
-driver.
+driver. The third kit left the game twice more on each build, and the prompt lived
+every time ([below](#the-third-kit-2-january-2027)).
+
+## The third kit, 2 January 2027
+
+It asked for what the first two left open: **each build at its own output
+period**, this fork's pinned build at 32 frames and the author's 0.9.5-a4 as he
+builds it, at 128, each with the chipset's fast DMA off and then on; then no
+driver. The driver was held on ("always on") but for one run. Where a number of
+runs is not given it is one.
+
+**Time lost at 8 kHz (CAND-18).** Milliseconds over the whole case, of which
+about 2 seconds are sound; three runs each:
+
+| Case | No driver | Pinned build, 32 frames; fast DMA off, on | 0.9.5-a4, 128 frames; fast DMA off, on | 0.9.5-a4 at 128, the emulator |
+|---|---|---|---|---|
+| Direct output | none | none; none | 90; 90 | 127 |
+| The same with CD music | not run | 26 to 27; 5 to 7 | 119 to 121; 105 to 106 | 191 |
+| The timer alone at 8 kHz, CD music, no direct output | not run | none; none | 23 to 26; 18 to 19 | 27 to 28 |
+| The same from protected mode | not run | 73 to 79; 59 to 60 | 104 to 113; 89 to 90 | 88 to 89 |
+
+- **The author's own build loses 4.5 percent of direct output without any CD
+  music.** The sound comes out longer by that much; by arithmetic that is about
+  three quarters of a semitone flat. The pitch itself was not recorded.
+- **It loses one sample at each of the driver's output interrupts,** by
+  arithmetic: 719 to 723 samples in the six runs, where 720 interrupts fall in the
+  sound. The longest gap between two samples was 283 to 297 microseconds. Two samples'
+  time is 250, so one is lost. On the pinned build the gap is 176 to 184, and
+  none is. Both the longer period and the build have a part in it: 0.9.5-a4 at 32
+  frames lost 50 ms on this PC in the second kit.
+- **Fast DMA helps where CD music plays** and changes nothing in direct output
+  without it. Most of the pinned build's loss goes with it.
+- The cases with CD music have still no run on the PC without a driver.
+
+**The rest:**
+
+| Row | Asked | The PC | |
+|---|---|---|---|
+| CAND-212 | Ishar on 0.9.5-a4 as its author builds it | A JemmEx error before the language menu. The emulator reached the menu with this same build, 4 of 4 | **confirmed**: the crash is not bound to 32 frames |
+| CAND-213 | A 2 kHz tone at 8,000 Hz: one tone, or a second, higher one with it? By ear, one round on each | No driver: one tone. Pinned build: two. 0.9.5-a4: two | **confirmed** on both builds (the limit is below) |
+| CAND-211 | Little Big Adventure left with Enter held down, and with a short press | The prompt lived, 2 of 2 on each build. In all, the pinned build is dead 2 of 6 on this PC, 0.9.5-a4 none of 5 | not seen |
+| CAND-209 | Special mask mode with CD music that plays | **fail** on both builds, as without music | **confirmed** |
+| CAND-9 | A block across a 64 KB page, no driver, no JemmEx | Plays, an interrupt for each block, and the address wraps to the start of the page, 3 of 3 | The card does what the data sheet says |
+| STEPASIDE | The pinned build with "always on" off and no disc | It steps aside: no output interrupt at all, and direct output loses nothing | as the emulator showed it |
+
+**Ishar's two crashes on the PC are the same one.** The memory manager prints where it
+stopped. On 29 December (0.9.5-a4 at 32 frames) and on 2 January (at 128) the address is
+the same, 9B2D:AEA7, and so are the stack and most registers. By arithmetic that address is in the screen's own memory:
+the processor was running the picture as if it were a program. The stack in use had 13 bytes left.
+It lies below the memory the game can have, so it belongs to DOS or to a resident program, the
+driver among them; whose it is was not looked for. In the emulator, at 32 frames, the crashes stop
+at other addresses, eight of them in eleven runs.
+
+**What the tone test is worth.** Each round hid two examples among the sounds,
+one clean and one with a weak second tone. Without a driver both were told right,
+so the real card does take the second tone away as far as that ear could hear
+one 22 dB under the first. In both rounds with a driver the weak example was
+missed: the ear erred towards one tone, not towards two. The pinned build's second
+tone is well above that, 10 dB under the first in the emulator. 0.9.5-a4's, 22 dB
+under, is hardly stronger than the example that was missed.
 
 ## Not seen
 
@@ -285,15 +348,16 @@ memory manager: with it in the boot the case fails (3 runs of 3), and in the
 same boot without it both emulators wrap as the data sheet says and play the
 block whole (10 of 10 on each, 30 December 2026). These pages used to say that
 the emulator gets the wrap wrong, and that was the person's ruling of 26
-October; it is withdrawn. The PC has not been run without JemmEx.
+October; it is withdrawn. The PC, run without JemmEx on 2 January 2027, wraps as
+the data sheet says too, 3 of 3.
 
 **Special mask mode.** The first emulator does not have it, so it cannot check
 the test program. The second has it, and without the driver the case passes
 there 10 of 10, as on the PC, and 10 of 10 with CD music. *Corrected 30
 December:* these pages said the PC had failed the case with CD music too. The
 test program ignored the word that asks for the music, so both kits ran the
-plain case twice. The fault stands on the plain case; the PC has not run it
-with music.
+plain case twice. The fault stands on the plain case; with music that
+plays it was run on 2 January 2027, and fails on both builds as well.
 
 ## The rate table
 
@@ -363,8 +427,9 @@ run they fell.
 
 ## What is next
 
-No third kit is planned yet. It would be needed for the block across a page
-without JemmEx, a CD track in direct output without the driver (which needs a
-real drive), Creature Shock and Little Big Adventure without the driver, Hexen's
+No fourth kit is planned yet. It would be needed for Ishar with the pinned build
+and with 0.9.5-a4 more than once, each build at the other's output period, a CD
+track in direct output without the driver (which needs a real drive that DOS can
+see), Creature Shock and Little Big Adventure without the driver, Hexen's
 freeze after exit, and the cases still open under
 [Held for hardware](KNOWN-ISSUES.md#held-for-hardware).

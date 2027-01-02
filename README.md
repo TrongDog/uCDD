@@ -53,10 +53,10 @@ All credit for the driver is the upstream author's.
 - It has 213 numbered candidate faults on record, in this fork's driver, in
   the author's releases, or in both, and groups them into families by what
   they share ([docs/KNOWN-ISSUES.md](docs/KNOWN-ISSUES.md)).
-- **A real PC has now been asked, twice:** with this fork's driver, and with
-  the author's 0.9.5-a4, its source unchanged but built at a 32-frame output
-  period (his standard build uses 128:
-  [the output period](docs/REFERENCE.md#the-output-period)). Some of the recorded faults were seen
+- **A real PC has now been asked, three times:** with this fork's driver, and
+  with the author's 0.9.5-a4, its source unchanged, built at a 32-frame output
+  period and then at his own 128
+  ([the output period](docs/REFERENCE.md#the-output-period)). Some of the recorded faults were seen
   there too, others were not, and some could not be judged:
   [docs/HARDWARE.md](docs/HARDWARE.md). The harness's other
   results were measured in an emulator; the fork's own testing before the

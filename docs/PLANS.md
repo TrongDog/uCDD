@@ -58,7 +58,7 @@ In this order, because each step changes what the next one would find.
    When the fork's line sits on his release, the whole library is run on that release
    built as he builds it. Until then nothing says how the library plays on the driver he ships.
    The choice of a period for the merged driver is made in this step too. What is measured so far
-   ([at 128](REFERENCE.md#what-was-run-at-128), [at 64](REFERENCE.md#and-at-64)), all in the emulator and none of it a recommendation:
+   ([at 128](REFERENCE.md#what-was-run-at-128), [at 64](REFERENCE.md#and-at-64)), in the emulator but for the last rows, and none of it a recommendation:
 
    | | 32 frames | 64 | 128 |
    |---|---|---|---|
@@ -69,7 +69,14 @@ In this order, because each step changes what the next one would find.
    | The same, real mode | the fork's line fails, 2 to 4 | fails, 6 to 7 | fails, 27 to 28 |
    | Ishar on 0.9.5-a4 | crashes, or at least never reaches its menu | 8 runs of 8 reach it | 4 of 4 |
    | Alien Trilogy, Command and Conquer, Ultima II on 0.9.5-a4 | fail, three takes of three | not run | right, three of three (Ultima II: no crash, no sound compared) |
-   | Real PC | both lines run | not run | not run; the kit of 31 December asks it |
+   | The real PC: direct output at 8 kHz, lost | the fork's line none, 0.9.5-a4 50 | not run | 0.9.5-a4 90 |
+   | The same with a CD track | 24 to 27, 105 | not run | 119 to 121 |
+   | The timer stopped, protected mode | 73 to 79, 174 | not run | 104 to 113 |
+   | The same, real mode | none, 6 | not run | 23 to 26 |
+   | Ishar on 0.9.5-a4, on the real PC | crashes, 1 run | not run | **stops with an error too**, 1 run |
+
+   The PC's rows are with fast DMA off ([HARDWARE.md](HARDWARE.md#the-third-kit-2-january-2027)); the fork's line has not been
+   run there at 128. Where the emulator and the PC disagree the PC decides.
 
    What would mend Ishar's crash is not known:
    the cause proposed in

@@ -24,7 +24,8 @@ not, is on [HARDWARE.md](HARDWARE.md).
   December 2026 (three changes, two of them taken from this fork). Nineteen
   conformance cases (seven ten times each, twelve three times each) and 100
   games have been run on it in the emulator, and 18 small cases and 13 games
-  on a real PC ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)); the sweep has
+  on a real PC ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)), where it has also been run as its
+  author builds it ([on 2 January 2027](HARDWARE.md#the-third-kit-2-january-2027)); the sweep has
   not. Where a row below differs
   on a4 the row says so.
   **Every one of these was built at this harness's 32-frame output period. The
@@ -62,7 +63,7 @@ design rather than of the fork's changes.
 | Odd-count 16-bit stereo single-cycle blocks swap channels every other block | Present | Present; the unsigned case is refused outright | [CAND-13](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-13) |
 | SB Pro stereo: the first data byte after the silent byte goes left; two data sheets say right | Present | Present | [CAND-15](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-15) |
 | After an 8237 master clear and re-setup, the block interrupt comes at once, not after the block's remainder | Present | Present | [CAND-17](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-17) |
-| Direct DAC at 8 kHz plays 1 to 3 % slow under the port trap | Present; on the real PC time is lost only while a CD track plays, about 1 %; the pitch was not recorded | Present, further off. On the real PC 0.9.5-a4 loses 50 ms without a CD track and 105 ms with one, where the pinned build loses none and 23.5 ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)); the pitch was not recorded. Those are at 32 frames. At 128, in the emulator, both lose more: 0.9.5-a4 127 ms without a CD track and 191 with one, this fork 132 and 191. At 64: 0.9.5-a4 102 and 191, this fork 92 and 152 | [CAND-18](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-18) |
+| Direct DAC at 8 kHz plays 1 to 3 % slow under the port trap | Present; on the real PC time is lost only while a CD track plays, about 1 %, and about a third of one percent with the chipset's fast DMA on; the pitch was not recorded | Present, further off. On the real PC 0.9.5-a4 loses 50 ms without a CD track and 105 ms with one, where the pinned build loses none and 23.5 ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)); the pitch was not recorded. Those are at 32 frames. As its author builds it, at 128, it loses 90 ms there without a CD track (4.5 %) and 119 to 121 with one. At 128, in the emulator, both lose more: 0.9.5-a4 127 ms without a CD track and 191 with one, this fork 132 and 191. At 64: 0.9.5-a4 102 and 191, this fork 92 and 152 | [CAND-18](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-18) |
 | While the DMA channel is masked, the virtual transfer runs on and the interrupt arrives early | Present | Present | [CAND-20](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-20) |
 
 ## In this fork only, fixed in upstream
@@ -85,15 +86,15 @@ fork's backlog: the plan is to bring the fixes in when development resumes.
 ## In this fork, found on the real PC
 
 Found on 28 December 2026 on a real PC with a real Sound Blaster 16. The
-author's 0.9.5-a4 was run there the day after. The first rests on five runs of
-one small case (one without the driver, two with each build). The second is the card's own
+author's 0.9.5-a4 was run there the day after. The first rests on seven runs of
+one small case (one without the driver, three with each build). The second is the card's own
 rates, timed on that PC, against the driver's, read from its source and heard
-at seven rates in the emulator. The third was seen on the PC in two runs of four,
+at seven rates in the emulator. The third was seen on the PC in two runs of six,
 and three times of three in the emulator.
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
-| The interrupt controller's special mask mode is dropped, so an interrupt that should come through waits | Present | Present: 0.9.5-a4 fails the same case on the same PC. *By reading* its source, it passes the command to the controller; that alone does not mend it | CAND-209, [HARDWARE.md](HARDWARE.md#confirmed) |
+| The interrupt controller's special mask mode is dropped, so an interrupt that should come through waits | Present | Present: 0.9.5-a4 fails the same case on the same PC, with CD music too. *By reading* its source, it passes the command to the controller; that alone does not mend it | CAND-209, [HARDWARE.md](HARDWARE.md#confirmed) |
 | The virtual Sound Blaster 16 plays every rate 0.16 percent above the real card's | Present | Another difference: at the one constant measured 0.9.5-a4 plays the manual's rate, 1.3 percent above the card's (in the emulator) | CAND-210, [HARDWARE.md](HARDWARE.md#the-rate-table) |
 | After some protected-mode games are left, the DOS prompt takes no key: Little Big Adventure and Command and Conquer on the PC; Raptor, Shadow Warrior, Duke Nukem 3D and Rise of the Triad in the emulator | Present, in some runs | In 0.9.3b and 0.9.3d. Mended in 0.9.4; 0.9.5-a4 does not have it | CAND-211, [E-16](EXPERIMENTS.md#e-16-why-is-the-prompt-dead-after-little-big-adventure) |
 
@@ -101,18 +102,19 @@ and three times of three in the emulator.
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
-| Ishar crashes in its opening pictures, after a key | Not there, in the emulator, at 32 frames or at 128 | **Not seen in 0.9.5-a4 as its author builds it (128 frames): four clean runs of four in the emulator, not yet on the PC.** At 64 frames eight clean runs of eight. At a 32-frame output period: present in 0.9.5-a1 to a4 in the emulator, and in 0.9.5-a4 on the PC, in some runs; not in 0.9.3b; once in the five runs that count in 0.9.4-a3, every run in 0.9.4-a4 | CAND-212, [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) |
+| Ishar crashes in its opening pictures, after a key | Not there, in the emulator, at 32 frames or at 128 | **Present in 0.9.5-a4 as its author builds it (128 frames) on the real PC, in the one run there**; not seen with that build in the emulator, four clean runs of four, nor at 64 frames, eight of eight. At a 32-frame output period: present in 0.9.5-a1 to a4 in the emulator, and in 0.9.5-a4 on the PC, in some runs; not in 0.9.3b; once in the five runs that count in 0.9.4-a3, every run in 0.9.4-a4 | CAND-212, [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) |
 
 ## In both, found by listening
 
 On 30 December 2026 the owner compared 30 pairs of ten-second recordings, each
 with and without a driver, and did not know which was which. The cause below
 rests on reading and on a look at those recordings, not on a run made to test
-it, and the real card has not been measured.
+it. On 2 January 2027 the real card was asked by ear, with one tone
+([HARDWARE.md](HARDWARE.md#the-third-kit-2-january-2027)); it has not been measured.
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
-| Sound a game plays at a low rate (11 kHz, say) is brighter than on the card | Present, in the emulator. Each sample is held until the next, and no filter follows. A 2 kHz tone played at 8,000 Hz leaves a second tone at 6 kHz only 10 dB under it, where the emulated card leaves one 51 dB under. The real card has not been measured | Present in 0.9.5-a4, and weaker: the second tone is 21 dB under the first. A sound started by an older command (below A0h) goes through the Sound Blaster Pro's 3.2 kHz filter there, on a virtual Sound Blaster 16 too, so it also loses treble of its own. His release notes for 0.9.1c say: "Honor SB Pro PCM volume and output-filter settings for cleaner legacy sound effects." Sounds started by the Sound Blaster 16's own commands get straight lines between the samples; this has not been measured with a tone | CAND-213 |
+| Sound a game plays at a low rate (11 kHz, say) is brighter than on the card | Present, in the emulator. Each sample is held until the next, and no filter follows. A 2 kHz tone played at 8,000 Hz leaves a second tone at 6 kHz only 10 dB under it, where the emulated card leaves one 51 dB under. On the real PC the second tone was heard with this build and not without a driver | Present in 0.9.5-a4, and weaker: the second tone is 21 dB under the first. It was heard on the real PC too, near the limit of what that ear could tell. A sound started by an older command (below A0h) goes through the Sound Blaster Pro's 3.2 kHz filter there, on a virtual Sound Blaster 16 too, so it also loses treble of its own. His release notes for 0.9.1c say: "Honor SB Pro PCM volume and output-filter settings for cleaner legacy sound effects." Sounds started by the Sound Blaster 16's own commands get straight lines between the samples; this has not been measured with a tone | CAND-213 |
 
 ## In this fork only, introduced by the fork
 
@@ -248,9 +250,9 @@ the README says PMODE/W takes the driver's DPMI host when VCPI is hidden.
 
 Cases whose judge is the real card. Most were judged on 28 December 2026
 ([HARDWARE.md](HARDWARE.md)).
-Still open: which side an odd 16-bit stereo block sounds on; the 8237 page wrap on an 8-bit block, which needs a run there
-without JemmEx; the 48 kHz 16-bit stereo case; the 2.6-bit ADPCM decoder
-(CAND-3); and CAND-15's next-transfer question, which needs an SB Pro 2.
+Still open: which side an odd 16-bit stereo block sounds on; the 48 kHz 16-bit stereo case; the 2.6-bit ADPCM decoder
+(CAND-3); and CAND-15's next-transfer question, which needs an SB Pro 2. The
+8237 page wrap on an 8-bit block was answered on 2 January 2027: the card wraps, as the data sheet says.
 
 ## Not driver faults
 

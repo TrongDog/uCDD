@@ -256,8 +256,9 @@ reaches. [PLANS.md](PLANS.md) has the list.
   result here for them is at a 32-frame output period, unless the line says "at 128", and his standard build is 128
   ([the output period](REFERENCE.md#the-output-period)). 0.9.5-a4 as he builds it has
   been run on 18 small cases, Ishar and 70 games, and on two games with the driver stepping aside
-  ([what came of it](REFERENCE.md#what-was-run-at-128)); the sweep, his other
-  releases and the real PC have not met such a build. Four small cases and Ishar have been run
+  ([what came of it](REFERENCE.md#what-was-run-at-128)); on the real PC it has been run on five small cases, a tone
+  test by ear and two games ([HARDWARE.md](HARDWARE.md#the-third-kit-2-january-2027)); the sweep and his other
+  releases have not met such a build. Four small cases and Ishar have been run
   at 64 frames as well ([at 64](REFERENCE.md#and-at-64)).
 - **Every game of the sweep was run with the driver held on** (four were run on 31 December with it stepping aside), which is not how a fresh set-up of this
   fork's line behaves with a data disc or none

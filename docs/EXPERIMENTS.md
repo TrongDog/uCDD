@@ -36,7 +36,7 @@ holds the recorded runs.
 | E-14 | [Do faults seen once hold on three takes?](#e-14-do-faults-seen-once-hold-on-three-takes) | 44 of 44 held. |
 | E-15 | [Which line moved: the fork's or the author's?](#e-15-which-line-moved-the-forks-or-the-authors) | In hand. |
 | E-16 | [Why is the prompt dead after Little Big Adventure?](#e-16-why-is-the-prompt-dead-after-little-big-adventure) | A key the driver took and never passed on. In 0.9.3b too; mended in 0.9.4. |
-| E-17 | [Why does Ishar crash on 0.9.5-a4?](#e-17-why-does-ishar-crash-on-095-a4) | Not known. It is frequent from 0.9.4-a4 on, at a 32-frame output period; the cause proposed failed its test. |
+| E-17 | [Why does Ishar crash on 0.9.5-a4?](#e-17-why-does-ishar-crash-on-095-a4) | Not known. In the emulator it is frequent from 0.9.4-a4 on at a 32-frame output period and not seen at 128; on the real PC it comes at both. The cause proposed failed its test. |
 
 ---
 
@@ -443,7 +443,8 @@ first prediction and not again.
 **Conclusion.** The second wording stands: all six games that end that way died
 under the pin in some of their runs, and none of the others did. A game
 that ends that way dies when the keyboard sends during its last moments,
-so for someone tapping the key it comes and goes, as it did on the real PC.
+so for someone tapping the key it comes and goes, as it did on the real PC
+(and as of 2 January 2027 does still: dead in two runs of six there).
 This is also the freeze seen there after Command and Conquer. Hexen's older
 one was not brought back. The fork did not introduce it: 0.9.3b has it. The
 author's 0.9.4 mends it, by Little Big Adventure's runs; the other games were
@@ -546,3 +547,11 @@ crash. Four runs do not show that it cannot: a crash in one run of three would
 still give four clean runs one time in five. His 0.9.4-a4 was not run at 128.
 His 0.9.4 is a 32-frame build as he makes it, and is the one that failed 2 of 4
 in the look above.
+
+**Added on 2 January 2027: on the real PC at 128.** The build that gave the four
+clean runs, the same file, stopped there with a JemmEx error before the menu, in its
+one run. So the crash is not bound to 32 frames, and four clean runs in the
+emulator said nothing about that PC. What makes the difference was not looked for: its processor
+is faster than the emulated one, its disk and screen card are its own, and the
+keys were pressed about once a second, not every 1.9. The pin has not been run with this
+game on that PC. The eight clean runs at 64 are the emulator's alone too.

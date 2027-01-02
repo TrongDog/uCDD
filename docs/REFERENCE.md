@@ -101,7 +101,9 @@ stands.
 On 30 December 2026, in the emulator, 0.9.5-a4 was run as he builds it, on the
 cases below, and on 31 December on two games with the driver stepping aside
 ([Doom and Blake Stone: Planet Strike](FEATURES.md#the-machine), two runs each). Nothing else of his has been run at 128: not the sweep, not
-0.9.5-a1 to a3, not 0.9.4-a3 and -a4, and nothing on a real PC.
+0.9.5-a1 to a3, not 0.9.4-a3 and -a4. On the real PC it was run on
+2 January 2027: five small cases, a tone test by ear and two games
+([HARDWARE.md](HARDWARE.md#the-third-kit-2-january-2027)).
 
 | What | Runs | a4 at 32 | a4 at 128 |
 |---|---|---|---|
@@ -182,6 +184,9 @@ passes on record, by a looser check than today's; the 20 runs since all fail.
 |---|---|---|---|
 | 0.9.5-a4 reaches the language menu | None of the 7 whose end is known | 8 of 8 | 4 of 4 |
 | The pin reaches it | 8 of 8 | 4 of 4 | 4 of 4 |
+
+That is the emulator. On the real PC 0.9.5-a4 stopped with an error before the menu
+at 32 frames and at 128, one run each.
 
 No other game has been run at 64, and nothing on a real PC. Which period is best
 is not decided.

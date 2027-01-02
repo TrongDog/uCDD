@@ -20,7 +20,7 @@ under the same licence.
 | 0.9.5-a1, 26 October | Tested by the harness's conformance tiers beside the fork's build. |
 | 0.9.5-a2, 29 October | Tested by the conformance tiers again and by the sweep. |
 | 0.9.5-a3, 7 November | Run on selected games. 47 commits past 0.9.3b. |
-| 0.9.5-a4, 11 December | Run on 19 conformance cases and 100 games in the emulator, and on the real PC: 18 small cases and 13 games. 53 commits past 0.9.3b. |
+| 0.9.5-a4, 11 December | Run on 19 conformance cases and 100 games in the emulator, and on the real PC: 18 small cases and 13 games, and as he builds it five small cases, a tone test by ear and two games. 53 commits past 0.9.3b. |
 
 The four 0.9.5 releases were tested at the harness's 32-frame output period, not at his
 128 ([the output period](REFERENCE.md#the-output-period)).
