@@ -85,8 +85,15 @@ In this order, because each step changes what the next one would find.
      ([the limit and its reason](FINDINGS.md#cand-18)).
    - *Ishar:* reaches its language menu. The cause of the PC's crash has a name
      ([E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4)): the host's block at the top of low memory. Where the merged
-     driver answers a cause that has a name, three runs of three; for a crash without one, five of five. A new crash goes to the project's owner. The
-     older crash at 32 frames is not explained, so if that period is chosen its runs count as well.
+     driver answers a cause that has a name, three runs of three; for a crash without one, five of five. A crash there stops the merge until it is
+     explained. The older crash at 32 frames is not explained, so if that period is chosen its runs count as well.
+   - *Where the driver's own blocks lie,* in the emulator laid out as that PC and on the PC itself. The author's placing comes in with his
+     release, and the merge is not finished while a game crashes by it. Two things have to hold at once:
+     nothing of the driver's lies between the end of the memory DOS gives a program and the end of memory the PC reports
+     (INT 12h); and the free low memory is one piece, so that the gap his 0.9.5-a1 closed does not come back.
+     How is proposed in this step, with figures. Keeping the block low and closing the gap serves a program that finds the end
+     of memory in any way, and is preferred where it can be done. Keeping it at the top and lowering the PC's own figure serves only a program that
+     asks INT 12h or DOS. Nothing is built for it yet.
 
    **The kit that asks it,** for that one and every later one. Its list is settled when the merged driver
    runs in the emulator, and it takes at most 40 minutes or six restarts:
