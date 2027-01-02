@@ -149,7 +149,7 @@ for a key on every build and says nothing.
 - **First sounds come a little sooner at 128.** In the 24 games that start a second
   or more late at 32, the delay is 13 percent shorter in the middle.
 
-By families, on the first take of each: 56 families of candidates fail on 0.9.5-a2. Every game taken still
+By families, on the first take of each and as the sorting stood that day: 56 families of candidates fail on 0.9.5-a2. Every game taken still
 fails at 128 in 48 of them (106 of their 129 games). One more, Lollypop, fails by
 its level only. One is split (12 games: Lemmings 2 fails, two others pass). Five
 pass (9 games), of which two passed on 0.9.5-a4 at 32 as well, and one cannot be
@@ -185,8 +185,9 @@ passes on record, by a looser check than today's; the 20 runs since all fail.
 | 0.9.5-a4 reaches the language menu | None of the 7 whose end is known | 8 of 8 | 4 of 4 |
 | The pin reaches it | 8 of 8 | 4 of 4 | 4 of 4 |
 
-That is the emulator. On the real PC 0.9.5-a4 stopped with an error before the menu
-at 32 frames and at 128, one run each.
+That is the emulator as it always was. On the real PC 0.9.5-a4 stopped with an error before the menu
+at 32 frames and at 128, one run each, and so it does in the emulator once its memory is laid out as that PC's, at
+both periods, in runs by hand ([E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4)).
 
 No other game has been run at 64, and nothing on a real PC. Which period is best
 is not decided.

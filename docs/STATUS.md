@@ -24,7 +24,7 @@ report per fault, is in hand. To use the driver, start with
 > harness's **32-frame** output period. His standard build has used 128 frames since
 > 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames").
 > So these are not results of the driver he ships. Of his releases since then only 0.9.5-a4
-> has been run at 128, on 30 and 31 December 2026: [what was run and what came of it](REFERENCE.md#what-was-run-at-128).
+> has been run at 128, on 30 and 31 December 2026 and on the real PC on 2 January 2027: [what was run and what came of it](REFERENCE.md#what-was-run-at-128).
 
 ## The stages
 
@@ -169,7 +169,8 @@ commit dates only, no code.
 
    As of 26 December, on the pinned build 205 games pass and none runs with
    sound unread; on 0.9.5-a2, 291 and 2; on 0.9.5-a3, 294 and 6. 313, 310
-   and 310 are silent in the control's first 90 seconds. Of the passes, 24 on
+   and 310 are silent in the control's first 90 seconds. (Since 2 January 2027 289 pass on 0.9.5-a2 and 292 on 0.9.5-a3:
+   [three rows moved](SWEEP.md#the-rows-that-moved-on-2-january-2027).) Of the passes, 24 on
    the pinned build and 76 on 0.9.5-a2 were read by every measure.
 3. **The reports.** One per fault, or one per group of games where the
    whole group fails the same way, largest first. The candidate rows are
@@ -197,11 +198,11 @@ commit dates only, no code.
    on the first emulator and runs on the second: a dispute (CAND-117). The
    expected behaviour is the control's, with no document cited; each
    quotes the author's release notes that a search finds on its symptom.
-   Of the 217 candidates on the pinned build and 129 on 0.9.5-a2 (4 and 7 of
-   them flaky), three
-   rest on one take by the count, all late starts (Pizza Tycoon on 0.9.5-a2,
+   Of the 217 candidates on the pinned build and 131 on 0.9.5-a2 (4 and 8 of
+   them flaky; 129 on 0.9.5-a2 until 2 January 2027), two
+   rest on one take by the count, both late starts (Pizza Tycoon on 0.9.5-a2,
    where the two further takes made for its sound start as late; Spirou on
-   the pinned build; Wake of the Ravager on 0.9.5-a2), 25 and 14 have a
+   the pinned build), 25 and 14 have a
    take on the second emulator, and the pinned build's CD-only form (C1) was
    taken for 48 and 18 of them, read for 29 and 14, and since then twice
    for each of the 16 games of 26 December.
@@ -268,7 +269,7 @@ reaches. [PLANS.md](PLANS.md) has the list.
 - The author's 0.9.5-a3 has been run on 120 games only, one take each, at 32 frames.
 - His 0.9.5-a4 (11 December 2026), at 32 frames, has been run on seven conformance cases
   ten times each, on twelve more three times each, and on 100 games, 97 of them picked
-  where it could differ from his a2, one take each and three where it did. Of
+  where it could differ from his a2, one take each and three where it did. By the sorting of that day, of
   the 82 with a fault on a2 (five of them not in every take), one is mended: I
   Have No Mouth and I Must Scream, its memory message, as on his a3. Of the 15
   that pass on a2, 12 still pass and Tyrian gave no answer. Three games had
@@ -277,7 +278,8 @@ reaches. [PLANS.md](PLANS.md) has the list.
   takes and in two, Command and Conquer has one gap too many in three takes and
   in two, and Master of Orion's counted steps are inside in two takes of three on
   both. Master of Orion also plays about 2 dB louder than without a driver, on both; for a4's
-  first take that was known, for a2 it is new. The sweep has not been run
+  first take that was known, for a2 it is new. The sorting counts all three on a2 since 2 January 2027:
+  the first as flaky, the other two as candidates. The sweep has not been run
   on it, and the pinned build has not moved. Its rotating end-of-interrupt
   fix passes where every earlier build failed (CAND-8).
 - A second emulator has run a dozen controls that fail on the first and one

@@ -28,6 +28,12 @@ under [The author's 0.9.5-a4](#the-authors-095-a4).
 
 The third kit, on 2 January 2027, has [its own section](#the-third-kit-2-january-2027).
 
+**The screen card changed between the kits.** With the first kit the PC held an S3 Trio64V+ and loaded
+S3VBE20. Since the second it holds an STB Nitro 3D/GX (S3 ViRGE/GX, 4 MB, BIOS 1.3) and loads
+SciTech UniVBE 6.70. The day is read from the PC's start-up files, which came back with each kit. The emulator has that
+card. With its own BIOS and UniVBE the emulated PC gives 0.9.5-a4's part in low memory the size the real one printed, once its
+upper memory is cut to the real one's 85,312 bytes and its low memory ends where the real one's does, at 634 KB.
+
 One PC, one run each, but where a number is given. The small cases judge themselves by interrupts,
 addresses and times; nothing recorded the sound. The games were judged by
 eye and ear.
@@ -145,8 +151,8 @@ crash the same way is not known. These are comparisons, not ledger results.
 between, name the version where it turns, 0.9.4-a4, at 32 frames. The cause is not
 known. The one proposed, a screen signal of about 64 microseconds missed while the
 driver works, failed its test: by it a second game, Ishar 2, should crash too, and
-it did not. 0.9.5-a4 never reached the menu,
-0 of 4 here and 0 of 4 in an unfinished round before. The lab note is
+it did not. At 32 frames 0.9.5-a4 never reached the menu in the seven recorded
+runs whose end is known; an eighth was stopped too early to say. The lab note is
 [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4).
 
 **As its author builds it, at 128 frames, 0.9.5-a4 reached the menu 4 times of 4** in
@@ -205,7 +211,9 @@ driver. The driver was held on ("always on") but for one run. Where a number of
 runs is not given it is one.
 
 **Time lost at 8 kHz (CAND-18).** Milliseconds over the whole case, of which
-about 2 seconds are sound; three runs each:
+about 2 seconds are sound; three runs each. What is too much is 2 percent, the limit the comparison of recordings has for
+speed: by it the pinned build is within wherever it can be judged, and 0.9.5-a4 is over in direct output
+([each case's word](FINDINGS.md#cand-18)):
 
 | Case | No driver | Pinned build, 32 frames; fast DMA off, on | 0.9.5-a4, 128 frames; fast DMA off, on | 0.9.5-a4 at 128, the emulator |
 |---|---|---|---|---|
@@ -226,6 +234,11 @@ about 2 seconds are sound; three runs each:
 - **Fast DMA helps where CD music plays** and changes nothing in direct output
   without it. It takes away most of the pinned build's loss in direct output with music, and a
   fifth of its loss in the protected-mode case.
+- **The card's busy flag, a measurement of the card.** Before each byte of direct output the program waits until the
+  card says it is ready. Over 32,030 bytes the card itself said "busy" about 254,500 times, 0.9.5-a4's virtual card 4,575 times and the
+  pinned build's never. Creative's guide says to wait for the flag and not how long it lasts. On 19 October this same card's
+  flag was timed: while the card is idle it is set in 46 percent of reads, in runs of about 6 microseconds every 14, and
+  after a command byte it stays set for 26. The card loses no time by it here. No fault is filed for it.
 - The cases with CD music have still no run on the PC without a driver.
 
 **The rest:**
@@ -243,9 +256,15 @@ about 2 seconds are sound; three runs each:
 stopped. On 29 December (0.9.5-a4 at 32 frames) and on 2 January (at 128) the address is
 the same, 9B2D:AEA7, and so are the stack and most registers (EBP's upper half, DS, FS, GS and the control registers differ). By arithmetic that address is in the screen's own memory:
 the processor was running the picture as if it were a program. The stack pointer stood 13 bytes above the start of its segment, in low memory that is free until the
-driver is loaded, so most likely in the driver's own part; that is from the sizes the PC
-printed, not from a map. An odd pointer does not come from a stack that merely ran down, so it may have been
-damaged; against that, the emulator's crashes left the game's stack full of the same few return addresses. Eleven crashes in the emulator, at 32 frames, stopped at eight other addresses.
+driver is loaded. Eleven crashes in the emulator, at 32 frames, stopped at eight other addresses.
+
+**The same day the emulator showed what is very likely this crash, once it was laid out as this PC** (looks by hand, not ledger results), and its cause has a name:
+9B2D is where 0.9.5-a4 puts its own code when upper memory is short, and the game writes its sound tables over it
+([E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4)). The table's bytes at the driver's entry, run as code,
+load the value this PC printed in EBX. The emulator stops at another address in the same segment, so the two are not alike in everything. The stack pointer is no
+place anyone chose: it is the same number under three different layouts, where it falls in the driver, in the CD
+redirector or in the game. (Until later that day this page said it lay most likely in the driver's own part, and that a stack might have run down.)
+Nothing here is cleared: a fault this PC showed is cleared on this PC alone.
 
 **What the tone test is worth.** Each round hid two examples among the sounds,
 one clean and one with a weak second tone. In all three rounds the answers were the same by place: the first sound one tone,
@@ -263,7 +282,7 @@ With the pinned build. What was not seen with 0.9.5-a4 is in
 | Row or family | Game or case | What was heard |
 |---|---|---|
 | FAM-7 | Chasm: The Rift | Sound after 15 s (below, "Late starts") |
-| FAM-9 | Command and Conquer | No gaps |
+| FAM-5 (FAM-9 until 2 January 2027) | Command and Conquer | No gaps |
 | FAM-27 | The Incredible Machine 2 | No stutter |
 | FAM-30 | Creature Shock | It has sound, once its own setup has named the card; the harness runs it with the setup it came with. A crackle grows during the intro, which no row had. The second kit heard it again, with Sound Blaster music and with General MIDI, so the MIDI is not its cause. With Sound Blaster music the menu that follows was badly distorted as well; with General MIDI it was clean. That is new, heard once. No run without the driver exists: open |
 | FAM-32 | Little Big Adventure | No gaps |
@@ -429,9 +448,9 @@ run they fell.
 
 ## What is next
 
-No fourth kit is planned yet. It would be needed for the tone test again, for Ishar with the pinned build
-and with 0.9.5-a4 more than once, each build at the other's output period, a CD
-track in direct output without the driver (which needs a real drive that DOS can
+No fourth kit is built. The next one comes with the merged driver, and what it must hold is in
+[the plan](PLANS.md#2-when-development-resumes). Still to be asked besides: each build at the other's output
+period, a CD track in direct output without the driver (which needs a real drive that DOS can
 see), Creature Shock and Little Big Adventure without the driver, Hexen's
 freeze after exit, and the cases still open under
 [Held for hardware](KNOWN-ISSUES.md#held-for-hardware).

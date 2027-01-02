@@ -48,7 +48,7 @@ In this order, because each step changes what the next one would find.
    so the fork's versions of those are compared with his and the
    duplicate dropped. The PC says what may come in with his release: unsigned
    odd-length blocks refused (CAND-13), more time lost at 8 kHz (CAND-18) and
-   Ishar's crash (CAND-212). Each is checked in this step. What the merge should
+   Ishar's crash (CAND-212), whose cause on that PC was found in the emulator on 2 January 2027. Each is checked in this step. What the merge should
    mend: the dead prompt after a game (CAND-211), by the step 0.9.4 added
    that hands held interrupts on when a program ends; the check is the six games
    of [E-16](EXPERIMENTS.md#e-16-why-is-the-prompt-dead-after-little-big-adventure).
@@ -68,7 +68,8 @@ In this order, because each step changes what the next one would find.
    | The same with a CD track | 58, 100 | 152, 191 | 191, 191 |
    | Lost with the timer stopped under a CD track, protected mode | 64, 54 to 56 | 65 to 67, 75 to 77 | 65 to 68, 88 to 89 |
    | The same, real mode | the fork's line fails, 2 to 4 | fails, 6 to 7 | fails, 27 to 28 |
-   | Ishar on 0.9.5-a4 | crashes, or at least never reaches its menu | 8 runs of 8 reach it | 4 of 4 |
+   | Ishar on 0.9.5-a4, much upper memory free | crashes, or at least never reaches its menu | 8 runs of 8 reach it | 4 of 4; by hand 6 of 7 |
+   | The same, laid out as the real PC (looks) | crashes, 3 of 3 | not run | crashes, 7 of 7 |
    | Alien Trilogy, Command and Conquer, Ultima II on 0.9.5-a4 | fail, three takes of three | not run | right, three of three (Ultima II: no crash, no sound compared) |
    | The real PC: direct output at 8 kHz, lost | the fork's line none, 0.9.5-a4 50 | not run | 0.9.5-a4 90 |
    | The same with a CD track | 24 to 27, 105 | not run | 119 to 121 |
@@ -76,12 +77,36 @@ In this order, because each step changes what the next one would find.
    | The same, real mode | none, 6 | not run | 23 to 26 |
    | Ishar on 0.9.5-a4, on the real PC | crashes, 1 run | not run | **stops with an error too**, 1 run |
 
-   The PC's rows are with fast DMA off ([HARDWARE.md](HARDWARE.md#the-third-kit-2-january-2027)); the fork's line has not been
+   The PC's rows are with fast DMA off, and 0.9.5-a4's figures at 32 frames are one run each ([HARDWARE.md](HARDWARE.md#the-third-kit-2-january-2027)); the fork's line has not been
    run there at 128. Where the emulator and the PC disagree the PC decides.
 
-   What would mend Ishar's crash is not known:
-   the cause proposed in
-   [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) failed its test. Then the whole harness is run again on the result:
+   **What the merged driver has to pass on the real PC, at the period chosen for it:**
+   - *Time lost at 8 kHz:* within 2 percent in each case, against the same PC without a driver
+     ([the limit and its reason](FINDINGS.md#cand-18)).
+   - *Ishar:* reaches its language menu. The cause of the PC's crash has a name
+     ([E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4)): the host's block at the top of low memory. Where the merged
+     driver answers a cause that has a name, three runs of three; for a crash without one, five of five. A new crash goes to the project's owner. The
+     older crash at 32 frames is not explained, so if that period is chosen its runs count as well.
+
+   **The kit that asks it,** for that one and every later one. Its list is settled when the merged driver
+   runs in the emulator, and it takes at most 40 minutes or six restarts:
+   - the start without a driver runs every case that can run without one: direct output, and the timer at 8 kHz in real
+     mode and from DOS/4GW (the third kit lacked those two);
+   - each start prints the PC's memory blocks with their addresses, and what screen chip it holds, where no new program is needed for it;
+   - no question about the PC's own parts is left for the day of the run: each is settled before the kit is built, and the message with the kit
+     names the PC's own menu line;
+   - no test by ear. If the treble (CAND-213) is asked of the PC again, it is by a recording, the tone with two plain tones beside it and the
+     recorder left where it stands, or by ear with several rounds and the build not named. The card's own filter is measured before one is designed.
+
+   **Before the library is run on his release, a count of steps has to earn its use.** The old count
+   ([the thirty read again](SWEEP.md#the-thirty-read-again)) judges until then. The proof, fixed now:
+   - the takes are the thirty's own with cuts and repeats planted in them, as on 31 December 2026, all of them;
+   - a take is judged by steps only if the count finds eight or more of every ten cuts, and of every ten repeats, planted in it, and the
+     take then fails; any other take is "not judged" by steps and never counts as a pass;
+   - the control's own takes, and Lethal Weapon's pair with a driver, never fail by it;
+   - it goes into use only if it judges at least 15 of the 30 takes so. If not, the old count judges and each result says so.
+
+   Then the whole harness is run again on the result:
    that is what it was built for.
 2. **Bisect what the fork introduced.** CD audio dropping out during disc
    reads (CAND-6), short single-cycle blocks playing flat (CAND-19), and
@@ -90,7 +115,7 @@ In this order, because each step changes what the next one would find.
    step 1.
 3. **The faults that are in every version**, ranked by how many games
    each reaches in the sweep, not by how interesting they are. The ten
-   conformance faults present in both ([KNOWN-ISSUES.md](KNOWN-ISSUES.md))
+   conformance faults present in both ([KNOWN-ISSUES.md](KNOWN-ISSUES.md); one of them, CAND-18, is inside the limit on the fork's build in the cases that could be judged)
    and the sweep's both-build candidates. Each fix is proposed with its
    test case, and the test has to fail before the fix and pass after.
 4. The virtual ESS's compatibility-mode stereo channel order, per the

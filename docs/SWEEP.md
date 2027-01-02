@@ -27,13 +27,13 @@ this way on three builds:
 > harness's **32-frame** output period. His standard build has used 128 frames since
 > 0.9.4-a2 (his release notes: "Use a 128-frame audio output period instead of 32 frames").
 > So these are not results of the driver he ships. Of his releases since then only 0.9.5-a4
-> has been run at 128, on 30 and 31 December 2026: [what was run and what came of it](REFERENCE.md#what-was-run-at-128).
+> has been run at 128, on 30 and 31 December 2026 and on the real PC on 2 January 2027: [what was run and what came of it](REFERENCE.md#what-was-run-at-128).
 
 > **Every game was run with the driver held on.** Both lines can step aside: with the setting "always on" off,
 > a physical card that can be the virtual one, and no mounted disc with CD audio, the driver stops its
 > output, lets go of the card's ports and leaves the game to the card. The sweep held "always on" on, so that
-> the driver was under test in every game. By reading, not by a run, 153 of the 217 candidates on the pin and 76
-> of the 129 on a2 sit in games where it would have stepped aside. That mends none of them: they are there
+> the driver was under test in every game. By reading, not by a run, 153 of the 217 candidates on the pin and 77
+> of the 131 on a2 sit in games where it would have stepped aside. That mends none of them: they are there
 > for anyone who turns the setting on or plays with a music disc mounted. A set-up made fresh, by reading
 > the source: the pin steps aside, the author's releases stay in ("always on" is on until it is changed), and
 > fast DMA is off in both. Four games have been run with "always on" off, two on each line (0.9.5-a4 at 128 frames)
@@ -147,17 +147,17 @@ a2. The ones that did not hold are kept with their counts, not dropped.
 
 ## What was read of the passes
 
-As of 26 December 2026. A game passes when no measure that was read
+As of 2 January 2027. A game passes when no measure that was read
 differs. Not every measure could be read for every pass, so a pass says
 only as much as this:
 
 | Of the games that pass | The pinned build | 0.9.5-a2 at 32 frames |
 |---|---|---|
-| All | 205 | 291 |
+| All | 205 | 289 |
 | **State and sound**, with level and time both read | 39 | 114 |
-| with level or time read | 25 | 36 |
-| with neither read | 141 | 141 |
-| **The shape of the sound**: the same as the control's | 129 | 183 |
+| with level or time read | 25 | 35 |
+| with neither read | 141 | 140 |
+| **The shape of the sound**: the same as the control's | 129 | 181 |
 | differs on one take, not taken again | 72 | 103 |
 | not read | 4 | 5 |
 | **Every measure** read, and none differs | 24 | 76 |
@@ -187,14 +187,14 @@ passes, by sound engine:
 | Miles | 3 of 16 | 7 of 37 |
 | Creative's drivers | 6 of 10 | 5 of 11 |
 | Other engines | 5 of 16 | 6 of 19 |
-| HMI SOS | 0 of 9 | 8 of 32 |
-| Not known | 4 of 13 | 2 of 14 |
+| HMI SOS | 0 of 9 | 8 of 31 |
+| Not known | 4 of 13 | 2 of 13 |
 | DigPak and MidPak | 2 of 8 | 3 of 11 |
 | DMX | 0 of 0 | 1 of 3 |
 | Apogee's | 0 of 2 | 0 of 5 |
 | LucasArts' | 0 of 0 | 0 of 1 |
 
-0.9.5-a3 is left out: 294 games pass there, most of them by 0.9.5-a2's
+0.9.5-a3 is left out: 292 games pass there, most of them by 0.9.5-a2's
 reading, and they were not compared for this.
 
 ### What "the same" says, and what it does not
@@ -409,6 +409,22 @@ are inside it, 125 with no counted step; nothing was planted in them, so that to
 Of 1,908 stored pairs of recordings 1,636 were read; the other 272 show no short step. Four more passes on 0.9.5-a2,
 one take each, are over the new allowance where the first count let them through: `TERMVEL`,
 `LSL7DOS`, `MK` and `ODDWORLD`. None has a second control take, and none is moved.
+
+## The rows that moved on 2 January 2027
+
+Three games on 0.9.5-a2 had been taken twice more on 30 December, and the sorting did not read
+those takes until now. No new take was made, and the rule for a verdict, two takes of three, is as it was. The sorting reads
+these takes although the sweep's own take was a pass, which it does for no other plan. Nothing moved on the pinned build.
+
+| Game | Before | Now, by three takes |
+|---|---|---|
+| `RAVAGER` | a late start, on one take | flaky: late in one take of three |
+| `COMCON` | a pass, on one take | a sound fault: 3 gaps where 2 are allowed, in two takes of three |
+| `MASTORI` | a pass, on one take, its level not read | a fault of level: 2.4 and 2.2 dB over the control in the two takes that read it |
+
+0.9.5-a3 carries the three, as it carries every reading of a2's it has no take for. That these three were taken again
+was no draw: they were the ones where 0.9.5-a4 and a2 seemed to differ. So they say nothing of how
+many more passes on one take would move.
 
 ## Two groups that fail whole under a2
 

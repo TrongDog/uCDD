@@ -37,7 +37,7 @@ holds the recorded runs.
 | E-14 | [Do faults seen once hold on three takes?](#e-14-do-faults-seen-once-hold-on-three-takes) | 44 of 44 held. |
 | E-15 | [Which line moved: the fork's or the author's?](#e-15-which-line-moved-the-forks-or-the-authors) | In hand. |
 | E-16 | [Why is the prompt dead after Little Big Adventure?](#e-16-why-is-the-prompt-dead-after-little-big-adventure) | A key the driver took and never passed on. In 0.9.3b too; mended in 0.9.4. |
-| E-17 | [Why does Ishar crash on 0.9.5-a4?](#e-17-why-does-ishar-crash-on-095-a4) | Not known. In the emulator it is frequent from 0.9.4-a4 on at a 32-frame output period and not seen at 128; on the real PC it comes at both. The cause proposed failed its test. |
+| E-17 | [Why does Ishar crash on 0.9.5-a4?](#e-17-why-does-ishar-crash-on-095-a4) | Two crashes. The real PC's: with little upper memory free, 0.9.5-a4 puts its own code at the top of low memory, where the game writes its sound tables. The emulator's older one, frequent from 0.9.4-a4 on at 32 frames: not known; the cause proposed failed its test. |
 
 ---
 
@@ -557,3 +557,53 @@ is faster than the emulated one, its disk and screen card are its own, and the
 keys were pressed about once a second, not every 1.9. The pin has not been run with this
 game on that PC. The eight clean runs at 64 are the emulator's alone too. The crash
 looks like the one of 29 December: it has the same address ([HARDWARE.md](HARDWARE.md#the-third-kit-2-january-2027)).
+
+**Added later on 2 January 2027: the real PC's crash, very likely, reproduced and named.** The
+emulated PC was not laid out as the real one. The real one has 12 KB less upper
+memory, its low memory ends 6 KB lower, and it loads a screen driver that takes
+19 KB. With that put right on a scratch copy 0.9.5-a4's part in low memory has the size
+the real PC printed, to the byte, and Ishar crashes every time.
+
+*Hypothesis.* 0.9.5-a4 keeps the entry code and the stack of its
+protected-mode host in one block of 13,616 bytes. Where upper memory has no
+room for it, the block goes to the top of low memory. Ishar writes
+there, and the next call into the driver runs what the game wrote.
+
+*Test.* The first three runs, 0.9.5-a4 as its author builds it, led to the hypothesis. Then that build went once
+more, and five predictions were written, three runs each (lines two to six), a key about every two seconds. The last
+line, and three of the six above it, were run after the one miss. Several ran side by side:
+
+| The emulated PC | Driver | Reaches the language menu |
+|---|---|---|
+| Laid out as the real one | 0.9.5-a4 as its author builds it (128) | **never: a crash, 4 of 4** |
+| The same | 0.9.5-a4's source at 32 frames | **never: a crash, 3 of 3** |
+| The same memory, another screen card, no screen driver | 0.9.5-a4 at 128 | **never: a crash, 3 of 3** |
+| Laid out as the real one | none | 3 of 3 |
+| The same | the pin, 32 frames | 3 of 3 |
+| The real one's card and screen driver, more upper memory and low memory to 640 KB | 0.9.5-a4 at 128 | 5 of 6; the sixth stayed black, without an error |
+| The same | none | 3 of 3 |
+
+*What was seen.* The block begins at 9B2D:0000 on that layout, and 9B2D is the
+code segment of both of the real PC's crashes. The game writes its sound
+tables to 987D0h to 9DBD5h, across the block, just before the crash (memory was watched in four of
+the ten crashes, none of them the first line's): by their bytes, one row of 256 values for
+each of 64 volumes, and more behind it. They go to the same
+place with no driver and with the pin, and 6 KB higher when low memory ends 6 KB
+higher: the game counts from the end of memory the PC reports (INT 12h), not from the end
+of what DOS gave it. Without a driver there, that memory is the game's own.
+
+*Conclusion.* The cause is named, in the emulator. The screen card and its
+driver are not it; little free upper memory is. The pin keeps nothing at the top
+and does not do it. By reading, 0.9.5-a1 is the first release that puts the block
+there. What should answer it: the block low in memory, where the pin has it. Not tried on his release, and it has a cost:
+he moved it to the top to keep free memory in one piece, a fault this fork had found. On the real PC the pin leaves 2,864 free bytes
+outside the largest piece, 0.9.5-a4 leaves 96.
+
+*Against it, and open.* The real PC stops at another address in the same
+segment, with another error number. The code segment, the stack and one register are the same. These
+are looks by hand, in no record of the harness. The fifth prediction, that the
+game goes on with more upper memory, missed once in its first three runs. That
+black screen looks like the older crash's (one run at 32 frames ended so). The older crash, on the emulated PC as it always was, is
+not this one: there the block lay in upper memory. Whether another game writes
+that high was not looked for, and the sweep cannot have shown it: in the
+whole sweep the block lay in upper memory (by the driver's size in low memory, not from a map).

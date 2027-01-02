@@ -50,7 +50,8 @@ The eighth is the game sweep's.
 
 ## In this fork and in upstream
 
-The driver has these faults in both. They are properties of the driver's
+The driver has these faults in both, but for one: the time lost at 8 kHz is over the
+limit in upstream only, in the cases that could be judged. They are properties of the driver's
 design rather than of the fork's changes.
 
 | Fault | In this fork | In upstream | More |
@@ -63,7 +64,7 @@ design rather than of the fork's changes.
 | Odd-count 16-bit stereo single-cycle blocks swap channels every other block | Present | Present; the unsigned case is refused outright | [CAND-13](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-13) |
 | SB Pro stereo: the first data byte after the silent byte goes left; two data sheets say right | Present | Present | [CAND-15](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-15) |
 | After an 8237 master clear and re-setup, the block interrupt comes at once, not after the block's remainder | Present | Present | [CAND-17](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-17) |
-| Direct DAC at 8 kHz plays 1 to 3 % slow under the port trap | Present; on the real PC time is lost only while a CD track plays, at most 1.3 %, and at most 0.3 % with the chipset's fast DMA on; the pitch was not recorded | Present, further off. On the real PC 0.9.5-a4 loses 50 ms without a CD track and 105 ms with one, where the pinned build loses none and 24 to 27 ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)); the pitch was not recorded. Those are at 32 frames. As its author builds it, at 128, it loses 90 ms there without a CD track (4.5 %) and 119 to 121 with one. At 128, in the emulator, both lose more: 0.9.5-a4 127 ms without a CD track and 191 with one, this fork 132 and 191. At 64: 0.9.5-a4 102 and 191, this fork 92 and 152 | [CAND-18](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-18) |
+| Direct DAC at 8 kHz plays 1 to 3 % slow under the port trap | Within the limit of 2 % on the real PC, where time is lost only while a CD track plays, at most 1.4 %, and at most 0.4 % with the chipset's fast DMA on; the pitch was not recorded. The limit is the comparison's own for speed ([why](FINDINGS.md#cand-18)) | **Over the limit.** On the real PC 0.9.5-a4 loses 50 ms without a CD track and 105 ms with one, where the pinned build loses none and 24 to 27 ([HARDWARE.md](HARDWARE.md#the-authors-095-a4)); the pitch was not recorded. Those are at 32 frames, one run each. With a track it is over by inference: the PC has no such run without a driver. As its author builds it, at 128, it loses 90 ms there without a CD track (4.5 %) and 119 to 121 with one. At 128, in the emulator, both lose more: 0.9.5-a4 127 ms without a CD track and 191 with one, this fork 132 and 191. At 64: 0.9.5-a4 102 and 191, this fork 92 and 152 | [CAND-18](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-18) |
 | While the DMA channel is masked, the virtual transfer runs on and the interrupt arrives early | Present | Present | [CAND-20](https://github.com/TrongDog/uCDD/blob/fixes/docs/FINDINGS.md#cand-20) |
 
 ## In this fork only, fixed in upstream
@@ -102,7 +103,7 @@ Adventure's six runs, and in the emulator in some runs: three of three at first,
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
-| Ishar crashes in its opening pictures, after a key | Not seen in the emulator, at 32, 64 or 128 frames. Never run with this game on the real PC, where it counts: the emulator did not show the crash with the author's 128-frame build either | **Present in 0.9.5-a4 as its author builds it (128 frames) on the real PC, in the one run there**; not seen with that build in the emulator, four clean runs of four, nor at 64 frames, eight of eight. At a 32-frame output period: present in 0.9.5-a1 to a4 in the emulator, and in 0.9.5-a4 on the PC, in some runs; not in 0.9.3b; once in the five runs that count in 0.9.4-a3, every run in 0.9.4-a4 | CAND-212, [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) |
+| Ishar crashes in its opening pictures, after a key. Two crashes: on a PC with little upper memory free the driver's own code lies where the game writes its sound tables (found 2 January 2027); at 32 frames there is an older one beside it, not explained | Not seen in the emulator, at 32, 64 or 128 frames, nor at 32 on an emulated PC laid out as the real one. Never run with this game on the real PC | **Present in 0.9.5-a4 as its author builds it (128 frames) on the real PC, in the one run there**; and on an emulated PC with the real one's memory layout, 7 runs of 7 (by hand, not in the ledger). With more upper memory free that build reached the menu in the emulator in 10 runs of 11 (four of them in the ledger), and one built at 64 frames in 8 of 8. At a 32-frame output period: present in 0.9.5-a1 to a4 in the emulator, and in 0.9.5-a4 on the PC, in some runs; not in 0.9.3b; once in the five runs that count in 0.9.4-a3, every run in 0.9.4-a4 | CAND-212, [E-17](EXPERIMENTS.md#e-17-why-does-ishar-crash-on-095-a4) |
 
 ## In both, found by listening
 
@@ -168,28 +169,28 @@ rest on steps alone ([the thirty read again](SWEEP.md#the-thirty-read-again)).
 | FAM-3 | 12 | HOST state, EXITED; last message: C:\> | a2 only | CAND-33, CAND-35, CAND-37, CAND-40, CAND-41, CAND-164 |
 | FAM-38 | 12 | SFX wave, steps back and jumps | a2 only | CAND-34, CAND-36, CAND-161, CAND-162, CAND-171, CAND-180, CAND-195, CAND-197, CAND-198, CAND-201, CAND-202, CAND-205 |
 | FAM-7 | 10 | HOSTLOAD time, late | pin only | CAND-23, CAND-78, CAND-171, CAND-180, CAND-193 |
-| FAM-17 | 7 | HOSTLOAD time, late | a2 only; on 0.9.5-a4 six still start late; Wake of the Ravager is within its limit by 0.15 s in three takes there and in two of three on a2, so the two answer alike | CAND-24, CAND-79, CAND-90, CAND-101, CAND-160, CAND-194 |
+| FAM-5 | 7 | AUDIO wave, gaps | both; Command and Conquer is here since 2 January 2027: 3 gaps where 2 are allowed, in two takes of three on a2 and three of three on 0.9.5-a4 at 32 frames; as its author builds 0.9.5-a4 (128) none of three takes has a gap too many | CAND-38, CAND-39, CAND-66, CAND-72 |
 | FAM-36 | 7 | SFX wave, steps back and jumps | pin only | CAND-104, CAND-160, CAND-199, CAND-200, CAND-203, CAND-206, CAND-207 |
 | FAM-4 | 6 | LEVEL level, under the control, class 3 of 3 (-3.71 to -0.57 dB) | a2 only | CAND-45, CAND-83, CAND-84, CAND-120, CAND-125, CAND-155 |
-| FAM-5 | 6 | AUDIO wave, gaps | both | CAND-38, CAND-39, CAND-66, CAND-72 |
+| FAM-17 | 6 | HOSTLOAD time, late | a2 only; on 0.9.5-a4 all six still start late | CAND-24, CAND-79, CAND-90, CAND-101, CAND-160 |
 | FAM-6 | 6 | HOST state, HANG; last message: none read | pin only | CAND-31, CAND-33, CAND-35, CAND-124, CAND-131 |
 | FAM-8 | 5 | AUDIO wave, gaps | a2 only | CAND-68, CAND-70, CAND-152, CAND-165 |
-| FAM-9 | 5 | AUDIO wave, gaps | pin only; Command and Conquer fails on the author's source at 32 frames as well: 3 gaps where 2 are allowed, in two takes of three on a2 and three of three on 0.9.5-a4; as he builds 0.9.5-a4 (128) none of three takes has a gap too many | CAND-140, CAND-147 |
+| FAM-9 | 4 | AUDIO wave, gaps | pin only | CAND-140, CAND-147 |
 | FAM-10 | 5 | SFX sound, silent where the control sounds | pin only | CAND-62, CAND-110, CAND-116, CAND-142, CAND-143 |
 | FAM-12 | 5 | HOST state, HANG; last message: none read | both | CAND-76, CAND-77, CAND-133, CAND-153, CAND-163 |
 | FAM-11 | 4 | LEVEL level, over the control, class 2 of 3 (4.70 to 9.16 dB) | a2 only | CAND-49, CAND-56, CAND-144, CAND-151 |
 | FAM-13 | 4 | LEVEL level, under the control, class 2 of 3 (-8.31 to -3.92 dB) | both | CAND-51, CAND-80, CAND-85, CAND-158 |
+| FAM-21 | 4 | LEVEL level, over the control, class 1 of 3 (0.08 to 2.99 dB) | a2 only | CAND-105, CAND-113, CAND-119, CAND-206 |
 | FAM-14 | 3 | SFX state, HANG; last message: none read | pin only | CAND-60, CAND-111, CAND-121 |
 | FAM-16 | 3 | AUDIO wave, steps back and jumps | a2 only | CAND-67, CAND-157 |
 | FAM-18 | 3 | LEVEL level, over the control, class 3 of 3 (11.85 to 13.87 dB) | a2 only | CAND-53, CAND-54, CAND-55 |
-| FAM-21 | 3 | LEVEL level, over the control, class 1 of 3 (0.08 to 2.99 dB) | a2 only | CAND-105, CAND-113, CAND-119 |
+| FAM-24 | 3 | FLAKY_HOSTLOAD time, late | a2 only; Wake of the Ravager is here since 2 January 2027: late in one take of three, and in none of three on 0.9.5-a4 | CAND-24, CAND-122, CAND-194 |
 | FAM-37 | 3 | HOST state, EXITED; last message: C:\> | both | CAND-25, CAND-26, CAND-109 |
 | FAM-39 | 3 | SFX wave, match | a2 only | CAND-183, CAND-186, CAND-188 |
 | FAM-40 | 3 | SFX wave, match | pin only | CAND-59, CAND-174, CAND-176 |
 | FAM-15 | 2 | AUDIO wave, cover | a2 only | CAND-100, CAND-129 |
 | FAM-22 | 2 | SFX sound, silent where the control sounds | a2 only | CAND-59, CAND-126 |
 | FAM-23 | 2 | FLAKY_AUDIO wave, gaps | a2 only | CAND-42 |
-| FAM-24 | 2 | FLAKY_HOSTLOAD time, late | a2 only | CAND-24, CAND-122 |
 | FAM-27 | 2 | AUDIO wave, steps back and jumps | both | CAND-43, CAND-106 |
 | FAM-28 | 2 | HOSTLOAD time, late | both | CAND-23, CAND-24, CAND-97 |
 | FAM-29 | 2 | LEVEL level, under the control, class 3 of 3 (-3.71 to -0.57 dB) | both | CAND-86, CAND-136 |
@@ -231,6 +232,8 @@ Savage Frontier stand alone. SWEEP.md names every row that moved: on
 [24 and 25 December](SWEEP.md#the-rows-that-moved-on-24-and-25-december-2026),
 on [26 December](SWEEP.md#the-rows-that-moved-on-26-december-2026), and the
 [17 taken again](SWEEP.md#seventeen-passes-taken-again-and-the-cd-only-build).
+On [2 January 2027](SWEEP.md#the-rows-that-moved-on-2-january-2027) three results of 0.9.5-a2's moved: FAM-5 and FAM-24
+grew by one game, FAM-9 and FAM-17 shrank by one, and FAM-21 has one more.
 
 ## Stated limits of the driver, seen in the sweep
 

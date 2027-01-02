@@ -43,8 +43,8 @@ and the last from the owner's listening.
 | Unit tests, driver conformance, virtual card conformance | CAND-1 to CAND-21 | Ten in both the fork and the author's release, nine fixed upstream and still in the fork's line, two read on 28 October as introduced by the fork, one undetermined. (CAND-10 was split in two and sits in two lists.) Measured on 0.9.3b on 10 November: CAND-6 is the fork's (FORK-REGRESSION); CAND-19 fails there another way (UNKNOWN). |
 | The sweep of 838 games | CAND-22 to CAND-32 | Four on the pin only, six on both builds, one a class with no member yet. CAND-22 measured on 0.9.3b: the author's fix the fork lacks (LACKS-FIX). |
 | The sorting of the sweep, game by game | CAND-33 to CAND-192 | One row for the five PMODE/W games, four for small groups, 155 for single games. Grouped into families by what they share; see [KNOWN-ISSUES.md](KNOWN-ISSUES.md). |
-| Passes read again on 26 December | CAND-193 to CAND-208 | Sixteen games: two start later than their DOS extender's limit allows, fourteen differ from the control when the recordings are compared piece by piece. |
-| The real PC, 28 and 29 December | CAND-209 to CAND-212 | The interrupt controller's special mask mode dropped; the virtual card's rate step 0.16 percent above the card's; a dead keyboard at the prompt after some games are left. The first three are in this fork's driver, the first in the author's 0.9.5-a4 too, and the third in 0.9.3b and mended in 0.9.4. The fourth, Ishar's crash, is met on the author's source at 32 frames, often from 0.9.4-a4 on, and on 0.9.5-a4 as he builds it: on the real PC in its one run there, on 2 January 2027, and not in four runs in the emulator. [HARDWARE.md](HARDWARE.md); the cause of the third is E-16 in [EXPERIMENTS.md](EXPERIMENTS.md), and what was tried for the fourth, whose cause is not known, is E-17 |
+| Passes read again on 26 December | CAND-193 to CAND-208 | Sixteen games: two started later than is allowed (one of them, Wake of the Ravager, in one take of three: it comes and goes), fourteen differ from the control when the recordings are compared piece by piece. |
+| The real PC, 28 and 29 December | CAND-209 to CAND-212 | The interrupt controller's special mask mode dropped; the virtual card's rate step 0.16 percent above the card's; a dead keyboard at the prompt after some games are left. The first three are in this fork's driver, the first in the author's 0.9.5-a4 too, and the third in 0.9.3b and mended in 0.9.4. The fourth, Ishar's crash, is met on the author's source at 32 frames, often from 0.9.4-a4 on, and on 0.9.5-a4 as he builds it: on the real PC in its one run there, on 2 January 2027, and in the emulator every time once its memory is laid out as that PC's, where the cause was found (runs by hand, not in the ledger); with more upper memory free it reached its menu in 10 runs of 11. [HARDWARE.md](HARDWARE.md); the causes of the third and of the fourth's crash on the real PC are E-16 and E-17 in [EXPERIMENTS.md](EXPERIMENTS.md) |
 | Listening, 30 December | CAND-213 | Sound a game plays at a low rate is brighter than the emulated card makes it. A 2 kHz tone played at 8,000 Hz leaves a second tone at 6 kHz: 51 dB under the first without the driver, 10 dB on the fork's build and 21 dB on 0.9.5-a4, from recordings the bench already had. The fork's build holds each sample until the next and no filter follows. The tone was started by one of the older commands. For those 0.9.5-a4 also holds each sample, then puts the sound through the Sound Blaster Pro's fixed 3.2 kHz filter, on a virtual Sound Blaster 16 too; that gives its figure. (Until 31 December this row named the straight lines the author draws between samples since 0.9.3d. They serve sounds started by the Sound Blaster 16's own commands.) The fixed filter also takes away treble that belongs to the sound: a 6 kHz tone played at 22,222 Hz lay 11 to 12 dB lower under a 2 kHz one than without the driver, in one recording. The project's own [specification](https://github.com/TrongDog/uCDD/blob/notes/docs/spec-first.md) had listed both halves of this since October and no fault was filed for it until now. The card's guide says its mixer "features dynamic filtering", which is read here as a filter that follows the rate. The real card has not been measured; a test by ear on 2 January 2027 could not tell hearing from guessing ([why](HARDWARE.md#the-third-kit-2-january-2027)). |
 
 The table of all of them, with the version each is open in, is
@@ -163,8 +163,25 @@ pitch was not recorded). With the author's 0.9.5-a4 the same PC loses 50 ms
 without a track and 105 ms with one (29 December, one run each, built at 32 frames). Built
 as its author builds it, at 128, it loses 90 ms without a track (4.5 %) and 119 to 121 with
 one, where the pin loses none and 26 to 27; with the chipset's fast DMA on, 90 and 105 to 106
-against none and 5 to 7 (2 January 2027, three runs each). A track without the driver was not run
-there, so whether this is the driver's or the platform's is still open. Decides: Creative's guide, direct
+against none and 5 to 7 (2 January 2027, three runs each). 
+**What is too much: 2 percent** (since 2 January 2027). That is no new number. It is the limit the
+comparison of recordings already has for speed. A sound that loses time runs slow, which that limit
+already judges, so there is no second one. Only the real PC's figures are held to it, against the same PC without a
+driver. Where that run is missing, a case is still within if it stays under the limit with its whole loss laid on the driver,
+and over by inference where the same build is over without the music; otherwise it is not judged.
+
+| Case at 8 kHz, on the real PC | The pin, 32 frames | 0.9.5-a4 as its author builds it, 128 | 0.9.5-a4's source at 32, one run |
+|---|---|---|---|
+| Direct output, no CD track | **within**: no loss | **over**: 4.5 % | over: 2.5 % |
+| Direct output with a CD track | **within**: at most 1.4 % | over by inference: it loses 4.5 % without a track, and at most 6.1 % with one | over by inference: at most 5.4 % |
+| The timer alone with a CD track, real mode | **within**: at most 0.1 % | **within**: 1.3 % | within: 0.3 % |
+| The same from DOS/4GW | not judged (3.2 to 3.4 %) | not judged (5.1 to 5.6 %) | not judged (8.6 %) |
+
+These are with the chipset's fast DMA off; with it on no word changes, and the two builds that were
+run so lose less or the same. On the PC only direct output without a track has been run without a driver. In the emulator the DOS/4GW case
+loses next to nothing without one, a warning that both lines will be over. No rate but 8,000 Hz has been
+asked. The row is filed by its worst judged case, so it is a fault of 0.9.5-a4's and, in the cases
+judged, a cost within the limit on the pin. Decides: Creative's guide, direct
 mode; the expected result is the bare card's own timing.
 
 <a id="cand-20"></a>
