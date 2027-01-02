@@ -38,7 +38,7 @@ Three words are used for the answers, here and in the register:
 |---|---|
 | **Confirmed** | The fault was seen with the driver in, and not without it wherever a run without it exists. |
 | **Not seen** | It was played with the driver in, and the fault was not seen or heard. One run; it clears nothing. |
-| **Not judged** | It fails without the driver too, or no driver was in. |
+| **Not judged** | It fails without the driver too, no driver was in, or the answer could have come about without the fault. |
 
 ## Confirmed
 
@@ -152,7 +152,8 @@ it did not. 0.9.5-a4 never reached the menu,
 **As its author builds it, at 128 frames, 0.9.5-a4 reached the menu 4 times of 4** in
 the emulator the same day. **On the PC the same build stopped with an error before
 the menu** ([the third kit](#the-third-kit-2-january-2027), one run). So the crash is not bound to
-32 frames, and the emulator is no judge of it.
+32 frames. One run against four does not exclude chance: a crash in one run of three would still give four
+clean runs one time in five.
 
 ## The prompt after a game
 
@@ -238,13 +239,13 @@ about 2 seconds are sound; three runs each:
 | CAND-9 | A block across a 64 KB page, no driver, no JemmEx | Plays, an interrupt for each block, and the address wraps to the start of the page, 3 of 3 | The PC's DMA controller does what its data sheet says |
 | STEPASIDE | The pinned build with "always on" off and no disc | It steps aside: no output interrupt at all, and direct output loses nothing | as the emulator showed it |
 
-**Ishar's two crashes on the PC are the same one.** The memory manager prints where it
+**Ishar's two crashes on the PC look like the same one.** The memory manager prints where it
 stopped. On 29 December (0.9.5-a4 at 32 frames) and on 2 January (at 128) the address is
-the same, 9B2D:AEA7, and so are the stack and most registers. By arithmetic that address is in the screen's own memory:
+the same, 9B2D:AEA7, and so are the stack and most registers (EBP's upper half, DS, FS, GS and the control registers differ). By arithmetic that address is in the screen's own memory:
 the processor was running the picture as if it were a program. The stack pointer stood 13 bytes above the start of its segment, in low memory that is free until the
 driver is loaded, so most likely in the driver's own part; that is from the sizes the PC
 printed, not from a map. An odd pointer does not come from a stack that merely ran down, so it may have been
-damaged. Eleven crashes in the emulator, at 32 frames, stopped at eight other addresses.
+damaged; against that, the emulator's crashes left the game's stack full of the same few return addresses. Eleven crashes in the emulator, at 32 frames, stopped at eight other addresses.
 
 **What the tone test is worth.** Each round hid two examples among the sounds,
 one clean and one with a weak second tone. In all three rounds the answers were the same by place: the first sound one tone,

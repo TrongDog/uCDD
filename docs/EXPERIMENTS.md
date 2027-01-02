@@ -551,9 +551,9 @@ in the look above.
 
 **Added on 2 January 2027: on the real PC at 128.** The build that gave the four
 clean runs, the same file, stopped there with a JemmEx error before the menu, in its
-one run. So the crash is not bound to 32 frames, and four clean runs in the
-emulator said nothing about that PC. What makes the difference was not looked for: its processor
+one run. So the crash is not bound to 32 frames. One run against four does not exclude
+chance, as the sum above says. What makes the difference was not looked for: its processor
 is faster than the emulated one, its disk and screen card are its own, and the
 keys were pressed about once a second, not every 1.9. The pin has not been run with this
 game on that PC. The eight clean runs at 64 are the emulator's alone too. The crash
-itself is the one of 29 December, at the same address ([HARDWARE.md](HARDWARE.md#the-third-kit-2-january-2027)).
+looks like the one of 29 December: it has the same address ([HARDWARE.md](HARDWARE.md#the-third-kit-2-january-2027)).

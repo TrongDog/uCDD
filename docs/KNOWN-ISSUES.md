@@ -98,7 +98,7 @@ Adventure's six runs, and in the emulator in some runs: three of three at first,
 | The virtual Sound Blaster 16 plays every rate 0.16 percent above the real card's | Present | Another difference: at the one constant measured 0.9.5-a4 plays the manual's rate, 1.3 percent above the card's (in the emulator) | CAND-210, [HARDWARE.md](HARDWARE.md#the-rate-table) |
 | After some protected-mode games are left, the DOS prompt takes no key: Little Big Adventure and Command and Conquer on the PC; Raptor, Shadow Warrior, Duke Nukem 3D and Rise of the Triad in the emulator | Present, in some runs | In 0.9.3b and 0.9.3d. Mended in 0.9.4; 0.9.5-a4 does not have it | CAND-211, [E-16](EXPERIMENTS.md#e-16-why-is-the-prompt-dead-after-little-big-adventure) |
 
-## In upstream only, found on the real PC
+## Seen in upstream only, found on the real PC
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
@@ -114,7 +114,7 @@ could not tell hearing from guessing ([HARDWARE.md](HARDWARE.md#the-third-kit-2-
 
 | Fault | In this fork | In upstream | More |
 |---|---|---|---|
-| Sound a game plays at a low rate (11 kHz, say) is brighter than on the card | Present, in the emulator. Each sample is held until the next, and no filter follows. A 2 kHz tone played at 8,000 Hz leaves a second tone at 6 kHz only 10 dB under it, where the emulated card leaves one 51 dB under. | Present in 0.9.5-a4, and weaker: the second tone is 21 dB under the first. A sound started by an older command (below A0h) goes through the Sound Blaster Pro's 3.2 kHz filter there, on a virtual Sound Blaster 16 too, so it also loses treble of its own. His release notes for 0.9.1c say: "Honor SB Pro PCM volume and output-filter settings for cleaner legacy sound effects." Sounds started by the Sound Blaster 16's own commands get straight lines between the samples; this has not been measured with a tone | CAND-213 |
+| Sound a game plays at a low rate (11 kHz, say) is brighter than on the card | Present, in the emulator. Each sample is held until the next, and no filter follows. A 2 kHz tone played at 8,000 Hz leaves a second tone at 6 kHz only 10 dB under it, where the emulated card leaves one 51 dB under. | Present in 0.9.5-a4, and weaker: the second tone is 21 to 22 dB under the first. A sound started by an older command (below A0h) goes through the Sound Blaster Pro's 3.2 kHz filter there, on a virtual Sound Blaster 16 too, so it also loses treble of its own. His release notes for 0.9.1c say: "Honor SB Pro PCM volume and output-filter settings for cleaner legacy sound effects." Sounds started by the Sound Blaster 16's own commands get straight lines between the samples; this has not been measured with a tone | CAND-213 |
 
 ## In this fork only, introduced by the fork
 
