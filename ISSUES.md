@@ -4066,9 +4066,9 @@ Hypothesis: none. Evidence: emulator (plan cd5dead2), dynarec off; one emulator.
 
 - decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
 - searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
-Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_HOSTLOAD by time, a2 1 of 1.
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: FLAKY_CANDIDATE_UCDD_HOSTLOAD by time, a2 1 of 3 (since 2 Jan 2027; "CANDIDATE_UCDD_HOSTLOAD by time, a2 1 of 1" before, rule 7).
 Cell: miles x REALMODE, 31 games, 1 shares this outcome, scope SINGLETON.
-Family (item 5): FAM-17 (by rule; the bench's reports/families.md).
+Family (item 5): FAM-24 (by rule; the bench's reports/families.md; FAM-17 until 2 Jan 2027).
 Affected: DOS_THNK/RAVAGER (Dark Sun II - Wake of the Ravager (1994)).
 Controls: C0 as below, the game's own A6 take; C1 not run.
 Observed: RAVAGER (plan c7cfcb37): C0 c7cfcb37-010, sound from 4.0 s; a2 c7cfcb37-012, sound from 8.77 s, 4.77 s later. The pin: a pass. 0.9.5-a3: not taken, carried from a2.
@@ -4078,7 +4078,7 @@ Trace: none (B is frozen). Minimal reproduction: the sweep's SWP-P133-A2-RAVAGER
 Where it comes from: a pass since the sweep; the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build. One take, so grade 1: no further take is made for it by that decision.
 Hypothesis: none. Evidence: emulator (plan c7cfcb37), dynarec off; one emulator. Hardware: UNCONFIRMED.
 0.9.5-a4 (30 Dec 2026; item 4 of the owner's decision of 29 Dec 2026; emulator, dynarec off): 3.61, 3.61 and 3.62 s late in three takes (b592f64e-052, 6096673c-003 and -004), within a2's limit of 3.77 s by 0.15 s, where a2's one take is 4.77 s late. The pin is 4.60 s late (c7cfcb37-011) and passes on its own limit, 5.67 s. Why is not known. By reading, two of a4's four changes cannot do it, the memory answer and the CD refill; the other two (the rotating EOI, the direction flag) act only if the game writes that command or traps with the flag set, which was not looked at. This game runs in real mode with no DPMI client, and there a4's change to the CD refill (94c0cee: none asked above the cancel level) alters nothing, since the sound interrupt refills by itself only when the queue is urgent, in both builds (a4's src/audio/sb16.asm, .refill_ready to .host_checked). a2 was not taken again, so a chance difference in its one take is not ruled out. (Rule 7, the first wording, corrected the same day: "The likely cause, by reading: a4 refills its CD buffer as the releases before 0.9.4 did.")
-0.9.5-a2 twice more (30 Dec 2026; item 7 c of the owner's decision of that day; plans 886a1d56 and d420f2ac, emulator, dynarec off): RAVAGER's first sound comes 3.62 s late in both (886a1d56-011, d420f2ac-006), within the 3.77 s; the first take's 4.77 s was not repeated, so a2 is over in 1 take of 3 and a4 (at 32 frames) in none of 3, each at 3.61 or 3.62 s. Neither better nor worse on a4: the difference was one take. By the 2-of-3 rule this is no reproduced fault on a2; the sorting's table is not made again for it and still counts it.
+0.9.5-a2 twice more (30 Dec 2026; item 7 c of the owner's decision of that day; plans 886a1d56 and d420f2ac, emulator, dynarec off): RAVAGER's first sound comes 3.62 s late in both (886a1d56-011, d420f2ac-006), within the 3.77 s; the first take's 4.77 s was not repeated, so a2 is over in 1 take of 3 and a4 (at 32 frames) in none of 3, each at 3.61 or 3.62 s. Neither better nor worse on a4: the difference was one take. By the 2-of-3 rule this is no reproduced fault on a2; the sorting's table is not made again for it and still counts it. (Rule 7: made again 2 Jan 2027, the owner's decision of that day, item 8 a: it comes and goes, late in 1 take of 3.)
 
 ### CAND-195 A7 triage, DOOM (DOOM (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; 0.9.5-a2 only so far)
 
@@ -4290,13 +4290,13 @@ Hypothesis: none. Evidence: emulator (plans 310ed652 and d39077e5), dynarec off;
 Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): LEMM2 on 0.9.5-a2 rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 Read again 31 Dec 2026 (item 6 d of the owner's decision of 30 Dec 2026 on the 21:18Z report; arithmetic on the stored takes; no bin moves) by the count that also asks pieces of 400 ms: LEMM2 on 0.9.5-a2, three takes: 0 and 0, 0 and 0, 0 and 0 steps back and on, inside the allowance in each (1 and 2 allowed); places where a long piece does not fit, which the count cannot judge: 6, 6, 9; planted in one of these takes, the count finds 5 of ten cuts of 60 ms (over the allowance), 3 of ten cuts of 120 ms (over the allowance) and 2 of ten repeats of 120 ms (over the allowance). Inside the allowance does not show that there is no step.
 
-### CAND-206 A7 triage, MASTORI (Master of Orion (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; the pin only so far)
+### CAND-206 A7 triage, MASTORI (Master of Orion (1993)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; the pin by its steps; 0.9.5-a2 by its level since 2 Jan 2027)
 
 - decides = "silent: the control take decides (rule 1: the PC's UCDD boot has the same JemmEx and the bare card is the control; project_a.md's Classification: bin 7 by the first measure that differs); no document says what the game does; the closest, CT2290:15: a difference between it and the bare card is a fault under rule 1 unless noted"
 - searched = "terms: zero-interaction, control take, bare card, sweep candidate; hits: 16 in 8 documents (VSB 4, SNDLIB 3, CT2290 2, HOSTCD 2, docs/sound-engines/methods.md 2, SPECFIRST 1); 10 Nov 2026"
-Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3.
+Pinned: count-position 546b389 (C2 hash UCDD.EXE 03d92066, UCDDHOST.BIN 447ace33); 0.9.5-a2 245759c (UCDD.EXE 8421d411). Bin: CANDIDATE_UCDD_SFX by wave, pin 3 of 3; CANDIDATE_UCDD_LEVEL by level, a2 2 of 2 (since 2 Jan 2027; a pass before, rule 7).
 Cell: UNKNOWN x REALMODE, 39 games, 3 share this outcome, scope ISOLATED.
-Family (item 5): FAM-36 (by rule; the bench's reports/families.md).
+Family (item 5): FAM-36 on the pin and FAM-21 on 0.9.5-a2 (by rule; the bench's reports/families.md).
 Affected: DOS_THNK/MASTORI (Master of Orion (1993)).
 Controls: C0 as below, the game's own A6 take, and a second one that repeats it by the limits in force; C1 two takes, below.
 Observed: MASTORI (plan e6399b69): C0 e6399b69-145 RUNNING, sound from 9.41 s; pin e6399b69-146 RUNNING, sound from 9.10 s; wave reproduced, 3 of 3 (the sweep's pair first, then d39077e5-037, d39077e5-038): READ_DIFFERS back 188 over 48; jumps 236 over 59 | READ_DIFFERS back 180 over 48; jumps 214 over 59 | READ_DIFFERS back 179 over 48; jumps 214 over 59. The other build: 0.9.5-a2 PASS; its one take reads as the bare card's (steps back 33, jumps 50).
@@ -4309,6 +4309,7 @@ Hypothesis: none. Evidence: emulator (plans e6399b69 and d39077e5), dynarec off;
 Note 30 Dec 2026 (the owner's decision of that day on the 09:42Z report, item 3): MASTORI on the pin rests on steps alone; the listening of 30 Dec did not ask about clicks, skips or repeats and missed five of six planted faults, so it clears nothing and proves nothing. The result stands as it is.
 Read again 31 Dec 2026 (item 6 d of the owner's decision of 30 Dec 2026 on the 21:18Z report; arithmetic on the stored takes; no bin moves) by the count that also asks pieces of 400 ms: MASTORI on the pin, three takes: 0 and 0, 1 and 0, 0 and 0 steps back and on, inside the allowance in each (1 and 2 allowed); places where a long piece does not fit, which the count cannot judge: 23, 13, 12; planted in one of these takes, the count finds 0 of ten cuts of 60 ms (still inside), 1 of ten cuts of 120 ms (still inside) and 1 of ten repeats of 120 ms (over the allowance). Inside the allowance does not show that there is no step.
 0.9.5-a2 twice more (30 Dec 2026; item 7 c of the owner's decision of that day; plans 886a1d56 and d420f2ac, emulator, dynarec off): MASTORI by steps is inside the limits in the first two of its three takes and over them in the third (back 50 over 48; 886a1d56-016), as a4 at 32 frames is in two of three. Its level, which was never read on a2's first take, is 2.37 and 2.19 dB over the control in the two new ones (tolerance 0.5), and 2.35, 2.45 and 2.02 in a4's three. So the author's two releases answer alike, and both play this game about 2 dB louder than the bare card. For a2 that is new; a4's first take was read before (2.4 dB, the report of 30 Dec, 09:42Z). Corrected the same day (rule 7, old text: "That is new: until now the level was read on no build"): the window method, which the sorting does not use, had read a2's first take +1.82 and the pin's -1.29 dB (levels_ac.csv, e6399b69-147 and -146). The sorting's table is not made again for it.
+The sorting written again 2 Jan 2027 (the owner's decision of that day, item 8 a; no new take): a2's two further takes are read with its first. Its level, which the first take could not give, is 2.37 and 2.19 dB over the control (886a1d56-015 and -016; tolerance 0.5 dB), so a2 is a candidate by level; by steps alone it is over the limits in 1 take of 3.
 
 ### CAND-207 A7 triage, PQ3 (Police Quest 3 - The Kindred (1991)): its sound under uCDD is not the bare card's, matched piece by piece (a pass until its recordings were compared; a row 26 Dec 2026; open; the pin only so far)
 
@@ -4504,13 +4505,14 @@ Evidence: the members' rows; the bench's reports/families.md and results/sweep/f
 0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): CONTZACK (98afa4fe-012) gives the same answer as at 32 frames, LEVEL; -1.38 dB; at 128: -1.34 dB. MEGAMANX (98afa4fe-025) cannot be set beside a take at 32, SFX; a4 not taken at 32. a2: 1.31 dB softer. At 128: gaps 10 over 2, back 40 over 22, on 39 over 34.
 0.9.5-a4, three takes at each period (31 Dec 2026; item 4 of the owner's decision of 30 Dec 2026 on the 21:18Z report; plan ac917876 beside the earlier takes, emulator, dynarec off, each take against the game's stored control): MEGAMANX, its first take at 32: the same answer as at 128, gaps 10 over 2, steps 25 back over 22 (27 on, inside). By the count with long pieces: 0 and 0.
 
-### FAM-5 A7 family: both, CANDIDATE_UCDD_AUDIO by wave: gaps (6 games; by rule, 11 Nov 2026; open)
+### FAM-5 A7 family: both, CANDIDATE_UCDD_AUDIO by wave: gaps (7 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: ADARK2, ADARK394, DARKLIGH, GOB2, MARBMAST, STARCOMM.
+Members: ADARK2, ADARK394, COMCON, DARKLIGH, GOB2, MARBMAST, STARCOMM.
 Their rows: CAND-38, CAND-39, CAND-66, CAND-72.
 Split test (the charter's 10.5): cd_audio True: members 6 of 6, the other evaluable games of their cells 39 of 138; image_type CUE: members 6 of 6, the other evaluable games of their cells 37 of 138; multi_disc_n 1: members 6 of 6, the other evaluable games of their cells 76 of 138.
+Changed 2 Jan 2027 (the owner's decision of 2 Jan 2027, item 8 a: the sorting written again by the rules in force, a2's takes of 30 Dec 2026 read): 6 games to 7. COMCON joined from FAM-9: with two further takes a2 has gaps over the limit in 2 takes of 3 (3 and 3; 2 in the first, the limit itself), as the pin has in 3 of 3.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): STARCOMM (98afa4fe-003) gives the same answer as at 32 frames, AUDIO; both: gaps 8 over 2.
 
@@ -4546,19 +4548,20 @@ Evidence: the members' rows; the bench's reports/families.md and results/sweep/f
 0.9.5-a4 (22 Dec 2026, item 9 of the owner's decision of that day; plan 2cb24606, one take a game, against the game's own C0): HEROMM2D (2cb24606-001): RUNNING, sound from 6.19 s; level -0.90 dB (differs); first sound +2.58 s against C0, allowed 9.91 (agrees); wave READ_DIFFERS gaps 4 over 2; on 0.9.5-a2 CANDIDATE_UCDD_AUDIO by wave, on a3 CANDIDATE_UCDD_LEVEL by level.
 0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): XMENCHI (98afa4fe-004) gives the same answer as at 32 frames, AUDIO; both: gaps 4 over 2. LBA (98afa4fe-022) gives the same answer as at 32 frames, AUDIO; both: gaps 18 over 2.
 
-### FAM-9 A7 family: pin only, CANDIDATE_UCDD_AUDIO by wave: gaps (5 games; by rule, 11 Nov 2026; open)
+### FAM-9 A7 family: pin only, CANDIDATE_UCDD_AUDIO by wave: gaps (4 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: COMCON, FANTGEN, RAYMANF, TWINSEN, WITCHAVE.
+Members: FANTGEN, RAYMANF, TWINSEN, WITCHAVE.
 Their rows: CAND-140, CAND-147.
 Split test (the charter's 10.5): cd_audio True: members 5 of 5, the other evaluable games of their cells 33 of 75.
+Changed 2 Jan 2027 (the owner's decision of 2 Jan 2027, item 8 a: the sorting written again by the rules in force, a2's takes of 30 Dec 2026 read): 5 games to 4. COMCON left for FAM-5 (its line there). Its lines below stay here as they were written.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 Hardware (AKIT, the PC with the CT2291, 28 and 29 Dec 2026): not seen: COMCON, no gaps heard, sound from 5 s.
 0.9.5-a4 (30 Dec 2026; item 4 of the owner's decision of 29 Dec 2026; emulator, dynarec off): COMCON, a pass on a2 (2 gaps in its one take, the limit itself), has 3 gaps in each of three takes (b592f64e-055, 6096673c-005 and -006); the pin has 4 in each of three. The control has none. No candidate is filed: a4 has no sweep of its own.
 0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): COMCON (98afa4fe-017) comes out better than at 32, pass; 3 gaps over 2 in each of three takes; at 128 inside the limit. The pin at 128 (886a1d56-003): the same as at 32: 4 gaps over 2.
 0.9.5-a4, three takes at each period (31 Dec 2026; item 4 of the owner's decision of 30 Dec 2026 on the 21:18Z report; plan ac917876 beside the earlier takes, emulator, dynarec off, each take against the game's stored control): COMCON at 32 has 3 gaps over 2 in 3 of 3; at 128 2 gaps, inside, in 3 of 3. The period decides it.
-0.9.5-a2 twice more (30 Dec 2026; item 7 c of the owner's decision of that day; plans 886a1d56 and d420f2ac, emulator, dynarec off): COMCON has 3 gaps over the 2 allowed in both (886a1d56-013, d420f2ac-009), where its first take had 2. So a2 fails in 2 takes of 3 and a4 at 32 frames in 3 of 3: the same fault on both, not worse on a4. The sorting's table is not made again for it and still has a2 as a pass.
+0.9.5-a2 twice more (30 Dec 2026; item 7 c of the owner's decision of that day; plans 886a1d56 and d420f2ac, emulator, dynarec off): COMCON has 3 gaps over the 2 allowed in both (886a1d56-013, d420f2ac-009), where its first take had 2. So a2 fails in 2 takes of 3 and a4 at 32 frames in 3 of 3: the same fault on both, not worse on a4. The sorting's table is not made again for it and still has a2 as a pass. (Rule 7: that stood until 2 Jan 2027, when the table was made again; a2 is a candidate there by its gaps, 2 of 3, and the game is in FAM-5. The level of CD music, which the rule expects 6 dB under the control on a2, is over its limit in both new takes as well; each of the two plans holds one sound take and one broken one, so neither plan's judgement gives a reading, and the table files the game by its gaps.)
 
 ### FAM-10 A7 family: pin only, CANDIDATE_UCDD_SFX by sound: silent where the control sounds (5 games; by rule, 11 Nov 2026; open)
 
@@ -4639,14 +4642,15 @@ Read again 31 Dec 2026 (item 6 d of the owner's decision of 30 Dec 2026 on the 2
 0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): JURASSIC (98afa4fe-005) comes out better than at 32, pass; steps alone: back 113 over 92, on 132 over 122; at 128 inside the limit. The pin at 128 (886a1d56-001): passes, as at 32.
 0.9.5-a4, three takes at each period (31 Dec 2026; item 4 of the owner's decision of 30 Dec 2026 on the 21:18Z report; plan ac917876 beside the earlier takes, emulator, dynarec off, each take against the game's stored control): JURASSIC at 32 fails 3 of 3 on steps alone (113 back and 132 on, 133 and 164, 127 and 155, over 92 and 122); at 128 it passes 2 of 3 (85 and 120, 63 and 81) and fails once (96 and 128). By the count with long pieces (item 6 of the same decision; results/steps/steps_ac.csv), steps back and on in the new takes at 32: 0 and 2, 0 and 1; at 128: 0 and 0, 0 and 0.
 
-### FAM-17 A7 family: a2 only, CANDIDATE_UCDD_HOSTLOAD by time: late (7 games; by rule, 11 Nov 2026; open)
+### FAM-17 A7 family: a2 only, CANDIDATE_UCDD_HOSTLOAD by time: late (6 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: BUBBBRI, CAPTLSM, COMCONRA, PIZZATYC, RARKANI3, RAVAGER, SHADOWWA.
-Their rows: CAND-24, CAND-79, CAND-90, CAND-101, CAND-160, CAND-194.
+Members: BUBBBRI, CAPTLSM, COMCONRA, PIZZATYC, RARKANI3, SHADOWWA.
+Their rows: CAND-24, CAND-79, CAND-90, CAND-101, CAND-160.
 Changed again 24 Dec 2026 (the owner's decision of 23 Dec 2026 on the 08:19Z report, item 3: cover counted from each take's own first loud sound where the two open with the same material, the late start read by itself): 3 games to 5. RARKANI3 joined from FAM-26 and PIZZATYC from its a2's pass: both play everything the bare card plays, later than their limit.
 Changed 26 Dec 2026 (the owner's decision of 26 Dec 2026, item 2: a late start is judged on the limit of the extender of the program that runs the game, one set for every build): 5 games to 7. BUBBBRI joined from its a2's level reading, which its further takes did not repeat (1 of 3): 12.49, 11.88 and 12.52 s, over 10.00 s on all three (CAND-90). RAVAGER joined from a2's passes: 4.77 s over the 3.77 s of real mode on its one take (CAND-194). CAPTLSM was in it on 3 of 4 takes and is now over on all 4.
+Changed 2 Jan 2027 (the owner's decision of 2 Jan 2027, item 8 a: the sorting written again by the rules in force): 7 games to 6. RAVAGER left for FAM-24: a2's two further takes (30 Dec 2026) start within its limit, so it is over in 1 take of 3.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 0.9.5-a4 (30 Dec 2026; item 4 of the owner's decision of 29 Dec 2026; emulator, dynarec off): one take of each member, three of RAVAGER. Six of the seven are still over their limits: BUBBBRI 12.8 s, CAPTLSM 11.4, PIZZATYC 16.6, RARKANI3 12.0, COMCONRA 23.6, SHADOWWA 12.9. RAVAGER is within its limit (CAND-194).
@@ -4685,14 +4689,15 @@ Changed 23 Dec 2026 (the owner's decision of 22 Dec 2026 on the 08:08Z report, i
 Split test (the charter's 10.5): no game.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 
-### FAM-21 A7 family: a2 only, CANDIDATE_UCDD_LEVEL by level: over the control, class 1 of 3 (0.08 to 2.99 dB) (3 games; by rule, 11 Nov 2026; open)
+### FAM-21 A7 family: a2 only, CANDIDATE_UCDD_LEVEL by level: over the control, class 1 of 3 (0.08 to 2.99 dB) (4 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: BLAKESTA, STELLAR7, TERMRAMP.
+Members: BLAKESTA, MASTORI, STELLAR7, TERMRAMP.
 Their rows: CAND-105, CAND-113, CAND-119.
 Split test (the charter's 10.5): driver_file none: members 3 of 3, the other evaluable games of their cells 26 of 39; multi_disc_n 1: members 3 of 3, the other evaluable games of their cells 15 of 39.
 Changed 3 Dec 2026 (the owner's decision of that day on the 10:37Z report, item 2): 2 games to 3. TERMRAMP joined: its a2 level held on its retakes (plan e964bd8c, judged 3 Dec 2026) and reads over the control, class 1 of 3; its row, CAND-119, stays as filed. The split test is the bench's for the three (it read 2 of 2 and 5 of 23 before). The number stays.
+Changed 2 Jan 2027 (the owner's decision of 2 Jan 2027, item 8 a: the sorting written again by the rules in force, a2's takes of 30 Dec 2026 read): 3 games to 4. MASTORI joined from a2's passes: its level, not read on the sweep's take, is 2.37 and 2.19 dB over the control in the two further takes (tolerance 0.5 dB), 2 of 2 (CAND-206).
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): STELLAR7 (98afa4fe-031) gives the same answer as at 32 frames, LEVEL; 0.93 dB; at 128: 1.02 dB.
 
@@ -4716,12 +4721,13 @@ Split test (the charter's 10.5): cd_audio True: members 2 of 2, the other evalua
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): FANTGEN (98afa4fe-033) gives the same answer as at 32 frames, pass.
 
-### FAM-24 A7 family: a2 only, FLAKY_CANDIDATE_UCDD_HOSTLOAD by time: late (2 games; by rule, 11 Nov 2026; open)
+### FAM-24 A7 family: a2 only, FLAKY_CANDIDATE_UCDD_HOSTLOAD by time: late (3 games; by rule, 11 Nov 2026; open)
 
 - decides = "silent: the owner's decision of 10 Nov 2026 on the 22:11Z report item 5 (a family by rule: the builds, the bin and its first differing measure, the symptom); each member's own row keeps its decides"
 - searched = "terms: fork fix, upstream regression, merge base, base build; hits: 1 in 1 documents (FIRE 1); 10 Nov 2026"
-Members: ALIENTRI, WC4POF.
-Their rows: CAND-24, CAND-122.
+Members: ALIENTRI, RAVAGER, WC4POF.
+Their rows: CAND-24, CAND-122, CAND-194.
+Changed 2 Jan 2027 (the owner's decision of 2 Jan 2027, item 8 a): 2 games to 3. RAVAGER joined from FAM-17, late in 1 take of 3.
 Split test (the charter's 10.5): none found.
 Evidence: the members' rows; the bench's reports/families.md and results/sweep/families_ac.csv. Hardware: UNCONFIRMED.
 0.9.5-a4 as its author builds it, at 128 frames (30 Dec 2026; item 2 of the owner's decision of that day; plan 98afa4fe, one take a game, emulator, dynarec off): ALIENTRI (98afa4fe-034) comes out better than at 32, pass; first sound 10.3 s late, limit 9.9; at 128 5.8 s. On a2 at 32 it came and went: 10.23 and 8.51 s. The pin at 128 (d420f2ac-002): better than at 32: first sound 9.2 s late, limit 10.6 (14.5 to 16.3 s in four takes at 32).
