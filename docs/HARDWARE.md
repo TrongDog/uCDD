@@ -251,8 +251,8 @@ one clean and one with a weak second tone. In all three rounds the answers were 
 the second two, the third one. The test was second in both rounds with a driver and first in
 the round without. So an ear that heard nothing could have given the same table, and the
 screens had named the build. It settles nothing: the question needs several rounds, with the
-test in every place and the build not named. (For some hours on 2 January this page
-said "confirmed".)
+test in every place and the build not named. (The first version of this section, earlier on
+2 January, said "confirmed".)
 
 ## Not seen
 
